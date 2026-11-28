@@ -4,7 +4,7 @@ import { faqSection } from "./components/faq.mjs";
 import { blogIndexBody, byDateDesc, postBody } from "./components/blog.mjs";
 import { workBody, workLd } from "./components/work.mjs";
 import { site, waLink } from "./config.mjs";
-import { faq } from "./content/site-content.mjs";
+import { faq, homeFaq } from "./content/site-content.mjs";
 
 // A compact Person reference that keeps every page self-contained. The about
 // page publishes the full Person; this is the same @id with just enough detail
@@ -192,11 +192,11 @@ function breadcrumbLd(crumbs) {
   };
 }
 
-function faqLd() {
+function faqLd(items = faq.items) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: faq.items.map((f) => ({
+    mainEntity: items.map((f) => ({
       "@type": "Question",
       name: f.q,
       acceptedAnswer: { "@type": "Answer", text: f.a },
@@ -451,7 +451,7 @@ export const pages = [
   {
     path: "/",
     file: "index.html",
-    jsonLd: [professionalServiceLd(), serviceLd()],
+    jsonLd: [professionalServiceLd(), serviceLd(), faqLd(homeFaq)],
     noscript: noJsStyles,
     scripts: ["/ora.js"],
     styles: ["/postmark-form.css"],

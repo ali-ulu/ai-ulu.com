@@ -92,6 +92,15 @@ export const faq = {
   ],
 };
 
+// The three questions the home page answers inline. The answers are the /sss/
+// copy, looked up rather than repeated, so a fix in one place reaches both.
+export const homeFaq = [
+  "Bir site ne kadar sürede hazır olur?",
+  "Site ve kodlar bana mı ait olur?",
+  "Site yapay zekâ aramalarında nasıl görünür?",
+].map((q) => faq.items.find((f) => f.q === q));
+
+
 // The form's topic stamps reuse these labels; `glyph` is the symbol on the stamp.
 export const projectTypes = [
   { value: "site", label: "Tanıtım sitesi", glyph: "⌂" },

@@ -1,5 +1,5 @@
 import { site, waLink } from "../config.mjs";
-import { budgets, projectTypes } from "../content/site-content.mjs";
+import { budgets, homeFaq, projectTypes } from "../content/site-content.mjs";
 import { escapeHtml } from "../lib/html.mjs";
 
 // One primary action: a free call on WhatsApp. Each block that offers it uses
@@ -119,6 +119,19 @@ const process = `<section class="s" id="surec" aria-labelledby="surec-title">
 
 
 
+// Three questions answered on the page itself: enough to decide without leaving,
+// while the full drawer stays on /sss/ so the home page stays short. The copy is
+// the /sss/ copy (see homeFaq), and the same three drive the FAQPage JSON-LD.
+const shortFaq = `<section class="s split" id="sorular" aria-labelledby="sorular-title">
+  <div class="split-head">
+    <h2 id="sorular-title">İlk <em>sorular.</em></h2>
+    <p class="lead">Yazmadan önce en çok sorulan üç şey. Kalanı <a href="/sss/">tüm sorularda</a>.</p>
+  </div>
+  <ul class="points">
+    ${homeFaq.map((f) => `<li><h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p></li>`).join("\n    ")}
+  </ul>
+</section>`;
+
 const packages = `<section class="s" id="paketler" aria-labelledby="paketler-title">
   <div class="pk-head">
     <h2 id="paketler-title">Paketi seçin, <em>net teklif</em> alın.</h2>
@@ -225,4 +238,4 @@ const contact = () => `<section class="s" id="iletisim" aria-labelledby="iletisi
 
 // Price (packages) comes right after the first benefits block; "why us" and the
 // process follow for readers who want more. The free test lives in the hero link.
-export const homeBody = () => [film, benefits, packages, why, process, contact()].join("\n\n");
+export const homeBody = () => [film, benefits, packages, why, process, shortFaq, contact()].join("\n\n");
