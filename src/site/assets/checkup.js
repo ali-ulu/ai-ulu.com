@@ -56,7 +56,7 @@ function renderGeo(d) {
   $("ck-geo-sum").textContent = `${d.host}: ${GEO_SUMMARY[geo.grade]}`;
   const basis = $("ck-geo-basis");
   basis.hidden = geo.coverage >= 100;
-  if (geo.coverage < 100) basis.textContent = `GEO puanı ${geo.coverage}% kapsama üzerinden: bazı kontroller ölçülemedi.`;
+  if (geo.coverage < 100) basis.textContent = `GEO puanı %${geo.coverage} kapsama üzerinden: bazı kontroller ölçülemedi.`;
   $("ck-geo-cats").replaceChildren(...geo.categories.filter((c) => c.max).map((c) => {
     const li = el("li");
     const bar = el("span", "ck-bar");
@@ -80,7 +80,7 @@ function render(d) {
   const basis = $("ck-basis");
   basis.hidden = !d.basis || d.basis.skipped === 0;
   if (d.basis && d.basis.skipped > 0) {
-    basis.textContent = `Puan ${d.basis.covered}% kapsama üzerinden: ${d.basis.skipped} kontrol ölçülemedi, o puanlar alınmadı.`;
+    basis.textContent = `Puan %${d.basis.covered} kapsama üzerinden: ${d.basis.skipped} kontrol ölçülemedi, o puanlar alınmadı.`;
   }
   $("ck-cats").replaceChildren(...d.categories.filter((c) => c.max).map((c) => {
     const li = el("li");

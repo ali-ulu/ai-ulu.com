@@ -125,6 +125,31 @@ test("GEO catches missing Organization, FAQPage, Service and a blocked GPTBot", 
   assert.ok(r.recommendations.some((x) => x.title === "Organization şeması"));
 });
 
+// Our own home page was given this check while it had no questions: the pattern
+// matched the nav and footer link labelled "SSS". A link is not a Q&A block.
+test("GEO does not treat a menu link called SSS as a FAQ section", () => {
+  const body = geoHtml
+    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, "")
+    .replace('<h1>Afyon Diş Kliniği</h1>', '<nav aria-label="Ana menü"><a href="/sss/">SSS</a></nav><h1>Afyon Diş Kliniği</h1>')
+    .replace('<a href="/blog/">Blog</a>', '<a href="/blog/">Blog</a><a href="/sss/">SSS</a>');
+  const r = evaluateGeo(geoSite({
+    page: res({ body, finalUrl: "https://x.com/" }),
+    https: res({ body, finalUrl: "https://x.com/" }),
+  }));
+  assert.equal(r.checks.find((c) => c.id === "faq-content").status, "fail");
+});
+
+test("GEO accepts a visible question block as a FAQ section", () => {
+  const body = geoHtml
+    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, "")
+    .replace("</body>", "<h2>Sık sorulan sorular</h2><p>İmplant ağrılı mı?</p><p>Tedavi kaç gün sürer?</p><p>Ücret ne kadar?</p></body>");
+  const r = evaluateGeo(geoSite({
+    page: res({ body, finalUrl: "https://x.com/" }),
+    https: res({ body, finalUrl: "https://x.com/" }),
+  }));
+  assert.equal(r.checks.find((c) => c.id === "faq-content").status, "pass");
+});
+
 test("GEO treats an unreadable robots.txt as unknown, not as a block", () => {
   const r = evaluateGeo(geoSite({ robots: res({ ok: false, status: 403 }) }));
   const bots = r.checks.filter((c) => c.cat === "ai" && c.id.startsWith("bot-"));
