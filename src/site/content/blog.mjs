@@ -444,12 +444,13 @@ export const posts = [
   },
   {
     "slug": "chatgpt-business-hub-nedir",
-  "title": "ChatGPT Business Hub Nedir? İşletme Kaydı ve Görünürlük Rehberi",
-  "metaTitle": "ChatGPT Business Hub Nedir? İşletme Rehberi",
-  "description": "ChatGPT Business Hub ile işletme profili talebi, doğrulama, Türkiye'deki uygunluk ve Business Agent hakkında bilmeniz gerekenler.",
-  "targetQuery": "ChatGPT Business Hub, ChatGPT işletme profili, ChatGPT işletme kaydı, Google İşletme Profili alternatifi",
+  "title": "ChatGPT Business Hub nedir, nasıl kayıt olunur? İşletme rehberi",
+  "metaTitle": "ChatGPT Business Hub nedir? 5 adımda işletme kaydı",
+  "description": "ChatGPT Business Hub nedir, kimler kaydolabilir, doğrulama nasıl yapılır? Türkiye'deki uygunluk, ücret ve Business Agent hakkında net cevaplar.",
+  "targetQuery": "ChatGPT Business Hub, ChatGPT Business Hub nedir, ChatGPT işletme profili, ChatGPT işletme kaydı, Google İşletme Profili alternatifi",
   "published": "2026-11-12",
-  "updated": "2026-11-12",
+  "updated": "2026-11-29",
+  "related": ["chatgpt-business-hub-kurulumu", "chatgpt-business-hub-ucretli-mi", "chatgpt-isletmemi-gostermiyor"],
   "body": [
     {
       "p": "İşletmeler artık yalnızca Google'da değil, ChatGPT gibi yapay zekâ asistanlarında da keşfediliyor. Kullanıcılar bir ihtiyacını tarif ediyor, seçenekleri karşılaştırıyor ve işletmeler hakkında doğrudan soru soruyor. OpenAI, 10 Kasım 2026'da bu süreci işletmeler açısından yönetilebilir hâle getirmeyi amaçlayan Businesses in ChatGPT sistemini beta olarak duyurdu."
@@ -465,6 +466,23 @@ export const posts = [
     },
     {
       "p": "Bu sistem, ChatGPT Business aboneliğiyle aynı şey değildir. ChatGPT Business ekipler için ücretli bir çalışma alanıdır; Business Hub ise işletmelerin ChatGPT'de nasıl temsil edildiğini yönetmeye yönelik ayrı bir üründür. Uygun bir işletme profilini talep etmek için ayrıca reklam hesabı veya ChatGPT Enterprise sözleşmesi gerekmez."
+    },
+    {
+      "h": "Kısa cevap"
+    },
+    {
+      "p": "Business Hub, işletmenizin ChatGPT'deki profilini talep ettiğiniz ve yönettiğiniz arayüzdür. Uygun bir profili talep etmek için reklam hesabı veya ChatGPT Enterprise sözleşmesi gerekmez; gereken şey işletmeyi temsil yetkiniz ve doğrulamadır."
+    },
+    {
+      "ul": [
+        "**Kim başvurabilir:** web sitesi olan çevrimiçi hizmet ve e-ticaret işletmeleri. Yerel mağaza ve restoranlar şu anda yalnızca mevcut ABD listelemelerini talep edebiliyor.",
+        "**Ne gerekir:** sahiplik doğrulaması (telefon, e-posta, alan adı veya Shopify) ve ardından Persona ile kimlik doğrulaması.",
+        "**Ne kazandırır:** profil bilgilerini güncelleme, 28 günlük toplu içgörüler ve uygunsanız ürün feed'i.",
+        "**Ne garanti etmez:** ChatGPT önerilerinde üst sıra, daha yüksek görünürlük veya satış."
+      ]
+    },
+    {
+      "note": "Kurulumun ekran ekran anlatımı ayrı yazıda: [ChatGPT Business Hub kurulumu](/blog/chatgpt-business-hub-kurulumu/). Ücretlendirme kafa karıştırıyorsa [Business Hub ücretli mi?](/blog/chatgpt-business-hub-ucretli-mi/) yazısı üç ürünü ayırıyor."
     },
     {
       "h": "Google İşletme Profili'nin yerini alacak mı?"
@@ -503,7 +521,7 @@ export const posts = [
       "h": "İşletme profili nasıl talep edilir ve doğrulanır?"
     },
     {
-      "p": "İlk adım, ChatGPT web arayüzündeki Business Hub bölümünde işletme adını aramaktır. İşletmeyle eşleşen mevcut bir listeleme varsa onu seçerek talep başlatılır. Yeni profil ekleme seçeneği yalnızca uygun işletmelerde görünür."
+      "p": "İlk adım, ChatGPT web arayüzündeki Business Hub bölümünde işletme adını aramaktır. İşletmeyle eşleşen mevcut bir listeleme varsa onu seçerek talep başlatılır. Yeni profil ekleme seçeneği yalnızca uygun işletmelerde görünür. Adımların tamamı, doğrulama yöntemlerinin ayrıntısı ve sık takılınan hatalar [kurulum rehberinde](/blog/chatgpt-business-hub-kurulumu/) tek tek anlatılıyor."
     },
     {
       "ul": [
@@ -554,6 +572,9 @@ export const posts = [
       "p": "İşletmelerin yapabileceği en yararlı çalışma, Business Hub profilini doğru tutmanın yanında kendi web sitelerindeki bilgileri de açık ve tutarlı hâle getirmek. Hizmet sayfaları, doğru iletişim bilgileri, güncel ürün ve politika açıklamaları, erişilebilir HTML ve uygun yapılandırılmış veriler bu temel çalışmanın parçalarıdır. Bunlar da tek başına ChatGPT'de görünme garantisi değildir."
     },
     {
+      "note": "Profil onaylı olduğu hâlde işletme ChatGPT'de anılmıyorsa sırayla bakılacak yerler var: [ChatGPT işletmemi göstermiyor](/blog/chatgpt-isletmemi-gostermiyor/)."
+    },
+    {
       "h": "İşletmeler için sonuç"
     },
     {
@@ -590,8 +611,151 @@ export const posts = [
     }
   ],
   "cta": {
-    "text": "Web sitenizin AI aramalarına uygunluğunu birlikte değerlendirelim →",
+    "text": "Web sitenizin AI aramalarına uygunluğunu birlikte değerlendirelim →",
     "message": "Merhaba, web sitemin ChatGPT ve yapay zekâ aramalarındaki görünürlüğünü değerlendirmek istiyorum."
   }
-}
+},
+  {
+    slug: "chatgpt-business-hub-kurulumu",
+    title: "ChatGPT Business Hub kurulumu: adım adım işletme profili talebi",
+    metaTitle: "ChatGPT Business Hub kurulumu: adım adım rehber",
+    description: "Business Hub'da işletme profili nasıl talep edilir? Doğrulama yöntemleri, Persona kimlik kontrolü ve onay sonrası adımlar sırayla.",
+    targetQuery: "ChatGPT Business Hub kurulumu, ChatGPT işletme profili nasıl oluşturulur, ChatGPT business hub kayıt",
+    published: "2026-11-29",
+    updated: "2026-11-29",
+    related: ["chatgpt-business-hub-nedir", "chatgpt-business-hub-ucretli-mi", "chatgpt-isletmemi-gostermiyor"],
+    body: [
+      { p: "Kurulum tek ekranda bitmiyor: önce profil talebi, sonra kimlik doğrulaması, sonra bilgilerin yayımlanması. Bu yazı sırayı ve her adımda ne istendiğini anlatıyor. Adımlar OpenAI'nin 29 Kasım 2026 tarihli kurulum rehberine dayanıyor." },
+      { note: "Ekranlar OpenAI tarafından değiştirilebilir. Bir adım sizde farklı görünüyorsa resmi yardım sayfasındaki güncel metni esas alın. Bu yazı bir rehberdir, garanti değil." },
+      { h: "0. Önce uygunluğu kontrol edin" },
+      { p: "Profil talebi her işletmeye açık değil. OpenAI'ye göre uygunluk işletmenin türüne ve bulunduğu yere bağlı. Web sitesi olan çevrimiçi hizmet ve e-ticaret işletmeleri profil talep edebiliyor ve uygun olduklarında Business Agent yayımlayabiliyor. Yerel mağaza ve restoranlar ise şu anda yalnızca mevcut ABD listelemelerini talep edebiliyor." },
+      { p: "Yani ilk soru şu: işletmeniz çevrimiçi hizmet/ticaret mi, fiziksel mağaza mı? İkincisiyse ve Türkiye'deyseniz, yeni profil ekleme seçeneği büyük ihtimalle görünmez. Bu bir hata değil, kapsam sınırı. Ayrıntı için [Business Hub nedir?](/blog/chatgpt-business-hub-nedir/) yazısına bakabilirsiniz." },
+      { h: "1. Business Hub'ı açın ve işletmeyi arayın" },
+      { p: "ChatGPT'ye giriş yapın, kenar çubuğundan Business Hub'ı açın ve işletmenizi adıyla arayın. Müşterilerin sizi tanıdığı adı kullanın; onaylı profilde görünecek ad budur. Ticari adınız farklıysa ikisini de deneyin." },
+      { h: "2. Listeyi seçin ya da yeni profil ekleyin" },
+      { p: "İşletmenizle eşleşen bir listeleme varsa onu seçin. Yoksa ve uygunsanız yeni profil ekleme seçeneği görünür. Bu seçenek her işletmede çıkmaz; çıkmıyorsa uygunluk koşulları sağlanmıyor demektir." },
+      { h: "3. Sahiplik doğrulamasını tamamlayın" },
+      { p: "Ekranda sunulan yöntemlerden birini seçin. Yöntemler listeye göre değişir; hepsi her profilde görünmez:" },
+      { ul: [
+        "**İşletme telefonu:** SMS veya otomatik arama ile kod. İkisi de sunuluyorsa ulaşabildiğinizi seçin.",
+        "**İşletme e-postası:** İşletmeyle ilişkili adrese gelen kod.",
+        "**Web alan adı:** ChatGPT'nin verdiği TXT kaydını DNS ayarlarına ekleyip doğrulama. Telefon numarasını değiştirmeden yapılan en pratik yöntem.",
+        "**Shopify mağazası:** Shopify yöneticisindeki ChatGPT uygulamasından veya Business Hub'dan mağazayı bağlayarak.",
+      ] },
+      { p: "Alan adı doğrulamasında TXT kaydının tür, ad ve değer alanlarını birebir kopyalayın; DNS değişikliği hemen görünmeyebilir. Alan adını başkası yönetiyorsa kaydı ona ekletin." },
+      { note: "Telefon doğrulamasında \"This phone verification attempt has ended without completing your claim\" görürseniz kod istemeyi bırakın; listede başka bir yöntem varsa onu kullanın. Tek seçenek telefon ve numaraya erişemiyorsanız OpenAI desteğine profil bağlantısıyla yazın. Doğrulama kodunu kimseyle, destek ekibiyle bile paylaşmayın." },
+      { h: "4. OpenAI'nin kararını bekleyin" },
+      { p: "Talep OpenAI tarafından incelenir ve karar e-postayla bildirilir; ek bilgi de istenebilir. İnceleme sürerken talebi iptal edebilirsiniz. Onay, işletmeyle bağlantınızı doğrular; tek başına profil üzerinde değişiklik yapma hakkı vermez." },
+      { h: "5. Persona ile kimlik doğrulaması" },
+      { p: "Bilgi güncellemek, içgörüleri görmek, ürün feed'i bağlamak veya Business Agent kurmak için Persona üzerinden kimlik doğrulaması gerekiyor. Devlet tarafından verilmiş kimlik, işletme kayıt bilgileri ve işletmeyi temsil etme yetkinizi gösteren belgeler istenebilir." },
+      { p: "Mavi doğrulama işareti, sahiplik talebi onaylandığında değil, Persona doğrulaması da onaylandığında görünür. Yeni profil oluşturduysanız Persona onayı profili otomatik yayımlar; ayrı bir yayımlama adımı yoktur. Bu yüzden formu göndermeden önce bilgilerin doğru olduğundan emin olun." },
+      { h: "6. Profili doldurun" },
+      { p: "Onaydan sonra web sitesi, işletme açıklaması, ürün veya hizmet kategorisi, logo, teslimat ve iade politikası gibi alanları güncelleyebilirsiniz. Değişiklikleri OpenAI inceler ve yayımlar; yayına girmesi zaman alabilir. ChatGPT işletmeniz hakkında cevap verirken başka kaynakları da kullanabilir." },
+      { h: "Sık takılınan yerler" },
+      { ul: [
+        "**Liste görünmüyor:** İşletme adı farklı yazılmış olabilir; bilinen adı ve kayıtlı ticari adı ayrı ayrı deneyin.",
+        "**Numaraya veya e-postaya erişim yok:** Listede varsa alan adı doğrulamasını kullanın.",
+        "**Kurumsal hesap:** Liste bir yönetici gerektiriyorsa talebi ChatGPT Enterprise çalışma alanının yöneticisi başlatmalı.",
+        "**Profil başkası adına görünüyor:** Profildeki üç nokta menüsünden \"Dispute ownership\" ile itiraz başlatılır.",
+        "**Onay sonrası alanlar kilitli:** Persona doğrulaması bitmemiştir; profilde \"Complete verification with Persona\" satırını arayın.",
+      ] },
+      { h: "Kurulum ne kadar sürer?" },
+      { p: "Kesin bir süre vermek doğru olmaz: sahiplik incelemesi ve Persona değerlendirmesi ayrı ayrı e-postayla sonuçlanıyor. Takvimi iki onay üzerinden planlayın ve bekleme sırasında site tarafındaki işleri ilerletin." },
+      { h: "Kurulum bittikten sonra" },
+      { p: "Profil, ChatGPT'de görünmenin tek şartı değil. Sitenizin hızlı açılması, hizmetlerin sayfada açık yazılması ve yapılandırılmış verinin doğru olması da işin parçası. Profil talebi görünürlük veya satış garantisi vermiyor; OpenAI bunu açıkça belirtiyor. Profil onaylı olduğu hâlde işletme anılmıyorsa [şu kontrol listesine](/blog/chatgpt-isletmemi-gostermiyor/) bakın." },
+      { note: "**ai-ulu'da:** Profil talebini sizin adınıza yapamayız; sahiplik ve Persona doğrulaması işletme sahibinin kendi hesabından yürür. Yaptığımız iş, profilin dayandığı web sitesini makinelerin okuyabildiği hâle getirmek: hızlı sayfalar, açık hizmet metinleri, doğru yapılandırılmış veri. Belirli bir platformda görünürlük garantisi vermiyoruz." },
+      { h: "Resmî kaynaklar" },
+      { links: [
+        { label: "OpenAI Help Center: Setting up your business on ChatGPT", href: "https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt" },
+        { label: "OpenAI: Businesses in ChatGPT Policy", href: "https://openai.com/policies/businesses-in-chatgpt/" },
+        { label: "OpenAI: Business Agents Policy", href: "https://openai.com/policies/business-agents-policy/" },
+      ] },
+    ],
+    cta: { text: "Sitenizin bu profile hazır olup olmadığını birlikte bakalım →", message: "Merhaba, ChatGPT Business Hub profilim için web sitemin hazır olup olmadığını değerlendirmek istiyorum." },
+  },
+  {
+    slug: "chatgpt-business-hub-ucretli-mi",
+    title: "ChatGPT Business Hub ücretli mi? ChatGPT Business ile farkı ne?",
+    metaTitle: "ChatGPT Business Hub ücretli mi? Farkı ne?",
+    description: "Business Hub, ChatGPT Business ve Enterprise aynı şey değil. Profil talebi için ne gerekiyor, hangi özellik ayrı ve nereden bakılır?",
+    targetQuery: "ChatGPT Business Hub ücretli mi, ChatGPT Business Hub fiyat, ChatGPT Business ile Business Hub farkı",
+    published: "2026-11-29",
+    updated: "2026-11-29",
+    related: ["chatgpt-business-hub-nedir", "chatgpt-business-hub-kurulumu", "chatgpt-isletmemi-gostermiyor"],
+    body: [
+      { p: "En çok karışan nokta bu: üç ayrı ürünün adı birbirine benziyor. Business Hub işletme profili, ChatGPT Business ekip aboneliği, ChatGPT Enterprise ise kurumsal sözleşme. Biri diğerinin üst paketi değil." },
+      { h: "Kısa cevap" },
+      { p: "Business Hub bir işletme profil arayüzü; ChatGPT Business ise ekiplerin kullandığı ücretli çalışma alanı. Uygun bir işletme profilini talep etmek için reklam hesabı açmanız veya ChatGPT Enterprise sözleşmeniz olması gerekmiyor. OpenAI, profil sahiplenmenin daha yüksek görünürlük ya da satış garantisi vermediğini belirtiyor." },
+      { note: "Bu yazıda fiyat rakamı yok. Abonelik ücretleri ülkeye, para birimine ve döneme göre değişiyor; güncel tutarı OpenAI'nin kendi fiyatlandırma sayfasından kontrol edin. Burada anlatılan şey hangi ürünün ne için ücretli olduğu." },
+      { h: "Üç ürün, üç farklı iş" },
+      { ul: [
+        "**Business Hub:** İşletmenizin ChatGPT'deki profilini talep ettiğiniz, doğruladığınız ve bilgilerini güncellediğiniz arayüz.",
+        "**ChatGPT Business:** Ekipler için ücretli çalışma alanı. İşletme profiliyle ilgisi yoktur; koltuk sayısına göre satılır.",
+        "**ChatGPT Enterprise:** Kurumlar için ayrı sözleşmeyle satılan sürüm. Profil talebi için şart değildir.",
+      ] },
+      { h: "Profil talebi için ne gerekiyor?" },
+      { p: "Reklam hesabı gerekmiyor, Enterprise sözleşmesi gerekmiyor. Gereken şey işletmeyi temsil yetkiniz ve doğrulama: önce sahiplik doğrulaması (telefon, e-posta, alan adı veya Shopify), ardından Persona ile kimlik doğrulaması. İkisi ayrı adımdır ve biri diğerinin yerine geçmez." },
+      { p: "Adımların sırası ve her adımda ne istendiği [kurulum rehberinde](/blog/chatgpt-business-hub-kurulumu/) yazılı." },
+      { h: "Peki ne ücretli?" },
+      { ul: [
+        "**ChatGPT Business veya Enterprise aboneliği:** Ayrı ürün, ayrı ücret. Business Hub için gerekmiyor.",
+        "**Business Agent:** İsteğe bağlı ve ayrı uygunluk koşullarına bağlı. Profil doğrulaması tek başına agent kurma hakkı vermiyor.",
+        "**Reklam:** Ayrı bir kanal. Profil talebi reklam vermeyi gerektirmiyor; reklam da profil talebini gerektirmiyor.",
+      ] },
+      { h: "Ücretsiz sanıp sonra sürprizle karşılaşmamak için" },
+      { p: "İki şeyi baştan netleştirin. Birincisi: profil yönetimi ile ekip aboneliği ayrı faturalardır; birini almak diğerini getirmez. İkincisi: ChatGPT'de görünürlük satın alınan bir şey değil. Profil talebi bir yönetim kanalı açıyor, sıralama satmıyor." },
+      { h: "Profil talebi bana ne kazandırır?" },
+      { p: "Üç somut şey: işletme bilgilerinizi tek yerden güncel tutmak, son 28 günün toplu içgörülerini görmek (anılmalar, web sitesi tıklamaları, keşif konuları) ve uygunsanız ürün feed'i bağlamak. Bunların hiçbiri \"ChatGPT beni önersin\" demek değil. OpenAI, bireysel kullanıcı istemlerini ve agent sohbetlerini işletmelerle paylaşmadığını da belirtiyor." },
+      { h: "Karar: başvurmalı mıyım?" },
+      { ul: [
+        "**Web sitesi olan çevrimiçi hizmet veya e-ticaret işletmesiyseniz:** başvuruyu denemek mantıklı; maliyeti zaman.",
+        "**Fiziksel mağaza veya restoransa ve Türkiye'deyseniz:** şu anda yeni profil ekleme seçeneği görünmüyor; beklemek dışında yapılacak bir şey yok.",
+        "**ChatGPT'de daha çok görünmek istiyorsanız:** asıl iş profilde değil, sitenizin okunabilirliğinde ve içeriğinde.",
+      ] },
+      { note: "**ai-ulu'da:** Web sitenizin yapay zekâ asistanları tarafından okunabilir olup olmadığını ölçüyoruz; profil talebini sizin adınıza yapamayız. Ücretsiz görüşmede kapsamı konuşur, 24 saat içinde yazılı teklif göndeririz. Görünürlük garantisi vermiyoruz." },
+      { h: "Resmî kaynaklar" },
+      { links: [
+        { label: "OpenAI Help Center: Setting up your business on ChatGPT", href: "https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt" },
+        { label: "OpenAI: Introducing Businesses in ChatGPT (10 Kasım 2026)", href: "https://openai.com/index/introducing-businesses-chatgpt/" },
+        { label: "OpenAI: Businesses in ChatGPT Policy", href: "https://openai.com/policies/businesses-in-chatgpt/" },
+      ] },
+    ],
+    cta: { text: "Hangi iş bana uygun, birlikte bakalım →", message: "Merhaba, ChatGPT Business Hub ve ChatGPT Business farkını kendi işletmem için konuşmak istiyorum." },
+  },
+  {
+    slug: "chatgpt-isletmemi-gostermiyor",
+    title: "ChatGPT işletmemi göstermiyor: 6 maddelik kontrol listesi",
+    metaTitle: "ChatGPT işletmemi göstermiyor: 6 kontrol",
+    description: "ChatGPT'de işletmeniz çıkmıyor ya da profil boş mu görünüyor? Listeleme, doğrulama, veri eşiği ve sitenizin okunabilirliği için 6 adım.",
+    targetQuery: "ChatGPT işletmemi göstermiyor, ChatGPT'de işletme görünmüyor, ChatGPT işletme profili görünmüyor",
+    published: "2026-11-29",
+    updated: "2026-11-29",
+    related: ["chatgpt-business-hub-nedir", "chatgpt-business-hub-kurulumu", "yapay-zeka-aramalarinda-gorunmek"],
+    body: [
+      { p: "Profil talebini yaptınız ama ChatGPT hâlâ işletmenizi anmıyor. Bunun tek bir nedeni yok; altı ayrı yerde tıkanıyor olabilir. Aşağıdaki sıra en sık görülen nedenden başlıyor." },
+      { h: "1. Profil gerçekten onaylandı mı?" },
+      { p: "Talep göndermek ile onaylanmak aynı şey değil. Business Hub'da profili açıp durumuna bakın: talep incelemede mi, reddedildi mi, ek bilgi mi istendi? Karar e-postayla geliyor; spam klasörünü de kontrol edin." },
+      { h: "2. Persona doğrulaması tamamlandı mı?" },
+      { p: "Sahiplik onayı bilgi güncellemeye yetmiyor. Profilde \"Complete verification with Persona\" satırı duruyorsa kimlik doğrulaması bitmemiş demektir. Bu aşama tamamlanmadan mavi doğrulama işareti de görünmez." },
+      { h: "3. Veri eşiği ve raporlama gecikmesi" },
+      { p: "Business Hub içgörüleri son 28 günü toplu gösteriyor ve boş bir metrik sıfır etkinlik anlamına gelmiyor. OpenAI, sayının boş kalmasının eşiğe ulaşılmamış olması, verinin hâlâ toplanıyor olması ya da raporlamanın o an kullanılamaması anlamına gelebileceğini söylüyor. Yeni bir profil için ilk günlerde boş tablo normal." },
+      { h: "4. İşletme türü kapsam içinde mi?" },
+      { p: "Yerel mağaza ve restoranlar şu anda yalnızca mevcut ABD listelemelerini talep edebiliyor. Türkiye'deki fiziksel bir işletmede yeni profil ekleme seçeneği görünmüyorsa bu bir hata değil, kapsam sınırı. Web sitesi olan çevrimiçi hizmet ve e-ticaret işletmeleri için durum farklı." },
+      { h: "5. Siteniz makineler için okunabilir mi?" },
+      { p: "ChatGPT bir işletmeden bahsederken yalnızca Business Hub'a bakmıyor; web sitesini ve diğer kaynakları da kullanıyor. İçeriğin JavaScript çalışmadan gelmemesi, hizmetlerin sayfada açık yazılmaması veya iletişim bilgisinin tutarsız olması, profiliniz doğru olsa bile görünmeyi zorlaştırıyor." },
+      { ul: [
+        "**İçerik sunucudan gelsin:** Sayfa kaynağında metin yoksa asistanlar sayfayı boş görür.",
+        "**Hizmet adı sayfada geçsin:** \"Kurumsal çözümler\" yerine ne yaptığınızı yazın.",
+        "**Bilgiler tutarlı olsun:** Marka adı, telefon ve adres her yerde aynı olsun.",
+        "**Yapılandırılmış veri ekleyin:** Organization ve Service işaretlemesi işletmeyi tanımlar.",
+        "**AI tarayıcılarına izin verin:** `robots.txt` içinde GPTBot, OAI-SearchBot ve ClaudeBot gibi botlar engellenmemiş olsun.",
+      ] },
+      { h: "6. Aynı işletme başkası adına sahiplenilmiş mi?" },
+      { p: "Listeleme başkası adına sahiplenilmişse profildeki üç nokta menüsünden \"Dispute ownership\" ile itiraz başlatılır. İtiraz süreci görünürlüğü kendiliğinden değiştirmez; yalnızca sahipliği düzeltir. OpenAI, profil sahiplenmenin veya itirazın görünürlüğü değiştirmediğini açıkça belirtiyor." },
+      { h: "Garanti yok, ama ölçülebilir iş var" },
+      { p: "Yapılabilecek şey ölçülebilir: sitenin okunabilirliği, tutarlı işletme bilgisi ve içeriğin gerçek sorulara cevap vermesi. Bunlar da garanti değil; ama kontrol edilebilir. Aynı mantık Google dışındaki asistanlar için de geçerli: [yapay zekâ aramalarında görünmek](/blog/yapay-zeka-aramalarinda-gorunmek/) ayrı bir iş." },
+      { note: "**ai-ulu'da:** Sitenizi bu maddelere göre ölçüyoruz: içerik sunucudan geliyor mu, hizmetler açık yazılmış mı, yapılandırılmış veri doğru mu, AI tarayıcıları engellenmiş mi. Sonuç bir puan değil, sırayla düzeltilecek maddeler listesi. Belirli bir platformda görünürlük garantisi vermiyoruz." },
+    ],
+    cta: { text: "Sitenizin 6 maddeye göre durumunu görelim →", message: "Merhaba, ChatGPT'de işletmem görünmüyor; sitemi 6 maddelik listeye göre değerlendirmek istiyorum." },
+  },
 ];
