@@ -429,7 +429,15 @@ export function evaluateGeo(d) {
     /\b\d{1,2}\s+(?:Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık)\s+\d{4}\b/i.test(text) ||
     /\b20\d{2}-\d{2}-\d{2}\b/.test(text);
   const hasUpdated = Boolean(article?.dateModified) || /(?:Güncellendi|Güncelleme|Son güncelleme|Updated)/i.test(text);
-  const hasFaq = types.includes("FAQPage") || /(?:Sıkça sorulan|Sıkça Sorulan|SSS|FAQ|Soru\s*[:-])/i.test(text);
+  // A menu entry labelled "SSS" is not a Q&A block. Our own home page was given
+  // this check for the nav and footer links alone while it had no questions at
+  // all, so the bare abbreviations no longer count. A real block leaves FAQPage
+  // data, a "sık sorulan" heading, a Soru:/Cevap: pair, or three questions.
+  const questionMarks = (text.match(/\?/g) || []).length;
+  const hasFaq = types.includes("FAQPage")
+    || /(?:sıkça sorulan|sık sorulan|frequently asked)/i.test(text)
+    || /\bsoru\s*[:-]/i.test(text)
+    || questionMarks >= 3;
   const hasPrices = /(?:₺|TL|TRY|€|\$)\s?\d|\d\s?(?:₺|TL|TRY|€|\$)/i.test(text);
   const hasNumbers = hasPrices || (text.match(/\b\d{2,}\b/g) || []).length >= 3;
   const hrefs = linkHrefs(html);
