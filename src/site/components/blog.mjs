@@ -38,6 +38,21 @@ function block(b) {
 export function postBody(slug) {
   const post = findPost(slug);
   const cta = post.cta;
+  const related = (post.related || []).map(findPost).filter((p) => p && p.slug !== slug);
+  const relatedNav = related.length
+    ? `<nav class="bl-related" aria-labelledby="bl-related-title">
+        <h2 id="bl-related-title">İlgili yazılar</h2>
+        <ul class="bl-list">
+          ${related.map((p) => `<li>
+          <a class="bl-card" href="/blog/${p.slug}/">
+            <span class="bl-card-eyebrow">${escapeHtml(p.targetQuery.split(",")[0].trim())}</span>
+            <h3>${escapeHtml(p.title)}</h3>
+            <p>${escapeHtml(p.description)}</p>
+          </a>
+        </li>`).join("\n          ")}
+        </ul>
+      </nav>`
+    : "";
   const updated = post.updated && post.updated !== post.published
     ? ` · <span class="bl-updated">Güncellendi: <time datetime="${post.updated}">${trDate(post.updated)}</time></span>`
     : "";
@@ -52,7 +67,7 @@ export function postBody(slug) {
       <article class="prose bl-post">
         ${post.body.map(block).join("\n        ")}
         <p class="bl-cta"><a class="btn" href="${waLink(cta.message)}" rel="noopener">${escapeHtml(cta.text)}</a></p>
-      </article>
+      </article>${relatedNav ? `\n      ${relatedNav}` : ""}
       <nav class="bl-back" aria-label="Blog">
         <a href="/blog/">← Tüm yazılar</a>
         <a href="/#iletisim">İletişim</a>

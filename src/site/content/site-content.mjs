@@ -56,6 +56,11 @@ export const faq = {
     },
     {
           "tab": "ChatGPT",
+          "q": "ChatGPT Business Hub kurulumu nasıl yapılır?",
+          "a": "ChatGPT'de Business Hub'ı açıp işletmenizi adıyla ararsınız; eşleşen listeleme varsa seçip sahiplik doğrulamasını (telefon, e-posta, alan adı veya Shopify) tamamlarsınız. OpenAI talebi inceler ve e-postayla karar verir. Ardından Persona ile kimlik doğrulaması gerekir; bilgi güncelleme ve içgörüler bu onaydan sonra açılır. Adım adım anlatım blogdaki kurulum rehberinde."
+    },
+    {
+          "tab": "ChatGPT",
           "q": "Business Agent Türkiye'de kullanılabiliyor mu?",
           "a": "Şu anda Business Agent, web sitesi bulunan uygun e-ticaret ve çevrimiçi hizmet işletmeleri için ABD'de sunuluyor. Türkiye'den Business Hub işletme profili talep edebilmek, Business Agent özelliğine de erişilebileceği anlamına gelmez."
     },

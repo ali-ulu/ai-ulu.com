@@ -1,0 +1,52 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { posts } from "../src/site/content/blog.mjs";
+import { findPost, postBody } from "../src/site/components/blog.mjs";
+
+// The Business Hub cluster is the site's first topic cluster: a pillar post
+// plus support posts, tied together with real internal links. These tests keep
+// that wiring honest without pinning the prose.
+test("every related slug points at a real post", () => {
+  for (const p of posts) {
+    for (const slug of p.related || []) {
+      assert.ok(findPost(slug), `${p.slug} related → ${slug}: no such post`);
+      assert.notEqual(slug, p.slug, `${p.slug} must not link to itself`);
+    }
+  }
+});
+
+test("related posts render as an internal-link nav on the article page", () => {
+  const pillar = postBody("chatgpt-business-hub-nedir");
+  assert.match(pillar, /class="bl-related"/);
+  for (const slug of ["chatgpt-business-hub-kurulumu", "chatgpt-business-hub-ucretli-mi", "chatgpt-isletmemi-gostermiyor"]) {
+    assert.ok(pillar.includes(`href="/blog/${slug}/"`), `pillar should link to ${slug}`);
+  }
+  // Posts without a cluster stay clean: no empty nav, no stray whitespace line.
+  const plain = postBody("web-sitesi-fiyatlari-2026");
+  assert.ok(!plain.includes("bl-related"), "no related nav without related posts");
+  assert.doesNotMatch(plain, /[ \t]+\n/, "no trailing whitespace in the article chrome");
+});
+
+test("inline markdown links stay same-site and escaped", () => {
+  const html = postBody("chatgpt-business-hub-kurulumu");
+  // Internal links written as [label](/blog/slug/) become real anchors.
+  assert.match(html, /<a href="\/blog\/chatgpt-business-hub-nedir\/">/);
+  // Renderer invariant: prose anchors are same-site paths; the only outbound
+  // href on a post page is the WhatsApp CTA and the https-only sources block.
+  const hrefs = [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]);
+  for (const href of hrefs) {
+    assert.ok(
+      href.startsWith("/") || href.startsWith("https://wa.me/") || href.startsWith("https://openai.com/") || href.startsWith("https://help.openai.com/"),
+      `unexpected href in prose: ${href}`,
+    );
+    assert.ok(!href.startsWith("//"), "protocol-relative hrefs are not allowed");
+  }
+});
+
+test("the cluster's SERP titles are short enough to survive truncation", () => {
+  // Google truncates near 60 characters; " · ai-ulu" rides along in <title>.
+  for (const slug of ["chatgpt-business-hub-nedir", "chatgpt-business-hub-kurulumu", "chatgpt-business-hub-ucretli-mi", "chatgpt-isletmemi-gostermiyor"]) {
+    const title = (findPost(slug).metaTitle || findPost(slug).title);
+    assert.ok([...title].length + " · ai-ulu".length <= 60, `${slug} metaTitle too long: ${title}`);
+  }
+});
