@@ -77,6 +77,11 @@ async function build() {
 
   // Permanent redirects. /hakkimizda/ is a real page now; the English spelling
   // people guess lands on it, and the bare contact URLs go to the form.
+  // The rest are URLs Search Console still reports from earlier iterations of
+  // the site (404, once-robots-blocked, one stray /form.php): every one of them
+  // 301s to the page that answers the same question today. Both spellings are
+  // listed — the bare path people type and the trailing-slash path crawlers
+  // store — so no guess can 404. Mirrored in test/frontend-checklist.test.js.
   await write(
     "_redirects",
     `# from                to              status
@@ -87,6 +92,96 @@ async function build() {
 /iletisim/           /#iletisim     301
 /contact             /#iletisim     301
 /contact/            /#iletisim     301
+# old service pages → the packages section on the home page
+/services            /#paketler     301
+/services/           /#paketler     301
+/services/apps       /#paketler     301
+/services/apps/      /#paketler     301
+/services/site-app   /#paketler     301
+/services/site-app/  /#paketler     301
+/services/websites   /#paketler     301
+/services/websites/  /#paketler     301
+/tr/hizmetler        /#paketler     301
+/tr/hizmetler/       /#paketler     301
+/tr/hizmetler/site-uygulama  /#paketler  301
+/tr/hizmetler/site-uygulama/ /#paketler  301
+/tr/hizmetler/uygulamalar    /#paketler  301
+/tr/hizmetler/uygulamalar/   /#paketler  301
+# old portfolio pages → the work page (those projects are gone)
+/work                /calismalar/   301
+/work/               /calismalar/   301
+/work/hydrelon       /calismalar/   301
+/work/hydrelon/      /calismalar/   301
+/work/attalia        /calismalar/   301
+/work/attalia/       /calismalar/   301
+/work/hercules-investments  /calismalar/  301
+/work/hercules-investments/ /calismalar/  301
+/tr/isler            /calismalar/   301
+/tr/isler/           /calismalar/   301
+/tr/isler/hydrelon   /calismalar/   301
+/tr/isler/hydrelon/  /calismalar/   301
+/tr/isler/attalia    /calismalar/   301
+/tr/isler/attalia/   /calismalar/   301
+/tr/isler/hercules-investments  /calismalar/  301
+/tr/isler/hercules-investments/ /calismalar/  301
+# old template galleries → the gallery
+/templates           /sablonlar/    301
+/templates/          /sablonlar/    301
+/templates/holo      /sablonlar/    301
+/templates/holo/     /sablonlar/    301
+/templates/studio    /sablonlar/    301
+/templates/studio/   /sablonlar/    301
+/templates/fitness   /sablonlar/    301
+/templates/fitness/  /sablonlar/    301
+/templates/restaurant  /sablonlar/  301
+/templates/restaurant/ /sablonlar/  301
+/templates/law       /sablonlar/    301
+/templates/law/      /sablonlar/    301
+/templates/clinic    /sablonlar/    301
+/templates/clinic/   /sablonlar/    301
+/tr/sablonlar        /sablonlar/    301
+/tr/sablonlar/       /sablonlar/    301
+/tr/sablonlar/hukuk  /sablonlar/    301
+/tr/sablonlar/hukuk/ /sablonlar/    301
+/tr/sablonlar/restoran  /sablonlar/ 301
+/tr/sablonlar/restoran/ /sablonlar/ 301
+/tr/sablonlar/fitness  /sablonlar/  301
+/tr/sablonlar/fitness/ /sablonlar/  301
+/tr/sablonlar/studyo  /sablonlar/   301
+/tr/sablonlar/studyo/ /sablonlar/   301
+/ornekler            /sablonlar/    301
+/ornekler/           /sablonlar/    301
+/ornekler/d-imza     /sablonlar/    301
+/ornekler/d-imza/    /sablonlar/    301
+/ornekler/c-portfoy  /sablonlar/    301
+/ornekler/c-portfoy/ /sablonlar/    301
+/ornekler/a-sinematik  /sablonlar/  301
+/ornekler/a-sinematik/ /sablonlar/  301
+/ornekler/b-urun     /sablonlar/    301
+/ornekler/b-urun/    /sablonlar/    301
+# old legal pages → their Turkish successors
+/terms               /kullanim-sartlari/  301
+/terms/              /kullanim-sartlari/  301
+/tr/sartlar          /kullanim-sartlari/  301
+/tr/sartlar/         /kullanim-sartlari/  301
+/privacy             /gizlilik/    301
+/privacy/            /gizlilik/    301
+/tr/gizlilik         /gizlilik/    301
+/tr/gizlilik/        /gizlilik/    301
+/tr/hakkinda         /hakkimizda/  301
+/tr/hakkinda/        /hakkimizda/  301
+# old contact/application paths → the form
+/tr/iletisim         /#iletisim    301
+/tr/iletisim/        /#iletisim    301
+/basvuru             /#iletisim    301
+/basvuru/            /#iletisim    301
+/form.php            /#iletisim    301
+/form.php/           /#iletisim    301
+# dead locale prefix and a stray embed path
+/tr                  /             301
+/tr/                 /             301
+/frame_              /             301
+/frame_/             /             301
 `,
   );
 

@@ -94,6 +94,58 @@ test("guessed about/contact URLs redirect instead of 404ing", async () => {
   assert.match(redirects, /^\/ai\.txt\s+\/\.well-known\/ai\.txt\s+301$/m, "the root ai.txt points at the canonical copy");
 });
 
+test("every URL Search Console still reports from the old site 301s", async () => {
+  if (!built) return;
+  const redirects = await read("dist/_redirects");
+  // The exact paths the indexing report listed as 404 / robots-blocked / a
+  // stray 4xx on 30 Nov 2026. If one of these stops redirecting, Google keeps
+  // a dead URL in the report forever.
+  const expected = new Map([
+    ["/services/apps/", "/#paketler"],
+    ["/services/site-app/", "/#paketler"],
+    ["/services/websites/", "/#paketler"],
+    ["/tr/hizmetler/site-uygulama/", "/#paketler"],
+    ["/tr/hizmetler/uygulamalar/", "/#paketler"],
+    ["/work/hydrelon/", "/calismalar/"],
+    ["/work/attalia/", "/calismalar/"],
+    ["/work/hercules-investments/", "/calismalar/"],
+    ["/tr/isler/hydrelon/", "/calismalar/"],
+    ["/tr/isler/attalia/", "/calismalar/"],
+    ["/tr/isler/hercules-investments/", "/calismalar/"],
+    ["/templates/", "/sablonlar/"],
+    ["/templates/holo/", "/sablonlar/"],
+    ["/templates/studio/", "/sablonlar/"],
+    ["/templates/fitness/", "/sablonlar/"],
+    ["/templates/restaurant/", "/sablonlar/"],
+    ["/templates/law/", "/sablonlar/"],
+    ["/templates/clinic/", "/sablonlar/"],
+    ["/tr/sablonlar/hukuk/", "/sablonlar/"],
+    ["/tr/sablonlar/restoran/", "/sablonlar/"],
+    ["/tr/sablonlar/fitness/", "/sablonlar/"],
+    ["/tr/sablonlar/studyo/", "/sablonlar/"],
+    ["/ornekler/", "/sablonlar/"],
+    ["/ornekler/d-imza/", "/sablonlar/"],
+    ["/ornekler/c-portfoy/", "/sablonlar/"],
+    ["/ornekler/a-sinematik/", "/sablonlar/"],
+    ["/ornekler/b-urun/", "/sablonlar/"],
+    ["/terms/", "/kullanim-sartlari/"],
+    ["/tr/sartlar/", "/kullanim-sartlari/"],
+    ["/privacy/", "/gizlilik/"],
+    ["/tr/gizlilik/", "/gizlilik/"],
+    ["/tr/hakkinda/", "/hakkimizda/"],
+    ["/tr/iletisim/", "/#iletisim"],
+    ["/basvuru/", "/#iletisim"],
+    ["/form.php", "/#iletisim"],
+    ["/tr/", "/"],
+    ["/frame_", "/"],
+  ]);
+  for (const [from, to] of expected) {
+    const line = redirects.split("\n").find((row) => row.trim().startsWith(`${from} `));
+    assert.ok(line, `${from} must have a redirect rule`);
+    assert.equal(line.trim().split(/\s+/).slice(0, 3).join(" "), `${from} ${to} 301`, `${from} must 301 to ${to}`);
+  }
+});
+
 test("the sitemap lists the about page and never a redirect-only URL", async () => {
   if (!built) return;
   const sitemap = await read("dist/sitemap.xml");
