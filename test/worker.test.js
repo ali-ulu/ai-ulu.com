@@ -64,6 +64,18 @@ function makeDb() {
           }
           return null;
         },
+        async all() {
+          if (sql.includes("FROM leads") && sql.includes("checkup")) {
+            const [since, limit] = this._args;
+            return {
+              results: leads
+                .filter((l) => l.project_type === "checkup" && l.created_at > since)
+                .sort((a, b) => a.created_at.localeCompare(b.created_at))
+                .slice(0, limit),
+            };
+          }
+          return { results: [] };
+        },
       };
       return stmt;
     },
@@ -683,4 +695,53 @@ test("a non-checkup lead still needs no consent checkbox", async () => {
   const env = makeEnv();
   const res = await worker.fetch(post({ name: "Ayşe", reach: "ayse@example.com", type: "business" }), env);
   assert.equal(res.status, 200);
+});
+
+function queueRequest(headers = {}) {
+  return new Request("https://ai-ulu.com/api/rapor-kuyrugu", { headers });
+}
+
+test("report queue stays closed until the token is configured", async () => {
+  const env = makeEnv();
+  const res = await worker.fetch(queueRequest({ authorization: "Bearer herhangi" }), env);
+  assert.equal(res.status, 404);
+});
+
+test("report queue rejects a missing or wrong token", async () => {
+  const env = makeEnv({ REPORT_QUEUE_TOKEN: "s3cret-token" });
+  assert.equal((await worker.fetch(queueRequest(), env)).status, 401);
+  assert.equal((await worker.fetch(queueRequest({ authorization: "Bearer yanlis" }), env)).status, 401);
+});
+
+test("report queue returns only checkup leads and parses the tag", async () => {
+  const env = makeEnv({ REPORT_QUEUE_TOKEN: "s3cret-token" });
+  await worker.fetch(post({ name: "Dr. Ayşe", reach: "ayse@klinik.com", type: "checkup", consent: true,
+    msg: "[checkup] site=ornek.com site_score=72 geo=58\nCheckup: ornek.com — 72/100 (C)" }), env);
+  await worker.fetch(post({ name: "Mehmet", reach: "mehmet@example.com", type: "business" }), env);
+
+  const res = await worker.fetch(queueRequest({ authorization: "Bearer s3cret-token" }), env);
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.equal(body.leads.length, 1);
+  assert.equal(body.leads[0].site, "ornek.com");
+  assert.equal(body.leads[0].site_score, 72);
+  assert.equal(body.leads[0].geo, 58);
+  assert.equal(body.leads[0].name, "Dr. Ayşe");
+  assert.equal(body.leads[0].reach, "ayse@klinik.com");
+});
+
+test("report queue skips checkup rows written before the tag existed", async () => {
+  const env = makeEnv({ REPORT_QUEUE_TOKEN: "s3cret-token" });
+  await worker.fetch(post({ name: "Eski Kayıt", reach: "eski@example.com", type: "checkup", consent: true,
+    msg: "Checkup: eski.com — 60/100 (D)" }), env);
+  const body = await (await worker.fetch(queueRequest({ authorization: "Bearer s3cret-token" }), env)).json();
+  assert.equal(body.leads.length, 0);
+});
+
+test("report queue rejects non-GET", async () => {
+  const env = makeEnv({ REPORT_QUEUE_TOKEN: "s3cret-token" });
+  const res = await worker.fetch(new Request("https://ai-ulu.com/api/rapor-kuyrugu", {
+    method: "POST", headers: { authorization: "Bearer s3cret-token" },
+  }), env);
+  assert.equal(res.status, 405);
 });
