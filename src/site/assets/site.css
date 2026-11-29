@@ -268,6 +268,10 @@ section.s{padding:clamp(6rem,16vh,11rem) var(--pad) clamp(4rem,10vh,7rem);max-wi
 .ck-cta{margin-top:2rem}
 .ck-more,.ck-kvkk{color:var(--soft);font-size:.9rem}
 .ck-lead{display:grid;gap:.7rem;margin-top:2rem;max-width:30rem}
+.ck-consent{display:flex;gap:.6rem;align-items:flex-start;line-height:1.4}
+.ck-consent input[type="checkbox"]{flex:0 0 auto;width:1.1rem;height:1.1rem;min-height:0;margin:.15rem 0 0;padding:0;border-radius:4px;accent-color:var(--amber)}
+.ck-cta-alt{margin:1rem 0 0;color:var(--soft)}
+.ck-cta-alt a{color:var(--bone)}
 
 /* Phone call bar: only where the 3D film is off, with room left for it. It
    appears after the visitor scrolls past the first screen (body.callbar-on, set

@@ -247,9 +247,15 @@ async function handleLead(request, env) {
   const budget = sanitize(payload.budget, 40);
   const utmSource = sanitize(payload.utm_source, 120);
   const utmCampaign = sanitize(payload.utm_campaign, 120);
+  const consent = payload.consent === true;
 
   if (name.length < 2) return json({ error: "Lütfen adınızı yazın." }, 422);
   if (!validReach(reach)) return json({ error: "Geçerli bir e-posta veya telefon girin." }, 422);
+  // A checkup lead is a request for a report by e-mail: without consent there is
+  // no lawful basis to send it, so reject instead of storing an unusable row.
+  if (type === "checkup" && !consent) {
+    return json({ error: "Raporu gönderebilmem için onay kutusunu işaretleyin." }, 422);
+  }
 
   const ip = clientIp(request);
   let limited;
@@ -269,6 +275,9 @@ async function handleLead(request, env) {
   const createdAt = new Date().toISOString();
   const ua = sanitize(request.headers.get("user-agent"), 400);
   const page = sanitize(payload.page || request.headers.get("referer"), 300);
+  const isCheckup = type === "checkup";
+  // The inbox line decides whether the reply happens today or never.
+  const subject = isCheckup ? `Checkup raporu istendi: ${name}` : `Yeni teklif isteği: ${name}`;
 
   try {
     await env.DB.prepare(
@@ -285,7 +294,7 @@ async function handleLead(request, env) {
     await env.EMAIL.send({
       to: env.TO_EMAIL,
       from: env.FROM_EMAIL,
-      subject: `Yeni teklif isteği: ${name}`,
+      subject,
       text: [
         `Ad: ${name}`,
         `İletişim: ${reach}`,
@@ -312,7 +321,7 @@ async function handleLead(request, env) {
         body: JSON.stringify({
           chat_id: env.TELEGRAM_CHAT_ID,
           text: [
-            "🔔 Yeni teklif isteği",
+            isCheckup ? "🔔 Checkup raporu istendi" : "🔔 Yeni teklif isteği",
             `Ad: ${name}`,
             `İletişim: ${reach}`,
             `Tür: ${type}`,
