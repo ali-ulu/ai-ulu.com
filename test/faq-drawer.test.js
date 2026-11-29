@@ -56,13 +56,22 @@ test("the drawer re-composes by width and respects reduced motion", async () => 
   assert.match(css, /prefers-reduced-motion: reduce[\s\S]*?\.fq-card:not\(\[open\]\):hover \{ transform: none; \}/, "motion is opt-out");
 });
 
-test("the FAQ page loads the drawer stylesheet, the home page does not", async () => {
+test("the FAQ page loads the drawer stylesheet, the home page uses its own", async () => {
   const html = await read("dist/sss/index.html");
   assert.match(html, /<link rel="stylesheet" href="\/faq-drawer\.css(\?v=[0-9a-f]+)?">/, "the page links its stylesheet");
   assert.match(html, /"@type":"FAQPage"/, "the FAQ schema sits with the visible questions");
   const home = await read("dist/index.html");
-  assert.doesNotMatch(home, /faq-drawer\.css/, "the home page stays short");
-  assert.doesNotMatch(home, /"@type":"FAQPage"/, "no FAQ schema without visible questions");
+  assert.doesNotMatch(home, /faq-drawer\.css/, "the home page reuses the section styles, not the drawer");
+  // The home page answers three of the same questions inline, so its schema is
+  // allowed; what stays forbidden is schema without questions a visitor can see.
+  const questions = home.match(/<h3>([^<]*\?)<\/h3>/g) || [];
+  assert.equal(questions.length, 3, "three questions are printed on the page");
+  const schema = [...home.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]).join("");
+  assert.match(schema, /"@type":"FAQPage"/, "those three carry FAQPage");
+  for (const q of questions) {
+    const text = q.replace(/<\/?h3>/g, "");
+    assert.ok(schema.includes(`"name":"${text}"`), `schema question matches visible text: ${text}`);
+  }
   const privacy = await read("dist/gizlilik/index.html");
   assert.doesNotMatch(privacy, /faq-drawer\.css/, "other pages do not load it");
 });
