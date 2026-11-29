@@ -30,7 +30,7 @@
 .wk-link:hover{background:#2b2a28;transform:translateY(-1px)}
 /* Muted, but not translucent: 55% opacity over --bone came out at 4.18:1.
    This solid colour keeps the secondary look and clears 4.5:1 (5.3:1). */
-.wk-link-kind{font:500 .62rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#605d59}
+.wk-link-kind{font:500 .62rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#B4AFA5}
 
 .wk-articles{margin-top:4rem}
 .wk-articles > h2{font:400 clamp(1.5rem,3vw,2.1rem)/1.15 var(--serif);margin:0 0 .8rem;text-wrap:balance}

@@ -175,6 +175,8 @@ ${feedItems}
 - [Hakkında](${site.url}/hakkimizda/): stüdyonun arkasındaki kişi, çalışma şekli ve verilmeyen garantiler
 - [Örnek tasarımlar](${site.url}/sablonlar/): sektöre göre site tarzı örnekleri
 - [Blog](${site.url}/blog/): web sitesi fiyatı, arama görünürlüğü ve müşteri kazanma üzerine yazılar
+- [Ücretsiz test](${site.url}/checkup/): bir sitenin arama motorları ve yapay zekâ asistanları için hazırlığını ölçen ücretsiz araç; GEO ve teknik maddeler, kayıt gerekmez
+- [SSS](${site.url}/sss/): fiyat, süre, sahiplik ve görünürlük hakkında en çok sorulan sorular
 - [Gizlilik ve KVKK](${site.url}/gizlilik/)
 - [Kullanım şartları](${site.url}/kullanim-sartlari/): hizmet kapsamı, ödeme, fikri mülkiyet ve sorumluluk
 
