@@ -145,29 +145,42 @@ lead.addEventListener("submit", async (e) => {
   if (!last) return;
   const btn = lead.querySelector("button");
   const status = $("ck-lead-status");
+  if (!lead.consent.checked) {
+    status.textContent = "Raporu gönderebilmem için onay kutusunu işaretleyin.";
+    lead.consent.focus();
+    return;
+  }
   btn.disabled = true;
   status.textContent = "Gönderiliyor…";
   const todo = last.checks.filter((c) => c.status === "fail" || c.status === "warn");
   const geo = last.geo && typeof last.geo.score === "number" ? last.geo : null;
+  const phone = lead.phone.value.trim();
+  const siteScore = typeof last.score === "number" ? last.score : "";
   const headline = typeof last.score === "number"
     ? `Checkup: ${last.host} — ${last.score}/100 (${last.grade})${geo ? ` · GEO ${geo.score}/100 (${geo.grade})` : ""}`
     : `Checkup: ${last.host} — otomatik ölçüm engellendi (bot koruması)`;
   const geoTop = geo?.recommendations?.slice(0, 3).map((r, i) => `GEO ${i + 1}. ${r.title}: ${r.evidence}`).join("\n") || "";
+  // First line is machine-readable so the reply can be written without opening the report.
+  const tag = `[checkup] site=${last.host} site_score=${siteScore} geo=${geo ? geo.score : ""}`;
+  const lines = [tag, headline, phone ? `WhatsApp: ${phone}` : "", todo.map((c, i) => `${i + 1}. ${c.label}: ${c.detail}`).join("\n"), geoTop]
+    .filter(Boolean)
+    .join("\n");
   try {
     const res = await fetch("/api/lead", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({
         name: lead.name.value,
-        reach: lead.reach.value,
+        reach: lead.email.value,
+        consent: true,
         company: lead.company.value,
         type: "checkup",
-        msg: `${headline}\n${todo.map((c, i) => `${i + 1}. ${c.label}: ${c.detail}`).join("\n")}${geoTop ? `\n${geoTop}` : ""}`.slice(0, 2000),
+        msg: lines.slice(0, 2000),
         page: location.pathname,
       }),
     });
     const data = await res.json();
-    status.textContent = res.ok ? "Aldım. Tam raporu 24 saat içinde gönderiyorum." : data.error || "Gönderilemedi.";
+    status.textContent = res.ok ? "Aldım. Raporu bugün içinde e-postanıza gönderiyorum." : data.error || "Gönderilemedi.";
     if (res.ok) lead.reset();
   } catch {
     status.textContent = "Bağlantı hatası. Lütfen tekrar deneyin.";

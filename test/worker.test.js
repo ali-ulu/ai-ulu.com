@@ -648,3 +648,39 @@ test("checkup returns the GEO score alongside the site score", async () => {
     globalThis.fetch = realFetch;
   }
 });
+
+test("checkup report request without consent is rejected and stores nothing", async () => {
+  const env = makeEnv();
+  const res = await worker.fetch(
+    post({ name: "Dr. Ayşe", reach: "ayse@klinik.com", type: "checkup", msg: "[checkup] site=ornek.com" }),
+    env
+  );
+  assert.equal(res.status, 422);
+  assert.equal(env.DB.leads.length, 0);
+  assert.equal(env.EMAIL.sent.length, 0);
+});
+
+test("checkup report request with consent is stored and flagged in the subject", async () => {
+  const env = makeEnv();
+  const res = await worker.fetch(
+    post({
+      name: "Dr. Ayşe",
+      reach: "ayse@klinik.com",
+      type: "checkup",
+      consent: true,
+      msg: "[checkup] site=ornek.com site_score=72 geo=58",
+    }),
+    env
+  );
+  assert.equal(res.status, 200);
+  assert.equal(env.DB.leads.length, 1);
+  assert.equal(env.DB.leads[0].project_type, "checkup");
+  assert.match(env.DB.leads[0].msg, /\[checkup\] site=ornek\.com site_score=72 geo=58/);
+  assert.equal(env.EMAIL.sent[0].subject, "Checkup raporu istendi: Dr. Ayşe");
+});
+
+test("a non-checkup lead still needs no consent checkbox", async () => {
+  const env = makeEnv();
+  const res = await worker.fetch(post({ name: "Ayşe", reach: "ayse@example.com", type: "business" }), env);
+  assert.equal(res.status, 200);
+});

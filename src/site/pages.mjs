@@ -430,18 +430,19 @@ const checkupBody = () => `<section class="s ck">
       <ol id="ck-fix" class="ck-list"></ol>
       <details class="ck-passed"><summary id="ck-pass-sum"></summary><ul id="ck-ok" class="ck-list"></ul></details>
       <div class="ck-cta">
-        <p>Bu sayfa sitenizi ölçtü. Google Haritalar puanınız, ChatGPT'de adınızın geçip geçmediği ve WhatsApp cevap hızınız için elle bakıyorum; tam raporu ücretsiz gönderiyorum.</p>
-        <a id="ck-wa" class="btn" data-base="${site.whatsapp}" href="${waLink("Merhaba, sitem için ücretsiz checkup istiyorum.")}" target="_blank" rel="noopener">WhatsApp'tan tam raporu iste</a>
+        <p><strong>Raporu e-postanıza gönderiyorum.</strong> Otomatik testin görmediği üç şeye de elle bakıyorum: Google Haritalar puanınız, ChatGPT'de adınızın geçip geçmediği ve WhatsApp cevap hızınız. Aynı gün yazıyorum.</p>
       </div>
       <form id="ck-lead" class="ck-lead" novalidate>
-        <p>ya da iletişim bilginizi bırakın:</p>
+        <p>Raporu e-postanıza göndereyim:</p>
         <input name="name" type="text" autocomplete="name" required minlength="2" maxlength="120" placeholder="Ad / Firma" aria-label="Ad veya firma adı">
-        <input name="reach" type="text" autocomplete="tel" required maxlength="160" placeholder="WhatsApp numarası veya e-posta" aria-label="WhatsApp numarası veya e-posta">
+        <input name="email" type="email" autocomplete="email" required maxlength="160" placeholder="E-posta adresiniz" aria-label="E-posta adresiniz">
+        <input name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="WhatsApp (isteğe bağlı)" aria-label="WhatsApp numarası, isteğe bağlı">
         <div class="field--hp" aria-hidden="true"><input name="company" type="text" tabindex="-1" autocomplete="off"></div>
-        <p class="ck-kvkk">Bilginizi yalnız bu raporu göndermek için kullanırım; <a href="/gizlilik/">KVKK bilgilendirmesi</a>.</p>
-        <button class="btn ghost" type="submit">Tam raporu gönder</button>
+        <label class="ck-kvkk ck-consent"><input name="consent" type="checkbox" required> Raporu bana e-posta ile göndermeniz için iletişim bilgimin kullanılmasına izin veriyorum. <a href="/gizlilik/">KVKK bilgilendirmesi</a>.</label>
+        <button class="btn" type="submit">Raporu e-postama gönder</button>
         <p id="ck-lead-status" role="status" aria-live="polite"></p>
       </form>
+      <p class="ck-cta-alt">Raporu beklemeden konuşmak isterseniz: <a id="ck-wa" data-base="${site.whatsapp}" href="${waLink("Merhaba, sitem için ücretsiz checkup istiyorum.")}" target="_blank" rel="noopener">30 dakika konuşalım</a></p>
     </div>
   </div>
 </section>
