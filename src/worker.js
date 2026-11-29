@@ -440,6 +440,60 @@ async function handleError(request, env) {
   return json({ ok: true });
 }
 
+// Checkup leads wait here for the report builder that runs on Ali's machine.
+// The rows carry personal contact data, so the endpoint is token-guarded and
+// returns 404 until REPORT_QUEUE_TOKEN exists — a deploy without the secret
+// exposes nothing.
+const CHECKUP_TAG = /\[checkup\]\s+site=(\S+)\s+site_score=(\d*)\s+geo=(\d*)/;
+
+function sameToken(a, b) {
+  if (!a || !b || a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i += 1) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
+async function handleReportQueue(request, env) {
+  if (request.method !== "GET") return json({ error: "Yöntem desteklenmiyor." }, 405);
+  const token = env.REPORT_QUEUE_TOKEN;
+  if (!token) return json({ error: "Kuyruk kapalı." }, 404);
+
+  const auth = request.headers.get("authorization") || "";
+  if (!sameToken(auth.replace(/^Bearer\s+/i, ""), token)) return json({ error: "Yetkisiz." }, 401);
+
+  const url = new URL(request.url);
+  const since = sanitize(url.searchParams.get("since"), 40) || new Date(Date.now() - 7 * 86400000).toISOString();
+  const limit = Math.min(Math.max(Number(url.searchParams.get("limit")) || 20, 1), 50);
+
+  let rows;
+  try {
+    ({ results: rows } = await env.DB.prepare(
+      `SELECT id, name, reach, msg, created_at FROM leads
+       WHERE project_type = 'checkup' AND created_at > ?1
+       ORDER BY created_at ASC LIMIT ?2`
+    ).bind(since, limit).all());
+  } catch (err) {
+    console.error("report queue query failed", err);
+    return json({ error: "Kuyruk okunamadı." }, 503);
+  }
+
+  const leads = [];
+  for (const row of rows || []) {
+    const m = CHECKUP_TAG.exec(row.msg || "");
+    if (!m) continue;
+    leads.push({
+      id: row.id,
+      name: row.name,
+      reach: row.reach,
+      site: m[1],
+      site_score: m[2] ? Number(m[2]) : null,
+      geo: m[3] ? Number(m[3]) : null,
+      created_at: row.created_at,
+    });
+  }
+  return json({ since, leads });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -459,6 +513,9 @@ export default {
     }
     if (url.pathname === "/api/error") {
       return handleError(request, env);
+    }
+    if (url.pathname === "/api/rapor-kuyrugu") {
+      return handleReportQueue(request, env);
     }
     if (url.pathname.startsWith("/api/")) return new Response("Not found", { status: 404 });
     return env.ASSETS.fetch(request);
