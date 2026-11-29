@@ -52,7 +52,7 @@ export const faq = {
     {
           "tab": "ChatGPT",
           "q": "Türkiye'deki işletmeler ChatGPT'de profil talep edebilir mi?",
-          "a": "Uygun çevrimiçi işletmeler, gerekli doğrulama yöntemleri destekleniyorsa profil talep edebilir veya yeni profil ekleme seçeneği görebilir. OpenAI'nin güncel rehberine göre yerel mağaza ve restoranlar şu anda yalnızca mevcut ABD listelemelerini talep edebiliyor. Uygunluk işletme türüne ve konumuna bağlıdır."
+          "a": "Evet — 29 Kasım 2026 itibarıyla Türkiye'den, web sitesi olan çevrimiçi hizmet ve e-ticaret işletmelerinde Business Hub'da yeni profil ekleme seçeneği açılıyor. Yerel mağaza ve restoranlar için hâlâ yalnızca mevcut ABD listelemeleri geçerli. En sık takılınan adım belge aşaması (Persona): kimlik, işletme kayıt belgesi ve temsil yetkisi isteniyor; bunları önceden hazırlayın. Ayrıntılı kurulum blogda.",
     },
     {
           "tab": "ChatGPT",

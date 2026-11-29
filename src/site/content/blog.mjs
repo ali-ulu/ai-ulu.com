@@ -515,6 +515,12 @@ export const posts = [
       "p": "Burada fiziksel işletmeler ile çevrimiçi işletmeleri ayırmak gerekiyor. Rehbere göre uygun bir çevrimiçi işletme, listede bulunmuyorsa yeni profil ekleme seçeneği görebilir. Yerel mağaza ve restoranlar ise şu anda yalnızca mevcut ABD listelemelerini talep edebiliyor. Bu nedenle Türkiye'deki fiziksel bir mağaza veya restoranın yeni profil oluşturabileceği varsayılmamalı."
     },
     {
+      "p": "29 Kasım 2026 itibarıyla Türkiye'den, web sitesi olan çevrimiçi hizmet işletmeleri için Business Hub'da yeni profil ekleme seçeneği görünür hâle geldi. Yani \"Türkiye'de aktif mi?\" sorusunun cevabı çevrimiçi işletmeler için evet; başvuru ekranı açılıyor."
+    },
+    {
+      "p": "Başvurunun açılması ile kabul edilip tüm özelliklere erişim garanti değildir. En sık takılınan adım belge aşaması: Persona kimlik doğrulamasında devlet tarafından verilmiş kimlik, işletme kayıt belgesi ve temsil yetkisi isteniyor. Bu belgeler hazır değilse başvuru orada bekler; bu yüzden önce belgeleri toplayıp sonra başlamak en hızlısıdır. Ayrıntılı adımlar [kurulum rehberinde](/blog/chatgpt-business-hub-kurulumu/)."
+    },
+    {
       "p": "Türkiye'de faaliyet gösteren ve web sitesi bulunan çevrimiçi hizmet işletmeleri Business Hub üzerinden uygunluk kontrolü yapabilir. Başvurunun kabulü veya tüm yönetim özelliklerine erişim garanti değildir."
     },
     {
@@ -629,7 +635,7 @@ export const posts = [
       { note: "Ekranlar OpenAI tarafından değiştirilebilir. Bir adım sizde farklı görünüyorsa resmi yardım sayfasındaki güncel metni esas alın. Bu yazı bir rehberdir, garanti değil." },
       { h: "0. Önce uygunluğu kontrol edin" },
       { p: "Profil talebi her işletmeye açık değil. OpenAI'ye göre uygunluk işletmenin türüne ve bulunduğu yere bağlı. Web sitesi olan çevrimiçi hizmet ve e-ticaret işletmeleri profil talep edebiliyor ve uygun olduklarında Business Agent yayımlayabiliyor. Yerel mağaza ve restoranlar ise şu anda yalnızca mevcut ABD listelemelerini talep edebiliyor." },
-      { p: "Yani ilk soru şu: işletmeniz çevrimiçi hizmet/ticaret mi, fiziksel mağaza mı? İkincisiyse ve Türkiye'deyseniz, yeni profil ekleme seçeneği büyük ihtimalle görünmez. Bu bir hata değil, kapsam sınırı. Ayrıntı için [Business Hub nedir?](/blog/chatgpt-business-hub-nedir/) yazısına bakabilirsiniz." },
+      { p: "Yani ilk soru şu: işletmeniz çevrimiçi hizmet/ticaret mi, fiziksel mağaza mı? Web sitesi olan çevrimiçi hizmet ve e-ticaret işletmeleri için Türkiye'de 29 Kasım 2026 itibarıyla yeni profil ekleme seçeneği görünüyor; başvuru ekranı açılıyor. Yerel mağaza ve restoranlar için hâlâ yalnızca mevcut ABD listelemeleri geçerli; bu bir hata değil, kapsam sınırı. Ayrıntı için [Business Hub nedir?](/blog/chatgpt-business-hub-nedir/) yazısına bakabilirsiniz." },
       { h: "1. Business Hub'ı açın ve işletmeyi arayın" },
       { p: "ChatGPT'ye giriş yapın, kenar çubuğundan Business Hub'ı açın ve işletmenizi adıyla arayın. Müşterilerin sizi tanıdığı adı kullanın; onaylı profilde görünecek ad budur. Ticari adınız farklıysa ikisini de deneyin." },
       { h: "2. Listeyi seçin ya da yeni profil ekleyin" },
@@ -648,6 +654,7 @@ export const posts = [
       { p: "Talep OpenAI tarafından incelenir ve karar e-postayla bildirilir; ek bilgi de istenebilir. İnceleme sürerken talebi iptal edebilirsiniz. Onay, işletmeyle bağlantınızı doğrular; tek başına profil üzerinde değişiklik yapma hakkı vermez." },
       { h: "5. Persona ile kimlik doğrulaması" },
       { p: "Bilgi güncellemek, içgörüleri görmek, ürün feed'i bağlamak veya Business Agent kurmak için Persona üzerinden kimlik doğrulaması gerekiyor. Devlet tarafından verilmiş kimlik, işletme kayıt bilgileri ve işletmeyi temsil etme yetkinizi gösteren belgeler istenebilir." },
+      { note: "**Belge aşamasına hazırlıklı gidin** — en sık takılınan yer burası. Önceden hazır bulundurun: kimlik belgeniz, işletme kayıt belgeniz (vergi levhası / sicil kaydı) ve sizi temsil etmeye yetkili olduğunuzu gösteren belge. \"Yasal işletme adı\" alanına belgelerinizdeki kayıtlı adı birebir yazın; ticari adı (\"şirket adı\" gibi) ayrı alana girin. Kayıtlı adres ve vergi numarası da belgelerinizle aynı olmalı. Red gelirse panik yok: OpenAI desteğine profil bağlantısı, hata metni, saat ve saat dilimiyle yazın." },
       { p: "Mavi doğrulama işareti, sahiplik talebi onaylandığında değil, Persona doğrulaması da onaylandığında görünür. Yeni profil oluşturduysanız Persona onayı profili otomatik yayımlar; ayrı bir yayımlama adımı yoktur. Bu yüzden formu göndermeden önce bilgilerin doğru olduğundan emin olun." },
       { h: "6. Profili doldurun" },
       { p: "Onaydan sonra web sitesi, işletme açıklaması, ürün veya hizmet kategorisi, logo, teslimat ve iade politikası gibi alanları güncelleyebilirsiniz. Değişiklikleri OpenAI inceler ve yayımlar; yayına girmesi zaman alabilir. ChatGPT işletmeniz hakkında cevap verirken başka kaynakları da kullanabilir." },
@@ -740,7 +747,7 @@ export const posts = [
       { h: "3. Veri eşiği ve raporlama gecikmesi" },
       { p: "Business Hub içgörüleri son 28 günü toplu gösteriyor ve boş bir metrik sıfır etkinlik anlamına gelmiyor. OpenAI, sayının boş kalmasının eşiğe ulaşılmamış olması, verinin hâlâ toplanıyor olması ya da raporlamanın o an kullanılamaması anlamına gelebileceğini söylüyor. Yeni bir profil için ilk günlerde boş tablo normal." },
       { h: "4. İşletme türü kapsam içinde mi?" },
-      { p: "Yerel mağaza ve restoranlar şu anda yalnızca mevcut ABD listelemelerini talep edebiliyor. Türkiye'deki fiziksel bir işletmede yeni profil ekleme seçeneği görünmüyorsa bu bir hata değil, kapsam sınırı. Web sitesi olan çevrimiçi hizmet ve e-ticaret işletmeleri için durum farklı." },
+      { p: "Yerel mağaza ve restoranlar şu anda yalnızca mevcut ABD listelemelerini talep edebiliyor; Türkiye'deki fiziksel bir işletmede yeni profil ekleme seçeneği görünmüyorsa bu bir hata değil, kapsam sınırı. Web sitesi olan çevrimiçi hizmet ve e-ticaret işletmeleri için durum farklı: 29 Kasım 2026 itibarıyla Türkiye'den bu işletmelerde başvuru seçeneği açılıyor." },
       { h: "5. Siteniz makineler için okunabilir mi?" },
       { p: "ChatGPT bir işletmeden bahsederken yalnızca Business Hub'a bakmıyor; web sitesini ve diğer kaynakları da kullanıyor. İçeriğin JavaScript çalışmadan gelmemesi, hizmetlerin sayfada açık yazılmaması veya iletişim bilgisinin tutarsız olması, profiliniz doğru olsa bile görünmeyi zorlaştırıyor." },
       { ul: [
