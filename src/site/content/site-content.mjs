@@ -124,6 +124,7 @@ export const footerLinks = [
   { href: "/hakkimizda/", label: "Hakkında" },
   { href: "/calismalar/", label: "Çalışmalar" },
   { href: "/sablonlar/", label: "Örnek tasarımlar" },
+  { href: "/web-sitesi/", label: "Sektörler" },
   { href: "/blog/", label: "Blog" },
   { href: "/checkup/", label: "Ücretsiz site testi" },
   { href: "/sss/", label: "SSS" },
