@@ -452,9 +452,8 @@ ${checkupExplain()}`;
 // The one city where meetings can be face to face. Everywhere else is online,
 // so only Afyon gets a local page; a page per city would be a doorway page.
 const afyonFaq = [
-  { q: "Afyon'da yüz yüze görüşebilir miyiz?", a: "Evet. Afyonkarahisar'dayım; işyerinizde ya da uygun bir yerde görüşürüz. Saati birlikte ayarlarız." },
   { q: "Afyon'da web sitesi kaç para?", a: "Tanıtım siteleri 5.000 ₺'den başlar. Kesin fiyat, kapsamı konuştuktan sonra 24 saat içinde yazılı teklifte netleşir." },
-  { q: "Ne kadar sürede hazır olur?", a: "Tanıtım sitesi genellikle bir ile iki hafta sürer. İlk haftada tıklanabilir önizlemeyi görürsünüz." },
+  { q: "Ne kadar sürede hazır olur?", a: "Odaklı bir tanıtım sitesi ilk görüşmeden yayına genelde iki ile dört hafta sürer. İlk haftadan tıklanabilir önizleme görürsünüz." },
   { q: "Afyon dışındaki işletmelerle çalışıyor musunuz?", a: "Evet. Diğer şehirlerde görüşme ve teslim online yapılır; süreç ve fiyat aynıdır." },
 ];
 
@@ -473,8 +472,8 @@ const afyonServiceLd = () => ({
 const afyonBody = () => `<section class="s">
   <span class="eyebrow">Afyonkarahisar</span>
   <h1>Afyon'da <em>web sitesi</em> yaptırmak</h1>
-  <p class="lead">Afyonkarahisar'da yaşıyorum ve web sitelerini tek başıma yapıyorum: tasarım, kod ve metin aynı elden çıkar. Afyon'daki işletmelerle yüz yüze görüşürüm.</p>
-  <p><a class="btn" href="${waLink("Merhaba, Afyon'dayım. İşletmem için web sitesi yaptırmak istiyorum.")}" rel="noopener">WhatsApp'tan yazın <span class="dot" aria-hidden="true"></span></a> <a class="btn ghost" href="/checkup/">Mevcut sitenizi ücretsiz test edin</a></p>
+  <p class="lead">ai-ulu Afyonkarahisar'da. Afyon'daki işletmeler için web sitesi yapıyorum: tasarım, kod ve metin aynı elden çıkar.</p>
+  <p><a class="btn" href="${waLink("Merhaba, Afyon'daki işletmem için web sitesi yaptırmak istiyorum.")}" rel="noopener">WhatsApp'tan yazın <span class="dot" aria-hidden="true"></span></a> <a class="btn ghost" href="/checkup/">Mevcut sitenizi ücretsiz test edin</a></p>
   <div class="prose">
     <h2>Ne yapıyorum?</h2>
     <ul>
@@ -485,7 +484,7 @@ const afyonBody = () => `<section class="s">
     </ul>
     <h2>Nasıl çalışıyoruz?</h2>
     <ol>
-      <li><strong>Görüşme:</strong> Afyon'daysanız yüz yüze, değilseniz online. Ücretsiz.</li>
+      <li><strong>Görüşme:</strong> ücretsiz.</li>
       <li><strong>Yazılı teklif:</strong> 24 saat içinde. Teklifte yazmayan iş kapsam dışıdır.</li>
       <li><strong>Önizleme:</strong> ilk haftada tıklanabilir taslak.</li>
       <li><strong>Yayın:</strong> alan adı ve dosyalar sizin adınıza. Sonraki değişiklikler aynı kişiyle.</li>
@@ -552,8 +551,8 @@ export const pages = [
   {
     path: "/afyon-web-tasarim/",
     file: "afyon-web-tasarim/index.html",
-    title: "Afyon web tasarım: yüz yüze görüşme, 5.000 ₺'den",
-    description: "Afyon web tasarım: Afyonkarahisar'da yüz yüze görüşerek web sitesi yaptırın. Tanıtım siteleri 5.000 ₺'den başlar, yazılı teklif 24 saat içinde.",
+    title: "Afyon web tasarım: web sitesi 5.000 ₺'den",
+    description: "Afyon web tasarım: Afyonkarahisar'daki işletmeler için web sitesi. Tanıtım siteleri 5.000 ₺'den başlar, yazılı teklif 24 saat içinde.",
     jsonLd: [afyonServiceLd(), faqLd(afyonFaq)],
     crumbs: [{ href: "/", label: "Ana sayfa" }, { href: "/afyon-web-tasarim/", label: "Afyon web tasarım" }],
     body: afyonBody,
