@@ -3,8 +3,6 @@ import { homeBody, noJsStyles } from "./components/home.mjs";
 import { faqSection } from "./components/faq.mjs";
 import { blogIndexBody, byDateDesc, postBody } from "./components/blog.mjs";
 import { workBody, workLd } from "./components/work.mjs";
-import { sectorBody, sectorIndexBody, sectorServiceLd } from "./components/sector.mjs";
-import { sectors } from "./content/sectors.mjs";
 import { site, waLink } from "./config.mjs";
 import { faq, homeFaq } from "./content/site-content.mjs";
 
@@ -501,27 +499,6 @@ export const pages = [
       { href: "/blog/", label: "Blog" },
     ],
     body: () => postBody(post.slug),
-  })),
-  {
-    path: "/web-sitesi/",
-    file: "web-sitesi/index.html",
-    title: "Sektörünüze göre web sitesi",
-    description: "Kuaför, restoran, diş kliniği, avukat, mermer firması ve toptancılar için müşteri getiren web siteleri. Fiyatlar 5.000 ₺'den başlar.",
-    crumbs: [{ href: "/", label: "Ana sayfa" }, { href: "/web-sitesi/", label: "Sektörler" }],
-    body: sectorIndexBody,
-  },
-  ...sectors.map((s) => ({
-    path: `/web-sitesi/${s.slug}/`,
-    file: `web-sitesi/${s.slug}/index.html`,
-    title: s.metaTitle,
-    description: s.description,
-    jsonLd: [sectorServiceLd(s), faqLd(s.faq)],
-    crumbs: [
-      { href: "/", label: "Ana sayfa" },
-      { href: "/web-sitesi/", label: "Sektörler" },
-      { href: `/web-sitesi/${s.slug}/`, label: s.name },
-    ],
-    body: () => sectorBody(s.slug),
   })),
   {
     path: "/calismalar/",
