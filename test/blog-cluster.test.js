@@ -50,3 +50,51 @@ test("the cluster's SERP titles are short enough to survive truncation", () => {
     assert.ok([...title].length + " · ai-ulu".length <= 60, `${slug} metaTitle too long: ${title}`);
   }
 });
+
+// The Google İşletme Profili cluster: a pillar plus three support posts, wired
+// the same way as the Business Hub cluster.
+const GBP_CLUSTER = ["google-isletme-profili-nedir", "google-isletme-profili-dogrulama", "haritada-gorunmuyor", "yerel-seo-nedir"];
+
+test("the Google İşletme Profili cluster cross-links every member", () => {
+  for (const slug of GBP_CLUSTER) {
+    const post = findPost(slug);
+    assert.ok(post, `missing cluster post ${slug}`);
+    assert.ok(post.related?.length, `${slug} needs related posts`);
+    // Every member links to the pillar, and the pillar links back to every member.
+    if (slug !== "google-isletme-profili-nedir") {
+      assert.ok(post.related.includes("google-isletme-profili-nedir"), `${slug} must relate to the pillar`);
+    } else {
+      for (const member of GBP_CLUSTER.slice(1)) {
+        assert.ok(post.related.includes(member), `pillar must relate to ${member}`);
+      }
+    }
+    const html = postBody(slug);
+    assert.match(html, /class="bl-related"/, `${slug} renders the related nav`);
+  }
+});
+
+test("cluster posts carry inline links to each other and to official sources", () => {
+  const pillar = postBody("google-isletme-profili-nedir");
+  for (const slug of ["google-isletme-profili-dogrulama", "haritada-gorunmuyor", "yerel-seo-nedir"]) {
+    assert.ok(pillar.includes(`href="/blog/${slug}/"`), `pillar prose should link to ${slug}`);
+  }
+  // Sources block: Google's own support pages, opened safely.
+  for (const slug of GBP_CLUSTER) {
+    const html = postBody(slug);
+    assert.match(html, /class="bl-sources"/, `${slug} lists official sources`);
+    assert.match(html, /target="_blank" rel="noopener noreferrer"/, `${slug} opens sources safely`);
+    assert.ok(html.includes("https://support.google.com/business/") || html.includes("https://developers.google.com/search/"), `${slug} cites Google's own documentation`);
+    // Renderer invariant: prose anchors stay same-site.
+    const hrefs = [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]);
+    for (const href of hrefs) {
+      assert.ok(href.startsWith("/") || href.startsWith("https://wa.me/") || href.startsWith("https://support.google.com/") || href.startsWith("https://developers.google.com/"), `${slug}: unexpected prose href: ${href}`);
+    }
+  }
+});
+
+test("the Google İşletme Profili cluster's SERP titles fit", () => {
+  for (const slug of GBP_CLUSTER) {
+    const title = (findPost(slug).metaTitle || findPost(slug).title);
+    assert.ok([...title].length + " · ai-ulu".length <= 60, `${slug} metaTitle too long: ${title}`);
+  }
+});
