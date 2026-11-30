@@ -291,7 +291,7 @@ const aboutBody = () => `<section class="s">
     <ol>
       <li><strong>Ücretsiz görüşme:</strong> hedefi, kapsamı ve takvimi konuşuruz. Satış baskısı yok.</li>
       <li><strong>Yazılı teklif:</strong> görüşmeden sonra 24 saat içinde net bir teklif gelir. Teklifte yazmayan iş kapsam dışıdır.</li>
-      <li><strong>Kurulum:</strong> tasarım ve geliştirme açıkta ilerler; ilk haftadan tıklanabilir önizleme görürsünüz.</li>
+      <li><strong>Kurulum:</strong> tasarım ve geliştirme açıkta ilerler; süreç boyunca tıklanabilir önizleme görürsünüz. Tanıtım sitesi en fazla 3 günde yayında.</li>
       <li><strong>Yayın ve sonrası:</strong> gerçek cihazlarda test eder, yayına alır, gerektiğinde düzeltiriz.</li>
     </ol>
     <h2>Neye söz vermiyoruz?</h2>
@@ -453,7 +453,7 @@ ${checkupExplain()}`;
 // so only Afyon gets a local page; a page per city would be a doorway page.
 const afyonFaq = [
   { q: "Afyon'da web sitesi kaç para?", a: "Tanıtım siteleri 5.000 ₺'den başlar. Kesin fiyat, kapsamı konuştuktan sonra 24 saat içinde yazılı teklifte netleşir." },
-  { q: "Ne kadar sürede hazır olur?", a: "Odaklı bir tanıtım sitesi ilk görüşmeden yayına genelde iki ile dört hafta sürer. İlk haftadan tıklanabilir önizleme görürsünüz." },
+  { q: "Ne kadar sürede hazır olur?", a: "Tanıtım sitesi en fazla 3 günde yayında. Büyük siteler ve uygulamalar daha uzun sürer; takvim teklifte yazılıdır." },
   { q: "Afyon dışındaki işletmelerle çalışıyor musunuz?", a: "Evet. Diğer şehirlerde görüşme ve teslim online yapılır; süreç ve fiyat aynıdır." },
 ];
 
@@ -486,7 +486,7 @@ const afyonBody = () => `<section class="s">
     <ol>
       <li><strong>Görüşme:</strong> ücretsiz.</li>
       <li><strong>Yazılı teklif:</strong> 24 saat içinde. Teklifte yazmayan iş kapsam dışıdır.</li>
-      <li><strong>Önizleme:</strong> ilk haftada tıklanabilir taslak.</li>
+      <li><strong>Süre:</strong> tanıtım sitesi en fazla 3 günde yayında.</li>
       <li><strong>Yayın:</strong> alan adı ve dosyalar sizin adınıza. Sonraki değişiklikler aynı kişiyle.</li>
     </ol>
     <h2>Fiyat</h2>

@@ -17,7 +17,7 @@ export const faq = {
     {
       tab: "Süre",
       q: "Bir site ne kadar sürede hazır olur?",
-      a: "Odaklı bir tanıtım sitesi ilk görüşmeden yayına genelde iki ile dört hafta sürer. Büyük siteler ve uygulamalar daha uzun sürer; takvim teklifte yazılıdır.",
+      a: "Tanıtım sitesi en fazla 3 günde yayında. Büyük siteler ve uygulamalar daha uzun sürer; takvim teklifte yazılıdır.",
     },
     {
       tab: "Fiyat",

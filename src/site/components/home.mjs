@@ -112,7 +112,7 @@ const process = `<section class="s" id="surec" aria-labelledby="surec-title">
   <h2 id="surec-title">Üç adımda <em>yayında.</em></h2>
   <ol class="cards g3">
     <li class="card"><h3>Hedefi konuşuruz</h3><p>Ücretsiz 30 dakikalık görüşmede hedef, kapsam ve takvim netleşir.</p></li>
-    <li class="card"><h3>Canlı izlersiniz</h3><p>İlk haftadan tıklanabilir önizleme.</p></li>
+    <li class="card"><h3>Canlı izlersiniz</h3><p>Süreç boyunca tıklanabilir önizleme.</p></li>
     <li class="card"><h3>Yanınızda kalırız</h3><p>Gerçek cihazlarda test, yayın ve sonrasında değişiklikler.</p></li>
   </ol>
 </section>`;
