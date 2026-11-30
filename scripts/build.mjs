@@ -46,13 +46,12 @@ const SOURCES = {
   "/calismalar/": ["src/site/components/work.mjs", "src/site/content/work.mjs"],
   "/checkup/": ["src/site/pages.mjs", "src/checkup.js"],
   "/sablonlar/": ["apps/sablonlar/index.html", "apps/sablonlar/src"],
-  "/web-sitesi/": ["src/site/components/sector.mjs", "src/site/content/sectors.mjs"],
 };
 function lastmod(path) {
   const post = posts.find((p) => path === `/blog/${p.slug}/`);
   if (post) return post.updated;
   try {
-    const out = execFileSync("git", ["log", "-1", "--format=%cs", "--", ...(SOURCES[path] ?? (path.startsWith("/web-sitesi/") ? SOURCES["/web-sitesi/"] : ["src/site/pages.mjs"]))], { cwd: root, encoding: "utf8" });
+    const out = execFileSync("git", ["log", "-1", "--format=%cs", "--", ...(SOURCES[path] ?? ["src/site/pages.mjs"])], { cwd: root, encoding: "utf8" });
     return out.trim() || site.updated;
   } catch {
     return site.updated; // no git (tarball build): fall back to the build date
@@ -108,6 +107,9 @@ async function build() {
 /tr/hizmetler/site-uygulama/ /#paketler  301
 /tr/hizmetler/uygulamalar    /#paketler  301
 /tr/hizmetler/uygulamalar/   /#paketler  301
+# short-lived sector pages (2026-11-30) → home
+/web-sitesi          /              301
+/web-sitesi/*        /              301
 # old portfolio pages → the work page (those projects are gone)
 /work                /calismalar/   301
 /work/               /calismalar/   301
