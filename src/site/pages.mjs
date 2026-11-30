@@ -4,6 +4,7 @@ import { faqSection } from "./components/faq.mjs";
 import { blogIndexBody, byDateDesc, postBody } from "./components/blog.mjs";
 import { workBody, workLd } from "./components/work.mjs";
 import { site, waLink } from "./config.mjs";
+import { escapeHtml } from "./lib/html.mjs";
 import { faq, homeFaq } from "./content/site-content.mjs";
 
 // A compact Person reference that keeps every page self-contained. The about
@@ -448,6 +449,54 @@ const checkupBody = () => `<section class="s ck">
 </section>
 ${checkupExplain()}`;
 
+// The one city where meetings can be face to face. Everywhere else is online,
+// so only Afyon gets a local page; a page per city would be a doorway page.
+const afyonFaq = [
+  { q: "Afyon'da yüz yüze görüşebilir miyiz?", a: "Evet. Afyonkarahisar'dayım; işyerinizde ya da uygun bir yerde görüşürüz. Saati birlikte ayarlarız." },
+  { q: "Afyon'da web sitesi kaç para?", a: "Tanıtım siteleri 5.000 ₺'den başlar. Kesin fiyat, kapsamı konuştuktan sonra 24 saat içinde yazılı teklifte netleşir." },
+  { q: "Ne kadar sürede hazır olur?", a: "Tanıtım sitesi genellikle bir ile iki hafta sürer. İlk haftada tıklanabilir önizlemeyi görürsünüz." },
+  { q: "Afyon dışındaki işletmelerle çalışıyor musunuz?", a: "Evet. Diğer şehirlerde görüşme ve teslim online yapılır; süreç ve fiyat aynıdır." },
+];
+
+const afyonServiceLd = () => ({
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": `${site.url}/afyon-web-tasarim/#service`,
+  name: "Afyon web tasarım",
+  serviceType: "Web sitesi tasarımı ve geliştirme",
+  url: `${site.url}/afyon-web-tasarim/`,
+  provider: { "@id": `${site.url}/#organization` },
+  areaServed: { "@type": "City", name: "Afyonkarahisar" },
+  offers: { "@type": "AggregateOffer", lowPrice: site.priceFromAmount, priceCurrency: "TRY", availability: "https://schema.org/InStock" },
+});
+
+const afyonBody = () => `<section class="s">
+  <span class="eyebrow">Afyonkarahisar</span>
+  <h1>Afyon'da <em>web sitesi</em> yaptırmak</h1>
+  <p class="lead">Afyonkarahisar'da yaşıyorum ve web sitelerini tek başıma yapıyorum: tasarım, kod ve metin aynı elden çıkar. Afyon'daki işletmelerle yüz yüze görüşürüm.</p>
+  <p><a class="btn" href="${waLink("Merhaba, Afyon'dayım. İşletmem için web sitesi yaptırmak istiyorum.")}" rel="noopener">WhatsApp'tan yazın <span class="dot" aria-hidden="true"></span></a> <a class="btn ghost" href="/checkup/">Mevcut sitenizi ücretsiz test edin</a></p>
+  <div class="prose">
+    <h2>Ne yapıyorum?</h2>
+    <ul>
+      <li><strong>Tanıtım sitesi:</strong> ne iş yaptığınızı, nerede olduğunuzu ve nasıl ulaşılacağını ilk ekranda söyleyen, telefonda hızlı açılan site.</li>
+      <li><strong>Katalog ve teklif sitesi:</strong> ürün listesi ve "fiyat isteyin" formu. Afyon'un mermer, gıda ve üretim firmaları için uygun.</li>
+      <li><strong>Randevu ve sipariş:</strong> WhatsApp'a düşen hazır mesaj ya da takvimli randevu.</li>
+      <li><strong>Google İşletme Profili:</strong> haritadaki kaydınızın siteyle aynı bilgiyi göstermesi. Ayrıntılar <a href="/blog/google-isletme-profili-nedir/">bu yazıda</a>.</li>
+    </ul>
+    <h2>Nasıl çalışıyoruz?</h2>
+    <ol>
+      <li><strong>Görüşme:</strong> Afyon'daysanız yüz yüze, değilseniz online. Ücretsiz.</li>
+      <li><strong>Yazılı teklif:</strong> 24 saat içinde. Teklifte yazmayan iş kapsam dışıdır.</li>
+      <li><strong>Önizleme:</strong> ilk haftada tıklanabilir taslak.</li>
+      <li><strong>Yayın:</strong> alan adı ve dosyalar sizin adınıza. Sonraki değişiklikler aynı kişiyle.</li>
+    </ol>
+    <h2>Fiyat</h2>
+    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>, piyasa aralıkları <a href="/blog/web-sitesi-fiyatlari-2026/">2026 fiyat rehberinde</a>.</p>
+    <h2>Sık sorulanlar</h2>
+    ${afyonFaq.map((f) => `<p><strong>${escapeHtml(f.q)}</strong> ${escapeHtml(f.a)}</p>`).join("\n    ")}
+  </div>
+</section>`;
+
 export const pages = [
   {
     path: "/",
@@ -500,6 +549,15 @@ export const pages = [
     ],
     body: () => postBody(post.slug),
   })),
+  {
+    path: "/afyon-web-tasarim/",
+    file: "afyon-web-tasarim/index.html",
+    title: "Afyon web tasarım: yüz yüze görüşme, 5.000 ₺'den",
+    description: "Afyon web tasarım: Afyonkarahisar'da yüz yüze görüşerek web sitesi yaptırın. Tanıtım siteleri 5.000 ₺'den başlar, yazılı teklif 24 saat içinde.",
+    jsonLd: [afyonServiceLd(), faqLd(afyonFaq)],
+    crumbs: [{ href: "/", label: "Ana sayfa" }, { href: "/afyon-web-tasarim/", label: "Afyon web tasarım" }],
+    body: afyonBody,
+  },
   {
     path: "/calismalar/",
     file: "calismalar/index.html",
