@@ -20,6 +20,8 @@ test.describe("visual regression", () => {
       // Baselines are engine-specific, so the snapshots only run on the desktop
       // chromium project. Mobile viewports are covered by the responsive test.
       test.skip(testInfo.project.name !== "chromium", "baselines are chromium-only");
+      // The Lara chat widget is served live from agent.ai-ulu.com; keep it out of baselines.
+      await page.route("https://agent.ai-ulu.com/**", (route) => route.abort());
       await page.goto(path);
       // Let fonts settle so the text raster is identical between runs.
       await page.evaluate(() => document.fonts.ready);

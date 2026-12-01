@@ -135,6 +135,7 @@ ${body}
 </nav>
 ${footer(footerNote)}
 <script src="/app.js" defer></script>
+<script src="https://agent.ai-ulu.com/widget.js" defer></script>
 
 ${extra}
 ${cfAnalytics}

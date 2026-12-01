@@ -307,12 +307,12 @@ ${faq.items.map((f) => `- ${f.q} ${f.a}`).join("\n")}
   const turnstile = Boolean(site.turnstileSiteKey);
   const csp = [
     "default-src 'self'",
-    "img-src 'self' data:",
+    "img-src 'self' data: https://agent.ai-ulu.com",
     "media-src 'self' blob:",
     "style-src 'self' 'unsafe-inline'",
-    `script-src 'self' 'sha256-${createHash("sha256").update(ENTER_SCRIPT).digest("base64")}' https://static.cloudflareinsights.com${turnstile ? " https://challenges.cloudflare.com" : ""}`,
+    `script-src 'self' 'sha256-${createHash("sha256").update(ENTER_SCRIPT).digest("base64")}' https://static.cloudflareinsights.com https://agent.ai-ulu.com${turnstile ? " https://challenges.cloudflare.com" : ""}`,
     "font-src 'self'",
-    "connect-src 'self' https://cloudflareinsights.com",
+    "connect-src 'self' https://cloudflareinsights.com https://agent.ai-ulu.com",
     "form-action 'self'",
     "base-uri 'self'",
     "object-src 'none'",
