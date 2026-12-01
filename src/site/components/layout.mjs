@@ -38,9 +38,9 @@ ${canonicalTag}${robotsTag}<meta name="theme-color" content="#F4F1EA">
 <meta name="twitter:description" content="${escapeHtml(description)}">
 <meta name="twitter:image" content="${site.url}/og.png">
 <meta name="twitter:image:alt" content="${escapeHtml(fullTitle)}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon.ico" sizes="32x32">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="${site.name} Blog" href="/feed.xml">
 <link rel="preload" href="/fonts/bodoni-moda-normal-latin-ext.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
