@@ -39,7 +39,7 @@ export const faqSection = () => {
             ${items.map((f, i) => faqCard(f, i, items.length, uid)).join("\n            ")}
           </div>
           <div class="fq-front" aria-hidden="true">
-            <span class="fq-holder"><span class="fq-holder-card">ai-ulu · SSS</span></span>
+            <span class="fq-holder"><span class="fq-holder-card">Lara · SSS</span></span>
             <span class="fq-pull"></span>
           </div>
         </div>

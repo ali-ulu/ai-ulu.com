@@ -1,12 +1,14 @@
 export const site = {
-  name: "ai-ulu",
+  name: "Lara",
+  // Lara is a brand of the company ai-ulu (owner decision 2026-12-01); the domain stays ai-ulu.com.
+  company: "ai-ulu",
   owner: "Ali Ulu",
   url: "https://ai-ulu.com",
   email: "aliulu@ai-ulu.com",
   lang: "tr",
-  title: "ai-ulu | Müşteri getiren web siteleri",
+  title: "Lara | Müşteri getiren web siteleri",
   description:
-    "ai-ulu, işletmeler için müşteri getiren web siteleri kurar: özgün tasarım, Google'da ve yapay zekâ aramalarında görünürlük, WhatsApp'a bağlı iletişim.",
+    "Lara, işletmeler için müşteri getiren web siteleri kurar: özgün tasarım, Google'da ve yapay zekâ aramalarında görünürlük, WhatsApp'a bağlı iletişim.",
   phone: "+905079581642",
   // Non-breaking spaces keep the number on one line; a telephone should never wrap.
   phoneDisplay: "+90\u00a0507\u00a0958\u00a016\u00a042",

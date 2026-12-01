@@ -166,7 +166,7 @@ const postmarkSeal = `<svg class="pm-seal" viewBox="0 0 100 100" aria-hidden="tr
       <defs><path id="pm-seal-arc" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs>
       <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="1.4"/>
       <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="0.8"/>
-      <text><textPath href="#pm-seal-arc" startOffset="0%">AI-ULU · POSTA DAMGASI · WEB SITESI ·</textPath></text>
+      <text><textPath href="#pm-seal-arc" startOffset="0%">LARA · POSTA DAMGASI · WEB SITESI ·</textPath></text>
     </svg>`;
 
 const contact = () => `<section class="s" id="iletisim" aria-labelledby="iletisim-title">
@@ -181,7 +181,7 @@ const contact = () => `<section class="s" id="iletisim" aria-labelledby="iletisi
       ${postmarkSeal}
       <div class="pm-body">
         <div class="pm-left">
-          <p class="pm-greet" aria-hidden="true">Sevgili ai-ulu,</p>
+          <p class="pm-greet" aria-hidden="true">Sevgili Lara,</p>
           <div class="pm-write">
             <label class="pm-label" for="msg">Kısaca projeniz</label>
             <textarea id="msg" name="msg" maxlength="280" placeholder="Sektörünüz, istediğiniz sayfalar, beğendiğiniz bir site…"></textarea>
@@ -196,7 +196,7 @@ const contact = () => `<section class="s" id="iletisim" aria-labelledby="iletisi
           </fieldset>
           <div class="pm-block">
             <p class="pm-label">Kime</p>
-            <p class="pm-addr"><strong>ai-ulu</strong>Stüdyo · web siteleri ve uygulamalar</p>
+            <p class="pm-addr"><strong>Lara</strong>Stüdyo · web siteleri ve uygulamalar</p>
           </div>
           <div class="pm-block">
             <p class="pm-label">Kimden</p>
