@@ -5,7 +5,7 @@ import { test, expect } from "@playwright/test";
 
 test("@crossbrowser home loads with a working lead form that submits and confirms", async ({ page }) => {
   await page.goto("/");
-  await expect(page).toHaveTitle(/ai-ulu/);
+  await expect(page).toHaveTitle(/Lara/);
 
   const form = page.locator("#lead-form");
   await expect(form).toBeVisible();
