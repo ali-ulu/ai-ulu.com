@@ -77,7 +77,7 @@ function header() {
   return `<header class="site-header">
   <div class="nav-glass">
     <a class="logo" href="/" aria-label="${site.name} ana sayfa">
-      <img class="logo-mark" src="/img/logo-mark.webp" width="194" height="128" alt="" decoding="async">
+      <img class="logo-mark" src="/img/logo-mark.webp" width="128" height="128" alt="" decoding="async">
       <span class="logo-word">${escapeHtml(site.name)}</span>
     </a>
     <nav aria-label="Ana menü">
