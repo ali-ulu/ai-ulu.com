@@ -104,7 +104,7 @@ function footer(note) {
         .join("")}</nav>`
     : "";
   return `<footer class="site-footer">
-  <span>© ${new Date().getFullYear()} <a href="/hakkimizda/" rel="author">${escapeHtml(site.owner)}</a> · ${site.name}${note ? ` · ${escapeHtml(note)}` : ""}</span>
+  <span>© ${new Date().getFullYear()} <a href="/hakkimizda/" rel="author">${escapeHtml(site.owner)}</a> · ${site.name}, bir ${site.company} markasıdır${note ? ` · ${escapeHtml(note)}` : ""}</span>
   <div class="footer-end">${social}<nav aria-label="Alt menü">${links}</nav></div>
 </footer>`;
 }

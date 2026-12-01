@@ -44,7 +44,7 @@ function organizationLd() {
     "@type": "Organization",
     "@id": `${site.url}/#organization`,
     name: site.name,
-    alternateName: "ai-ulu web stüdyosu",
+    alternateName: [site.company, "ai-ulu web stüdyosu"],
     url: site.url,
     logo: { "@type": "ImageObject", url: `${site.url}/icon-512.png`, width: 512, height: 512 },
     image: `${site.url}/og.png`,
@@ -277,7 +277,7 @@ const aboutBody = () => `<section class="s">
   <span class="eyebrow">Hakkında</span>
   <h1>Bu siteyi <em>kim</em> yapıyor?</h1>
   <div class="prose">
-    <p>${site.name}, ${site.owner}'nun tek kişilik web stüdyosudur. İşletmeler ve bireyler için müşteri getiren web siteleri ve web uygulamaları kurar. Tasarımı, kodu ve metni aynı kişi yapar; arada bir ajans, bir satış ekibi ya da bir çağrı merkezi yoktur.</p>
+    <p>${site.name}, ${site.company} markasıdır; ${site.company}, ${site.owner}'nun tek kişilik web stüdyosudur. İşletmeler ve bireyler için müşteri getiren web siteleri ve web uygulamaları kurar. Tasarımı, kodu ve metni aynı kişi yapar; arada bir ajans, bir satış ekibi ya da bir çağrı merkezi yoktur.</p>
     <h2>Kim yazıyor, kim kodluyor?</h2>
     <p>${site.owner}, ${site.ownerTitle}. Bir siteyi teslim ettiğinde arkasında duran kişi de odur: yayına alma, ölçüm, düzeltme ve sonraki değişiklikler aynı elden geçer. Bu yüzden sitede okuduğunuz her yazı ve her teklif, onu yapan kişinin kendi cümleleridir.</p>
     <h2>Ne yapıyoruz?</h2>
@@ -472,7 +472,7 @@ const afyonServiceLd = () => ({
 const afyonBody = () => `<section class="s">
   <span class="eyebrow">Afyonkarahisar</span>
   <h1>Afyon'da <em>web sitesi</em> yaptırmak</h1>
-  <p class="lead">ai-ulu Afyonkarahisar'da. Afyon'daki işletmeler için web sitesi yapıyorum: tasarım, kod ve metin aynı elden çıkar.</p>
+  <p class="lead">Lara Afyonkarahisar'da. Afyon'daki işletmeler için web sitesi yapıyorum: tasarım, kod ve metin aynı elden çıkar.</p>
   <p><a class="btn" href="${waLink("Merhaba, Afyon'daki işletmem için web sitesi yaptırmak istiyorum.")}" rel="noopener">WhatsApp'tan yazın <span class="dot" aria-hidden="true"></span></a> <a class="btn ghost" href="/checkup/">Mevcut sitenizi ücretsiz test edin</a></p>
   <div class="prose">
     <h2>Ne yapıyorum?</h2>
@@ -572,7 +572,7 @@ export const pages = [
     path: "/hakkimizda/",
     file: "hakkimizda/index.html",
     title: "Hakkında",
-    description: "ai-ulu'yu kim yürütüyor, nasıl çalışıyor ve neyi garanti etmiyor? Stüdyonun arkasındaki kişi ve çalışma şekli.",
+    description: "Lara'yı kim yürütüyor, nasıl çalışıyor ve neyi garanti etmiyor? Stüdyonun arkasındaki kişi ve çalışma şekli.",
     jsonLd: [aboutPageLd(), personLd()],
     crumbs: [{ href: "/", label: "Ana sayfa" }, { href: "/hakkimizda/", label: "Hakkında" }],
     body: aboutBody,
@@ -590,7 +590,7 @@ export const pages = [
     path: "/gizlilik/",
     file: "gizlilik/index.html",
     title: "Gizlilik ve KVKK",
-    description: "ai-ulu gizlilik politikası ve kişisel verilerin korunması (KVKK) bilgilendirmesi.",
+    description: "Lara (ai-ulu) gizlilik politikası ve kişisel verilerin korunması (KVKK) bilgilendirmesi.",
     crumbs: [{ href: "/", label: "Ana sayfa" }, { href: "/gizlilik/", label: "Gizlilik ve KVKK" }],
     body: privacyBody,
   },
@@ -598,7 +598,7 @@ export const pages = [
     path: "/kullanim-sartlari/",
     file: "kullanim-sartlari/index.html",
     title: "Kullanım şartları",
-    description: "ai-ulu ile çalışırken geçerli genel koşullar: hizmet kapsamı, ödeme, fikri mülkiyet ve sorumluluk.",
+    description: "Lara ile çalışırken geçerli genel koşullar: hizmet kapsamı, ödeme, fikri mülkiyet ve sorumluluk.",
     crumbs: [{ href: "/", label: "Ana sayfa" }, { href: "/kullanim-sartlari/", label: "Kullanım şartları" }],
     body: termsBody,
   },

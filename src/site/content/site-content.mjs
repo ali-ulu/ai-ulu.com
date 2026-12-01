@@ -27,7 +27,7 @@ export const faq = {
     {
       tab: "Fiyat",
       q: "2026'da bir web sitesi ne kadar?",
-      a: "ai-ulu'da tanıtım siteleri 5.000 ₺'den başlar; üst sınır yok, kapsam büyüdükçe fiyat artar. Piyasadaki genel bantları (tek sayfa, kurumsal, e-ticaret) kaynaklarıyla birlikte fiyat rehberinde topladık. Kesin fiyat, kapsam görüşmesinden sonra yazılı teklifte netleşir.",
+      a: "Lara'da tanıtım siteleri 5.000 ₺'den başlar; üst sınır yok, kapsam büyüdükçe fiyat artar. Piyasadaki genel bantları (tek sayfa, kurumsal, e-ticaret) kaynaklarıyla birlikte fiyat rehberinde topladık. Kesin fiyat, kapsam görüşmesinden sonra yazılı teklifte netleşir.",
     },
     {
       tab: "Sahiplik",
