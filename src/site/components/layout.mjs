@@ -77,7 +77,7 @@ function header() {
   return `<header class="site-header">
   <div class="nav-glass">
     <a class="logo" href="/" aria-label="${site.name} ana sayfa">
-      <img class="logo-lara" src="/img/logo-lara.svg" width="95" height="40" alt="" decoding="async">
+      <img class="logo-lara" src="/img/logo-lara-glass.svg" width="90" height="40" alt="" decoding="async">
     </a>
     <nav aria-label="Ana menü">
       ${links}
