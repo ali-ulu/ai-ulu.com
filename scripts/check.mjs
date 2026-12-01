@@ -22,7 +22,7 @@ const required = [
   "img/film.mp4",
   "img/film.webp",
   "img/film-start.webp",
-  "img/logo-lara.svg",
+  "img/logo-lara-glass.svg",
   "og.png",
   "favicon.svg",
   "favicon.ico",
