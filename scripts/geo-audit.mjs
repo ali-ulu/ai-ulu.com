@@ -649,7 +649,7 @@ export function evaluate({ home, site, httpRes }) {
   const breadcrumbPages = pages.filter((p) => p.breadcrumb).length;
   const offerPages = pages.filter((p) => p.schemaTypes.some((t) => ["Product", "Service", "Offer", "OfferCatalog", "ItemList"].includes(t))).length;
   const sameAs = [...new Set(pages.flatMap((p) => p.sameAs))];
-  const profiles = sameAs.filter((u) => /(?:linkedin\.com|github\.com|x\.com|twitter\.com|instagram\.com|facebook\.com|youtube\.com|crunchbase\.com|wikipedia\.org|wikidata\.org)/i.test(u));
+  const profiles = sameAs.filter((u) => /(?:linkedin\.com|github\.com|fiverr\.com|x\.com|twitter\.com|instagram\.com|facebook\.com|youtube\.com|crunchbase\.com|wikipedia\.org|wikidata\.org)/i.test(u));
   const hasLinkedIn = sameAs.some((u) => /linkedin\.com/i.test(u));
   const hasKg = sameAs.some((u) => /(?:wikipedia|wikidata|crunchbase)\./i.test(u));
   const avgWords = pages.length ? Math.round(pages.reduce((s, p) => s + p.words, 0) / pages.length) : 0;

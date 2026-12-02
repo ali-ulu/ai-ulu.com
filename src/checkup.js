@@ -406,7 +406,7 @@ export function evaluateGeo(d) {
   const person = objects.find((o) => typeList(o).includes("Person")) || null;
   const article = objects.find((o) => typeList(o).some((t) => ["Article", "BlogPosting", "NewsArticle", "TechArticle"].includes(t))) || null;
   const sameAs = uniqueStrings([...asArray(org?.sameAs), ...asArray(person?.sameAs)]);
-  const profiles = sameAs.filter((u) => /(?:linkedin\.com|github\.com|x\.com|twitter\.com|instagram\.com|facebook\.com|youtube\.com|crunchbase\.com|wikipedia\.org|wikidata\.org)/i.test(u));
+  const profiles = sameAs.filter((u) => /(?:linkedin\.com|github\.com|fiverr\.com|x\.com|twitter\.com|instagram\.com|facebook\.com|youtube\.com|crunchbase\.com|wikipedia\.org|wikidata\.org)/i.test(u));
   const hasLinkedIn = sameAs.some((u) => /linkedin\.com/i.test(u));
   const hasKg = sameAs.some((u) => /(?:wikipedia|wikidata|crunchbase)\./i.test(u));
   const robotsTxt = robots?.ok && !/<html/i.test((robots.body || "").slice(0, 300)) ? robots.body : "";

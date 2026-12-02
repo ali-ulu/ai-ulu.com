@@ -299,7 +299,7 @@ const aboutBody = () => `<section class="s">
     <h2>Şeffaflık</h2>
     <p>Bu sitede uydurma istatistik, sahte referans ya da olmayan bir ekip listesi yoktur. Fiyat aralıkları 2026'da yayınlanmış sektör rehberlerinden derlenir ve <a href="/blog/web-sitesi-fiyatlari-2026/">fiyat yazısında</a> kaynağıyla birlikte durur. Gizlilik ve veri işleme kuralları <a href="/gizlilik/">Gizlilik ve KVKK</a> sayfasındadır.</p>
     <h2>İletişim</h2>
-    <p>Bir sorunuz varsa <a href="mailto:${site.email}">${site.email}</a> adresine yazın, <a href="${site.whatsapp}" rel="noopener">WhatsApp'tan</a> yazın ya da <a href="/#iletisim">formu</a> doldurun. Profiller: ${profileLink("linkedin.com", "LinkedIn")}, ${profileLink("github.com", "GitHub")}.</p>
+    <p>Bir sorunuz varsa <a href="mailto:${site.email}">${site.email}</a> adresine yazın, <a href="${site.whatsapp}" rel="noopener">WhatsApp'tan</a> yazın ya da <a href="/#iletisim">formu</a> doldurun. Profiller: ${profileLink("linkedin.com", "LinkedIn")}, ${profileLink("github.com", "GitHub")}, ${profileLink("fiverr.com", "Fiverr")}.</p>
   </div>
 </section>`;
 
