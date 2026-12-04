@@ -140,4 +140,5 @@ export const socials = [
   { href: "https://www.linkedin.com/in/aliulu777/", label: "LinkedIn", icon: "linkedin" },
   { href: "https://github.com/ali-ulu", label: "GitHub", icon: "github" },
   { href: "https://www.fiverr.com/ali_ulu_", label: "Fiverr", icon: "fiverr" },
+  { href: "https://www.instagram.com/lara.cinematic/", label: "Instagram", icon: "instagram" },
 ];
