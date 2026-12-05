@@ -278,6 +278,9 @@ ${feedItems}
 - [Ücretsiz test](${site.url}/checkup/): bir sitenin arama motorları ve yapay zekâ asistanları için hazırlığını ölçen ücretsiz araç; GEO ve teknik maddeler, kayıt gerekmez
 - [Afyon web tasarım](${site.url}/afyon-web-tasarim/): Afyonkarahisar'da yüz yüze görüşmeyle web sitesi
 - [Online web tasarım](${site.url}/online-web-tasarim/): İstanbul, Ankara, İzmir, Bursa, Antalya ve diğer şehirlere uzaktan web sitesi
+- [Kurumsal web tasarım](${site.url}/kurumsal-web-tasarim/): firmalar için kurumsal web sitesi, kapsam ve süreç
+- [Antalya web tasarım](${site.url}/antalya-web-tasarim/): otel, tur ve restoranlar için çok dilli site
+- [Gaziantep web tasarım](${site.url}/gaziantep-web-tasarim/): üretici ve ihracatçılar için katalog ve teklif sitesi
 - [SSS](${site.url}/sss/): fiyat, süre, sahiplik ve görünürlük hakkında en çok sorulan sorular
 - [Gizlilik ve KVKK](${site.url}/gizlilik/)
 - [Kullanım şartları](${site.url}/kullanim-sartlari/): hizmet kapsamı, ödeme, fikri mülkiyet ve sorumluluk
