@@ -152,6 +152,8 @@ async function build() {
 /tr/sablonlar/fitness/ /sablonlar/  301
 /tr/sablonlar/studyo  /sablonlar/   301
 /tr/sablonlar/studyo/ /sablonlar/   301
+/tr/sablonlar/salon-holo  /sablonlar/ 301
+/tr/sablonlar/salon-holo/ /sablonlar/ 301
 /ornekler            /sablonlar/    301
 /ornekler/           /sablonlar/    301
 /ornekler/d-imza     /sablonlar/    301
