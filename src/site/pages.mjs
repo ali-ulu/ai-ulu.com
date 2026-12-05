@@ -504,7 +504,8 @@ const bigCities = [
   { name: "Ankara", focus: "Hukuk, danışmanlık, sağlık ve eğitim gibi güven satan meslekler ağırlıkta. Bu işlerde site, uzmanlığı ve iletişimi sade biçimde göstermeli." },
   { name: "İzmir", focus: "İhracat yapan üreticiler ve turizm işletmeleri çok. Katalog, teklif formu ve gerekirse İngilizce sayfa öne çıkar." },
   { name: "Bursa", focus: "Tekstil, otomotiv yan sanayi ve üretim firmaları. Ürün kataloğu ve kurumsal güven veren tanıtım sitesi işe yarar." },
-  { name: "Antalya", focus: "Otel, pansiyon, tur ve restoranlar. Randevu/rezervasyon talebi ve haritada doğru görünmek öncelikli." },
+  { name: "Gaziantep", href: "/gaziantep-web-tasarim/", focus: "Üretim ve ihracat şehri. Yabancı alıcı için İngilizce ve Arapça katalog, teklif formu ve güven veren firma sayfası." },
+  { name: "Antalya", href: "/antalya-web-tasarim/", focus: "Otel, pansiyon, tur ve restoranlar. Randevu/rezervasyon talebi ve haritada doğru görünmek öncelikli." },
 ];
 
 const onlineFaq = [
@@ -539,7 +540,7 @@ const onlineBody = () => `<section class="s">
       <li><strong>Yayın:</strong> alan adı ve dosyalar sizin adınıza.</li>
     </ol>
     <h2>Şehre göre neye dikkat ediyorum?</h2>
-    ${bigCities.map((c) => `<h3>${escapeHtml(c.name)}</h3>\n    <p>${escapeHtml(c.focus)}</p>`).join("\n    ")}
+    ${bigCities.map((c) => `<h3>${c.href ? `<a href="${c.href}">${escapeHtml(c.name)}</a>` : escapeHtml(c.name)}</h3>\n    <p>${escapeHtml(c.focus)}</p>`).join("\n    ")}
     <p>Listede olmayan bir şehirdeyseniz süreç aynıdır. Afyonkarahisar'da yüz yüze görüşme için <a href="/afyon-web-tasarim/">Afyon sayfasına</a> bakın.</p>
     <h2>Fiyat</h2>
     <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>, ajans ve serbest çalışan farkı <a href="/blog/freelance-mi-ajans-mi/">bu yazıda</a>.</p>
@@ -547,6 +548,152 @@ const onlineBody = () => `<section class="s">
     ${onlineFaq.map((f) => `<p><strong>${escapeHtml(f.q)}</strong> ${escapeHtml(f.a)}</p>`).join("\n    ")}
   </div>
 </section>`;
+
+// Keyword-targeted landing pages (Ubersuggest, TR, Dec 2026): "kurumsal web
+// tasarım" 2.900/ay SD 7, "antalya web tasarım" 1.600 SD 9, "gaziantep web
+// tasarım" 1.300 SD 6. Each city page carries content specific to that city;
+// a copy-paste template per city would be a doorway page, so keep them distinct.
+const landingLd = ({ slug, name, area }) => ({
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": `${site.url}/${slug}/#service`,
+  name,
+  serviceType: "Web sitesi tasarımı ve geliştirme",
+  url: `${site.url}/${slug}/`,
+  provider: { "@id": `${site.url}/#organization` },
+  areaServed: area,
+  offers: { "@type": "AggregateOffer", lowPrice: site.priceFromAmount, priceCurrency: "TRY", availability: "https://schema.org/InStock" },
+});
+
+const landingBody = ({ eyebrow, h1, lead, wa, prose, faq }) => () => `<section class="s">
+  <span class="eyebrow">${eyebrow}</span>
+  <h1>${h1}</h1>
+  <p class="lead">${lead}</p>
+  <p><a class="btn" href="${waLink(wa)}" rel="noopener">WhatsApp'tan yazın <span class="dot" aria-hidden="true"></span></a> <a class="btn ghost" href="/checkup/">Mevcut sitenizi ücretsiz test edin</a></p>
+  <div class="prose">
+    ${prose}
+    <h2>Sık sorulanlar</h2>
+    ${faq.map((f) => `<p><strong>${escapeHtml(f.q)}</strong> ${escapeHtml(f.a)}</p>`).join("\n    ")}
+  </div>
+</section>`;
+
+const processHtml = `<h2>Nasıl çalışıyoruz?</h2>
+    <ol>
+      <li><strong>Görüşme:</strong> ücretsiz, görüntülü ya da telefonla.</li>
+      <li><strong>Yazılı teklif:</strong> 24 saat içinde. Teklifte yazmayan iş kapsam dışıdır.</li>
+      <li><strong>Ara sürüm:</strong> site yapılırken canlı bağlantıdan izlersiniz.</li>
+      <li><strong>Yayın:</strong> tanıtım sitesi en fazla 3 günde. Alan adı ve dosyalar sizin adınıza.</li>
+    </ol>`;
+
+const kurumsalFaq = [
+  { q: "Kurumsal web sitesi kaç sayfa olur?", a: "Çoğu işletme için 5-8 sayfa yeter: ana sayfa, hakkımızda, hizmetler, referanslar, iletişim ve gerekirse blog. Sayfa adları teklifte tek tek yazılır." },
+  { q: "Kurumsal web tasarım fiyatı ne kadar?", a: "Lara'da tanıtım siteleri 5.000 ₺'den başlar; sayfa sayısı, metin yazımı ve özel modüller fiyatı yükseltir. Piyasadaki aralıklar fiyat rehberinde kaynaklarıyla yer alıyor." },
+  { q: "Kurumsal e-posta da kuruluyor mu?", a: "Alan adınıza bağlı ad@firmaniz.com adresleri kurulabilir. E-posta hizmeti çoğu zaman ayrı bir abonelik ister; bu maliyet teklifte ayrıca yazılır." },
+  { q: "Hazır şablon mu kullanılıyor?", a: "Hayır, tasarım işletmenize göre çizilir ve kod size teslim edilir. Hazır tema isteyenler için örnek tasarımlar sayfası da var." },
+];
+
+const kurumsal = {
+  slug: "kurumsal-web-tasarim",
+  name: "Kurumsal web tasarım",
+  area: { "@type": "Country", name: "Türkiye" },
+  faq: kurumsalFaq,
+};
+kurumsal.body = landingBody({
+  eyebrow: "Kurumsal web tasarım",
+  h1: "Kurumsal <em>web sitesi</em> tasarımı",
+  lead: "Firmanızın ne yaptığını, kime hizmet verdiğini ve nasıl ulaşılacağını ilk ekranda anlatan, telefonda hızlı açılan kurumsal site. Tasarım, kod ve metin aynı elden.",
+  wa: "Merhaba, firmam için kurumsal web sitesi yaptırmak istiyorum.",
+  faq: kurumsalFaq,
+  prose: `<h2>Kurumsal sitede neler olur?</h2>
+    <ul>
+      <li><strong>Net bir ana sayfa:</strong> hizmet adı, hizmet bölgesi ve tek bir iletişim düğmesi ilk ekranda.</li>
+      <li><strong>Hizmet sayfaları:</strong> her hizmet kendi sayfasında; Google ve yapay zekâ asistanları sizi bu sayfalardan bulur.</li>
+      <li><strong>Güven sayfaları:</strong> hakkımızda, referanslar, belgeler. Teklif isteyen firma önce bunlara bakar.</li>
+      <li><strong>İletişim:</strong> form, WhatsApp ve harita. Form gelen talepleri e-postanıza düşürür.</li>
+      <li><strong>Teknik temel:</strong> HTTPS, hız, mobil uyum, yapılandırılmış veri (schema) ve KVKK metni baştan dahil.</li>
+    </ul>
+    <h2>Hazır tema mı, özel tasarım mı?</h2>
+    <p>Hazır tema hızlı ve ucuzdur ama aynı görünümü başka firmalar da kullanır. Özel tasarım firmanıza göre çizilir. Farkları ve gerçek fiyat aralıkları <a href="/blog/web-sitesi-fiyatlari-2026/">2026 fiyat rehberinde</a>, sözleşmede neye bakılacağı <a href="/blog/web-sitesi-sozlesmesinde-olmasi-gerekenler/">bu yazıda</a>.</p>
+    ${processHtml}`,
+});
+
+const antalyaFaq = [
+  { q: "Otelim Booking'de var, ayrıca site gerekir mi?", a: "Gerekir. Platformlar her rezervasyondan komisyon alır; kendi sitenizden gelen doğrudan talepte komisyon yoktur. Site, platformdaki misafirin sizi aratıp bulduğu yerdir." },
+  { q: "Site birden fazla dilde olabilir mi?", a: "Evet. Türkçe yanında İngilizce, Almanca ya da Rusça sayfalar eklenebilir; her dil teklifte ayrı kalem olarak yazılır." },
+  { q: "Antalya'da yüz yüze görüşüyor musunuz?", a: "Görüşme ve teslim online yapılır; süreç ve fiyat yüz yüze çalıştığım müşterilerle aynıdır." },
+];
+
+const antalya = {
+  slug: "antalya-web-tasarim",
+  name: "Antalya web tasarım",
+  area: { "@type": "City", name: "Antalya" },
+  faq: antalyaFaq,
+};
+antalya.body = landingBody({
+  eyebrow: "Antalya",
+  h1: "Antalya <em>web tasarım</em>: otel, tur ve restoranlar için",
+  lead: "Antalya'daki işletmelere online web sitesi. Turizm işinde site, misafirin rezervasyon platformundan çıkıp size doğrudan ulaştığı yerdir.",
+  wa: "Merhaba, Antalya'daki işletmem için web sitesi yaptırmak istiyorum.",
+  faq: antalyaFaq,
+  prose: `<h2>Antalya'da sitenin işi ne?</h2>
+    <ul>
+      <li><strong>Doğrudan rezervasyon talebi:</strong> oda, tur ya da masa için WhatsApp'a düşen hazır mesaj veya talep formu. Platform komisyonu yok.</li>
+      <li><strong>Yabancı misafir:</strong> İngilizce, Almanca ya da Rusça sayfa; fiyat ve iletişim her dilde aynı yerde.</li>
+      <li><strong>Haritada görünmek:</strong> Google İşletme Profili ile sitedeki adres, telefon ve çalışma saatlerinin aynı olması. Ayrıntı <a href="/blog/haritada-gorunmuyor/">bu yazıda</a>.</li>
+      <li><strong>Sezon dışı hazırlık:</strong> siteyi kışın kurup sezon başlamadan Google'da yerleşmesini sağlamak.</li>
+    </ul>
+    <h2>Turizm dışı işletmeler</h2>
+    <p>Klinik, emlak, inşaat ve üretim firmaları için tanıtım ve katalog siteleri de yapıyorum. Firmalar için kapsam <a href="/kurumsal-web-tasarim/">kurumsal web tasarım</a> sayfasında.</p>
+    ${processHtml}
+    <h2>Fiyat</h2>
+    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; her ek dil ve rezervasyon modülü teklifte ayrı yazılır. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>.</p>`,
+});
+
+const gaziantepFaq = [
+  { q: "İhracat için İngilizce ya da Arapça site yapılır mı?", a: "Evet. Türkçe yanında İngilizce ve Arapça sayfalar eklenebilir; Arapça sayfalar sağdan sola düzenle hazırlanır. Her dil teklifte ayrı kalemdir." },
+  { q: "Ürün kataloğu sitede nasıl gösterilir?", a: "Ürünler kategori ve ürün sayfaları olarak listelenir, her üründe teklif isteme düğmesi olur. Fiyat göstermek zorunlu değil." },
+  { q: "Gaziantep'te yüz yüze görüşüyor musunuz?", a: "Görüşme ve teslim online yapılır; süreç ve fiyat yüz yüze çalıştığım müşterilerle aynıdır." },
+];
+
+const gaziantep = {
+  slug: "gaziantep-web-tasarim",
+  name: "Gaziantep web tasarım",
+  area: { "@type": "City", name: "Gaziantep" },
+  faq: gaziantepFaq,
+};
+gaziantep.body = landingBody({
+  eyebrow: "Gaziantep",
+  h1: "Gaziantep <em>web tasarım</em>: üretici ve ihracatçılar için",
+  lead: "Gaziantep'teki firmalara online web sitesi. Üretim ve ihracat yapan firmada site, yurt dışındaki alıcının sizi ilk kontrol ettiği yerdir.",
+  wa: "Merhaba, Gaziantep'teki firmam için web sitesi yaptırmak istiyorum.",
+  faq: gaziantepFaq,
+  prose: `<h2>Gaziantep'te sitenin işi ne?</h2>
+    <ul>
+      <li><strong>Katalog ve teklif:</strong> tekstil, halı, gıda ya da ambalaj; ürünler kategoriyle listelenir, her üründe "teklif isteyin" düğmesi.</li>
+      <li><strong>Yabancı alıcı:</strong> İngilizce ve Arapça sayfalar; üretim kapasitesi, belgeler ve iletişim her dilde.</li>
+      <li><strong>Güven:</strong> fabrika fotoğrafları, sertifikalar ve referans firmalar. Alıcı numune istemeden önce bunlara bakar.</li>
+      <li><strong>Yemek ve gıda işletmeleri:</strong> menü, sipariş için WhatsApp ve haritada doğru görünmek.</li>
+    </ul>
+    <h2>Kurumsal site mi, katalog mu?</h2>
+    <p>Az ürünlü firmalarda birkaç sayfalık <a href="/kurumsal-web-tasarim/">kurumsal site</a> yeter. Yüzlerce ürün varsa katalog yapısı gerekir; online satış yapılacaksa <a href="/blog/e-ticaret-sitesi-kurmak/">e-ticaret yazısına</a> bakın.</p>
+    ${processHtml}
+    <h2>Fiyat</h2>
+    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; ek diller ve katalog büyüklüğü teklifte ayrı yazılır. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>.</p>`,
+});
+
+const landings = [
+  { ...kurumsal, title: "Kurumsal web tasarım: firmaya özel, kod sizin", description: "Kurumsal web tasarım: firmanıza özel tasarım, hızlı ve mobil uyumlu kurumsal web sitesi. Yazılı teklif 24 saat içinde, kod ve alan adı sizin." },
+  { ...antalya, title: "Antalya web tasarım: otel ve turizm siteleri", description: "Antalya web tasarım: otel, tur ve restoranlar için çok dilli, doğrudan rezervasyon talebi alan web sitesi. Tanıtım siteleri 5.000 ₺'den." },
+  { ...gaziantep, title: "Gaziantep web tasarım: katalog ve ihracat siteleri", description: "Gaziantep web tasarım: üretici ve ihracatçılar için İngilizce/Arapça katalog ve teklif sitesi. Tanıtım siteleri 5.000 ₺'den, online süreç." },
+].map((l) => ({
+  path: `/${l.slug}/`,
+  file: `${l.slug}/index.html`,
+  title: l.title,
+  description: l.description,
+  jsonLd: [landingLd(l), faqLd(l.faq)],
+  crumbs: [{ href: "/", label: "Ana sayfa" }, { href: `/${l.slug}/`, label: l.name }],
+  body: l.body,
+}));
 
 export const pages = [
   {
@@ -618,6 +765,7 @@ export const pages = [
     crumbs: [{ href: "/", label: "Ana sayfa" }, { href: "/online-web-tasarim/", label: "Online web tasarım" }],
     body: onlineBody,
   },
+  ...landings,
   {
     path: "/calismalar/",
     file: "calismalar/index.html",
