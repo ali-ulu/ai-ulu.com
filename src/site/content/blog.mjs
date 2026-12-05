@@ -1,1290 +1,2528 @@
 // Blog posts. Text lives as blocks so the renderer owns the markup and escapes
 // prose. Inline formatting is limited to **bold** and `code`; source links are
 // rendered separately from HTTPS-only URLs. No invented statistics or prices.
-const DATE = "2026-11-11";
 
 export const posts = [
   {
-    slug: "web-sitesi-fiyatlari-2026",
-    title: "Web sitesi fiyatları 2026: aralıklar, kim ne istiyor, siz ne ödemelisiniz?",
-    metaTitle: "Web sitesi fiyatları 2026: kaç paraya yapılır?",
-    description: "2026 ajans fiyat rehberlerinden gerçek aralıklar: tek sayfa, kurumsal, e-ticaret ve özel yazılım. Aynı işe neden 8.000 de 180.000 de deniyor?",
-    targetQuery: "web sitesi fiyatları 2026, web sitesi kaç paraya yapılır, web sitesi kurma maliyeti",
-    published: DATE,
-    updated: "2026-11-23",
-    body: [
-      { p: "Buradaki rakamlar bizim fiyatlarımız değil; 2026'da yayımlanan ajans ve yazılım rehberlerinden derlendi. Amaç tek: teklif aldığınızda rakamın nereye oturduğunu görmeniz." },
-      { p: "Kısa cevap: \"web sitesi\" tek bir ürün değil. Aynı işe 8.000 lira da deniyor, 180.000 lira da. Aradaki fark keyfi değil; işin kapsamı ve kimin yaptığı belirliyor." },
-      { h: "2026 aralıkları" },
-      { ul: [
-        "**Tek sayfa / landing page:** 5.000-40.000 ₺",
-        "**Şablon temelli kurumsal site:** 8.000-25.000 ₺",
-        "**Freelancer kurumsal site (WordPress):** 20.000-60.000 ₺",
-        "**Ajans, özel tasarım kurumsal:** 35.000-250.000 ₺",
-        "**E-ticaret sitesi:** 40.000-450.000 ₺",
-        "**Kuruma özel yazılım:** 150.000 ₺ ve üzeri",
-      ] },
-      { note: "Aralıklar 2026'da yayınlanan sektör rehberlerinden derlendi (Kod16, Tasarlab, Comsuite, İşinn, Piksel & Co). Bunlar tahmini bantlardır; her proje kendi kapsamıyla fiyatlanır. Sizin teklifinizin bu bandın neresinde olduğu, kapsam konuşulunca netleşir." },
-      { h: "Site türüne göre: hangi aralık kime uyar?" },
-      { p: "Rakamlar tek başına bir şey söylemez; kime hangi satırın ait olduğunu bilmek gerekir." },
-      { ul: [
-        "**Tek sayfa:** Bir hizmeti ya da etkinliği tanıtan, altta telefon ve WhatsApp butonu olan tek uzun sayfa. Berber, çilingir, tek bir kursu satan eğitmen, kampanya sayfası. Çoğu küçük işletme için ilk adım budur.",
-        "**Şablon temelli kurumsal site:** Hazır temanın içine logo, renk ve metinlerin yerleştirildiği 5-8 sayfalık site. Hızlı çıkar, ucuzdur; aynı temayı başka işletmelerin de kullandığını bilmeniz gerekir. Örnek tasarımlara [şablonlar sayfasından](/sablonlar/) bakabilirsiniz.",
-        "**Freelancer WordPress sitesi:** Tek kişinin kurduğu, eklentilerle genişleyen site. Fiyat iyidir; asıl soru, kişinin bir ay sonra ulaşılabilir olup olmayacağıdır.",
-        "**Ajans işi özel tasarım:** Tasarımcı, yazılımcı ve proje yöneticisi aynı teklifin içindedir. Marka kimliği, çok sayfalı yapı ve özel özellikler gerekiyorsa mantıklıdır.",
-        "**E-ticaret:** Ürün yönetimi, ödeme altyapısı, kargo ve fatura entegrasyonu işin içine girdiği için bant en geniş olandır. Ürün sayısı ve ödeme yöntemi fiyatı doğrudan oynatır.",
-        "**Özel yazılım:** Rezervasyon sistemi, müşteri paneli gibi hazırda karşılığı olmayan işler. Bunu yalnızca hazır çözümlerin gerçekten yetmediği durumda düşünün.",
-      ] },
-      { h: "Neden bu kadar geniş?" },
-      { p: "Çünkü fiyatı yedi kalem belirler: sayfa sayısı, metin ve fotoğrafın kimden çıktığı, tasarımın hazır mı özel mi olduğu, özellikler, revizyon hakkı, yayın sonrası destek ve siteyi kimin sahiplendiği. Teklifleri bu yedi soruyla karşılaştırdığınızda fark kendiliğinden açıklanır." },
-      { h: "Fiyatı düşüren ve yükselten şeyler" },
-      { ul: [
-        "**Düşürür:** hazır tema, metni sizin yazmanız, az sayfa, standart özellikler.",
-        "**Yükseltir:** özel tasarım, sizin için yazılmış metin, çoklu dil, randevu ve ödeme gibi özellikler, hızlı teslim.",
-      ] },
-      { h: "Teklifte görünmeyen yıllık maliyetler" },
-      { p: "Site yayına çıktığında fatura bitmez. Aşağıdaki kalemler her yıl, bazıları her ay geri gelir ve çoğu teklifin ilk sayfasında yer almaz:" },
-      { ul: [
-        "**Alan adı yenilemesi:** Adresiniz her yıl yenilenir. Fiyat kayıt firmasına göre değişir; ilk yıl indirimli, sonraki yıllar daha pahalı olabilir.",
-        "**Barındırma (hosting):** Sitenin durduğu sunucu. Aylık ya da yıllık ödenir; pakete göre hız ve yedek farkı olur.",
-        "**Güvenlik sertifikası (SSL):** Adres çubuğundaki kilit. Birçok sağlayıcıda ücretsizdir, bazılarında ayrı kalemdir. Sormadan varsaymayın.",
-        "**Bakım ve güncelleme:** WordPress gibi sistemlerde tema ve eklentiler düzenli güncellenmezse site açık verir. Bunu kimin yaptığı yazılı olsun.",
-        "**Kurumsal e-posta:** `ad@isletmeniz.com` adresleri çoğu zaman ayrı bir abonelik ister.",
-        "**İçerik değişiklikleri:** Fiyat listesini güncellemek ya da yeni bir sayfa eklemek için her seferinde ödeme mi yapacaksınız, yoksa aylık bir paket mi var?",
-      ] },
-      { p: "Bu kalemlerin tutarını burada yazmıyoruz, çünkü firmadan firmaya fark ediyor. Sizin yapacağınız şey, teklife **ilk yıl ve ikinci yıl toplam maliyetini** yazdırmak. Sözleşme tarafı için [sözleşmede olması gereken 6 madde](/blog/web-sitesi-sozlesmesinde-olmasi-gerekenler/) yazısına bakın." },
-      { h: "Ucuz teklif ne zaman pahalı olur?" },
-      { p: "Alan adı satıcının adına kayıtlıysa, kod teslim edilmiyorsa, ikinci yıl barındırma faturası ilk yılın kat kat üstündeyse... Ucuz başlayan iş pahalı bitebilir. Tek bir soru çoğunu açığa çıkarır: **\"Yarın başka biriyle çalışmak istersem siteyi alıp gidebilir miyim?\"** Cevap net bir \"evet\" değilse, teklifi yeniden okuyun." },
-      { h: "Teklif gelince sorulacak beş soru" },
-      { ul: [
-        "Fiyata hangi sayfalar dahil, sayfa adlarıyla?",
-        "Metin ve fotoğrafı kim hazırlıyor?",
-        "Kaç revizyon turu var, hangi tarihlerde?",
-        "Yayından sonraki ilk yıl ve ikinci yıl toplam maliyet ne?",
-        "Alan adı ve kod kimin adına, bana ne zaman teslim edilecek?",
-      ] },
-      { p: "Beş sorunun cevabı yazılı gelmiyorsa, teklif henüz teklif değildir. Daha ayrıntılı bir karşılaştırma tablosu için [fiyatı belirleyen 7 soru](/blog/web-sitesi-fiyatini-ne-belirler/) yazısını kullanabilirsiniz." },
-      { h: "Üç teklif aldınız, rakamlar birbirinden çok farklı" },
-      { p: "Bu normaldir ve çoğu zaman biri \"yanlış\" değildir. Örneğin biri metni sizden alıp hazır temaya yerleştiriyor, ikincisi metni de yazıyor, üçüncüsü baştan tasarım çiziyor; üçü de \"kurumsal site\" diyor. Teklifleri aynı kapsama indirmek için her birine aynı soruyu sorun: sayfalar, metin, revizyon, yayın sonrası maliyet. Cevaplar eşitlendiğinde rakamlar da yaklaşır, yaklaşmıyorsa fark gerçek bir kapsam farkıdır." },
-      { h: "Bütçe dar: neyi kısmalı, neyi kısmamalı?" },
-      { p: "Fiyatı düşürmek istiyorsanız kısılabilecek şeyler belli: sayfa sayısını azaltmak, metni ve fotoğrafı kendiniz hazırlamak, özel tasarım yerine hazır tema seçmek, ilk sürümde randevu ya da ödeme gibi özellikleri sonraya bırakmak. Bunların hepsi sonradan eklenebilir." },
-      { p: "Kısılmaması gerekenler ise sonradan telafisi zor olanlardır: alan adının sizin adınıza kayıtlı olması, dosyaların size teslim edilmesi, telefonda hızlı açılması ve ulaşım butonları. Ucuz bir siteyi sonradan büyütebilirsiniz; başkasının elinde kalmış bir siteyi geri almak ise zordur." },
-      { h: "Hangi sitenin bana yettiğini nasıl anlarım?" },
-      { p: "Basit bir ölçü: sitenizin tek işi telefonu çaldırmaksa tek sayfa ya da küçük bir kurumsal site yeter. Aynı sitede ürün satacak, randevu alacak ya da müşteri girişi tutacaksanız bant yukarı kayar. Henüz Instagram'dan başka bir şeyiniz yoksa önce [Instagram varken site gerekli mi](/blog/instagram-varken-web-sitesi-gerekli-mi/) yazısına bakın; her işletmenin site için aceleye ihtiyacı yok." },
-      { h: "ai-ulu nerede duruyor?" },
-      { p: "Şablon kullanmayız; her site özgün tasarımla ve işinize göre yazılmış metinle kurulur. Bu yüzden şablon bandında değiliz. Kapsamı ücretsiz görüşmede konuşur, 24 saat içinde yazılı teklif göndeririz; alan adı, kod ve içerik yayında size teslim edilir." },
-      { note: "**ai-ulu'da:** İlk görüşme ücretsiz. Kapsam, takvim ve teslim edilecekler teklifte yazılıdır. Belirli bir sıralama garanti edilmez." },
+    "slug": "web-sitesi-fiyatlari-2026",
+    "title": "Web sitesi fiyatları 2026: aralıklar, kim ne istiyor, siz ne ödemelisiniz?",
+    "metaTitle": "Web sitesi fiyatları 2026: kaç paraya yapılır?",
+    "description": "2026 ajans fiyat rehberlerinden gerçek aralıklar: tek sayfa, kurumsal, e-ticaret ve özel yazılım. Aynı işe neden 8.000 de 180.000 de deniyor?",
+    "targetQuery": "web sitesi fiyatları 2026, web sitesi kaç paraya yapılır, web sitesi kurma maliyeti",
+    "published": "2026-11-11",
+    "updated": "2026-11-23",
+    "body": [
+      {
+        "p": "Önce dürüst olayım: bu rakamlar bizim fiyatlarımız değil. 2026'da yayımlanan ajans ve yazılım rehberlerinden derlendi. Tek teklif alınca rakamın nereye oturduğunu görebilin diye topladım."
+      },
+      {
+        "p": "Kısa cevap: \"web sitesi\" tek bir ürün değil. Aynı işe 8.000 lira da deniyor, 180.000 lira da. Aradaki fark keyfi değil; kapsam ve işi kimin yaptığı belirliyor."
+      },
+      {
+        "h": "2026 aralıkları"
+      },
+      {
+        "ul": [
+          "**Tek sayfa / landing page:** 5.000-40.000 ₺",
+          "**Şablon temelli kurumsal site:** 8.000-25.000 ₺",
+          "**Freelancer kurumsal site (WordPress):** 20.000-60.000 ₺",
+          "**Ajans, özel tasarım kurumsal:** 35.000-250.000 ₺",
+          "**E-ticaret sitesi:** 40.000-450.000 ₺",
+          "**Kuruma özel yazılım:** 150.000 ₺ ve üzeri"
+        ]
+      },
+      {
+        "note": "Aralıklar 2026'da yayımlanan sektör rehberlerinden derlendi (Kod16, Tasarlab, Comsuite, İşinn, Piksel & Co). Bunlar tahmini bantlar; her proje kendi kapsamıyla fiyatlanır. Sizin teklifiniz bu bandın neresine düşer, kapsam konuşulunca netleşir."
+      },
+      {
+        "h": "Site türüne göre: hangi aralık kime uyar?"
+      },
+      {
+        "p": "Rakam tek başına bir şey söylemez; hangi satırın kime ait olduğunu bilmeniz gerekir."
+      },
+      {
+        "ul": [
+          "**Tek sayfa:** Bir hizmeti ya da etkinliği tanıtan, altta telefon ve WhatsApp butonu olan tek uzun sayfa. Berber, çilingir, tek bir kursu satan eğitmen, kampanya sayfası. Çoğu küçük işletme için ilk adım bu.",
+          "**Şablon temelli kurumsal site:** Hazır temanın içine logo, renk ve metinlerin girdiği 5-8 sayfalık site. Hızlı çıkar, ucuzdur; aynı temayı başka işletmelerin de kullandığını bilin. Örnek tasarımlara [şablonlar sayfasından](/sablonlar/) bakabilirsiniz.",
+          "**Freelancer WordPress sitesi:** Tek kişinin kurduğu, eklentilerle genişleyen site. Fiyat iyidir; asıl soru kişi bir ay sonra ulaşılabilir mi.",
+          "**Ajans işi özel tasarım:** Tasarımcı, yazılımcı ve proje yöneticisi aynı teklifin içinde. Marka kimliği, çok sayfalı yapı ve özel özellikler gerekiyorsa mantıklı.",
+          "**E-ticaret:** Ürün yönetimi, ödeme altyapısı, kargo ve fatura işin içine girdiği için bant en geniş olanı. Ürün sayısı ve ödeme yöntemi fiyatı doğrudan oynatır.",
+          "**Özel yazılım:** Rezervasyon sistemi, müşteri paneli gibi hazırda karşılığı olmayan işler. Bunu yalnızca hazır çözümler gerçekten yetmiyorsa düşünün."
+        ]
+      },
+      {
+        "h": "Neden bu kadar geniş?"
+      },
+      {
+        "p": "Fiyatı yedi kalem belirliyor: sayfa sayısı, metin ve fotoğrafın kimden çıktığı, tasarımın hazır mı özel mi olduğu, özellikler, revizyon hakkı, yayın sonrası destek ve siteyi kimin sahiplendiği. Teklifleri bu yedi soruyla karşılaştırın; fark kendiliğinden açılır."
+      },
+      {
+        "h": "Fiyatı düşüren ve yükselten şeyler"
+      },
+      {
+        "ul": [
+          "**Düşürür:** hazır tema, metni sizin yazmanız, az sayfa, standart özellikler.",
+          "**Yükseltir:** özel tasarım, sizin için yazılmış metin, çoklu dil, randevu ve ödeme gibi özellikler, hızlı teslim."
+        ]
+      },
+      {
+        "h": "Teklifte görünmeyen yıllık maliyetler"
+      },
+      {
+        "p": "Site yayına çıkınca fatura bitmez. Aşağıdaki kalemler her yıl, bazıları her ay geri gelir; çoğu teklifin ilk sayfasında yer almaz:"
+      },
+      {
+        "ul": [
+          "**Alan adı yenilemesi:** Adresiniz her yıl yenilenir. Fiyat kayıt firmasına göre değişir; ilk yıl indirimli, sonraki yıllar daha pahalı olabilir.",
+          "**Barındırma (hosting):** Sitenin durduğu sunucu. Aylık ya da yıllık ödenir; pakete göre hız ve yedek farkı olur.",
+          "**Güvenlik sertifikası (SSL):** Adres çubuğundaki kilit. Birçok sağlayıcıda ücretsizdir, bazılarında ayrı kalemdir. Sormadan varsaymayın.",
+          "**Bakım ve güncelleme:** WordPress gibi sistemlerde tema ve eklentiler düzenli güncellenmezse site açık verir. Kimin yaptığı yazılı olsun.",
+          "**Kurumsal e-posta:** `ad@isletmeniz.com` adresleri çoğu zaman ayrı bir abonelik ister.",
+          "**İçerik değişiklikleri:** Fiyat listesini güncellemek ya da yeni bir sayfa eklemek için her seferinde ödeme mi yapacaksınız, yoksa aylık bir paket mi var?"
+        ]
+      },
+      {
+        "p": "Bu kalemlerin tutarını burada yazmıyorum; firmadan firmaya değişiyor. Sizin yapacağınız tek şey: teklife **ilk yıl ve ikinci yıl toplam maliyetini** yazdırmak. Sözleşme tarafı için [sözleşmede olması gereken 6 madde](/blog/web-sitesi-sozlesmesinde-olmasi-gerekenler/) yazısına bakın."
+      },
+      {
+        "h": "Ucuz teklif ne zaman pahalı olur?"
+      },
+      {
+        "p": "Alan adı satıcının adına kayıtlıysa, kod teslim edilmiyorsa, ikinci yıl barındırma faturası ilk yılın kat kat üstündeyse... Ucuz başlayan iş pahalı biter. Tek bir soru çoğunu açığa çıkarır: **\"Yarın başka biriyle çalışmak istersem siteyi alıp gidebilir miyim?\"** Cevap net bir \"evet\" değilse, teklifi yeniden okuyun."
+      },
+      {
+        "h": "Teklif gelince sorulacak beş soru"
+      },
+      {
+        "ul": [
+          "Fiyata hangi sayfalar dahil, sayfa adlarıyla?",
+          "Metin ve fotoğrafı kim hazırlıyor?",
+          "Kaç revizyon turu var, hangi tarihlerde?",
+          "Yayından sonraki ilk yıl ve ikinci yıl toplam maliyet ne?",
+          "Alan adı ve kod kimin adına, bana ne zaman teslim edilecek?"
+        ]
+      },
+      {
+        "p": "Beş sorunun cevabı yazılı gelmiyorsa, teklif henüz teklif değildir. Daha ayrıntılı bir karşılaştırma tablosu için [fiyatı belirleyen 7 soru](/blog/web-sitesi-fiyatini-ne-belirler/) yazısına bakabilirsiniz."
+      },
+      {
+        "h": "Üç teklif aldınız, rakamlar birbirinden çok farklı"
+      },
+      {
+        "p": "Bu normal ve çoğu zaman biri \"yanlış\" değil. Örneğin biri metni sizden alıp hazır temaya yerleştirir, ikincisi metni de yazar, üçüncüsü baştan tasarım çizer; üçü de \"kurumsal site\" der. Teklifleri aynı kapsama indirmek için hepsine aynı soruyu sorun: sayfalar, metin, revizyon, yayın sonrası maliyet. Cevaplar eşitlenince rakamlar da yaklaşır; yaklaşmıyorsa fark gerçek bir kapsam farkıdır."
+      },
+      {
+        "h": "Bütçe dar: neyi kısmalı, neyi kısmamalı?"
+      },
+      {
+        "p": "Fiyatı düşürmek istiyorsanız kısılabilecek şeyler belli: sayfa sayısını azaltmak, metni ve fotoğrafı kendiniz hazırlamak, özel tasarım yerine hazır tema seçmek, ilk sürümde randevu ya da ödeme gibi özellikleri sonraya bırakmak. Bunların hepsi sonradan eklenebilir."
+      },
+      {
+        "p": "Kısılmaması gerekenler sonradan telafisi zor olanlardır: alan adının sizin adınıza kayıtlı olması, dosyaların size teslim edilmesi, telefonda hızlı açılması ve ulaşım butonları. Ucuz bir siteyi sonradan büyütebilirsiniz; başkasının elinde kalmış bir siteyi geri almak zor."
+      },
+      {
+        "h": "Hangi sitenin bana yettiğini nasıl anlarım?"
+      },
+      {
+        "p": "Basit bir ölçü: sitenizin tek işi telefonu çaldırmaksa tek sayfa ya da küçük bir kurumsal site yeter. Aynı sitede ürün satacak, randevu alacak ya da müşteri girişi tutacaksanız bant yukarı kayar. Henüz Instagram'dan başka bir şeyiniz yoksa önce [Instagram varken site gerekli mi](/blog/instagram-varken-web-sitesi-gerekli-mi/) yazısına bakın; her işletmenin site için acelesi yok."
+      },
+      {
+        "h": "ai-ulu nerede duruyor?"
+      },
+      {
+        "p": "Şablon kullanmayız; her site özgün tasarımla ve işinize göre yazılmış metinle kurulur. Bu yüzden şablon bandında değiliz. Kapsamı ücretsiz görüşmede konuşuruz, 24 saat içinde yazılı teklif göndeririz; alan adı, kod ve içerik yayında size teslim edilir."
+      },
+      {
+        "note": "**ai-ulu'da:** İlk görüşme ücretsiz. Kapsam, takvim ve teslim edilecekler teklifte yazılıdır. Belirli bir sıralama garanti edilmez."
+      }
     ],
-    cta: { text: "Kapsamınızı konuşalım, yazılı teklif alın →", message: "Merhaba, web sitesi için fiyat ve kapsam konuşmak istiyorum." },
+    "cta": {
+      "text": "Kapsamınızı konuşalım, yazılı teklif alın →",
+      "message": "Merhaba, web sitesi için fiyat ve kapsam konuşmak istiyorum."
+    }
   },
   {
-    slug: "yapay-zeka-ile-web-sitesi-yapmak",
-    title: "Yapay zekâ ile web sitesi yapmak: ne zaman yeter, ne zaman yetmez?",
-    metaTitle: "Yapay zekâ ile web sitesi yapmak: ne zaman yeter?",
-    description: "ChatGPT, Gemini ya da hazır araçla ücretsiz site kurmak mümkün. Hangi iş için yeter, hangisinde müşteri kaybettirir? Tarafsız bir karşılaştırma.",
-    targetQuery: "yapay zeka ile web sitesi yapılır mı, chatgpt ile web sitesi yapmak, yapay zeka web sitesi oluşturucu",
-    published: DATE,
-    updated: DATE,
-    body: [
-      { p: "Bu soruyu artık herkes soruyor: \"ChatGPT'ye yaptırsam olmaz mı?\" Dürüst cevap: birçok iş için olur. Amaç araçları kötülemek değil, hangi durumda hangisinin yettiğini göstermek. Karar sizin." },
-      { h: "Yapay zekâ neyi gerçekten iyi yapıyor?" },
-      { p: "İlk taslağı. Sayfa yapısını, genel bir metni, basit bir formu saniyeler içinde üretir. Eğer işiniz yalnızca \"internette bir adresim olsun\" ise, ücretsiz bir araçla bir akşamda halledebilirsiniz. Bunda yanlış bir şey yok." },
-      { h: "Fark nerede başlıyor?" },
-      { p: "Üretilen taslak, elindeki genel bilgiyle kurulur. Sizin müşterinizi, fiyatınızı, sizi rakipten ayıran cümleyi bilmez. Site \"var olur\" ama \"çalışmaz\". Fark, taslağın bittiği yerde başlar:" },
-      { ul: [
-        "**Metin:** Ziyaretçinin duymak istediği cümle, sizin işinize özel yazılır; genel bir kalıp değil.",
-        "**Sahiplik:** Ücretsiz araçların ücretsiz planında alan adı onların, tasarım şablonun. Siz yalnızca kullanıcısınız.",
-        "**Arama görünürlüğü:** Hızlı açılan, yapılandırılmış verisi olan, arama motorlarının ve yapay zekâ yanıtlarının okuyabildiği bir yapı.",
-        "**Dönüşüm:** Ziyaretçiyi müşteriye çeviren kurulum: net bir çağrı, tek dokunuşla WhatsApp, çalışan bir form.",
-        "**Devamlılık:** Yayından sonra ölçüm, düzeltme ve güncelleme. Araç siteyi kurar ve bırakır.",
-      ] },
-      { h: "Hangi iş için hangisi?" },
-      { ul: [
-        "**Kişisel bir vitrin, hobi, henüz karar vermediğiniz bir deneme:** ücretsiz araç yeter. Önce fikri deneyin.",
-        "**Müşteriden iş bekleyen bir işletme (klinik, atölye, danışman, mağaza):** fark burada başlar. Site sizi arayanı getirmeli; bu yüzden kurulum ve devamlılık gerekir.",
-        "**Sipariş, randevu, ödeme alan bir site:** burada araçların sınırına gelirsiniz. Bunlar özel kurulum ister.",
-      ] },
-      { h: "Peki ücretsiz araçla başlayıp sonra taşınabilir miyim?" },
-      { p: "Genelde hayır, ya da zor. Ücretsiz planlar alan adını ve tasarımı kendine bağlar; taşımak istediğinizde baştan başlarsınız. Bu yüzden mesele \"bedava mı, paralı mı\" değil, \"bu site bir yıl sonra da benim elimde mi\" sorusudur." },
-      { h: "Karar için üç soru" },
-      { ul: [
-        "Bu siteyi müşteri getirmek için mi, yalnızca var olmak için mi istiyorum?",
-        "Alan adı, kod ve içerik benim adıma mı kayıtlı olacak?",
-        "Yayından sonra bir şey bozulduğunda ya da değişmesi gerektiğinde kimi arayacağım?",
-      ] },
-      { p: "Üçünün cevabı \"müşteri, evet, sizi\" ise bir kuruluma ihtiyacınız var. \"Var olmak, fark etmez, kimseyi\" ise ücretsiz araçla başlamanız mantıklı; bütçenizi de büyük işe saklarsınız." },
-      { note: "**ai-ulu'da:** İlk görüşme ücretsiz. Kapsam, takvim ve teslim edilecekler yazılı teklifte netleşir; tasarım, kod ve içerik yayında size teslim edilir. Belirli bir sıralama garanti edilmez." },
+    "slug": "yapay-zeka-ile-web-sitesi-yapmak",
+    "title": "Yapay zekâ ile web sitesi yapmak: ne zaman yeter, ne zaman yetmez?",
+    "metaTitle": "Yapay zekâ ile web sitesi yapmak: ne zaman yeter?",
+    "description": "ChatGPT, Gemini ya da hazır araçla ücretsiz site kurmak mümkün. Hangi iş için yeter, hangisinde müşteri kaybettirir? Tarafsız bir karşılaştırma.",
+    "targetQuery": "yapay zeka ile web sitesi yapılır mı, chatgpt ile web sitesi yapmak, yapay zeka web sitesi oluşturucu",
+    "published": "2026-11-11",
+    "updated": "2026-11-11",
+    "body": [
+      {
+        "p": "Bu soruyu artık herkes soruyor: \"ChatGPT'ye yaptırsam olmaz mı?\" Dürüst cevap: çoğuna olur. Amaç araçları kötülemek değil, hangi durumda hangisinin yettiğini göstermek. Karar sizin."
+      },
+      {
+        "h": "Yapay zekâ neyi gerçekten iyi yapıyor?"
+      },
+      {
+        "p": "İlk taslağı. Sayfa yapısını, genel bir metni, basit bir formu saniyeler içinde çıkarır. İşiniz yalnızca \"internette bir adresim olsun\" ise, ücretsiz bir araçla bir akşamda halledebilirsiniz. Bunda yanlış bir şey yok."
+      },
+      {
+        "h": "Fark nerede başlıyor?"
+      },
+      {
+        "p": "Üretilen taslak eldeki genel bilgiyle kurulur. Sizin müşterinizi, fiyatınızı, sizi rakipten ayıran cümleyi bilmez. Site \"var olur\" ama \"çalışmaz\". Fark, taslağın bittiği yerde başlar:"
+      },
+      {
+        "ul": [
+          "**Metin:** Ziyaretçinin duymak istediği cümle, sizin işinize özel yazılır; genel bir kalıp değil.",
+          "**Sahiplik:** Ücretsiz araçların ücretsiz planında alan adı onların, tasarım şablonun. Siz yalnızca kullanıcısınız.",
+          "**Arama görünürlüğü:** Hızlı açılan, yapılandırılmış verisi olan, arama motorlarının ve yapay zekâ yanıtlarının okuyabildiği bir yapı.",
+          "**Dönüşüm:** Ziyaretçiyi müşteriye çeviren kurulum: net bir çağrı, tek dokunuşla WhatsApp, çalışan bir form.",
+          "**Devamlılık:** Yayından sonra ölçüm, düzeltme ve güncelleme. Araç siteyi kurar ve bırakır."
+        ]
+      },
+      {
+        "h": "Hangi iş için hangisi?"
+      },
+      {
+        "ul": [
+          "**Kişisel bir vitrin, hobi, henüz karar vermediğiniz bir deneme:** ücretsiz araç yeter. Önce fikri deneyin.",
+          "**Müşteriden iş bekleyen bir işletme (klinik, atölye, danışman, mağaza):** fark burada başlar. Site sizi arayanı getirmeli; bu yüzden kurulum ve devamlılık gerekir.",
+          "**Sipariş, randevu, ödeme alan bir site:** burada araçların sınırına gelirsiniz. Bunlar özel kurulum ister."
+        ]
+      },
+      {
+        "h": "Peki ücretsiz araçla başlayıp sonra taşınabilir miyim?"
+      },
+      {
+        "p": "Genelde hayır, ya da zor. Ücretsiz planlar alan adını ve tasarımı kendine bağlar; taşımak istediğinizde baştan başlarsınız. Bu yüzden mesele \"bedava mı, paralı mı\" değil, \"bu site bir yıl sonra da benim elimde mi\" sorusudur."
+      },
+      {
+        "h": "Karar için üç soru"
+      },
+      {
+        "ul": [
+          "Bu siteyi müşteri getirmek için mi, yalnızca var olmak için mi istiyorum?",
+          "Alan adı, kod ve içerik benim adıma mı kayıtlı olacak?",
+          "Yayından sonra bir şey bozulduğunda ya da değişmesi gerektiğinde kimi arayacağım?"
+        ]
+      },
+      {
+        "p": "Üçünün cevabı \"müşteri, evet, sizi\" ise bir kuruluma ihtiyacınız var. \"Var olmak, fark etmez, kimseyi\" ise ücretsiz araçla başlamanız mantıklı; bütçenizi de büyük işe saklarsınız."
+      },
+      {
+        "note": "**ai-ulu'da:** İlk görüşme ücretsiz. Kapsam, takvim ve teslim edilecekler yazılı teklifte netleşir; tasarım, kod ve içerik yayında size teslim edilir. Belirli bir sıralama garanti edilmez."
+      }
     ],
-    cta: { text: "İşiniz için hangisi doğru, birlikte bakalım →", message: "Merhaba, yapay zekâ ile site yapmak mı yoksa özel kurulum mu bana uygun, danışmak istiyorum." },
+    "cta": {
+      "text": "İşiniz için hangisi doğru, birlikte bakalım →",
+      "message": "Merhaba, yapay zekâ ile site yapmak mı yoksa özel kurulum mu bana uygun, danışmak istiyorum."
+    }
   },
   {
-    slug: "web-sitesi-fiyatini-ne-belirler",
-    title: "Web sitesi fiyatını ne belirler? Teklif almadan önce sormanız gereken 7 soru",
-    metaTitle: "Web sitesi fiyatını ne belirler? 7 soru",
-    description: "Aynı site için neden biri 10 bin, diğeri 100 bin lira diyor? Fiyatı belirleyen 7 kalem ve teklifleri karşılaştırmanın doğru yolu.",
-    targetQuery: "web sitesi fiyatları 2026, web sitesi yaptırmak ne kadar, web sitesi kurma maliyeti",
-    published: DATE,
-    updated: "2026-11-23",
-    body: [
-      { p: "Üç yerden teklif aldınız. Biri çok ucuz, biri on katı. Hangisi doğru? Büyük ihtimalle üçü de farklı bir şeyin fiyatını verdi. \"Web sitesi\" tek bir ürün değil; fiyatı aşağıdaki yedi kalem belirler. Rakam aralıklarını merak ediyorsanız [web sitesi fiyatları 2026](/blog/web-sitesi-fiyatlari-2026/) yazısına bakın; burada rakam değil, teklifin içini nasıl okuyacağınızı anlatıyoruz." },
-      { p: "Her soruda iki şey var: ne sormalı ve karşı taraftan nasıl bir cevap gelirse rahat edebilirsiniz. Cevap belirsizse bu, firmanın kötü olduğu anlamına gelmez; yalnızca kapsamın henüz yazılmadığını gösterir. Yazılmayan kapsam ise ilerde ek ücrete dönüşür." },
-      { h: "1. Kaç sayfa olacak?" },
-      { p: "Tek sayfalık bir tanıtım ile on sayfalık bir kurumsal site aynı iş değildir. Teklifte sayfa sayısı ve sayfa adları yazılı olmalı. \"Kurumsal site\" ifadesi tek başına hiçbir şey söylemez." },
-      { p: "**İyi cevap:** \"Ana sayfa, hakkımızda, üç hizmet sayfası, iletişim: toplam altı sayfa.\" **Kötü cevap:** \"Gerektiği kadar sayfa yaparız.\" Sonradan eklenen her sayfanın ayrı fiyatlanıp fiyatlanmadığını baştan sorun." },
-      { h: "2. Metinleri ve fotoğrafları kim hazırlayacak?" },
-      { p: "En çok geciken ve en çok tartışma çıkaran kalem budur. Metni siz yazacaksanız fiyat düşer ama site, siz yazana kadar bekler. Yazım teklife dahilse kaç sayfa için dahil olduğu belirtilmeli." },
-      { p: "**İyi cevap:** \"Metinleri biz yazıyoruz, siz bilgileri veriyorsunuz; fotoğraf için sizin çekimlerinizi kullanıyoruz.\" **Kötü cevap:** \"İçerik sizden gelecek\" deyip bunu fiyatın dışında bırakmak ya da hiç söylememek. Stok fotoğraf kullanılacaksa bunu da yazdırın." },
-      { h: "3. Tasarım hazır temadan mı, size özel mi?" },
-      { p: "Hazır tema hızlı ve ucuzdur; aynı temayı kullanan yüzlerce site vardır. Özel tasarım daha uzun sürer, sizi rakipten ayırır. İkisi de meşru seçenektir; önemli olan hangisini aldığınızı bilmeniz." },
-      { p: "**İyi cevap:** \"Hazır tema kullanıyoruz, adı şu, lisansı şu\" ya da \"Sıfırdan çiziyoruz, ilk taslağı şu tarihte göreceksiniz.\" **Kötü cevap:** \"Size özel\" deyip hazır temayı satmak. Emin olmak için gösterilen örnek çalışmaların başka sitelerde aynen var olup olmadığına bakın." },
-      { h: "4. Hangi özellikler var?" },
-      { p: "Randevu formu, çoklu dil, ödeme, üye girişi, blog. Her biri ayrı iştir. İhtiyacınız olmayanı aldırmayın, olanı teklife yazdırın." },
-      { p: "**İyi cevap:** Her özelliğin adı, nasıl çalışacağı ve kime bağlı olduğu yazılı: \"Randevu formu, mesajlar şu e-postaya düşer.\" **Kötü cevap:** \"Hepsi dahil\" ya da \"entegrasyon yapılır\" gibi muğlak cümleler. Ödeme ve dil gibi kalemlerde hangi hizmet sağlayıcının kullanılacağını ve onun ayrı bir ücreti olup olmadığını sorun." },
-      { h: "5. Kaç revizyon hakkınız var?" },
-      { p: "\"Sınırsız revizyon\" kulağa hoş gelir ama genelde ya gerçek değildir ya da iş hiç bitmez. İki ya da üç tur, net tarihlerle, iki taraf için de daha sağlıklıdır." },
-      { p: "**İyi cevap:** \"Üç tur, her tur için bir hafta; geri dönüşünüz gecikirse takvim kayar.\" **Kötü cevap:** Hiç sayı vermemek. Ayrıca \"revizyon\" ile \"yeni istek\" arasındaki sınırı da sorun: renk değişikliği revizyondur, yeni bir sayfa değildir." },
-      { h: "6. Yayından sonra ne oluyor?" },
-      { p: "Alan adı, barındırma, güvenlik sertifikası, yedek ve küçük değişiklikler. Bunlar yıllık mı, aylık mı, kime ödeniyor? İlk yıl \"hediye\" olan kalemlerin ikinci yıl fiyatını şimdiden sorun." },
-      { p: "**İyi cevap:** \"İlk yıl şu kadar, ikinci yıl şu kadar; küçük metin değişiklikleri şu pakete dahil.\" **Kötü cevap:** \"Sonra konuşuruz.\" Teklife **ilk yıl ve ikinci yıl toplam maliyetini** yazdırmak bu sorunun en kısa yoludur." },
-      { h: "7. Site kimin?" },
-      { p: "Alan adı kimin adına kayıtlı? Kod ve tasarım size teslim ediliyor mu? Başka biriyle çalışmak isterseniz siteyi alıp gidebiliyor musunuz? Cevap \"hayır\" ise ucuz teklif aslında pahalıdır." },
-      { p: "**İyi cevap:** \"Alan adı sizin adınıza kayıtlı, yönetim paneli ve dosyalar yayında size teslim edilir; bu sözleşmede yazıyor.\" **Kötü cevap:** \"Biz yönetiriz, size bir şey lazım olursa söylersiniz.\" Bu kalemin yazılı tarafı için [sözleşmede olması gereken 6 madde](/blog/web-sitesi-sozlesmesinde-olmasi-gerekenler/) yazısına bakın." },
-      { h: "Tekliflerdeki kırmızı bayraklar" },
-      { ul: [
-        "Rakam var, kapsam yok: sayfa adı, özellik ve teslim tarihi hiçbir yerde geçmiyor.",
-        "\"Sınırsız\" kelimesi: sınırsız revizyon, sınırsız sayfa, sınırsız destek.",
-        "Ödeme planı teslimden önce tamamen peşin; işin yarısı bitmeden son taksit isteniyor.",
-        "Alan adı ya da hosting firmanın kendi hesabında, sizin adınıza değil.",
-        "İkinci yıl maliyeti sorulunca net bir cevap yok.",
-        "Karşılaştırma yapmanızdan rahatsız olmak: iyi teklif soruya açık olur.",
-      ] },
-      { h: "Teklifleri nasıl karşılaştırmalı?" },
-      { p: "Yedi soruyu bir tabloya yazın, her teklif için doldurun. Boş kalan her hücre, sonradan çıkacak bir ek ücrettir. En düşük rakamı değil, en az boş hücresi olan teklifi ciddiye alın." },
-      { ul: [
-        "**Sayfalar:** adlarıyla yazılı mı?",
-        "**Metin ve fotoğraf:** kim hazırlıyor, kaç sayfa için?",
-        "**Tasarım:** hazır tema mı, özel mi?",
-        "**Özellikler:** tek tek yazılı mı?",
-        "**Revizyon:** kaç tur, hangi tarihlerde?",
-        "**Yayın sonrası:** ilk yıl ve ikinci yıl toplamı ne?",
-        "**Sahiplik:** alan adı ve kod kimin adına, ne zaman teslim?",
-      ] },
-      { p: "Bir teklif yedi hücrenin altısını dolduruyor, diğeri ikisini dolduruyorsa, ucuz olan ikinciyi seçmek tasarruf değil, bilinmeyeni satın almaktır. Önce eksik hücreleri firmaya sorun; yazılı cevap vermeyen firmayla çalışırken de aynı belirsizlik sürer." },
-      { h: "Bütçe dar ama kapsam geniş ise" },
-      { p: "Önce yedi sorudan hangisinin fiyatı en çok oynattığına bakın; çoğu zaman metin, özel tasarım ve özelliklerdir. Hazır temayla başlayıp ilk sürümde yalnızca sayfaları ve iletişim butonlarını yayına almak, kalan özellikleri sonraya bırakmak mümkündür. Sitenin gerçekten işinize yarayıp yaramayacağından emin değilseniz önce [Instagram varken web sitesi gerekli mi](/blog/instagram-varken-web-sitesi-gerekli-mi/) yazısına bakın." },
-      { note: "**ai-ulu'da nasıl çalışıyoruz:** 30 dakikalık ücretsiz görüşmeden sonra 24 saat içinde yazılı teklif gönderiyoruz. Kapsam, takvim ve teslim edilecekler teklifte yazılıdır; tasarım, kod ve içerik yayında size teslim edilir." },
+    "slug": "web-sitesi-fiyatini-ne-belirler",
+    "title": "Web sitesi fiyatını ne belirler? Teklif almadan önce sormanız gereken 7 soru",
+    "metaTitle": "Web sitesi fiyatını ne belirler? 7 soru",
+    "description": "Aynı site için neden biri 10 bin, diğeri 100 bin lira diyor? Fiyatı belirleyen 7 kalem ve teklifleri karşılaştırmanın doğru yolu.",
+    "targetQuery": "web sitesi fiyatları 2026, web sitesi yaptırmak ne kadar, web sitesi kurma maliyeti",
+    "published": "2026-11-11",
+    "updated": "2026-11-23",
+    "body": [
+      {
+        "p": "Üç yerden teklif aldınız. Biri çok ucuz, biri on katı. Hangisi doğru? Büyük ihtimalle üçü de farklı bir şeyin fiyatını verdi. \"Web sitesi\" tek bir ürün değil; fiyatı aşağıdaki yedi kalem belirler. Rakam aralıklarını merak ediyorsanız [web sitesi fiyatları 2026](/blog/web-sitesi-fiyatlari-2026/) yazısına bakın; burada rakam değil, teklifin içini nasıl okuyacağınızı anlatıyorum."
+      },
+      {
+        "p": "Her soruda iki şey var: ne sormalı ve karşı taraftan nasıl bir cevap gelirse rahat edersiniz. Cevap belirsizse bu, firmanın kötü olduğu anlamına gelmez; yalnızca kapsamın henüz yazılmadığını gösterir. Yazılmayan kapsam ise ileride ek ücrete dönüşür."
+      },
+      {
+        "h": "1. Kaç sayfa olacak?"
+      },
+      {
+        "p": "Tek sayfalık bir tanıtım ile on sayfalık bir kurumsal site aynı iş değildir. Teklifte sayfa sayısı ve sayfa adları yazılı olmalı. \"Kurumsal site\" ifadesi tek başına hiçbir şey söylemez."
+      },
+      {
+        "p": "**İyi cevap:** \"Ana sayfa, hakkımızda, üç hizmet sayfası, iletişim: toplam altı sayfa.\" **Kötü cevap:** \"Gerektiği kadar sayfa yaparız.\" Sonradan eklenen her sayfanın ayrı fiyatlanıp fiyatlanmadığını baştan sorun."
+      },
+      {
+        "h": "2. Metinleri ve fotoğrafları kim hazırlayacak?"
+      },
+      {
+        "p": "En çok geciken ve en çok tartışma çıkaran kalem budur. Metni siz yazacaksanız fiyat düşer ama site, siz yazana kadar bekler. Yazım teklife dahilse kaç sayfa için dahil olduğu belirtilmeli."
+      },
+      {
+        "p": "**İyi cevap:** \"Metinleri biz yazıyoruz, siz bilgileri veriyorsunuz; fotoğraf için sizin çekimlerinizi kullanıyoruz.\" **Kötü cevap:** \"İçerik sizden gelecek\" deyip bunu fiyatın dışında bırakmak ya da hiç söylememek. Stok fotoğraf kullanılacaksa bunu da yazdırın."
+      },
+      {
+        "h": "3. Tasarım hazır temadan mı, size özel mi?"
+      },
+      {
+        "p": "Hazır tema hızlı ve ucuzdur; aynı temayı kullanan yüzlerce site vardır. Özel tasarım daha uzun sürer, sizi rakipten ayırır. İkisi de meşru; hangisini aldığınızı bilin yeter."
+      },
+      {
+        "p": "**İyi cevap:** \"Hazır tema kullanıyoruz, adı şu, lisansı şu\" ya da \"Sıfırdan çiziyoruz, ilk taslağı şu tarihte göreceksiniz.\" **Kötü cevap:** \"Size özel\" deyip hazır temayı satmak. Emin olmak için gösterilen örnek çalışmaların başka sitelerde aynen var olup olmadığına bakın."
+      },
+      {
+        "h": "4. Hangi özellikler var?"
+      },
+      {
+        "p": "Randevu formu, çoklu dil, ödeme, üye girişi, blog. Her biri ayrı iştir. İhtiyacınız olmayanı aldırmayın, olanı teklife yazdırın."
+      },
+      {
+        "p": "**İyi cevap:** Her özelliğin adı, nasıl çalışacağı ve kime bağlı olduğu yazılı: \"Randevu formu, mesajlar şu e-postaya düşer.\" **Kötü cevap:** \"Hepsi dahil\" ya da \"entegrasyon yapılır\" gibi muğlak cümleler. Ödeme ve dil gibi kalemlerde hangi hizmet sağlayıcının kullanılacağını ve onun ayrı bir ücreti olup olmadığını sorun."
+      },
+      {
+        "h": "5. Kaç revizyon hakkınız var?"
+      },
+      {
+        "p": "\"Sınırsız revizyon\" kulağa hoş gelir ama genelde ya gerçek değildir ya da iş hiç bitmez. İki ya da üç tur, net tarihlerle, iki taraf için de daha sağlıklıdır."
+      },
+      {
+        "p": "**İyi cevap:** \"Üç tur, her tur için bir hafta; geri dönüşünüz gecikirse takvim kayar.\" **Kötü cevap:** Hiç sayı vermemek. Ayrıca \"revizyon\" ile \"yeni istek\" arasındaki sınırı da sorun: renk değişikliği revizyondur, yeni bir sayfa değildir."
+      },
+      {
+        "h": "6. Yayından sonra ne oluyor?"
+      },
+      {
+        "p": "Alan adı, barındırma, güvenlik sertifikası, yedek ve küçük değişiklikler. Bunlar yıllık mı, aylık mı, kime ödeniyor? İlk yıl \"hediye\" olan kalemlerin ikinci yıl fiyatını şimdiden sorun."
+      },
+      {
+        "p": "**İyi cevap:** \"İlk yıl şu kadar, ikinci yıl şu kadar; küçük metin değişiklikleri şu pakete dahil.\" **Kötü cevap:** \"Sonra konuşuruz.\" Teklife **ilk yıl ve ikinci yıl toplam maliyetini** yazdırmak bu sorunun en kısa yoludur."
+      },
+      {
+        "h": "7. Site kimin?"
+      },
+      {
+        "p": "Alan adı kimin adına kayıtlı? Kod ve tasarım size teslim ediliyor mu? Başka biriyle çalışmak isterseniz siteyi alıp gidebiliyor musunuz? Cevap \"hayır\" ise ucuz teklif pahalıdır."
+      },
+      {
+        "p": "**İyi cevap:** \"Alan adı sizin adınıza kayıtlı, yönetim paneli ve dosyalar yayında size teslim edilir; bu sözleşmede yazıyor.\" **Kötü cevap:** \"Biz yönetiriz, size bir şey lazım olursa söylersiniz.\" Bu kalemin yazılı tarafı için [sözleşmede olması gereken 6 madde](/blog/web-sitesi-sozlesmesinde-olmasi-gerekenler/) yazısına bakın."
+      },
+      {
+        "h": "Tekliflerdeki kırmızı bayraklar"
+      },
+      {
+        "ul": [
+          "Rakam var, kapsam yok: sayfa adı, özellik ve teslim tarihi hiçbir yerde geçmiyor.",
+          "\"Sınırsız\" kelimesi: sınırsız revizyon, sınırsız sayfa, sınırsız destek.",
+          "Ödeme planı teslimden önce tamamen peşin; işin yarısı bitmeden son taksit isteniyor.",
+          "Alan adı ya da hosting firmanın kendi hesabında, sizin adınıza değil.",
+          "İkinci yıl maliyeti sorulunca net bir cevap yok.",
+          "Karşılaştırma yapmanızdan rahatsız olmak: iyi teklif soruya açık olur."
+        ]
+      },
+      {
+        "h": "Teklifleri nasıl karşılaştırmalı?"
+      },
+      {
+        "p": "Yedi soruyu bir tabloya yazın, her teklif için doldurun. Boş kalan her hücre, sonradan çıkacak bir ek ücrettir. En düşük rakamı değil, en az boş hücresi olan teklifi ciddiye alın."
+      },
+      {
+        "ul": [
+          "**Sayfalar:** adlarıyla yazılı mı?",
+          "**Metin ve fotoğraf:** kim hazırlıyor, kaç sayfa için?",
+          "**Tasarım:** hazır tema mı, özel mi?",
+          "**Özellikler:** tek tek yazılı mı?",
+          "**Revizyon:** kaç tur, hangi tarihlerde?",
+          "**Yayın sonrası:** ilk yıl ve ikinci yıl toplamı ne?",
+          "**Sahiplik:** alan adı ve kod kimin adına, ne zaman teslim?"
+        ]
+      },
+      {
+        "p": "Bir teklif yedi hücrenin altısını dolduruyor, diğeri ikisini dolduruyorsa, ucuz olan ikinciyi seçmek tasarruf değil, bilinmeyeni satın almaktır. Önce eksik hücreleri firmaya sorun; yazılı cevap vermeyen firmayla çalışırken de aynı belirsizlik sürer."
+      },
+      {
+        "h": "Bütçe dar ama kapsam geniş ise"
+      },
+      {
+        "p": "Önce yedi sorudan hangisinin fiyatı en çok oynattığına bakın; çoğu zaman metin, özel tasarım ve özelliklerdir. Hazır temayla başlayıp ilk sürümde yalnızca sayfaları ve iletişim butonlarını yayına almak, kalan özellikleri sonraya bırakmak mümkündür. Sitenin gerçekten işinize yarayıp yaramayacağından emin değilseniz önce [Instagram varken web sitesi gerekli mi](/blog/instagram-varken-web-sitesi-gerekli-mi/) yazısına bakın."
+      },
+      {
+        "note": "**ai-ulu'da nasıl çalışıyoruz:** 30 dakikalık ücretsiz görüşmeden sonra 24 saat içinde yazılı teklif gönderiyoruz. Kapsam, takvim ve teslim edilecekler teklifte yazılıdır; tasarım, kod ve içerik yayında size teslim edilir."
+      }
     ],
-    cta: { text: "WhatsApp'tan yazın, yedi sorunun cevabını birlikte dolduralım →", message: "Merhaba, web sitesi için teklif almak istiyorum." },
+    "cta": {
+      "text": "WhatsApp'tan yazın, yedi sorunun cevabını birlikte dolduralım →",
+      "message": "Merhaba, web sitesi için teklif almak istiyorum."
+    }
   },
   {
-    slug: "instagram-varken-web-sitesi-gerekli-mi",
-    title: "Instagram'ım var, web sitesine gerçekten ihtiyacım var mı?",
-    metaTitle: "Instagram varken web sitesi gerekli mi?",
-    description: "Instagram hesabı işinizi görüyorsa siteye gerek yok mu? Hangi işletme için yeterli, hangisi için müşteri kaybı: dürüst bir karşılaştırma.",
-    targetQuery: "instagram mı web sitesi mi",
-    published: DATE,
-    updated: "2026-11-23",
-    body: [
-      { p: "Dürüst cevap: her işletmenin web sitesine ihtiyacı yok. Müşterileriniz sizi yalnızca tavsiyeyle buluyorsa ve takviminiz doluysa, Instagram yeterli olabilir. Ama aşağıdaki dört durumdan biri sizi tarif ediyorsa, site olmaması her hafta müşteri kaybettiriyor demektir." },
-      { h: "1. Müşteriniz sizi adınızla değil, ihtiyacıyla arıyorsa" },
-      { p: "\"Kadıköy diş beyazlatma\", \"yakınımda halı yıkama\" yazan kişi sizi tanımıyor. Bu aramalarda Google haritayı ve web sitelerini gösterir. Instagram profiliniz bu yarışta genelde yoktur. Sizi tanımayan müşteriyi getiren kanal aramadır; aramada var olmanın yolu da site ve Google İşletme Profili'dir." },
-      { h: "2. Aynı soruları her gün DM'den cevaplıyorsanız" },
-      { p: "Fiyat, adres, çalışma saati, \"şu hizmet var mı\". Instagram'da bu bilgiler hikâyelerin, öne çıkanların ve eski gönderilerin içine dağılır. Sitede tek sayfada durur. Müşteri sormadan öğrenir, siz yazmadan satarsınız." },
-      { h: "3. Hesap sizin değilse" },
-      { p: "Instagram hesabınız bir şirketin platformunda duruyor. Hesap kapanabilir, erişim düşebilir, kurallar değişebilir. Alan adınız ve siteniz ise sizin mülkünüzdür; taşır, değiştirir, başkasına devredersiniz." },
-      { h: "4. İşiniz güven gerektiriyorsa" },
-      { p: "Klinik, hukuk, mimarlık, tadilat. İnsanlar bu işlerde karar vermeden önce araştırır. Yalnızca sosyal medya hesabı olan bir işletme ile düzgün bir sitesi olan arasında seçim yaparken, site ciddiyetin kanıtı olarak okunur." },
-      { h: "Instagram'ın yapamadığı beş şey" },
-      { ul: [
-        "**Google aramasında düzenli çıkmak:** Instagram, uygun hesapların herkese açık gönderilerinin arama motorlarında görünmesine izin verebiliyor; haberlere göre bu, 18 yaş üstü hesap sahiplerinin 1 Ocak 2020'den sonraki herkese açık gönderilerini kapsıyor. Ama bu bir \"çıkabilir\" iznidir, sıralama garantisi değil. Gönderiniz bir hizmet aramasında ilk sayfaya çıkmayabilir; çıksa bile müşteri tek bir fotoğraf görür, fiyatı ve adresi değil.",
-        "**Haritada bulunmak:** \"Yakınımda\" aramalarındaki harita kutusu Google İşletme Profili'nden beslenir, Instagram'dan değil. Profili doğruladığınızda işletme bilgilerinin sahibi olursunuz; saat, telefon ve adresi siz düzenlersiniz.",
-        "**Randevu ve form almak:** Instagram'da müşteri size yazmak zorunda; siz de her mesajı elle cevaplarsınız. Sitede tek dokunuşla WhatsApp, kısa bir form ya da randevu bağlantısı vardır. Mesai dışında gelen soru da kaybolmaz.",
-        "**Hesabın size ait olmasını sağlamak:** Hesap kapatılırsa ya da erişim kaybedilirse takipçi listenizle birlikte vitrininiz de gider. Alan adınız ve siteniz sizin adınıza kayıtlı olduğu sürece bu risk yoktur.",
-        "**Yapay zekâ asistanlarına okunabilir bilgi sunmak:** ChatGPT gibi araçlar bir işletmeyi önerirken okuyabildikleri, açık ve tutarlı kaynaklara dayanır. Giriş gerektiren ya da görsel ağırlıklı bir sosyal profil bunun için zayıf bir kaynaktır. Ayrıntısı için [yapay zekâ aramalarında görünmek](/blog/yapay-zeka-aramalarinda-gorunmek/) yazısına bakın.",
-      ] },
-      { note: "Instagram'ın arama motoru görünürlüğüyle ilgili kapsam bilgisi haber kaynağına dayanıyor; kurallar değişebilir, güncel ayar için hesabınızın gizlilik bölümüne bakın. Hesap kapatılmasıyla ilgili bir istatistik vermiyoruz, çünkü güvenilir bir kaynak bulamadık." },
-      { h: "İkisi rakip değil: birlikte nasıl çalışır?" },
-      { p: "Instagram ilgi çeker, site kapatır. Instagram'da sizi gören kişi biyografideki linke tıkladığında bir yere varmalı: hizmetler, fiyat aralığı, adres ve tek dokunuşla WhatsApp. O link boşsa ya da bir link listesine gidiyorsa, ilgiyi müşteriye çeviren adım eksiktir." },
-      { ul: [
-        "**Instagram:** gösterir, güven kurar, mevcut müşteriyle bağı canlı tutar.",
-        "**Site:** aramada bulunur, bilgiyi tek yerde toplar, randevu ve mesajı alır.",
-        "**Google İşletme Profili:** sizi haritada ve yerel aramada görünür kılar; ücretsizdir.",
-      ] },
-      { p: "Sitede Instagram'daki en iyi işlerinizi ve yorumları göstermek, ikisini birbirine bağlamanın en kolay yoludur." },
-      { h: "Link listesi (linktree benzeri) site yerine geçer mi?" },
-      { p: "Kısmen. Link listesi, biyografideki tek bağlantıyı birkaç yere bölmenin pratik yoludur ve başlangıç için fena değildir. Ama bir arama motorunda \"Kadıköy diş beyazlatma\" yazan kişiye cevap veren bir sayfa olmaz: hizmetlerinizi, fiyat aralığınızı, adresinizi ve sık sorulan soruları anlatan metni barındırmaz. Link listesi bir kapıdır, site ise kapının arkasındaki oda." },
-      { h: "İlk sürüm sitede neler olmalı?" },
-      { p: "Instagram'dan geliyorsanız büyük bir kurumsal siteye gerek yok. Tek sayfa ya da birkaç sayfalık sade bir site çoğu işletme için ilk adım olarak yeter:" },
-      { ul: [
-        "Ne iş yaptığınız, hangi şehir ve semtte hizmet verdiğiniz ilk ekranda.",
-        "Hizmetler ve, mümkünse, fiyat aralığı ya da \"fiyat için yazın\" butonu.",
-        "Adres, harita, çalışma saatleri ve ekranın altında sabit Ara ve WhatsApp butonları.",
-        "Instagram'daki en iyi birkaç iş ya da müşteri yorumu; gerçek fotoğraflarla.",
-        "En çok sorulan beş sorunun kısa cevabı.",
-      ] },
-      { p: "Bu içerik hem müşterinin DM'de sorduğu soruları azaltır hem de aramada karşılık bulabileceğiniz metni sağlar. Alan adını baştan kendi adınıza kaydettirin ve siteyi ileride başka biriyle çalışmak isterseniz taşıyabileceğiniz şekilde yaptırın." },
-      { h: "Ne zaman gerek yok?" },
-      { ul: ["Yalnızca tanıdık çevreye satıyorsanız", "Kapasiteniz zaten doluysa", "İşinizi birkaç ay içinde değiştirecekseniz"] },
-      { p: "Bu durumda önce ücretsiz olan Google İşletme Profili'ni açın. Siteyi büyümek istediğinizde yaparsınız; yeter ki ne zaman geçeceğinizi önceden belirleyin. Örneğin DM'lerde aynı soruları tekrar cevaplamaya başladığınızda, yeni bir semte ya da şehre açıldığınızda veya reklam vermeyi düşündüğünüzde, o gün siteyi yapmanın zamanıdır." },
-      { h: "Kendinize beş soru" },
-      { ul: [
-        "Müşterim beni adımla mı arıyor, yoksa ihtiyacını mı yazıyor?",
-        "Google'a işletme adımı yazınca doğru adres, saat ve telefonu görüyor muyum?",
-        "Gelen DM'lerin yarısı fiyat ve adres sorusu mu?",
-        "Hesabım yarın erişilemez olsa müşterilerime başka nasıl ulaşırım?",
-        "Biyografimdeki link bir müşteriyi doğrudan iletişime götürüyor mu?",
-      ] },
-      { p: "Kendi cevaplarınızı yazarken bir ölçü kullanın: bir müşteri sizi bugün Google'da ararsa ne görür, Instagram'a ulaşmadan önce hangi bilgiye ihtiyaç duyar? Bu iki sorunun cevabı boşsa, eksik olan Instagram'ın kalitesi değil, onun yanında duran ikinci kanaldır." },
-      { p: "İlk ve dördüncü soruda tereddüt ediyorsanız, siteye büyük olasılıkla ihtiyacınız var. Maliyeti merak ediyorsanız [web sitesi fiyatları 2026](/blog/web-sitesi-fiyatlari-2026/) yazısı aralıkları gösteriyor; mevcut durumunuzu ücretsiz [site checkup](/checkup/) aracıyla ölçebilirsiniz." },
-      { h: "Kaynaklar" },
-      { links: [
-        { label: "Social Media Today: Instagram, herkese açık gönderileri arama motorlarına açıyor", href: "https://www.socialmediatoday.com/news/instagram-expanding-google-search-indexing-public-posts-more-regions/752891/" },
-        { label: "Google İşletme Profili Yardım: İşletmenizi doğrulayın", href: "https://support.google.com/business/answer/7107242" },
-      ] },
-      { note: "**Emin değilseniz:** İşletmenizin adını ve sektörünüzü yazın, aramada şu an nasıl göründüğünüzü birlikte bakalım. Site gerekmiyorsa onu da söyleriz." },
+    "slug": "instagram-varken-web-sitesi-gerekli-mi",
+    "title": "Instagram'ım var, web sitesine gerçekten ihtiyacım var mı?",
+    "metaTitle": "Instagram varken web sitesi gerekli mi?",
+    "description": "Instagram hesabı işinizi görüyorsa siteye gerek yok mu? Hangi işletme için yeterli, hangisi için müşteri kaybı: dürüst bir karşılaştırma.",
+    "targetQuery": "instagram mı web sitesi mi",
+    "published": "2026-11-11",
+    "updated": "2026-11-23",
+    "body": [
+      {
+        "p": "Dürüst cevap: her işletmenin siteye ihtiyacı yok. Sizi sadece tavsiyeyle buluyorlarsa ve takviminiz doluysa Instagram yeter. Ama aşağıdaki dört durumdan biri size uyuyorsa, sitesizlik her hafta müşteri kaybettiriyor demektir."
+      },
+      {
+        "h": "1. Müşteriniz sizi adınızla değil, ihtiyacıyla arıyorsa"
+      },
+      {
+        "p": "\"Kadıköy diş beyazlatma\", \"yakınımda halı yıkama\" yazan kişi sizi tanımıyor. Bu aramalarda Google haritayı ve siteleri gösterir. Instagram profiliniz bu yarışta genelde yoktur. Sizi tanımayan müşteriyi getiren kanal aramadır. Aramada var olmanın yolu site ve Google İşletme Profili'dir."
+      },
+      {
+        "h": "2. Aynı soruları her gün DM'den cevaplıyorsanız"
+      },
+      {
+        "p": "Fiyat, adres, çalışma saati, \"şu hizmet var mı\". Instagram'da bu bilgiler hikâyelerin, öne çıkanların ve eski gönderilerin arasına dağılır. Sitede tek sayfada durur. Müşteri sormadan öğrenir, siz yazmadan satarsınız."
+      },
+      {
+        "h": "3. Hesap sizin değilse"
+      },
+      {
+        "p": "Instagram hesabınız bir şirketin platformunda duruyor. Hesap kapanabilir, erişim düşebilir, kurallar değişebilir. Alan adınız ve siteniz sizin mülkünüzdür; taşır, değiştirir, başkasına devredersiniz."
+      },
+      {
+        "h": "4. İşiniz güven gerektiriyorsa"
+      },
+      {
+        "p": "Klinik, hukuk, mimarlık, tadilat. İnsanlar bu işlerde karar vermeden önce araştırır. Sadece sosyal medya hesabı olan bir işletme ile düzgün sitesi olan arasında seçim yaparken site, ciddiyetin kanıtı olarak okunur."
+      },
+      {
+        "h": "Instagram'ın yapamadığı beş şey"
+      },
+      {
+        "ul": [
+          "**Google aramasında düzenli çıkmak:** Instagram, uygun hesapların herkese açık gönderilerinin aramada görünmesine izin verebiliyor; haberlere göre bu, 18 yaş üstü hesap sahiplerinin 1 Ocak 2020'den sonraki herkese açık gönderilerini kapsıyor. Ama bu bir \"çıkabilir\" izni, sıralama garantisi değil. Gönderiniz bir hizmet aramasında ilk sayfaya çıkmayabilir; çıksa bile müşteri tek bir fotoğraf görür, fiyatı ve adresi değil.",
+          "**Haritada bulunmak:** \"Yakınımda\" aramalarındaki harita kutusu Google İşletme Profili'nden beslenir, Instagram'dan değil. Profili doğruladığınızda işletme bilgilerinin sahibi olursunuz; saat, telefon ve adresi siz düzenlersiniz.",
+          "**Randevu ve form almak:** Instagram'da müşteri size yazmak zorunda; siz de her mesajı elle cevaplarsınız. Sitede tek dokunuşla WhatsApp, kısa bir form ya da randevu bağlantısı vardır. Mesai dışında gelen soru da kaybolmaz.",
+          "**Hesabın size ait olmasını sağlamak:** Hesap kapatılırsa ya da erişim kaybedilirse takipçi listenizle birlikte vitrininiz de gider. Alan adınız ve siteniz sizin adınıza kayıtlıysa bu risk yoktur.",
+          "**Yapay zekâ asistanlarına okunabilir bilgi sunmak:** ChatGPT gibi araçlar bir işletmeyi önerirken okuyabildikleri, açık ve tutarlı kaynaklara dayanır. Giriş gerektiren ya da görsel ağırlıklı bir sosyal profil bunun için zayıf bir kaynak. Ayrıntısı için [yapay zekâ aramalarında görünmek](/blog/yapay-zeka-aramalarinda-gorunmek/) yazısına bakın."
+        ]
+      },
+      {
+        "note": "Instagram'ın arama motoru görünürlüğüyle ilgili kapsam bilgisi haber kaynağına dayanıyor; kurallar değişebilir, güncel ayar için hesabınızın gizlilik bölümüne bakın. Hesap kapatılmasıyla ilgili bir istatistik vermiyoruz, çünkü güvenilir bir kaynak bulamadık."
+      },
+      {
+        "h": "İkisi rakip değil: birlikte nasıl çalışır?"
+      },
+      {
+        "p": "Instagram ilgi çeker, site kapatır. Instagram'da sizi gören kişi biyografideki linke tıkladığında bir yere varmalı: hizmetler, fiyat aralığı, adres ve tek dokunuşla WhatsApp. O link boşsa ya da bir link listesine gidiyorsa, ilgiyi müşteriye çeviren adım eksiktir."
+      },
+      {
+        "ul": [
+          "**Instagram:** gösterir, güven kurar, mevcut müşteriyle bağı canlı tutar.",
+          "**Site:** aramada bulunur, bilgiyi tek yerde toplar, randevu ve mesajı alır.",
+          "**Google İşletme Profili:** sizi haritada ve yerel aramada görünür kılar; ücretsizdir."
+        ]
+      },
+      {
+        "p": "Sitede Instagram'daki en iyi işlerinizi ve yorumları göstermek, ikisini birbirine bağlamanın en kolay yoludur."
+      },
+      {
+        "h": "Link listesi (linktree benzeri) site yerine geçer mi?"
+      },
+      {
+        "p": "Kısmen. Link listesi, biyografideki tek bağlantıyı birkaç yere bölmenin pratik yolu. Başlangıç için fena değil. Ama \"Kadıköy diş beyazlatma\" diye arayan kişiye cevap veren bir sayfa olmaz: hizmetlerinizi, fiyat aralığınızı, adresinizi ve sık sorulan soruları anlatan metni barındırmaz. Link listesi bir kapıdır; site kapının arkasındaki oda."
+      },
+      {
+        "h": "İlk sürüm sitede neler olmalı?"
+      },
+      {
+        "p": "Instagram'dan geliyorsanız büyük bir kurumsal siteye gerek yok. Tek sayfa ya da birkaç sayfalık sade bir site çoğu işletme için ilk adım olarak yeter:"
+      },
+      {
+        "ul": [
+          "Ne iş yaptığınız, hangi şehir ve semtte hizmet verdiğiniz ilk ekranda.",
+          "Hizmetler ve, mümkünse, fiyat aralığı ya da \"fiyat için yazın\" butonu.",
+          "Adres, harita, çalışma saatleri ve ekranın altında sabit Ara ve WhatsApp butonları.",
+          "Instagram'daki en iyi birkaç iş ya da müşteri yorumu; gerçek fotoğraflarla.",
+          "En çok sorulan beş sorunun kısa cevabı."
+        ]
+      },
+      {
+        "p": "Bu içerik hem müşterinin DM'de sorduğu soruları azaltır hem aramada karşılık bulabileceğiniz metni sağlar. Alan adını baştan kendi adınıza kaydettirin. Siteyi ileride başka biriyle çalışmak isterseniz taşıyabileceğiniz şekilde yaptırın."
+      },
+      {
+        "h": "Ne zaman gerek yok?"
+      },
+      {
+        "ul": [
+          "Sadece tanıdık çevreye satıyorsanız",
+          "Kapasiteniz zaten doluysa",
+          "İşinizi birkaç ay içinde değiştirecekseniz"
+        ]
+      },
+      {
+        "p": "Bu durumda önce ücretsiz olan Google İşletme Profili'ni açın. Siteyi büyümek istediğinizde yaparsınız; ne zaman geçeceğinizi önceden belirleyin yeter. DM'lerde aynı soruları tekrar cevaplamaya başladığınızda, yeni bir semte ya da şehre açıldığınızda, reklam vermeyi düşündüğünüzde: o gün siteyi yapma zamanıdır."
+      },
+      {
+        "h": "Kendinize beş soru"
+      },
+      {
+        "ul": [
+          "Müşterim beni adımla mı arıyor, yoksa ihtiyacını mı yazıyor?",
+          "Google'a işletme adımı yazınca doğru adres, saat ve telefonu görüyor muyum?",
+          "Gelen DM'lerin yarısı fiyat ve adres sorusu mu?",
+          "Hesabım yarın erişilemez olsa müşterilerime başka nasıl ulaşırım?",
+          "Biyografimdeki link bir müşteriyi doğrudan iletişime götürüyor mu?"
+        ]
+      },
+      {
+        "p": "Kendi cevaplarınızı yazarken bir ölçü kullanın: bir müşteri sizi bugün Google'da ararsa ne görür, Instagram'a ulaşmadan önce hangi bilgiye ihtiyaç duyar? Bu iki soru boş çıkıyorsa sorun Instagram'ın kalitesi değil; eksik olan onun yanında duran ikinci kanal."
+      },
+      {
+        "p": "İlk ve dördüncü soruda tereddüt ediyorsanız siteye büyük olasılıkla ihtiyacınız var. Maliyeti merak ediyorsanız [web sitesi fiyatları 2026](/blog/web-sitesi-fiyatlari-2026/) yazısı aralıkları gösteriyor; mevcut durumunuzu ücretsiz [site checkup](/checkup/) aracıyla ölçebilirsiniz."
+      },
+      {
+        "h": "Kaynaklar"
+      },
+      {
+        "links": [
+          {
+            "label": "Social Media Today: Instagram, herkese açık gönderileri arama motorlarına açıyor",
+            "href": "https://www.socialmediatoday.com/news/instagram-expanding-google-search-indexing-public-posts-more-regions/752891/"
+          },
+          {
+            "label": "Google İşletme Profili Yardım: İşletmenizi doğrulayın",
+            "href": "https://support.google.com/business/answer/7107242"
+          }
+        ]
+      },
+      {
+        "note": "**Emin değilseniz:** İşletmenizin adını ve sektörünüzü yazın, aramada şu an nasıl göründüğünüzü birlikte bakalım. Site gerekmiyorsa onu da söyleriz."
+      }
     ],
-    cta: { text: "WhatsApp'tan yazın →", message: "Merhaba, işletmem için web sitesi gerekli mi öğrenmek istiyorum." },
+    "cta": {
+      "text": "WhatsApp'tan yazın →",
+      "message": "Merhaba, işletmem için web sitesi gerekli mi öğrenmek istiyorum."
+    }
   },
   {
-    slug: "yapay-zeka-aramalarinda-gorunmek",
-    title: "İşletmeniz ChatGPT'de çıkıyor mu? Yapay zekâ aramalarında görünmek için 6 adım",
-    metaTitle: "Yapay zekâ aramalarında görünmek: 6 adım",
-    description: "Müşterileriniz artık ChatGPT ve Gemini'ye de soruyor. Sitenizin yapay zekâ yanıtlarında yer alabilmesi için yapılması gereken 6 teknik adım.",
-    targetQuery: "web sitesi google'da nasıl üst sıralara çıkar, yapay zeka aramalarında görünmek, llms.txt nedir",
-    published: DATE,
-    updated: "2026-11-23",
-    body: [
-      { p: "İnsanlar artık \"en iyi X hangisi\" sorusunu yalnızca Google'a değil, ChatGPT, Gemini ve Perplexity gibi asistanlara da soruyor. Bu asistanlar cevabı büyük ölçüde web sayfalarını okuyarak kurar. Siteniz okunamıyor ya da bilgileri tutarsızsa, cevapta yer almanız zorlaşır. Aşağıdaki altı adımı kendiniz kontrol edebilirsiniz; çoğu bir akşamlık iştir." },
-      { h: "Önce ölçün: asistanlar sizi nasıl anlatıyor?" },
-      { p: "ChatGPT, Gemini ve Perplexity'de ayrı ayrı şu üç soruyu sorun ve cevapları bir yere not edin:" },
-      { ul: [
-        "\"[şehriniz]'de [hizmetiniz] için kimi önerirsin?\" Adınız geçiyor mu, geçenler kim?",
-        "\"[İşletme adınız] ne iş yapar, nerede, telefonu ne?\" Bilgiler doğru mu?",
-        "\"[Hizmetiniz] ne kadar sürer, fiyatı neye göre değişir?\" Cevap sizin sayfanızdan mı geliyor, başka bir siteden mi?",
-      ] },
-      { p: "Cevaplar her denemede değişebilir; bu yüzden tek bir sonuca değil, birkaç denemedeki genel tabloya bakın. Yanlış telefon, eski adres ya da hiç anılmama, hangi adıma yoğunlaşacağınızı gösterir. Bu bir ölçüm değil, bir ilk fotoğraftır; asistanların ne önereceğini kimse kontrol etmez." },
-      { h: "1. Arama robotlarına kapıyı açın" },
-      { p: "Sitenizin kök dizinindeki `robots.txt` dosyası (`siteniz.com/robots.txt`) hangi robotun neyi okuyabileceğini söyler. Resmî belgelere göre üç ayrı davranış var:" },
-      { ul: [
-        "**OAI-SearchBot (OpenAI):** ChatGPT'nin arama özelliğinde sitelerin gösterilmesi için kullanılır. OpenAI, bu robotu engelleyen sitelerin ChatGPT arama cevaplarında gösterilmeyeceğini yazıyor. Değişikliklerin sisteme yansıması yaklaşık 24 saat sürebilir.",
-        "**GPTBot (OpenAI):** Modellerin eğitimi için içerik toplar. Engellemek, içeriğinizin eğitimde kullanılmaması yönünde bir tercihtir; ChatGPT aramasındaki görünürlüğü ayrı robot belirler. Yani eğitime izin vermemek ile aramada görünmek birbirinden bağımsız seçilebilir.",
-        "**PerplexityBot:** Perplexity, sitenizin arama sonuçlarında gösterilmesi için bu robota izin vermenizi öneriyor ve bu robotun yapay zekâ modellerini eğitmek için kullanılmadığını belirtiyor. Kullanıcı bir soru sorduğunda sayfaya giden Perplexity-User ise robots.txt kurallarını genellikle dikkate almıyor.",
-      ] },
-      { p: "Google tarafında `Google-Extended`, Gemini modellerinin eğitimi ve bazı Gemini uygulamalarında kullanım için bir tercih belirtecidir. Google, bunun Google Arama'ya dahil olmayı da sıralamayı da etkilemediğini söylüyor. Google aramasında ve AI Overviews'da görünmek için normal Googlebot'un sayfalarınızı tarayabilmesi yeter." },
-      { p: "Kontrol: tarayıcıya `siteniz.com/robots.txt` yazın. İçinde bu robotlar için `Disallow: /` satırı görüyorsanız, bunu bilinçli bir kararla koyup koymadığınızı sorun. Bazı barındırma paketleri, güvenlik eklentileri ve CDN'ler (örneğin bot koruma modları) robotları sizin haberiniz olmadan engelleyebilir; Perplexity bu uyarıyı kendi belgesinde Cloudflare için ayrıca yapıyor." },
-      { h: "2. İçerik JavaScript olmadan da görünsün" },
-      { p: "Bir robotun sayfayı nasıl gördüğünü yaklaşık olarak görmek için sayfada sağ tıklayıp \"Sayfa kaynağını görüntüle\" deyin. Hizmetleriniz, adresiniz ve telefonunuz o kaynak kodunun içinde düz metin olarak geçiyorsa iyi. Yalnızca boş bir kutu ve script dosyaları görüyorsanız, metin sayfa yüklendikten sonra ekrana basılıyor demektir ve bunu çalıştırmayan bir robot boş sayfa görür. Hangi robotun kodu çalıştırdığı konusunda her platform için resmî bir açıklama bulamadık; güvenli yol, temel bilgiyi düz HTML'de vermektir." },
-      { h: "3. Yapılandırılmış veri: Organization ve LocalBusiness" },
-      { p: "Schema.org işaretlemesi (JSON-LD), sayfanın ne hakkında olduğunu makinenin anlayacağı biçimde yazar. Google'ın yerel işletme belgesinde `name` ve `address` zorunlu alanlar; çalışma saatleri gibi ek bilgiler de verilebilir. Dükkânınız ya da ofisiniz varsa `LocalBusiness`, değilse `Organization` işaretlemesi kullanın; ad, adres ve telefon sayfada görünenle birebir aynı olsun." },
-      { p: "Bir önemli not: Google, AI Overviews ve AI Mode'da yer almak için ayrıca bir işaretleme ya da özel dosya gerekmediğini, özel bir schema.org verisi eklemenize gerek olmadığını yazıyor. Yani yapılandırılmış veri bir sıralama hilesi değil; bilginin doğru okunmasını kolaylaştıran bir düzendir." },
-      { h: "4. Müşterinin sorduğu soruya cevap veren sayfalar" },
-      { p: "Asistanlar ve arama motorları, soruya doğrudan cevap veren sayfaları kullanışlı bulur. Bunun için üç somut iş var:" },
-      { ul: [
-        "Her ana hizmet için ayrı bir sayfa: \"Tesisat\" tek sayfada değil, \"Kaçak tespiti\", \"Petek temizliği\" gibi ayrı başlıklarda.",
-        "Hizmet verdiğiniz her şehir ya da ilçe için, gerçekten orada hizmet veriyorsanız, ayrı ve kendine özgü içerikli bir sayfa. Şehir adını değiştirip kopyalanmış sayfalar işe yaramaz.",
-        "Her sayfada müşterinin gerçekten sorduğu soruların iki üç cümlelik cevapları: ne kadar sürer, fiyatı neye bağlı, hangi bölgelere gidiyorsunuz.",
-      ] },
-      { p: "Google'a göre AI özelliklerinde bir sayfanın bağlantı olarak gösterilebilmesi için dizinde olması ve snippet ile gösterilmeye uygun olması gerekir; bunun ötesinde ek bir koşul yok. Dizine alınma kontrolünü [siteniz var ama kimse aramıyor](/blog/web-sitem-var-musteri-gelmiyor/) yazısındaki Search Console adımıyla yapabilirsiniz." },
-      { h: "5. llms.txt: isteğe bağlı, garanti değil" },
-      { p: "`llms.txt`, sitenin kısa bir özetini tek dosyada sunmayı öneren bir fikirdir. Google, AI özelliklerinde görünmek için böyle bir dosyaya ihtiyaç olmadığını açıkça söylüyor. OpenAI ve Perplexity'nin robot belgelerinde de bu dosyadan söz edilmiyor. Hazırlamak zarar vermez ama emek ayıracaksanız önce 1-4 ve 6. adımlara ayırın." },
-      { h: "6. Site dışında da tutarlı olun" },
-      { p: "Asistanlar yalnızca sitenizi değil, harita kayıtlarını, rehberleri ve yorumları da kaynak olarak kullanabilir. Ad, adres ve telefonu şu yerlerde yan yana yazıp karşılaştırın: siteniz, Google İşletme Profili, Instagram ve Facebook sayfanız, rehber siteler. \"Ltd. Şti.\" bir yerde var, bir yerde yok; eski telefon bir yerde kalmış: bunlar çelişkidir ve düzeltmesi ücretsizdir." },
-      { p: "Google İşletme Profili'ni doğrulayın, çalışma saatlerini, hizmetleri ve fotoğrafları güncel tutun — adımlar [Google İşletme Profili rehberinde](/blog/google-isletme-profili-nedir/). Uygunsa ChatGPT'deki işletme kaydını da kontrol edin; ayrıntılar için [ChatGPT Business Hub nedir](/blog/chatgpt-business-hub-nedir/) yazısına bakın." },
-      { h: "Neler işe yaramaz?" },
-      { ul: [
-        "\"ChatGPT'de birinci çıkarırım\" vaadi. Hiçbir platform işletmelere önerilerde yer garantisi vermiyor; Perplexity ve OpenAI belgeleri de böyle bir söz içermiyor.",
-        "Robots.txt'e izin satırı eklemek tek başına bir şey değiştirmez. Okunabilir, doğru ve işe yarar içerik yoksa robotun okuyacağı bir şey de yok.",
-        "Her şehir için kopyala-yapıştır sayfalar.",
-        "Aynı soruyu bir kez sorup sonuca göre karar vermek. Cevaplar değişir.",
-      ] },
-      { h: "Bir akşamlık kontrol listesi" },
-      { ul: [
-        "Üç asistanda üç soruyu sorun, cevapları kaydedin.",
-        "`siteniz.com/robots.txt` içinde OAI-SearchBot ve PerplexityBot engelli mi bakın.",
-        "Sayfa kaynağında telefon ve adresiniz düz metin olarak görünüyor mu?",
-        "Ana sayfada Organization ya da LocalBusiness işaretlemesi var mı, bilgiler görünenle aynı mı?",
-        "Her ana hizmetin kendi sayfası var mı?",
-        "Ad, adres ve telefon siteniz, Google İşletme Profili ve sosyal profillerde aynı mı?",
-      ] },
-      { p: "Teknik tarafın kısa bir özetini görmek isterseniz ücretsiz [site checkup](/checkup/) aracını deneyin." },
-      { h: "Dürüst uyarı" },
-      { p: "Asistanların neyi önereceğini kimse kontrol etmiyor. Yapılabilecek olan, sitenizi okunabilir ve tutarlı kılıp aday olmaktır. Okunamayan site aday bile değildir." },
-      { h: "Resmî kaynaklar" },
-      { links: [
-        { label: "OpenAI: Crawler belgeleri (OAI-SearchBot, GPTBot, ChatGPT-User)", href: "https://developers.openai.com/api/docs/bots" },
-        { label: "Perplexity: Robotlar (PerplexityBot, Perplexity-User)", href: "https://docs.perplexity.ai/guides/bots" },
-        { label: "Google Search Central: Yaygın Google tarayıcıları (Google-Extended)", href: "https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers" },
-        { label: "Google Search Central: AI özellikleri ve web siteniz", href: "https://developers.google.com/search/docs/appearance/ai-features" },
-        { label: "Google Search Central: LocalBusiness yapılandırılmış verisi", href: "https://developers.google.com/search/docs/appearance/structured-data/local-business" },
-      ] },
-      { note: "**ai-ulu'da:** Kurduğumuz her site bu adımlarla birlikte teslim edilir. Mevcut sitenizi de kontrol edebiliriz." },
+    "slug": "yapay-zeka-aramalarinda-gorunmek",
+    "title": "İşletmeniz ChatGPT'de çıkıyor mu? Yapay zekâ aramalarında görünmek için 6 adım",
+    "metaTitle": "Yapay zekâ aramalarında görünmek: 6 adım",
+    "description": "Müşterileriniz artık ChatGPT ve Gemini'ye de soruyor. Sitenizin yapay zekâ yanıtlarında yer alabilmesi için yapılması gereken 6 teknik adım.",
+    "targetQuery": "web sitesi google'da nasıl üst sıralara çıkar, yapay zeka aramalarında görünmek, llms.txt nedir",
+    "published": "2026-11-11",
+    "updated": "2026-11-23",
+    "body": [
+      {
+        "p": "İnsanlar artık \"en iyi X hangisi\" sorusunu Google'ın yanı sıra ChatGPT, Gemini ve Perplexity gibi asistanlara da soruyor. Bu asistanlar cevabı büyük ölçüde web sayfalarını okuyarak kurar. Siteniz okunmuyor ya da bilgileri tutarsızsa cevapta yer almanız zorlaşır. Aşağıdaki altı adımı kendiniz kontrol edebilirsiniz; çoğu bir akşamlık iş."
+      },
+      {
+        "h": "Önce ölçün: asistanlar sizi nasıl anlatıyor?"
+      },
+      {
+        "p": "ChatGPT, Gemini ve Perplexity'de ayrı ayrı şu üç soruyu sorun, cevapları bir yere not edin:"
+      },
+      {
+        "ul": [
+          "\"[şehriniz]'de [hizmetiniz] için kimi önerirsin?\" Adınız geçiyor mu, geçenler kim?",
+          "\"[İşletme adınız] ne iş yapar, nerede, telefonu ne?\" Bilgiler doğru mu?",
+          "\"[Hizmetiniz] ne kadar sürer, fiyatı neye göre değişir?\" Cevap sizin sayfanızdan mı geliyor, başka bir siteden mi?"
+        ]
+      },
+      {
+        "p": "Cevaplar her denemede değişebilir; tek sonuca değil, birkaç denemedeki genel tabloya bakın. Yanlış telefon, eski adres ya da hiç anılmama, hangi adıma yükleneceğinizi gösterir. Bu bir ölçüm değil, ilk fotoğraf; asistanların ne önereceğini kimse kontrol etmiyor."
+      },
+      {
+        "h": "1. Arama robotlarına kapıyı açın"
+      },
+      {
+        "p": "Sitenizin kök dizinindeki `robots.txt` dosyası (`siteniz.com/robots.txt`) hangi robotun neyi okuyabileceğini söyler. Resmî belgelere göre üç ayrı davranış var:"
+      },
+      {
+        "ul": [
+          "**OAI-SearchBot (OpenAI):** ChatGPT'nin arama özelliğinde sitelerin gösterilmesi için kullanılır. OpenAI, bu robotu engelleyen sitelerin ChatGPT arama cevaplarında gösterilmeyeceğini yazıyor. Değişikliklerin sisteme yansıması yaklaşık 24 saat sürebilir.",
+          "**GPTBot (OpenAI):** Modellerin eğitimi için içerik toplar. Engellemek, içeriğinizin eğitimde kullanılmaması yönünde bir tercih; ChatGPT aramasındaki görünürlüğü ayrı robot belirler. Eğitime izin vermemek ile aramada görünmek birbirinden bağımsız seçilebilir.",
+          "**PerplexityBot:** Perplexity, sitenizin arama sonuçlarında gösterilmesi için bu robota izin vermenizi öneriyor ve bu robotun yapay zekâ modellerini eğitmek için kullanılmadığını belirtiyor. Kullanıcı bir soru sorduğunda sayfaya giden Perplexity-User ise robots.txt kurallarını genellikle dikkate almıyor."
+        ]
+      },
+      {
+        "p": "Google tarafında `Google-Extended`, Gemini modellerinin eğitimi ve bazı Gemini uygulamalarında kullanım için bir tercih belirteci. Google, bunun Google Arama'ya dahil olmayı da sıralamayı da etkilemediğini söylüyor. Google aramasında ve AI Overviews'da görünmek için normal Googlebot'un sayfalarınızı tarayabilmesi yeter."
+      },
+      {
+        "p": "Kontrol: tarayıcıya `siteniz.com/robots.txt` yazın. İçinde bu robotlar için `Disallow: /` satırı görüyorsanız, bunu bilinçli bir kararla koyup koymadığınızı sorun. Bazı barındırma paketleri, güvenlik eklentileri ve CDN'ler (örneğin bot koruma modları) robotları sizin haberiniz olmadan engelleyebilir; Perplexity bu uyarıyı kendi belgesinde Cloudflare için ayrıca yapıyor."
+      },
+      {
+        "h": "2. İçerik JavaScript olmadan da görünsün"
+      },
+      {
+        "p": "Bir robotun sayfayı nasıl gördüğünü yaklaşık görmek için sayfada sağ tıklayıp \"Sayfa kaynağını görüntüle\" deyin. Hizmetleriniz, adresiniz ve telefonunuz o kaynak kodunda düz metin olarak geçiyorsa iyi. Yalnızca boş bir kutu ve script dosyaları görüyorsanız, metin sayfa yüklendikten sonra ekrana basılıyor demektir ve bunu çalıştırmayan robot boş sayfa görür. Hangi robotun kodu çalıştırdığı konusunda her platform için resmî bir açıklama bulamadık; güvenli yol, temel bilgiyi düz HTML'de vermektir."
+      },
+      {
+        "h": "3. Yapılandırılmış veri: Organization ve LocalBusiness"
+      },
+      {
+        "p": "Schema.org işaretlemesi (JSON-LD), sayfanın ne hakkında olduğunu makinenin anlayacağı biçimde yazar. Google'ın yerel işletme belgesinde `name` ve `address` zorunlu alanlar; çalışma saatleri gibi ek bilgiler de verilebilir. Dükkânınız ya da ofisiniz varsa `LocalBusiness`, yoksa `Organization` işaretlemesi kullanın; ad, adres ve telefon sayfada görünenle birebir aynı olsun."
+      },
+      {
+        "p": "Bir ayrıntı: Google, AI Overviews ve AI Mode'da yer almak için ayrıca bir işaretleme ya da özel dosya gerekmediğini, özel bir schema.org verisi eklemenize gerek olmadığını yazıyor. Yapılandırılmış veri bir sıralama hilesi değil; bilginin doğru okunmasını kolaylaştıran bir düzen."
+      },
+      {
+        "h": "4. Müşterinin sorduğu soruya cevap veren sayfalar"
+      },
+      {
+        "p": "Asistanlar ve arama motorları, soruya doğrudan cevap veren sayfaları kullanışlı bulur. Bunun için üç somut iş var:"
+      },
+      {
+        "ul": [
+          "Her ana hizmet için ayrı bir sayfa: \"Tesisat\" tek sayfada değil, \"Kaçak tespiti\", \"Petek temizliği\" gibi ayrı başlıklarda.",
+          "Hizmet verdiğiniz her şehir ya da ilçe için, gerçekten orada hizmet veriyorsanız, ayrı ve kendine özgü içerikli bir sayfa. Şehir adını değiştirip kopyalanmış sayfalar işe yaramaz.",
+          "Her sayfada müşterinin gerçekten sorduğu soruların iki üç cümlelik cevapları: ne kadar sürer, fiyatı neye bağlı, hangi bölgelere gidiyorsunuz."
+        ]
+      },
+      {
+        "p": "Google'a göre AI özelliklerinde bir sayfanın bağlantı olarak gösterilebilmesi için dizinde olması ve snippet ile gösterilmeye uygun olması gerekir; bunun ötesinde ek bir koşul yok. Dizine alınma kontrolünü [siteniz var ama kimse aramıyor](/blog/web-sitem-var-musteri-gelmiyor/) yazısındaki Search Console adımıyla yapabilirsiniz."
+      },
+      {
+        "h": "5. llms.txt: isteğe bağlı, garanti değil"
+      },
+      {
+        "p": "`llms.txt`, sitenin kısa bir özetini tek dosyada sunmayı öneren bir fikir. Google, AI özelliklerinde görünmek için böyle bir dosyaya ihtiyaç olmadığını açıkça söylüyor. OpenAI ve Perplexity'nin robot belgelerinde de bu dosyadan söz edilmiyor. Hazırlamak zarar vermez ama emek ayıracaksanız önce 1-4 ve 6. adımlara ayırın."
+      },
+      {
+        "h": "6. Site dışında da tutarlı olun"
+      },
+      {
+        "p": "Asistanlar sitenizin yanında harita kayıtlarını, rehberleri ve yorumları da kaynak olarak kullanabilir. Ad, adres ve telefonu şu yerlerde yan yana yazıp karşılaştırın: siteniz, Google İşletme Profili, Instagram ve Facebook sayfanız, rehber siteler. \"Ltd. Şti.\" bir yerde var, bir yerde yok; eski telefon bir yerde kalmış: bunlar çelişkidir ve düzeltmesi ücretsizdir."
+      },
+      {
+        "p": "Google İşletme Profili'ni doğrulayın, çalışma saatlerini, hizmetleri ve fotoğrafları güncel tutun. Adımlar [Google İşletme Profili rehberinde](/blog/google-isletme-profili-nedir/). Uygunsa ChatGPT'deki işletme kaydını da kontrol edin; ayrıntılar için [ChatGPT Business Hub nedir](/blog/chatgpt-business-hub-nedir/) yazısına bakın."
+      },
+      {
+        "h": "Neler işe yaramaz?"
+      },
+      {
+        "ul": [
+          "\"ChatGPT'de birinci çıkarırım\" vaadi. Hiçbir platform işletmelere önerilerde yer garantisi vermiyor; Perplexity ve OpenAI belgeleri de böyle bir söz içermiyor.",
+          "Robots.txt'e izin satırı eklemek tek başına bir şey değiştirmez. Okunabilir, doğru ve işe yarar içerik yoksa robotun okuyacağı bir şey de yok.",
+          "Her şehir için kopyala-yapıştır sayfalar.",
+          "Aynı soruyu bir kez sorup sonuca göre karar vermek. Cevaplar değişir."
+        ]
+      },
+      {
+        "h": "Bir akşamlık kontrol listesi"
+      },
+      {
+        "ul": [
+          "Üç asistanda üç soruyu sorun, cevapları kaydedin.",
+          "`siteniz.com/robots.txt` içinde OAI-SearchBot ve PerplexityBot engelli mi bakın.",
+          "Sayfa kaynağında telefon ve adresiniz düz metin olarak görünüyor mu?",
+          "Ana sayfada Organization ya da LocalBusiness işaretlemesi var mı, bilgiler görünenle aynı mı?",
+          "Her ana hizmetin kendi sayfası var mı?",
+          "Ad, adres ve telefon siteniz, Google İşletme Profili ve sosyal profillerde aynı mı?"
+        ]
+      },
+      {
+        "p": "Teknik tarafın kısa bir özetini görmek isterseniz ücretsiz [site checkup](/checkup/) aracını deneyin."
+      },
+      {
+        "h": "Dürüst uyarı"
+      },
+      {
+        "p": "Asistanların neyi önereceğini kimse kontrol etmiyor. Yapılabilecek olan, sitenizi okunabilir ve tutarlı kılıp aday olmaktır. Okunamayan site aday bile değildir."
+      },
+      {
+        "h": "Resmî kaynaklar"
+      },
+      {
+        "links": [
+          {
+            "label": "OpenAI: Crawler belgeleri (OAI-SearchBot, GPTBot, ChatGPT-User)",
+            "href": "https://developers.openai.com/api/docs/bots"
+          },
+          {
+            "label": "Perplexity: Robotlar (PerplexityBot, Perplexity-User)",
+            "href": "https://docs.perplexity.ai/guides/bots"
+          },
+          {
+            "label": "Google Search Central: Yaygın Google tarayıcıları (Google-Extended)",
+            "href": "https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers"
+          },
+          {
+            "label": "Google Search Central: AI özellikleri ve web siteniz",
+            "href": "https://developers.google.com/search/docs/appearance/ai-features"
+          },
+          {
+            "label": "Google Search Central: LocalBusiness yapılandırılmış verisi",
+            "href": "https://developers.google.com/search/docs/appearance/structured-data/local-business"
+          }
+        ]
+      },
+      {
+        "note": "**ai-ulu'da:** Kurduğumuz her site bu adımlarla birlikte teslim edilir. Mevcut sitenizi de kontrol edebiliriz."
+      }
     ],
-    cta: { text: "Sitenizin adresini WhatsApp'tan gönderin, altı maddeyi kontrol edip sonucu yazalım →", message: "Merhaba, sitemin yapay zekâ aramalarındaki durumunu kontrol eder misiniz? Adres: " },
+    "cta": {
+      "text": "Sitenizin adresini WhatsApp'tan gönderin, altı maddeyi kontrol edip sonucu yazalım →",
+      "message": "Merhaba, sitemin yapay zekâ aramalarındaki durumunu kontrol eder misiniz? Adres: "
+    }
   },
   {
-    slug: "web-sitem-var-musteri-gelmiyor",
-    title: "Siteniz var ama kimse aramıyor: 5 yaygın neden",
-    description: "Siteye ziyaretçi geliyor ama telefon çalmıyor mu? Ziyaretçiyi müşteriye çevirmeyen sitelerde en sık görülen 5 hata ve düzeltmeleri.",
-    targetQuery: "web sitesi neden müşteri getirmiyor",
-    published: DATE,
-    updated: "2026-11-23",
-    body: [
-      { p: "Site yaptırdınız, para verdiniz, bekliyorsunuz. Telefon çalmıyor. Sorun çoğu zaman tasarımın güzelliği değil; aşağıdaki beş şeyden biridir. İlk beşini kendi telefonunuzdan on dakikada, Google ile ilgili son ikisini bir akşamda kontrol edebilirsiniz." },
-      { h: "1. Telefonda geç açılıyor" },
-      { p: "Ziyaretçilerinizin büyük kısmı siteye telefondan, çoğu zaman mobil internetle girer. Sitenizi Wi-Fi'ı kapatıp açın. Ekran birkaç saniye boş kalıyorsa, ziyaretçi geri tuşuna basmıştır. Ağır görseller ve gereksiz eklentiler en sık nedenlerdir. Google'ın ücretsiz PageSpeed Insights aracı size mobil skorunuzu ve nedenini söyler." },
-      { p: "Neye bakacaksınız? Google'ın Core Web Vitals eşiklerine göre ana içeriğin yüklenmesi (LCP) 2,5 saniye ya da altında, tıklamaya yanıt (INP) 200 milisaniye ya da altında, sayfanın kaymaması (CLS) 0,1 ya da altında olmalı; LCP için 4 saniyenin üstü \"zayıf\" sayılıyor. Google'ın yayımladığı bir kıyaslamaya göre mobil ziyaretlerin yüzde 53'ü sayfa üç saniyeden uzun sürerse terk ediliyor. Bu veri 2016 tarihli; bugünün kesin oranı olarak değil, yön gösteren bir referans olarak okuyun." },
-      { p: "Kendiniz yapabileceğiniz en etkili iki şey: görselleri küçültmek (telefon fotoğrafı doğrudan yüklenmesin) ve kullanmadığınız eklentileri silmek." },
-      { h: "2. Ne yaptığınız ilk ekranda yazmıyor" },
-      { p: "Siteyi açın, hiçbir yere dokunmadan beş saniye bakın. Ne iş yaptığınız, nerede olduğunuz ve nasıl ulaşılacağı görünüyor mu? \"Hoş geldiniz\" ve \"Kalite bizim işimiz\" hiçbir şey söylemez. \"Bornova'da 7/24 çilingir, 15 dakikada kapınızda\" söyler." },
-      { h: "3. Ulaşmak zahmetli" },
-      { p: "İletişim sayfasını bulmak, numarayı kopyalamak, rehbere kaydetmek. Her adımda insan kaybedersiniz. Telefonda ekranın altında sabit duran iki buton yeter: Ara ve WhatsApp. Tek dokunuş. Uzun formlar da aynı sorunu yaratır; ad ve telefon çoğu iş için yeterlidir." },
-      { p: "Kontrol: telefonunuzdan siteyi açın ve bir yabancı gibi \"şimdi ne yapmam gerekiyor?\" diye sorun. Cevap için kaydırmanız gerekiyorsa net bir çağrı eksik demektir. Buton metni de önemlidir: \"Gönder\" yerine \"Ücretsiz keşif için WhatsApp'tan yaz\" ne olacağını söyler." },
-      { h: "4. Güvenmek için neden yok" },
-      { p: "Sizi tanımayan biri neden sizi arasın? Gerçek iş fotoğrafları, müşteri yorumları, kaç yıldır bu işi yaptığınız, adresiniz. Stok fotoğraftaki gülümseyen ekip güven vermez; sizin dükkânınızın önünde çekilmiş vasat bir fotoğraf verir." },
-      { h: "5. Zaten kimse gelmiyor" },
-      { p: "Belki sorun dönüşüm değil, ziyaretçi yokluğudur. Bunu bilmenin tek yolu ölçmektir. Sitenizde bir ziyaretçi sayacı yoksa karanlıkta yürüyorsunuz. Ayda kaç kişi geliyor, nereden geliyor, hangi sayfadan çıkıyor: bu üç sayı olmadan yapılan her değişiklik tahmindir." },
-      { h: "6. Google siteyi hiç görmemiş olabilir" },
-      { p: "Bazen sorun sitenin kötü olması değil, Google'ın onu dizine eklememiş olmasıdır. Önce Google'a işletme adınızı yazın; çıkıyor mu? Sonra ücretsiz Google Search Console'a sitenizi ekleyin ve üstteki kutuya ana sayfa adresinizi yapıştırın. \"URL is on Google\" yazıyorsa sayfa dizinde demektir. \"URL is not on Google\" yazıyorsa nedenini aynı ekran gösterir; son tarama tarihi boşsa Google sayfayı henüz bulmamıştır ve \"Test live URL\", ardından \"Request indexing\" diyebilirsiniz." },
-      { p: "İki uyarı. Google'ın kendi yardım sayfası, \"dizinde\" yazmasının sayfanın aramada çıkacağını garanti etmediğini söylüyor. Ayrıca `site:` aramaları eksik sonuç verebilir; kesin cevabı Search Console verir. Siteyi yeni yaptırdıysanız birkaç gün beklemek normaldir. Haftalar geçtiyse sayfa kodunda yanlışlıkla `noindex` kalmış olabilir; siteyi yapan kişiye sorun." },
-      { h: "7. Google İşletme Profili yok ya da yarım" },
-      { p: "Yerel aramalarda (\"yakınımda\", \"Bornova çilingir\") insanlar çoğu zaman siteye değil haritadaki kutuya bakar. Profil doğrulanmamışsa bilgilerini düzenleyemezsiniz; Google, eksik profilin müşterinin sizi bulmasını zorlaştırabileceğini söylüyor. Telefonla doğrulama çıkarsa numaranın gerçekten cevap verebilmesi gerekir; sesli yanıt sistemi (IVR) kodu alamıyor. Kurulumdan doğrulamaya kadar adım adım [Google İşletme Profili rehberi](/blog/google-isletme-profili-nedir/) yazısında." },
-      { ul: [
-        "Çalışma saatlerini, tatil günleri dahil, girin.",
-        "Telefonu ve site adresini yazın; ikisi sitenizdekiyle birebir aynı olsun.",
-        "Dükkân önü, iç mekân ve çalışma fotoğrafı yükleyin.",
-        "Gelen yorumlara kısa ve gerçek cevap verin.",
-      ] },
-      { p: "Google, fotoğraf ekleyen işletmelerin yol tarifi isteklerinin yüzde 42 daha fazla olduğunu yazıyor. Bu Google'ın kendi yayımladığı bir rakam; biz bağımsız olarak doğrulamadık." },
-      { h: "Hangisinden başlamalı?" },
-      { p: "Sıra önemli: önce ölçüm (5), sonra hız (1), sonra iletişim butonları (3). Dizine eklenme (6) ve Google İşletme Profili (7) de aynı hafta bakılacak ücretsiz işlerdir. Bunlar çoğu sitede bir iki günde düzelir ve yeniden site yaptırmayı gerektirmez. İlk ekran (2) ve güven (4) içerik işidir, biraz daha zaman ister." },
-      { p: "Mevcut siteniz bu yediyi kaldıramayacak kadar eskiyse yenilemek daha ucuza gelir. Ama önce düzeltmeyi deneyin. Yeni site yaptıracaksanız bütçeyi bilmek için [web sitesi fiyatları 2026](/blog/web-sitesi-fiyatlari-2026/) yazısına bakın." },
-      { h: "Bir akşamlık kontrol listesi" },
-      { ul: [
-        "Telefonda Wi-Fi kapalıyken siteyi açın; ekran kaç saniyede doluyor?",
-        "PageSpeed Insights'ta mobil sonucunuza bakın, kırmızı uyarıları not edin.",
-        "İlk ekranda iş, şehir ve ulaşım yolu görünüyor mu?",
-        "Ekranın altında sabit Ara ve WhatsApp butonu var mı?",
-        "Google'da işletme adınızı arayın: site ve harita kutusu çıkıyor mu?",
-        "Search Console'da ana sayfanızın durumuna bakın.",
-        "Google İşletme Profili'nde saat, telefon ve fotoğraf güncel mi?",
-      ] },
-      { p: "Yedi maddenin yarısında \"hayır\" diyorsanız, sorun muhtemelen tek bir yerde değil. O zaman en çok müşteriye dokunan düzeltmeden, yani ulaşım butonlarından ve Google İşletme Profili'nden başlamak mantıklıdır; ikisi de ücretsizdir ve site yenilemeyi beklemez." },
-      { h: "Aramada nasıl göründüğünüzü kendiniz ölçün" },
-      { p: "Ücretsiz [site checkup](/checkup/) aracı sitenizin temel teknik ve arama sinyallerini tek sayfada gösterir. Yapay zekâ asistanlarının da sitenizi okuyabilmesi için [yapay zekâ aramalarında görünmek](/blog/yapay-zeka-aramalarinda-gorunmek/) yazısındaki maddeleri kontrol edin." },
-      { h: "Kaynaklar" },
-      { links: [
-        { label: "web.dev: Core Web Vitals eşikleri", href: "https://web.dev/articles/defining-core-web-vitals-thresholds" },
-        { label: "Google Search Console Yardım: URL Inspection tool", href: "https://support.google.com/webmasters/answer/9012289" },
-        { label: "Google İşletme Profili Yardım: İşletmenizi doğrulayın", href: "https://support.google.com/business/answer/7107242" },
-        { label: "Google İşletme Profili Yardım: Profilinizi düzenleyin", href: "https://support.google.com/business/answer/14368911" },
-        { label: "Think with Google: Mobil sayfa hızı kıyaslamaları (2017)", href: "https://thinkwithgoogle.com/intl/en-gb/marketing-strategies/app-and-mobile/mobile-page-speed-new-industry-benchmarks" },
-      ] },
-      { note: "**İkinci bir göz isterseniz:** Sitenizin adresini gönderin, maddeleri telefonda kontrol edip hangisinin sizi en çok tuttuğunu yazalım. Ücretsiz." },
+    "slug": "web-sitem-var-musteri-gelmiyor",
+    "title": "Siteniz var ama kimse aramıyor: 5 yaygın neden",
+    "description": "Siteye ziyaretçi geliyor ama telefon çalmıyor mu? Ziyaretçiyi müşteriye çevirmeyen sitelerde en sık görülen 5 hata ve düzeltmeleri.",
+    "targetQuery": "web sitesi neden müşteri getirmiyor",
+    "published": "2026-11-11",
+    "updated": "2026-11-23",
+    "body": [
+      {
+        "p": "Site yaptırdınız, para verdiniz, bekliyorsunuz. Telefon çalmıyor. Sorun çoğu zaman tasarımın güzelliği değil; aşağıdaki beş şeyden biridir. İlk beşini kendi telefonunuzdan on dakikada, Google ile ilgili son ikisini bir akşamda kontrol edebilirsiniz."
+      },
+      {
+        "h": "1. Telefonda geç açılıyor"
+      },
+      {
+        "p": "Ziyaretçilerinizin büyük kısmı siteye telefondan, çoğu zaman mobil internetle girer. Sitenizi Wi-Fi'ı kapatıp açın. Ekran birkaç saniye boş kalıyorsa ziyaretçi geri tuşuna basmıştır. Ağır görseller ve gereksiz eklentiler en sık nedenler. Google'ın ücretsiz PageSpeed Insights aracı mobil skorunuzu ve nedenini söyler."
+      },
+      {
+        "p": "Neye bakacaksınız? Google'ın Core Web Vitals eşiklerine göre ana içeriğin yüklenmesi (LCP) 2,5 saniye ya da altında, tıklamaya yanıt (INP) 200 milisaniye ya da altında, sayfanın kaymaması (CLS) 0,1 ya da altında olmalı; LCP için 4 saniyenin üstü \"zayıf\" sayılıyor. Google'ın yayımladığı bir kıyaslamaya göre mobil ziyaretlerin yüzde 53'ü sayfa üç saniyeden uzun sürerse terk ediliyor. Bu veri 2016 tarihli; bugünün kesin oranı olarak değil, yön gösteren bir referans olarak okuyun."
+      },
+      {
+        "p": "Kendiniz yapabileceğiniz en etkili iki şey: görselleri küçültmek (telefon fotoğrafı doğrudan yüklenmesin) ve kullanmadığınız eklentileri silmek."
+      },
+      {
+        "h": "2. Ne yaptığınız ilk ekranda yazmıyor"
+      },
+      {
+        "p": "Siteyi açın, hiçbir yere dokunmadan beş saniye bakın. Ne iş yaptığınız, nerede olduğunuz ve nasıl ulaşılacağı görünüyor mu? \"Hoş geldiniz\" ve \"Kalite bizim işimiz\" hiçbir şey söylemez. \"Bornova'da 7/24 çilingir, 15 dakikada kapınızda\" söyler."
+      },
+      {
+        "h": "3. Ulaşmak zahmetli"
+      },
+      {
+        "p": "İletişim sayfasını bulmak, numarayı kopyalamak, rehbere kaydetmek. Her adımda insan kaybedersiniz. Telefonda ekranın altında sabit duran iki buton yeter: Ara ve WhatsApp. Tek dokunuş. Uzun formlar da aynı sorunu yaratır; ad ve telefon çoğu iş için yeterlidir."
+      },
+      {
+        "p": "Kontrol: telefonunuzdan siteyi açın ve bir yabancı gibi \"şimdi ne yapmam gerekiyor?\" diye sorun. Cevap için kaydırmanız gerekiyorsa net bir çağrı eksik demektir. Buton metni de önemli: \"Gönder\" yerine \"Ücretsiz keşif için WhatsApp'tan yaz\" ne olacağını söyler."
+      },
+      {
+        "h": "4. Güvenmek için neden yok"
+      },
+      {
+        "p": "Sizi tanımayan biri neden sizi arasın? Gerçek iş fotoğrafları, müşteri yorumları, kaç yıldır bu işi yaptığınız, adresiniz. Stok fotoğraftaki gülümseyen ekip güven vermez; sizin dükkânınızın önünde çekilmiş vasat bir fotoğraf verir."
+      },
+      {
+        "h": "5. Zaten kimse gelmiyor"
+      },
+      {
+        "p": "Belki sorun dönüşüm değil, ziyaretçi yokluğudur. Bunu bilmenin tek yolu ölçmek. Sitenizde bir ziyaretçi sayacı yoksa karanlıkta yürüyorsunuz. Ayda kaç kişi geliyor, nereden geliyor, hangi sayfadan çıkıyor: bu üç sayı olmadan yapılan her değişiklik tahmindir."
+      },
+      {
+        "h": "6. Google siteyi hiç görmemiş olabilir"
+      },
+      {
+        "p": "Bazen sorun sitenin kötü olması değil, Google'ın onu dizine eklememiş olmasıdır. Önce Google'a işletme adınızı yazın; çıkıyor mu? Sonra ücretsiz Google Search Console'a sitenizi ekleyin ve üstteki kutuya ana sayfa adresinizi yapıştırın. \"URL is on Google\" yazıyorsa sayfa dizinde demektir. \"URL is not on Google\" yazıyorsa nedenini aynı ekran gösterir; son tarama tarihi boşsa Google sayfayı henüz bulmamıştır ve \"Test live URL\", ardından \"Request indexing\" diyebilirsiniz."
+      },
+      {
+        "p": "İki uyarı. Google'ın kendi yardım sayfası, \"dizinde\" yazmasının sayfanın aramada çıkacağını garanti etmediğini söylüyor. `site:` aramaları da eksik sonuç verebilir; kesin cevabı Search Console verir. Siteyi yeni yaptırdıysanız birkaç gün beklemek normaldir. Haftalar geçtiyse sayfa kodunda yanlışlıkla `noindex` kalmış olabilir; siteyi yapan kişiye sorun."
+      },
+      {
+        "h": "7. Google İşletme Profili yok ya da yarım"
+      },
+      {
+        "p": "Yerel aramalarda (\"yakınımda\", \"Bornova çilingir\") insanlar çoğu zaman siteye değil haritadaki kutuya bakar. Profil doğrulanmamışsa bilgilerini düzenleyemezsiniz; Google, eksik profilin müşterinin sizi bulmasını zorlaştırabileceğini söylüyor. Telefonla doğrulama çıkarsa numaranın gerçekten cevap verebilmesi gerekir; sesli yanıt sistemi (IVR) kodu alamıyor. Kurulumdan doğrulamaya kadar adım adım [Google İşletme Profili rehberi](/blog/google-isletme-profili-nedir/) yazısında."
+      },
+      {
+        "ul": [
+          "Çalışma saatlerini, tatil günleri dahil, girin.",
+          "Telefonu ve site adresini yazın; ikisi sitenizdekiyle birebir aynı olsun.",
+          "Dükkân önü, iç mekân ve çalışma fotoğrafı yükleyin.",
+          "Gelen yorumlara kısa ve gerçek cevap verin."
+        ]
+      },
+      {
+        "p": "Google, fotoğraf ekleyen işletmelerin yol tarifi isteklerinin yüzde 42 daha fazla olduğunu yazıyor. Bu Google'ın kendi yayımladığı bir rakam; biz bağımsız olarak doğrulamadık."
+      },
+      {
+        "h": "Hangisinden başlamalı?"
+      },
+      {
+        "p": "Sıra önemli: önce ölçüm (5), sonra hız (1), sonra iletişim butonları (3). Dizine eklenme (6) ve Google İşletme Profili (7) de aynı hafta bakılacak ücretsiz işler. Bunlar çoğu sitede bir iki günde düzelir ve yeniden site yaptırmayı gerektirmez. İlk ekran (2) ve güven (4) içerik işi, biraz daha zaman ister."
+      },
+      {
+        "p": "Mevcut siteniz bu yediyi kaldıramayacak kadar eskiyse yenilemek daha ucuza gelir. Ama önce düzeltmeyi deneyin. Yeni site yaptıracaksanız bütçeyi bilmek için [web sitesi fiyatları 2026](/blog/web-sitesi-fiyatlari-2026/) yazısına bakın."
+      },
+      {
+        "h": "Bir akşamlık kontrol listesi"
+      },
+      {
+        "ul": [
+          "Telefonda Wi-Fi kapalıyken siteyi açın; ekran kaç saniyede doluyor?",
+          "PageSpeed Insights'ta mobil sonucunuza bakın, kırmızı uyarıları not edin.",
+          "İlk ekranda iş, şehir ve ulaşım yolu görünüyor mu?",
+          "Ekranın altında sabit Ara ve WhatsApp butonu var mı?",
+          "Google'da işletme adınızı arayın: site ve harita kutusu çıkıyor mu?",
+          "Search Console'da ana sayfanızın durumuna bakın.",
+          "Google İşletme Profili'nde saat, telefon ve fotoğraf güncel mi?"
+        ]
+      },
+      {
+        "p": "Yedi maddenin yarısında \"hayır\" diyorsanız, sorun muhtemelen tek bir yerde değil. O zaman en çok müşteriye dokunan düzeltmeden, yani ulaşım butonlarından ve Google İşletme Profili'nden başlamak mantıklıdır; ikisi de ücretsizdir ve site yenilemeyi beklemez."
+      },
+      {
+        "h": "Aramada nasıl göründüğünüzü kendiniz ölçün"
+      },
+      {
+        "p": "Ücretsiz [site checkup](/checkup/) aracı sitenizin temel teknik ve arama sinyallerini tek sayfada gösterir. Yapay zekâ asistanlarının da sitenizi okuyabilmesi için [yapay zekâ aramalarında görünmek](/blog/yapay-zeka-aramalarinda-gorunmek/) yazısındaki maddeleri kontrol edin."
+      },
+      {
+        "h": "Kaynaklar"
+      },
+      {
+        "links": [
+          {
+            "label": "web.dev: Core Web Vitals eşikleri",
+            "href": "https://web.dev/articles/defining-core-web-vitals-thresholds"
+          },
+          {
+            "label": "Google Search Console Yardım: URL Inspection tool",
+            "href": "https://support.google.com/webmasters/answer/9012289"
+          },
+          {
+            "label": "Google İşletme Profili Yardım: İşletmenizi doğrulayın",
+            "href": "https://support.google.com/business/answer/7107242"
+          },
+          {
+            "label": "Google İşletme Profili Yardım: Profilinizi düzenleyin",
+            "href": "https://support.google.com/business/answer/14368911"
+          },
+          {
+            "label": "Think with Google: Mobil sayfa hızı kıyaslamaları (2017)",
+            "href": "https://thinkwithgoogle.com/intl/en-gb/marketing-strategies/app-and-mobile/mobile-page-speed-new-industry-benchmarks"
+          }
+        ]
+      },
+      {
+        "note": "**İkinci bir göz isterseniz:** Sitenizin adresini gönderin, maddeleri telefonda kontrol edip hangisinin sizi en çok tuttuğunu yazalım. Ücretsiz."
+      }
     ],
-    cta: { text: "WhatsApp'tan site adresinizi gönderin →", message: "Merhaba, sitemi kontrol eder misiniz? Adres: " },
+    "cta": {
+      "text": "WhatsApp'tan site adresinizi gönderin →",
+      "message": "Merhaba, sitemi kontrol eder misiniz? Adres: "
+    }
   },
   {
-    slug: "web-sitesi-sozlesmesinde-olmasi-gerekenler",
-    title: "Web sitesi yaptırırken sözleşmede olması gereken 6 madde",
-    metaTitle: "Web sitesi sözleşmesi: olması gereken 6 madde",
-    description: "Alan adı kimin adına? Kodlar sizin mi? Site yaptırırken sonradan başınızı ağrıtmaması için yazılı olması gereken 6 madde.",
-    targetQuery: "web tasarım sözleşmesinde nelere dikkat edilmeli",
-    published: DATE,
-    updated: "2026-11-23",
-    body: [
-      { p: "Web sitesi işlerinde en pahalı sorunlar site yapılırken değil, bir yıl sonra çıkar: ajansla yollar ayrılır ve sitenin aslında sizin olmadığını öğrenirsiniz. Aşağıdaki altı madde yazılı değilse, imzalamadan önce yazdırın. Bu hukuki tavsiye değildir; büyük projelerde sözleşmeyi bir avukata gösterin." },
-      { h: "1. Alan adı sizin adınıza kayıtlı olmalı" },
-      { p: "`isletmeniz.com` adresi kimin hesabında? Yapan kişinin hesabındaysa, yenilemeyi unuttuğunda ya da aranız bozulduğunda adresinizi kaybedebilirsiniz. Alan adını kendi adınıza, kendi e-postanızla alın; yönetim yetkisini yapan kişiye siz verirsiniz, tersi değil." },
-      { p: "Kontrol: alan adı firmasının sitesine kendi hesabınızla girebiliyor musunuz? Kayıt sahibi olarak adınız ya da şirket unvanınız görünüyor mu? Yenileme tarihi ve yenileme uyarılarının gideceği e-posta da sizin olmalı." },
-      { h: "2. Kod, tasarım ve içerik teslim edilmeli" },
-      { p: "\"Site sizin\" demek yetmez. Dosyaların size hangi biçimde, ne zaman teslim edileceği yazmalı. Kiralık altyapılarda site taşınamaz; bunu baştan bilin, sonradan öğrenmeyin." },
-      { p: "Hukuk tarafında bilmeniz gereken bir kural var: Fikir ve Sanat Eserleri Kanunu'nun 52. maddesine göre mali haklara ilişkin sözleşmelerin yazılı olması ve devredilen hakların ayrı ayrı gösterilmesi şarttır. Bir hukuk bürosunun yorumuna göre işlemin amacı ve konusu dışında kalan hakların devredilmediği kabul edilir. Yani sözleşmede yalnızca \"site teslim edilir\" yazıyorsa, kodu değiştirme ya da başka birine verme hakkınız tartışmaya açılabilir. Şunu yazdırın: kaynak kodun, tasarım dosyalarının ve metin ile görsellerin kullanım ve değiştirme hakkı ödeme tamamlanınca size geçer. Üçüncü taraf eklenti ve yazı tipi lisansları ayrıca listelensin; onlar yapanın değil, lisans sahibinin malıdır." },
-      { h: "3. Tüm giriş bilgileri sizde olmalı" },
-      { p: "Yönetim paneli, barındırma, alan adı, e-posta, Google İşletme Profili, istatistik aracı. Hepsinde yönetici hesabı size ait olmalı. Yapan kişi yetkili kullanıcı olur, sahip olmaz." },
-      { p: "Teslimde bir giriş listesi isteyin: hangi hizmet, hangi hesap, kimin e-postası bağlı. Yapan kişinin kendi e-postasıyla açılmış bir hesap varsa, teslimden önce sahipliği size aktarsın. Parolalar bir mesajla değil, parola yöneticisiyle paylaşılsın ve teslimde değiştirilsin." },
-      { h: "4. Kapsam, takvim ve revizyon sayısı yazılı olmalı" },
-      { p: "Hangi sayfalar, hangi özellikler, kaç revizyon, hangi tarihte. İçerik sizden bekleniyorsa onun da tarihi. \"Yaklaşık bir ay\" bir tarih değildir." },
-      { ul: [
-        "**Kapsam:** sayfa listesi ve özellikler tek tek yazılsın; yazılmayan şey kapsam dışıdır.",
-        "**Revizyon:** \"iki tur revizyon\" gibi bir sayı ve bir turun ne demek olduğu (tek toplu geri bildirim) yazılsın.",
-        "**Takvim:** içerik ve görselleri siz geç verirseniz tarihin kayacağı da yazılsın; ikisi birbirine bağlı olmalı.",
-        "**Teslim kriteri:** \"yayında ve telefonda çalışıyor\" gibi kontrol edebileceğiniz bir tanım olsun.",
-      ] },
-      { h: "5. Ödeme teslimata bağlı olmalı" },
-      { p: "Tamamı peşin ödenen işin bitme hızı düşer. Yaygın ve adil olan, bir kısmı başta, kalanı yayında ödenen plandır. Hangi aşamada ne ödeneceği yazılsın; örneğin ilk kısım başlangıçta, ikinci kısım tasarım onayında, son kısım yayında ve teslimle birlikte. Kod ve giriş bilgilerinin teslimi son ödemeyle aynı gün olsun." },
-      { h: "6. Yayından sonraki maliyetler belli olmalı" },
-      { p: "Barındırma, alan adı yenileme, bakım. Yıllık ne tutuyor? Bakım almazsanız site çalışmaya devam ediyor mu? Küçük bir değişiklik için ne ödersiniz? İlk yıl ücretsiz olan kalemin ikinci yıl fiyatı şimdiden yazılsın." },
-      { p: "Bakım istiyorsanız \"bakım\" kelimesinin neyi kapsadığı yazılsın: güvenlik güncellemeleri, yedekleme, küçük içerik değişikliği, arıza halinde ne kadar sürede dönüş. Süre yazılmamışsa sizin beklentiniz ile yapanın beklentisi farklı çıkabilir." },
-      { h: "Kişisel veri: kim sorumlu?" },
-      { p: "Sitenizde iletişim formu, rezervasyon ya da üyelik varsa kişisel veri topluyorsunuz demektir. Kişisel Verileri Koruma Kurumu'nun yayınına göre veri sorumlusu, verilerin hangi amaçla ve nasıl işleneceğini belirleyen taraftır; veri işleyen ise onun yetkisiyle ve adına veriyi işleyendir. İşletme olarak sorumlu genellikle sizsiniz; siteyi kuran ya da barındıran taraf sizin adınıza veri işliyorsa veri işleyen olabilir. Bu ayrım her olayda aynı çıkmaz, bu yüzden sözleşmeye şunlar yazılsın: formdan gelen verilerin nerede tutulduğu, kimin erişebildiği ve ilişki bittiğinde silinmesi ya da size teslimi. Aydınlatma metni gibi yükümlülükler için güncel bilgiyi kvkk.gov.tr'den kontrol edin; kesin cevap için avukata sorun." },
-      { h: "İlişki biterse ne olur?" },
-      { p: "Sözleşmeyi imzalarken ayrılığı da düşünün. Fesih halinde ödenmiş işin ne kadarının size ait olacağı, giriş bilgilerinin kaç gün içinde devredileceği ve yapılan işin kısmen teslim edilip edilmeyeceği yazılsın. Bu üç satır, anlaşmazlıkta konuşmayı ciddi şekilde kısaltır." },
-      { h: "İmzadan önce kontrol listesi" },
-      { ul: [
-        "Alan adı kayıt sahibi ben miyim?",
-        "Kod, tasarım ve içeriğin kullanım ve değiştirme hakkı yazılı olarak bana mı geçiyor?",
-        "Tüm hesaplarda yönetici ben miyim?",
-        "Sayfalar, revizyon sayısı ve teslim tarihi yazılı mı?",
-        "Ödeme planı aşamalara bağlı mı, son ödeme teslimle birlikte mi?",
-        "Yıllık barındırma, yenileme ve bakım ücretleri ikinci yıl dahil yazılı mı?",
-        "Kişisel veri ve fesih maddesi var mı?",
-      ] },
-      { h: "Hızlı kontrol" },
-      { p: "Görüşmede tek bir soru çoğunu açığa çıkarır: **\"Yarın başka biriyle çalışmak istersem siteyi alıp gidebilir miyim?\"** Cevap net bir \"evet\" değilse, diğer maddeleri tek tek sorun. Bütçeyi karşılaştırmak için [web sitesi fiyatları 2026](/blog/web-sitesi-fiyatlari-2026/) yazısındaki aralıklara, fiyatı neyin değiştirdiğini anlamak için [web sitesi fiyatını ne belirler](/blog/web-sitesi-fiyatini-ne-belirler/) yazısına bakabilirsiniz." },
-      { p: "Sitenizi mevcut hâliyle görmek isterseniz ücretsiz [site checkup](/checkup/) aracı temel teknik sinyalleri tek sayfada gösterir." },
-      { h: "Kaynaklar" },
-      { links: [
-        { label: "Kulaçoğlu Hukuk: Eser sahibinin hakları, hakkın korunması ve devri (FSEK m.52 yorumu)", href: "https://kulacoglu.av.tr/eser-sahibinin-haklari-hakkin-korunmasi-ve-devri/" },
-        { label: "KVKK: Veri Sorumlusu ve Veri İşleyen (Kurum yayını)", href: "https://kvkk.gov.tr/SharedFolderServer/CMSFiles/31d9c444-27a5-4a75-95b1-1ca9bdb81ea5.pdf" },
-        { label: "Kişisel Verileri Koruma Kurumu", href: "https://www.kvkk.gov.tr/" },
-      ] },
-      { note: "**ai-ulu'da:** Tasarım, kod ve içerik yayında size teslim edilir. Kapsam ve takvim teklifte yazılıdır." },
+    "slug": "web-sitesi-sozlesmesinde-olmasi-gerekenler",
+    "title": "Web sitesi yaptırırken sözleşmede olması gereken 6 madde",
+    "metaTitle": "Web sitesi sözleşmesi: olması gereken 6 madde",
+    "description": "Alan adı kimin adına? Kodlar sizin mi? Site yaptırırken sonradan başınızı ağrıtmaması için yazılı olması gereken 6 madde.",
+    "targetQuery": "web tasarım sözleşmesinde nelere dikkat edilmeli",
+    "published": "2026-11-11",
+    "updated": "2026-11-23",
+    "body": [
+      {
+        "p": "Web sitesi işlerinde en pahalı sorunlar site yapılırken değil, bir yıl sonra çıkar: ajansla yollar ayrılır ve sitenin aslında size ait olmadığını öğrenirsiniz. Aşağıdaki altı madde yazılı değilse imzalamadan önce yazdırın. Bu hukuki tavsiye değildir; büyük projelerde sözleşmeyi bir avukata gösterin."
+      },
+      {
+        "h": "1. Alan adı sizin adınıza kayıtlı olmalı"
+      },
+      {
+        "p": "`isletmeniz.com` adresi kimin hesabında? Yapan kişinin hesabındaysa, yenilemeyi unuttuğunda ya da aranız bozulduğunda adresinizi kaybedebilirsiniz. Alan adını kendi adınıza, kendi e-postanızla alın. Yönetim yetkisini yapan kişiye siz verin, tersi değil."
+      },
+      {
+        "p": "Kontrol: alan adı firmasının sitesine kendi hesabınızla girebiliyor musunuz? Kayıt sahibi olarak adınız ya da şirket unvanınız görünüyor mu? Yenileme tarihi ve yenileme uyarılarının gideceği e-posta da sizin olmalı."
+      },
+      {
+        "h": "2. Kod, tasarım ve içerik teslim edilmeli"
+      },
+      {
+        "p": "\"Site sizin\" demek yetmez. Dosyaların size hangi biçimde, ne zaman teslim edileceği sözleşmede yazılı olmalı. Kiralık altyapılarda site taşınamaz; bunu baştan bilin, sonradan öğrenmeyin."
+      },
+      {
+        "p": "Hukuk tarafında bilmeniz gereken bir kural var: Fikir ve Sanat Eserleri Kanunu'nun 52. maddesine göre mali haklara ilişkin sözleşmelerin yazılı olması ve devredilen hakların ayrı ayrı gösterilmesi şarttır. Bir hukuk bürosunun yorumuna göre işlemin amacı ve konusu dışında kalan hakların devredilmediği kabul edilir. Yani sözleşmede yalnızca \"site teslim edilir\" yazıyorsa, kodu değiştirme ya da başka birine verme hakkınız tartışmaya açılabilir. Şunu yazdırın: kaynak kodun, tasarım dosyalarının ve metin ile görsellerin kullanım ve değiştirme hakkı ödeme tamamlanınca size geçer. Üçüncü taraf eklenti ve yazı tipi lisansları ayrıca listelensin; onlar yapanın değil, lisans sahibinin malıdır."
+      },
+      {
+        "h": "3. Tüm giriş bilgileri sizde olmalı"
+      },
+      {
+        "p": "Yönetim paneli, barındırma, alan adı, e-posta, Google İşletme Profili, istatistik aracı. Hepsinde yönetici hesabı size ait olmalı. Yapan kişi yetkili kullanıcı olur, sahip olmaz."
+      },
+      {
+        "p": "Teslimde bir giriş listesi isteyin: hangi hizmet, hangi hesap, kimin e-postası bağlı. Yapan kişinin kendi e-postasıyla açılmış bir hesap varsa teslimden önce sahipliği size aktarsın. Parolalar bir mesajla değil, parola yöneticisiyle paylaşılsın ve teslimde değiştirilsin."
+      },
+      {
+        "h": "4. Kapsam, takvim ve revizyon sayısı yazılı olmalı"
+      },
+      {
+        "p": "Hangi sayfalar, hangi özellikler, kaç revizyon, hangi tarihte. İçerik sizden bekleniyorsa onun da tarihi. \"Yaklaşık bir ay\" bir tarih değildir."
+      },
+      {
+        "ul": [
+          "**Kapsam:** sayfa listesi ve özellikler tek tek yazılsın; yazılmayan şey kapsam dışıdır.",
+          "**Revizyon:** \"iki tur revizyon\" gibi bir sayı ve bir turun ne demek olduğu (tek toplu geri bildirim) yazılsın.",
+          "**Takvim:** içerik ve görselleri siz geç verirseniz tarihin kayacağı da yazılsın; ikisi birbirine bağlı olmalı.",
+          "**Teslim kriteri:** \"yayında ve telefonda çalışıyor\" gibi kontrol edebileceğiniz bir tanım olsun."
+        ]
+      },
+      {
+        "h": "5. Ödeme teslimata bağlı olmalı"
+      },
+      {
+        "p": "Tamamı peşin ödenen işin bitme hızı düşer. Yaygın ve adil olan, bir kısmı başta, kalanı yayında ödenen plandır. Hangi aşamada ne ödeneceği yazılsın; örneğin ilk kısım başlangıçta, ikinci kısım tasarım onayında, son kısım yayında ve teslimle birlikte. Kod ve giriş bilgilerinin teslimi son ödemeyle aynı gün olsun."
+      },
+      {
+        "h": "6. Yayından sonraki maliyetler belli olmalı"
+      },
+      {
+        "p": "Barındırma, alan adı yenileme, bakım. Yıllık ne tutuyor? Bakım almazsanız site çalışmaya devam ediyor mu? Küçük bir değişiklik için ne ödersiniz? İlk yıl ücretsiz olan kalemin ikinci yıl fiyatı şimdiden yazılsın."
+      },
+      {
+        "p": "Bakım istiyorsanız \"bakım\" kelimesinin neyi kapsadığı yazılsın: güvenlik güncellemeleri, yedekleme, küçük içerik değişikliği, arıza halinde ne kadar sürede dönüş. Süre yazılmamışsa sizin beklentinizle yapanınki farklı çıkar."
+      },
+      {
+        "h": "Kişisel veri: kim sorumlu?"
+      },
+      {
+        "p": "Sitenizde iletişim formu, rezervasyon ya da üyelik varsa kişisel veri topluyorsunuz demektir. Kişisel Verileri Koruma Kurumu'nun yayınına göre veri sorumlusu, verilerin hangi amaçla ve nasıl işleneceğini belirleyen taraftır; veri işleyen ise onun yetkisiyle ve adına veriyi işleyendir. İşletme olarak sorumlu genellikle sizsiniz. Siteyi kuran ya da barındıran taraf sizin adınıza veri işliyorsa veri işleyen olabilir. Bu ayrım her olayda aynı çıkmaz, o yüzden sözleşmeye şunlar yazılsın: formdan gelen verilerin nerede tutulduğu, kimin erişebildiği ve ilişki bittiğinde silinmesi ya da size teslimi. Aydınlatma metni gibi yükümlülükler için güncel bilgiyi kvkk.gov.tr'den kontrol edin; kesin cevap için avukata sorun."
+      },
+      {
+        "h": "İlişki biterse ne olur?"
+      },
+      {
+        "p": "Sözleşmeyi imzalarken ayrılığı da düşünün. Fesih halinde ödenmiş işin ne kadarının size ait olacağı, giriş bilgilerinin kaç gün içinde devredileceği ve yapılan işin kısmen teslim edilip edilmeyeceği yazılsın. Bu üç satır, anlaşmazlıkta konuşmayı kısaltır."
+      },
+      {
+        "h": "İmzadan önce kontrol listesi"
+      },
+      {
+        "ul": [
+          "Alan adı kayıt sahibi ben miyim?",
+          "Kod, tasarım ve içeriğin kullanım ve değiştirme hakkı yazılı olarak bana mı geçiyor?",
+          "Tüm hesaplarda yönetici ben miyim?",
+          "Sayfalar, revizyon sayısı ve teslim tarihi yazılı mı?",
+          "Ödeme planı aşamalara bağlı mı, son ödeme teslimle birlikte mi?",
+          "Yıllık barındırma, yenileme ve bakım ücretleri ikinci yıl dahil yazılı mı?",
+          "Kişisel veri ve fesih maddesi var mı?"
+        ]
+      },
+      {
+        "h": "Hızlı kontrol"
+      },
+      {
+        "p": "Görüşmede tek bir soru çoğunu açığa çıkarır: **\"Yarın başka biriyle çalışmak istersem siteyi alıp gidebilir miyim?\"** Cevap net bir \"evet\" değilse, diğer maddeleri tek tek sorun. Bütçeyi karşılaştırmak için [web sitesi fiyatları 2026](/blog/web-sitesi-fiyatlari-2026/) yazısındaki aralıklara, fiyatı neyin değiştirdiğini anlamak için [web sitesi fiyatını ne belirler](/blog/web-sitesi-fiyatini-ne-belirler/) yazısına bakabilirsiniz."
+      },
+      {
+        "p": "Sitenizi mevcut hâliyle görmek isterseniz ücretsiz [site checkup](/checkup/) aracı temel teknik sinyalleri tek sayfada gösterir."
+      },
+      {
+        "h": "Kaynaklar"
+      },
+      {
+        "links": [
+          {
+            "label": "Kulaçoğlu Hukuk: Eser sahibinin hakları, hakkın korunması ve devri (FSEK m.52 yorumu)",
+            "href": "https://kulacoglu.av.tr/eser-sahibinin-haklari-hakkin-korunmasi-ve-devri/"
+          },
+          {
+            "label": "KVKK: Veri Sorumlusu ve Veri İşleyen (Kurum yayını)",
+            "href": "https://kvkk.gov.tr/SharedFolderServer/CMSFiles/31d9c444-27a5-4a75-95b1-1ca9bdb81ea5.pdf"
+          },
+          {
+            "label": "Kişisel Verileri Koruma Kurumu",
+            "href": "https://www.kvkk.gov.tr/"
+          }
+        ]
+      },
+      {
+        "note": "**ai-ulu'da:** Tasarım, kod ve içerik yayında size teslim edilir. Kapsam ve takvim teklifte yazılıdır."
+      }
     ],
-    cta: { text: "Elinizdeki teklifi WhatsApp'tan gönderin, altı maddeye göre birlikte bakalım →", message: "Merhaba, elimdeki web sitesi teklifini birlikte değerlendirebilir miyiz?" },
+    "cta": {
+      "text": "Elinizdeki teklifi WhatsApp'tan gönderin, altı maddeye göre birlikte bakalım →",
+      "message": "Merhaba, elimdeki web sitesi teklifini birlikte değerlendirebilir miyiz?"
+    }
   },
   {
     "slug": "chatgpt-business-hub-nedir",
-  "title": "ChatGPT Business Hub nedir, nasıl kayıt olunur? İşletme rehberi",
-  "metaTitle": "ChatGPT Business Hub nedir? 5 adımda işletme kaydı",
-  "description": "ChatGPT Business Hub nedir, kimler kaydolabilir, doğrulama nasıl yapılır? Türkiye'deki uygunluk, ücret ve Business Agent hakkında net cevaplar.",
-  "targetQuery": "ChatGPT Business Hub, ChatGPT Business Hub nedir, ChatGPT işletme profili, ChatGPT işletme kaydı, Google İşletme Profili alternatifi",
-  "published": "2026-11-12",
-  "updated": "2026-11-29",
-  "related": ["chatgpt-business-hub-kurulumu", "chatgpt-business-hub-ucretli-mi", "chatgpt-isletmemi-gostermiyor"],
-  "body": [
-    {
-      "p": "İşletmeler artık yalnızca Google'da değil, ChatGPT gibi yapay zekâ asistanlarında da keşfediliyor. Kullanıcılar bir ihtiyacını tarif ediyor, seçenekleri karşılaştırıyor ve işletmeler hakkında doğrudan soru soruyor. OpenAI, 10 Kasım 2026'da bu süreci işletmeler açısından yönetilebilir hâle getirmeyi amaçlayan Businesses in ChatGPT sistemini beta olarak duyurdu."
-    },
-    {
-      "p": "Sistemin işletme yönetim alanı Business Hub. İşletmeler, uygunluk ve doğrulama koşullarını karşılamaları hâlinde ChatGPT'deki profillerini talep edebiliyor, bilgilerini güncelleyebiliyor ve kendileriyle ilgili toplu etkileşim verilerini inceleyebiliyor."
-    },
-    {
-      "h": "ChatGPT Business Hub nedir?"
-    },
-    {
-      "p": "Business Hub, Businesses in ChatGPT içindeki işletme yönetim arayüzüdür. İşletmenin sahibi veya yetkili temsilcisi, işletme profilini talep ederek doğrulama sürecini başlatabilir. Talep onaylandıktan ve gerekli kimlik doğrulaması tamamlandıktan sonra işletme bilgileri yönetilebilir."
-    },
-    {
-      "p": "Bu sistem, ChatGPT Business aboneliğiyle aynı şey değildir. ChatGPT Business ekipler için ücretli bir çalışma alanıdır; Business Hub ise işletmelerin ChatGPT'de nasıl temsil edildiğini yönetmeye yönelik ayrı bir üründür. Uygun bir işletme profilini talep etmek için ayrıca reklam hesabı veya ChatGPT Enterprise sözleşmesi gerekmez."
-    },
-    {
-      "h": "Kısa cevap"
-    },
-    {
-      "p": "Business Hub, işletmenizin ChatGPT'deki profilini talep ettiğiniz ve yönettiğiniz arayüzdür. Uygun bir profili talep etmek için reklam hesabı veya ChatGPT Enterprise sözleşmesi gerekmez; gereken şey işletmeyi temsil yetkiniz ve doğrulamadır."
-    },
-    {
-      "ul": [
-        "**Kim başvurabilir:** web sitesi olan çevrimiçi hizmet ve e-ticaret işletmeleri. Yerel mağaza ve restoranlar şu anda yalnızca mevcut ABD listelemelerini talep edebiliyor.",
-        "**Ne gerekir:** sahiplik doğrulaması (telefon, e-posta, alan adı veya Shopify) ve ardından Persona ile kimlik doğrulaması.",
-        "**Ne kazandırır:** profil bilgilerini güncelleme, 28 günlük toplu içgörüler ve uygunsanız ürün feed'i.",
-        "**Ne garanti etmez:** ChatGPT önerilerinde üst sıra, daha yüksek görünürlük veya satış."
-      ]
-    },
-    {
-      "note": "Kurulumun ekran ekran anlatımı ayrı yazıda: [ChatGPT Business Hub kurulumu](/blog/chatgpt-business-hub-kurulumu/). Ücretlendirme kafa karıştırıyorsa [Business Hub ücretli mi?](/blog/chatgpt-business-hub-ucretli-mi/) yazısı üç ürünü ayırıyor."
-    },
-    {
-      "h": "Google İşletme Profili'nin yerini alacak mı?"
-    },
-    {
-      "p": "Doğrudan değil. Google İşletme Profili; Google Arama ve Haritalar'da adres, çalışma saatleri, telefon, fotoğraf ve yorumlar üzerinden yerel keşfe odaklanır. Business Hub ise ChatGPT'deki işletme bilgilerini yönetmeye ve konuşmalı keşif sırasında işletmenin nasıl temsil edildiğini anlamaya yarar."
-    },
-    {
-      "p": "Bu nedenle iki hizmeti birbirinin alternatifi olarak görmek yerine, farklı keşif kanallarını tamamlayan araçlar olarak değerlendirmek daha doğru. ChatGPT Business Hub, Google Haritalar'ın veya Google İşletme Profili'nin yerine geçen bir harita ve yorum yönetimi sistemi değildir."
-    },
-    {
-      "h": "Business Hub üzerinden neler yapılabilir?"
-    },
-    {
-      "ul": [
-        "**İşletme profilini talep etme:** ChatGPT'de bulunan ve işletmeyle eşleşen listeleme için sahiplik talebi gönderilebilir. Uygun çevrimiçi işletmeler için yeni profil ekleme seçeneği de sunulabilir.",
-        "**İşletme bilgilerini yönetme:** Onay ve kimlik doğrulamasından sonra web sitesi, açıklama, kategori, logo, iletişim ve politika bilgileri güncellenebilir.",
-        "**Ürün feed'i bağlama:** Uygun perakendeciler ürün adı, fiyat ve stok durumunu CSV feed'i veya Shopify bağlantısıyla paylaşabilir.",
-        "**Etkileşim verilerini inceleme:** İşletme anılmaları, web sitesi tıklamaları ve keşif konuları gibi toplulaştırılmış veriler görülebilir.",
-        "**Business Agent oluşturma:** Yalnızca ayrı uygunluk koşullarını karşılayan işletmeler, müşterilerin soru sorabileceği bir yapay zekâ temsilcisi hazırlayabilir."
-      ]
-    },
-    {
-      "h": "Türkiye'deki işletmeler kayıt olabilir mi?"
-    },
-    {
-      "p": "OpenAI'nin güncel kurulum rehberi, ChatGPT'nin sunulduğu bölgelerdeki uygun işletmelerin mevcut bir profili talep edebileceğini veya desteklenen durumlarda yeni profil ekleyebileceğini belirtiyor. Ancak uygunluk; işletmenin türüne, bulunduğu yere ve kullanılabilir doğrulama yöntemlerine bağlı."
-    },
-    {
-      "p": "Burada fiziksel işletmeler ile çevrimiçi işletmeleri ayırmak gerekiyor. Rehbere göre uygun bir çevrimiçi işletme, listede bulunmuyorsa yeni profil ekleme seçeneği görebilir. Yerel mağaza ve restoranlar ise şu anda yalnızca mevcut ABD listelemelerini talep edebiliyor. Bu nedenle Türkiye'deki fiziksel bir mağaza veya restoranın yeni profil oluşturabileceği varsayılmamalı."
-    },
-    {
-      "p": "29 Kasım 2026 itibarıyla Türkiye'den, web sitesi olan çevrimiçi hizmet işletmeleri için Business Hub'da yeni profil ekleme seçeneği görünür hâle geldi. Yani \"Türkiye'de aktif mi?\" sorusunun cevabı çevrimiçi işletmeler için evet; başvuru ekranı açılıyor."
-    },
-    {
-      "p": "Başvurunun açılması ile kabul edilip tüm özelliklere erişim garanti değildir. En sık takılınan adım belge aşaması: Persona kimlik doğrulamasında devlet tarafından verilmiş kimlik, işletme kayıt belgesi ve temsil yetkisi isteniyor. Bu belgeler hazır değilse başvuru orada bekler; bu yüzden önce belgeleri toplayıp sonra başlamak en hızlısıdır. Ayrıntılı adımlar [kurulum rehberinde](/blog/chatgpt-business-hub-kurulumu/)."
-    },
-    {
-      "p": "Türkiye'de faaliyet gösteren ve web sitesi bulunan çevrimiçi hizmet işletmeleri Business Hub üzerinden uygunluk kontrolü yapabilir. Başvurunun kabulü veya tüm yönetim özelliklerine erişim garanti değildir."
-    },
-    {
-      "h": "İşletme profili nasıl talep edilir ve doğrulanır?"
-    },
-    {
-      "p": "İlk adım, ChatGPT web arayüzündeki Business Hub bölümünde işletme adını aramaktır. İşletmeyle eşleşen mevcut bir listeleme varsa onu seçerek talep başlatılır. Yeni profil ekleme seçeneği yalnızca uygun işletmelerde görünür. Adımların tamamı, doğrulama yöntemlerinin ayrıntısı ve sık takılınan hatalar [kurulum rehberinde](/blog/chatgpt-business-hub-kurulumu/) tek tek anlatılıyor."
-    },
-    {
-      "ul": [
-        "İşletmeyi temsil etmeye yetkili olduğunuzu doğrulamak için sunulan yöntemlerden birini seçin: işletme telefonu, işletme e-postası, web alan adı veya Shopify bağlantısı.",
-        "OpenAI'nin sahiplik talebini incelemesini ve e-posta ile kararını bildirmesini bekleyin.",
-        "Profil üzerinde değişiklik yapmak, içgörüleri görmek veya ürün feed'i bağlamak için Persona üzerinden ayrı kimlik doğrulamasını tamamlayın.",
-        "Persona doğrulaması onaylandıktan sonra profil bilgilerini güncelleyin ve uygun özellikleri kullanın."
-      ]
-    },
-    {
-      "p": "Persona aşamasında devlet tarafından verilmiş kimlik, işletme kayıt bilgileri ve işletmeyi temsil etme yetkisini gösteren belgeler istenebilir. Mavi doğrulama işareti, yalnızca ilk sahiplenme talebi onaylandığında değil, Persona kimlik doğrulaması da onaylandıktan sonra gösterilir."
-    },
-    {
-      "note": "Sahiplik talebi, Persona kimlik doğrulaması ve Business Agent'ı yayımlama birbirinden ayrı adımlardır. İşletme profili yönetmek için Business Agent yayımlamak veya reklam vermek zorunlu değildir."
-    },
-    {
-      "h": "ChatGPT işletme görünürlüğü nasıl ölçülüyor?"
-    },
-    {
-      "p": "Business Hub'ın Insights alanı, onaylı işletme profilleri için son 28 güne ilişkin toplulaştırılmış veriler sunar. Bu veriler işletmenin ChatGPT içinde nasıl keşfedildiğine dair fikir verebilir; ancak tek tek kullanıcıların ne yazdığını göstermez."
-    },
-    {
-      "ul": [
-        "**Anılmalar:** Çevrimiçi işletmelerde ChatGPT'nin işletmenin web sitesine referans vermesi; yerel işletmelerde ise ilgili konum için işletme sonucunun gösterilmesi sayılır.",
-        "**Web sitesi tıklamaları:** ChatGPT'den işletmenin web sitesine yapılan tıklamaları gösterir.",
-        "**Keşif konuları:** İşletmenin web sitesi veya listelemesiyle birlikte görülen yanıtların ortak konu başlıklarını özetler. Bunlar tek tek kullanıcı soruları veya doğrudan satın alma niyeti ölçümü değildir."
-      ]
-    },
-    {
-      "p": "OpenAI, işletmelere bireysel istemleri veya Business Agent sohbetleri de dâhil olmak üzere kullanıcı konuşmalarını vermediğini belirtiyor. Bazı istatistiklerin boş görünmesi de mutlaka sıfır etkinlik olduğu anlamına gelmez; veri eşiği, raporlama gecikmesi veya kullanılabilirlik koşulları etkili olabilir."
-    },
-    {
-      "h": "Business Agent nedir, Türkiye'de kullanılabiliyor mu?"
-    },
-    {
-      "p": "Business Agent, uygun işletmelerin ürünleri, hizmetleri ve politikaları hakkında müşterilerin soru sorabileceği, işletme adına çalışan yapay zekâ deneyimidir. İşletme kendi ürün ve politika bilgilerini sağlar, yönergeleri belirler, temsilciyi test eder ve yayımlamadan önce inceler."
-    },
-    {
-      "p": "Business Agent, işletme profilinden ayrı ve isteğe bağlı bir özelliktir. OpenAI'nin güncel rehberine göre şu anda web sitesi bulunan, uygun e-ticaret ve çevrimiçi hizmet işletmeleri için ABD'de sunuluyor. Türkiye'deki işletmeler profil yönetimi için uygun olsa bile Business Agent özelliğine erişebilecekleri anlamına gelmez."
-    },
-    {
-      "h": "Profil açmak ChatGPT önerilerinde üst sıraya çıkarır mı?"
-    },
-    {
-      "p": "Hayır. İşletme profilini talep etmek, bilgilerinizi yönetmenizi ve bazı etkileşim verilerini görmenizi sağlar; ChatGPT'nin bağımsız önerilerini kontrol etmenizi sağlamaz. OpenAI, profil sahiplenmenin daha yüksek görünürlük veya satış garantisi vermediğini açıkça belirtiyor."
-    },
-    {
-      "p": "İşletmelerin yapabileceği en yararlı çalışma, Business Hub profilini doğru tutmanın yanında kendi web sitelerindeki bilgileri de açık ve tutarlı hâle getirmek. Hizmet sayfaları, doğru iletişim bilgileri, güncel ürün ve politika açıklamaları, erişilebilir HTML ve uygun yapılandırılmış veriler bu temel çalışmanın parçalarıdır. Bunlar da tek başına ChatGPT'de görünme garantisi değildir."
-    },
-    {
-      "note": "Profil onaylı olduğu hâlde işletme ChatGPT'de anılmıyorsa sırayla bakılacak yerler var: [ChatGPT işletmemi göstermiyor](/blog/chatgpt-isletmemi-gostermiyor/)."
-    },
-    {
-      "h": "İşletmeler için sonuç"
-    },
-    {
-      "p": "Businesses in ChatGPT, işletmelerin yapay zekâ üzerinden keşfedilme sürecinde daha doğru bilgi sunabilmesi için yeni bir yönetim kanalı açıyor. Şimdilik beta aşamasında; profil talebi, Persona doğrulaması ve Business Agent uygunluğu ayrı değerlendirilmelidir."
-    },
-    {
-      "p": "En doğru yaklaşım, önce işletmenizin Business Hub'da bulunup bulunmadığını kontrol etmek, sunulan doğrulama seçeneklerini incelemek ve web sitenizdeki temel bilgileri güncel tutmaktır. Google İşletme Profili'ni kapatmak veya mevcut SEO çalışmalarını bırakmak için bir neden yok."
-    },
-    {
-      "note": "**ai-ulu'da:** Web sitenizin arama motorları ve yapay zekâ asistanları tarafından doğru okunabilmesi için teknik yapı, içerik ve işletme bilgilerini birlikte değerlendirebiliriz. Belirli bir platformda görünürlük veya sıralama garantisi vermiyoruz."
-    },
-    {
-      "h": "Resmî kaynaklar"
-    },
-    {
-      "links": [
-        {
-          "label": "OpenAI: Introducing Businesses in ChatGPT (10 Kasım 2026)",
-          "href": "https://openai.com/index/introducing-businesses-chatgpt/"
-        },
-        {
-          "label": "OpenAI Help Center: Setting up your business on ChatGPT",
-          "href": "https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt"
-        },
-        {
-          "label": "OpenAI: Businesses in ChatGPT Policy",
-          "href": "https://openai.com/policies/businesses-in-chatgpt/"
-        },
-        {
-          "label": "OpenAI: Business Agents Policy",
-          "href": "https://openai.com/policies/business-agents-policy/"
-        }
-      ]
+    "title": "ChatGPT Business Hub nedir, nasıl kayıt olunur? İşletme rehberi",
+    "metaTitle": "ChatGPT Business Hub nedir? 5 adımda işletme kaydı",
+    "description": "ChatGPT Business Hub nedir, kimler kaydolabilir, doğrulama nasıl yapılır? Türkiye'deki uygunluk, ücret ve Business Agent hakkında net cevaplar.",
+    "targetQuery": "ChatGPT Business Hub, ChatGPT Business Hub nedir, ChatGPT işletme profili, ChatGPT işletme kaydı, Google İşletme Profili alternatifi",
+    "published": "2026-11-12",
+    "updated": "2026-11-29",
+    "related": [
+      "chatgpt-business-hub-kurulumu",
+      "chatgpt-business-hub-ucretli-mi",
+      "chatgpt-isletmemi-gostermiyor"
+    ],
+    "body": [
+      {
+        "p": "İşletmeler Google'ın yanı sıra ChatGPT gibi yapay zekâ asistanlarında da keşfediliyor. Kullanıcılar bir ihtiyacını tarif ediyor, seçenekleri karşılaştırıyor ve işletmeler hakkında doğrudan soru soruyor. OpenAI, 10 Kasım 2026'da bu süreci işletmeler açısından yönetilebilir hâle getirmeyi amaçlayan Businesses in ChatGPT sistemini beta olarak duyurdu."
+      },
+      {
+        "p": "Sistemin işletme yönetim alanı Business Hub. Uygunluk ve doğrulama koşullarını karşılayan işletmeler ChatGPT'deki profillerini talep edebilir, bilgilerini güncelleyebilir ve kendileriyle ilgili toplu etkileşim verilerini inceleyebilir."
+      },
+      {
+        "h": "ChatGPT Business Hub nedir?"
+      },
+      {
+        "p": "Business Hub, Businesses in ChatGPT içindeki işletme yönetim arayüzüdür. İşletmenin sahibi veya yetkili temsilcisi, işletme profilini talep ederek doğrulama sürecini başlatabilir. Talep onaylandıktan ve gerekli kimlik doğrulaması tamamlandıktan sonra işletme bilgileri yönetilebilir."
+      },
+      {
+        "p": "Bu sistem, ChatGPT Business aboneliğiyle aynı şey değildir. ChatGPT Business ekipler için ücretli bir çalışma alanıdır; Business Hub ise işletmelerin ChatGPT'de nasıl temsil edildiğini yönetmeye yönelik ayrı bir üründür. Uygun bir işletme profilini talep etmek için ayrıca reklam hesabı veya ChatGPT Enterprise sözleşmesi gerekmez."
+      },
+      {
+        "h": "Kısa cevap"
+      },
+      {
+        "p": "Business Hub, işletmenizin ChatGPT'deki profilini talep ettiğiniz ve yönettiğiniz arayüzdür. Uygun bir profili talep etmek için reklam hesabı veya ChatGPT Enterprise sözleşmesi gerekmez; gereken şey işletmeyi temsil yetkiniz ve doğrulamadır."
+      },
+      {
+        "ul": [
+          "**Kim başvurabilir:** web sitesi olan çevrimiçi hizmet ve e-ticaret işletmeleri. Yerel mağaza ve restoranlar şu anda yalnızca mevcut ABD listelemelerini talep edebiliyor.",
+          "**Ne gerekir:** sahiplik doğrulaması (telefon, e-posta, alan adı veya Shopify) ve ardından Persona ile kimlik doğrulaması.",
+          "**Ne kazandırır:** profil bilgilerini güncelleme, 28 günlük toplu içgörüler ve uygunsanız ürün feed'i.",
+          "**Ne garanti etmez:** ChatGPT önerilerinde üst sıra, daha yüksek görünürlük veya satış."
+        ]
+      },
+      {
+        "note": "Kurulumun ekran ekran anlatımı ayrı yazıda: [ChatGPT Business Hub kurulumu](/blog/chatgpt-business-hub-kurulumu/). Ücretlendirme kafa karıştırıyorsa [Business Hub ücretli mi?](/blog/chatgpt-business-hub-ucretli-mi/) yazısı üç ürünü ayırıyor."
+      },
+      {
+        "h": "Google İşletme Profili'nin yerini alacak mı?"
+      },
+      {
+        "p": "Doğrudan değil. Google İşletme Profili; Google Arama ve Haritalar'da adres, çalışma saatleri, telefon, fotoğraf ve yorumlar üzerinden yerel keşfe odaklanır. Business Hub ise ChatGPT'deki işletme bilgilerini yönetmeye ve konuşmalı keşif sırasında işletmenin nasıl temsil edildiğini anlamaya yarar."
+      },
+      {
+        "p": "İkisi birbirinin alternatifi değil, farklı keşif kanallarını tamamlayan iki araç. Business Hub, Google Haritalar'ın veya Google İşletme Profili'nin yerine geçen bir harita ve yorum yönetimi sistemi değildir."
+      },
+      {
+        "h": "Business Hub üzerinden neler yapılabilir?"
+      },
+      {
+        "ul": [
+          "**İşletme profilini talep etme:** ChatGPT'de bulunan ve işletmeyle eşleşen listeleme için sahiplik talebi gönderilebilir. Uygun çevrimiçi işletmeler için yeni profil ekleme seçeneği de sunulabilir.",
+          "**İşletme bilgilerini yönetme:** Onay ve kimlik doğrulamasından sonra web sitesi, açıklama, kategori, logo, iletişim ve politika bilgileri güncellenebilir.",
+          "**Ürün feed'i bağlama:** Uygun perakendeciler ürün adı, fiyat ve stok durumunu CSV feed'i veya Shopify bağlantısıyla paylaşabilir.",
+          "**Etkileşim verilerini inceleme:** İşletme anılmaları, web sitesi tıklamaları ve keşif konuları gibi toplulaştırılmış veriler görülebilir.",
+          "**Business Agent oluşturma:** Yalnızca ayrı uygunluk koşullarını karşılayan işletmeler, müşterilerin soru sorabileceği bir yapay zekâ temsilcisi hazırlayabilir."
+        ]
+      },
+      {
+        "h": "Türkiye'deki işletmeler kayıt olabilir mi?"
+      },
+      {
+        "p": "OpenAI'nin güncel kurulum rehberine göre ChatGPT'nin sunulduğu bölgelerdeki uygun işletmeler mevcut bir profili talep edebilir, desteklenen durumlarda yeni profil ekleyebilir. Uygunluk; işletmenin türüne, bulunduğu yere ve kullanılabilir doğrulama yöntemlerine bağlı."
+      },
+      {
+        "p": "Burada fiziksel işletmelerle çevrimiçi işletmeleri ayırmak gerekiyor. Rehbere göre uygun bir çevrimiçi işletme, listede yoksa yeni profil ekleme seçeneği görebilir. Yerel mağaza ve restoranlar ise şu anda yalnızca mevcut ABD listelemelerini talep edebiliyor. Türkiye'de fiziksel bir mağaza ya da restoranın yeni profil oluşturabileceğini varsaymayın."
+      },
+      {
+        "p": "29 Kasım 2026 itibarıyla Türkiye'den, web sitesi olan çevrimiçi hizmet işletmeleri için Business Hub'da yeni profil ekleme seçeneği görünür hâle geldi. Yani \"Türkiye'de aktif mi?\" sorusunun cevabı çevrimiçi işletmeler için evet; başvuru ekranı açılıyor."
+      },
+      {
+        "p": "Başvurunun açılması, kabul edilip tüm özelliklere erişileceği anlamına gelmez. En sık takılınan adım belge aşaması: Persona kimlik doğrulamasında devlet tarafından verilmiş kimlik, işletme kayıt belgesi ve temsil yetkisi isteniyor. Bu belgeler hazır değilse başvuru orada bekler. Önce belgeleri toplayıp sonra başlamak en hızlısıdır. Ayrıntılı adımlar [kurulum rehberinde](/blog/chatgpt-business-hub-kurulumu/)."
+      },
+      {
+        "p": "Türkiye'de faaliyet gösteren ve web sitesi bulunan çevrimiçi hizmet işletmeleri Business Hub üzerinden uygunluk kontrolü yapabilir. Başvurunun kabulü veya tüm yönetim özelliklerine erişim garanti değildir."
+      },
+      {
+        "h": "İşletme profili nasıl talep edilir ve doğrulanır?"
+      },
+      {
+        "p": "İlk adım, ChatGPT web arayüzündeki Business Hub bölümünde işletme adını aramak. İşletmeyle eşleşen mevcut bir listeleme varsa onu seçerek talep başlatılır. Yeni profil ekleme seçeneği yalnızca uygun işletmelerde görünür. Adımların tamamı, doğrulama yöntemlerinin ayrıntısı ve sık takılınan hatalar [kurulum rehberinde](/blog/chatgpt-business-hub-kurulumu/) tek tek anlatılıyor."
+      },
+      {
+        "ul": [
+          "İşletmeyi temsil etmeye yetkili olduğunuzu doğrulamak için sunulan yöntemlerden birini seçin: işletme telefonu, işletme e-postası, web alan adı veya Shopify bağlantısı.",
+          "OpenAI'nin sahiplik talebini incelemesini ve e-posta ile kararını bildirmesini bekleyin.",
+          "Profil üzerinde değişiklik yapmak, içgörüleri görmek veya ürün feed'i bağlamak için Persona üzerinden ayrı kimlik doğrulamasını tamamlayın.",
+          "Persona doğrulaması onaylandıktan sonra profil bilgilerini güncelleyin ve uygun özellikleri kullanın."
+        ]
+      },
+      {
+        "p": "Persona aşamasında devlet tarafından verilmiş kimlik, işletme kayıt bilgileri ve işletmeyi temsil etme yetkisini gösteren belgeler istenebilir. Mavi doğrulama işareti, yalnızca ilk sahiplenme talebi onaylandığında değil, Persona kimlik doğrulaması da onaylandıktan sonra gösterilir."
+      },
+      {
+        "note": "Sahiplik talebi, Persona kimlik doğrulaması ve Business Agent'ı yayımlama birbirinden ayrı adımlardır. İşletme profili yönetmek için Business Agent yayımlamak veya reklam vermek zorunlu değildir."
+      },
+      {
+        "h": "ChatGPT işletme görünürlüğü nasıl ölçülüyor?"
+      },
+      {
+        "p": "Business Hub'ın Insights alanı, onaylı işletme profilleri için son 28 güne ilişkin toplulaştırılmış veriler sunar. Bu veriler işletmenin ChatGPT içinde nasıl keşfedildiğine dair fikir verebilir; tek tek kullanıcıların ne yazdığını göstermez."
+      },
+      {
+        "ul": [
+          "**Anılmalar:** Çevrimiçi işletmelerde ChatGPT'nin işletmenin web sitesine referans vermesi; yerel işletmelerde ise ilgili konum için işletme sonucunun gösterilmesi sayılır.",
+          "**Web sitesi tıklamaları:** ChatGPT'den işletmenin web sitesine yapılan tıklamaları gösterir.",
+          "**Keşif konuları:** İşletmenin web sitesi veya listelemesiyle birlikte görülen yanıtların ortak konu başlıklarını özetler. Bunlar tek tek kullanıcı soruları veya doğrudan satın alma niyeti ölçümü değildir."
+        ]
+      },
+      {
+        "p": "OpenAI, işletmelere bireysel istemleri veya Business Agent sohbetleri de dâhil olmak üzere kullanıcı konuşmalarını vermediğini belirtiyor. Bazı istatistiklerin boş görünmesi mutlaka sıfır etkinlik anlamına gelmez; veri eşiği, raporlama gecikmesi veya kullanılabilirlik koşulları etkili olabilir."
+      },
+      {
+        "h": "Business Agent nedir, Türkiye'de kullanılabiliyor mu?"
+      },
+      {
+        "p": "Business Agent, uygun işletmelerin ürünleri, hizmetleri ve politikaları hakkında müşterilerin soru sorabileceği, işletme adına çalışan yapay zekâ deneyimidir. İşletme kendi ürün ve politika bilgilerini sağlar, yönergeleri belirler, temsilciyi test eder ve yayımlamadan önce inceler."
+      },
+      {
+        "p": "Business Agent, işletme profilinden ayrı ve isteğe bağlı bir özelliktir. OpenAI'nin güncel rehberine göre şu anda web sitesi bulunan, uygun e-ticaret ve çevrimiçi hizmet işletmeleri için ABD'de sunuluyor. Türkiye'deki işletmeler profil yönetimi için uygun olsa bile Business Agent özelliğine erişebilecekleri anlamına gelmez."
+      },
+      {
+        "h": "Profil açmak ChatGPT önerilerinde üst sıraya çıkarır mı?"
+      },
+      {
+        "p": "Hayır. İşletme profilini talep etmek, bilgilerinizi yönetmenizi ve bazı etkileşim verilerini görmenizi sağlar; ChatGPT'nin bağımsız önerilerini kontrol etmenizi sağlamaz. OpenAI, profil sahiplenmenin daha yüksek görünürlük veya satış garantisi vermediğini açıkça belirtiyor."
+      },
+      {
+        "p": "Yapılabilecek en yararlı çalışma, Business Hub profilini doğru tutmanın yanı sıra kendi web sitenizdeki bilgileri de açık ve tutarlı hâle getirmektir. Hizmet sayfaları, doğru iletişim bilgileri, güncel ürün ve politika açıklamaları, erişilebilir HTML ve uygun yapılandırılmış veriler bu temel çalışmanın parçalarıdır. Bunlar da tek başına ChatGPT'de görünme garantisi değildir."
+      },
+      {
+        "note": "Profil onaylı olduğu hâlde işletme ChatGPT'de anılmıyorsa sırayla bakılacak yerler var: [ChatGPT işletmemi göstermiyor](/blog/chatgpt-isletmemi-gostermiyor/)."
+      },
+      {
+        "h": "İşletmeler için sonuç"
+      },
+      {
+        "p": "Businesses in ChatGPT, işletmelerin yapay zekâ üzerinden keşfedilme sürecinde daha doğru bilgi sunabilmesi için yeni bir yönetim kanalı açıyor. Şimdilik beta aşamasında; profil talebi, Persona doğrulaması ve Business Agent uygunluğu ayrı ayrı değerlendirilmeli."
+      },
+      {
+        "p": "En doğru yaklaşım şu: önce işletmenizin Business Hub'da bulunup bulunmadığını kontrol edin, sunulan doğrulama seçeneklerini inceleyin ve web sitenizdeki temel bilgileri güncel tutun. Google İşletme Profili'ni kapatmak veya mevcut SEO çalışmalarını bırakmak için bir neden yok."
+      },
+      {
+        "note": "**ai-ulu'da:** Web sitenizin arama motorları ve yapay zekâ asistanları tarafından doğru okunabilmesi için teknik yapı, içerik ve işletme bilgilerini birlikte değerlendirebiliriz. Belirli bir platformda görünürlük veya sıralama garantisi vermiyoruz."
+      },
+      {
+        "h": "Resmî kaynaklar"
+      },
+      {
+        "links": [
+          {
+            "label": "OpenAI: Introducing Businesses in ChatGPT (10 Kasım 2026)",
+            "href": "https://openai.com/index/introducing-businesses-chatgpt/"
+          },
+          {
+            "label": "OpenAI Help Center: Setting up your business on ChatGPT",
+            "href": "https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt"
+          },
+          {
+            "label": "OpenAI: Businesses in ChatGPT Policy",
+            "href": "https://openai.com/policies/businesses-in-chatgpt/"
+          },
+          {
+            "label": "OpenAI: Business Agents Policy",
+            "href": "https://openai.com/policies/business-agents-policy/"
+          }
+        ]
+      }
+    ],
+    "cta": {
+      "text": "Web sitenizin AI aramalarına uygunluğunu birlikte değerlendirelim →",
+      "message": "Merhaba, web sitemin ChatGPT ve yapay zekâ aramalarındaki görünürlüğünü değerlendirmek istiyorum."
     }
-  ],
-  "cta": {
-    "text": "Web sitenizin AI aramalarına uygunluğunu birlikte değerlendirelim →",
-    "message": "Merhaba, web sitemin ChatGPT ve yapay zekâ aramalarındaki görünürlüğünü değerlendirmek istiyorum."
+  },
+  {
+    "slug": "chatgpt-business-hub-kurulumu",
+    "title": "ChatGPT Business Hub kurulumu: adım adım işletme profili talebi",
+    "metaTitle": "ChatGPT Business Hub kurulumu: adım adım rehber",
+    "description": "Business Hub'da işletme profili nasıl talep edilir? Doğrulama yöntemleri, Persona kimlik kontrolü ve onay sonrası adımlar sırayla.",
+    "targetQuery": "ChatGPT Business Hub kurulumu, ChatGPT işletme profili nasıl oluşturulur, ChatGPT business hub kayıt",
+    "published": "2026-11-29",
+    "updated": "2026-11-29",
+    "related": [
+      "chatgpt-business-hub-nedir",
+      "chatgpt-business-hub-ucretli-mi",
+      "chatgpt-isletmemi-gostermiyor"
+    ],
+    "body": [
+      {
+        "p": "Kurulum tek ekranda bitmiyor. Sıra şu: profil talebi, kimlik doğrulaması, bilgilerin yayımlanması. Adımlar OpenAI'nin 29 Kasım 2026 tarihli kurulum rehberine dayanıyor."
+      },
+      {
+        "note": "Ekranlar OpenAI tarafından değiştirilebilir. Bir adım sizde farklı görünüyorsa resmi yardım sayfasındaki güncel metni esas alın. Bu bir rehber, garanti değil."
+      },
+      {
+        "h": "0. Önce uygunluğu kontrol edin"
+      },
+      {
+        "p": "Profil talebi her işletmeye açık değil. OpenAI'ye göre uygunluk işletmenin türüne ve bulunduğu yere bağlı. Web sitesi olan çevrimiçi hizmet ve e-ticaret işletmeleri profil talep edebiliyor; uygunlarsa Business Agent yayımlayabiliyor. Yerel mağaza ve restoranlar ise şu anda yalnızca mevcut ABD listelemelerini talep edebiliyor."
+      },
+      {
+        "p": "İlk soru şu: işletmeniz çevrimiçi hizmet/ticaret mi, fiziksel mağaza mı? Web sitesi olan çevrimiçi hizmet ve e-ticaret işletmeleri için Türkiye'de 29 Kasım 2026 itibarıyla yeni profil ekleme seçeneği görünüyor; başvuru ekranı açılıyor. Yerel mağaza ve restoranlar için hâlâ yalnızca mevcut ABD listelemeleri geçerli. Bu bir hata değil, kapsam sınırı. Ayrıntı için [Business Hub nedir?](/blog/chatgpt-business-hub-nedir/) yazısına bakın."
+      },
+      {
+        "h": "1. Business Hub'ı açın ve işletmeyi arayın"
+      },
+      {
+        "p": "ChatGPT'ye girin, kenar çubuğundan Business Hub'ı açın, işletmenizi adıyla arayın. Müşterilerin sizi tanıdığı adı kullanın; onaylı profilde görünecek ad budur. Ticari adınız farklıysa ikisini de deneyin."
+      },
+      {
+        "h": "2. Listeyi seçin ya da yeni profil ekleyin"
+      },
+      {
+        "p": "İşletmenizle eşleşen bir listeleme varsa onu seçin. Listeleme yoksa ve uygunsanız yeni profil ekleme seçeneği görünür. Bu seçenek her işletmede çıkmaz; çıkmıyorsa uygunluk koşulları sağlanmıyor demektir."
+      },
+      {
+        "h": "3. Sahiplik doğrulamasını tamamlayın"
+      },
+      {
+        "p": "Ekranda görünen yöntemlerden birini seçin. Yöntem listeden listeye değişir, hepsi her profilde görünmez:"
+      },
+      {
+        "ul": [
+          "**İşletme telefonu:** SMS veya otomatik arama ile kod. İkisi de sunuluyorsa ulaşabildiğinizi seçin.",
+          "**İşletme e-postası:** İşletmeyle ilişkili adrese gelen kod.",
+          "**Web alan adı:** ChatGPT'nin verdiği TXT kaydını DNS ayarlarınıza ekleyip doğrulama. Telefon numarasını değiştirmeden yapılan en pratik yöntem.",
+          "**Shopify mağazası:** Shopify yöneticisindeki ChatGPT uygulamasından veya Business Hub'dan mağazayı bağlayarak."
+        ]
+      },
+      {
+        "p": "TXT kaydının tür, ad ve değer alanlarını birebir kopyalayın; DNS değişikliği hemen görünmeyebilir. Alan adını başkası yönetiyorsa kaydı ona ekletin."
+      },
+      {
+        "note": "Telefon doğrulamasında \"This phone verification attempt has ended without completing your claim\" görürseniz kod istemeyi bırakın. Listede başka bir yöntem varsa onu kullanın. Tek seçenek telefon ve numaraya erişemiyorsanız OpenAI desteğine profil bağlantısıyla yazın. Doğrulama kodunu kimseyle, destek ekibiyle bile paylaşmayın."
+      },
+      {
+        "h": "4. OpenAI'nin kararını bekleyin"
+      },
+      {
+        "p": "Talep OpenAI tarafından incelenir, karar e-postayla bildirilir. Ek bilgi de istenebilir. İnceleme sürerken talebi iptal edebilirsiniz. Onay, işletmeyle bağlantınızı doğrular; tek başına profilde değişiklik yapma hakkı vermez."
+      },
+      {
+        "h": "5. Persona ile kimlik doğrulaması"
+      },
+      {
+        "p": "Bilgi güncellemek, içgörüleri görmek, ürün feed'i bağlamak veya Business Agent kurmak için Persona üzerinden kimlik doğrulaması gerekir. Devlet tarafından verilmiş kimlik, işletme kayıt bilgileri ve sizi temsil etme yetkinizi gösteren belge istenebilir."
+      },
+      {
+        "note": "**Belge aşamasına hazırlıklı gidin.** En sık takılınan yer burası. Önceden hazır bulundurun: kimlik belgeniz, işletme kayıt belgeniz (vergi levhası / sicil kaydı) ve sizi temsil etmeye yetkili olduğunuzu gösteren belge. \"Yasal işletme adı\" alanına belgelerinizdeki kayıtlı adı birebir yazın; ticari adı (\"şirket adı\" gibi) ayrı alana girin. Kayıtlı adres ve vergi numarası da belgelerinizle aynı olmalı. Red gelirse panik yok. OpenAI desteğine profil bağlantısı, hata metni, saat ve saat dilimiyle yazın."
+      },
+      {
+        "p": "Mavi doğrulama işareti, sahiplik talebi onaylandığında değil, Persona doğrulaması da onaylandığında görünür. Yeni profil oluşturduysanız Persona onayı profili otomatik yayımlar; ayrı bir yayımlama adımı yoktur. Formu göndermeden önce bilgilerin doğru olduğundan emin olun."
+      },
+      {
+        "h": "6. Profili doldurun"
+      },
+      {
+        "p": "Onaydan sonra web sitesi, işletme açıklaması, ürün veya hizmet kategorisi, logo, teslimat ve iade politikası gibi alanları güncelleyebilirsiniz. Değişiklikleri OpenAI inceler ve yayımlar; yayına girmesi zaman alabilir. ChatGPT işletmenizden bahsederken başka kaynakları da kullanır."
+      },
+      {
+        "h": "Sık takılınan yerler"
+      },
+      {
+        "ul": [
+          "**Liste görünmüyor:** İşletme adı farklı yazılmış olabilir; bilinen adı ve kayıtlı ticari adı ayrı ayrı deneyin.",
+          "**Numaraya veya e-postaya erişim yok:** Listede varsa alan adı doğrulamasını kullanın.",
+          "**Kurumsal hesap:** Liste bir yönetici gerektiriyorsa talebi ChatGPT Enterprise çalışma alanının yöneticisi başlatmalı.",
+          "**Profil başkası adına görünüyor:** Profildeki üç nokta menüsünden \"Dispute ownership\" ile itiraz başlatılır.",
+          "**Onay sonrası alanlar kilitli:** Persona doğrulaması bitmemiştir. Profilde \"Complete verification with Persona\" satırını arayın."
+        ]
+      },
+      {
+        "h": "Kurulum ne kadar sürer?"
+      },
+      {
+        "p": "Kesin süre vermek doğru olmaz: sahiplik incelemesi ve Persona değerlendirmesi ayrı ayrı e-postayla sonuçlanır. Takvimi iki onay üzerinden planlayın, bekleme sırasında site tarafındaki işleri ilerletin."
+      },
+      {
+        "h": "Kurulum bittikten sonra"
+      },
+      {
+        "p": "Profil, ChatGPT'de görünmenin tek şartı değil. Sitenizin hızlı açılması, hizmetlerin sayfada açık yazılması ve yapılandırılmış verinin doğru olması da işin parçası. Profil talebi görünürlük veya satış garantisi vermez; OpenAI bunu açıkça belirtiyor. Profil onaylı olduğu hâlde işletme anılmıyorsa [şu kontrol listesine](/blog/chatgpt-isletmemi-gostermiyor/) bakın."
+      },
+      {
+        "note": "**ai-ulu'da:** Profil talebini sizin adınıza yapamayız; sahiplik ve Persona doğrulaması işletme sahibinin kendi hesabından yürür. Yaptığımız iş, profilin dayandığı siteyi makinelerin okuyabildiği hâle getirmek: hızlı sayfalar, açık hizmet metinleri, doğru yapılandırılmış veri. Belirli bir platformda görünürlük garantisi vermiyoruz."
+      },
+      {
+        "h": "Resmî kaynaklar"
+      },
+      {
+        "links": [
+          {
+            "label": "OpenAI Help Center: Setting up your business on ChatGPT",
+            "href": "https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt"
+          },
+          {
+            "label": "OpenAI: Businesses in ChatGPT Policy",
+            "href": "https://openai.com/policies/businesses-in-chatgpt/"
+          },
+          {
+            "label": "OpenAI: Business Agents Policy",
+            "href": "https://openai.com/policies/business-agents-policy/"
+          }
+        ]
+      }
+    ],
+    "cta": {
+      "text": "Sitenizin bu profile hazır olup olmadığını birlikte bakalım →",
+      "message": "Merhaba, ChatGPT Business Hub profilim için web sitemin hazır olup olmadığını değerlendirmek istiyorum."
+    }
+  },
+  {
+    "slug": "chatgpt-business-hub-ucretli-mi",
+    "title": "ChatGPT Business Hub ücretli mi? ChatGPT Business ile farkı ne?",
+    "metaTitle": "ChatGPT Business Hub ücretli mi? Farkı ne?",
+    "description": "Business Hub, ChatGPT Business ve Enterprise aynı şey değil. Profil talebi için ne gerekiyor, hangi özellik ayrı ve nereden bakılır?",
+    "targetQuery": "ChatGPT Business Hub ücretli mi, ChatGPT Business Hub fiyat, ChatGPT Business ile Business Hub farkı",
+    "published": "2026-11-29",
+    "updated": "2026-11-29",
+    "related": [
+      "chatgpt-business-hub-nedir",
+      "chatgpt-business-hub-kurulumu",
+      "chatgpt-isletmemi-gostermiyor"
+    ],
+    "body": [
+      {
+        "p": "En çok karışan nokta bu: üç ayrı ürünün adı birbirine benziyor. Business Hub işletme profili, ChatGPT Business ekip aboneliği, ChatGPT Enterprise kurumsal sözleşmedir. Biri diğerinin üst paketi değil."
+      },
+      {
+        "h": "Kısa cevap"
+      },
+      {
+        "p": "Business Hub bir işletme profil arayüzü; ChatGPT Business ise ekiplerin kullandığı ücretli çalışma alanı. Uygun bir işletme profili talep etmek için reklam hesabı açmanız ya da ChatGPT Enterprise sözleşmeniz gerekmez. OpenAI, profil sahiplenmenin daha yüksek görünürlük ya da satış garantisi vermediğini söylüyor."
+      },
+      {
+        "note": "Fiyat rakamı vermiyoruz: abonelik ücretleri ülkeye, para birimine ve döneme göre değişiyor; güncel tutarı OpenAI'nin kendi fiyatlandırma sayfasından kontrol edin. Burada anlatılan, hangi ürünün ne için ücretli olduğu."
+      },
+      {
+        "h": "Üç ürün, üç farklı iş"
+      },
+      {
+        "ul": [
+          "**Business Hub:** İşletmenizin ChatGPT'deki profilini talep ettiğiniz, doğruladığınız ve bilgilerini güncellediğiniz arayüz.",
+          "**ChatGPT Business:** Ekipler için ücretli çalışma alanı; koltuk sayısına göre satılır. İşletme profiliyle ilgisi yok.",
+          "**ChatGPT Enterprise:** Kurumlar için ayrı sözleşmeyle satılan sürüm. Profil talebi için şart değildir."
+        ]
+      },
+      {
+        "h": "Profil talebi için ne gerekiyor?"
+      },
+      {
+        "p": "Reklam hesabı gerekmiyor, Enterprise sözleşmesi gerekmiyor. Gereken şey işletmeyi temsil yetkiniz ve doğrulama: önce sahiplik doğrulaması (telefon, e-posta, alan adı veya Shopify), ardından Persona ile kimlik doğrulaması. İkisi ayrı adım; biri diğerinin yerine geçmez."
+      },
+      {
+        "p": "Adımların sırası ve her adımda ne istendiği [kurulum rehberinde](/blog/chatgpt-business-hub-kurulumu/) yazıyor."
+      },
+      {
+        "h": "Peki ne ücretli?"
+      },
+      {
+        "ul": [
+          "**ChatGPT Business veya Enterprise aboneliği:** Ayrı ürün, ayrı ücret; Business Hub için gerekmiyor.",
+          "**Business Agent:** İsteğe bağlı ve ayrı uygunluk koşullarına bağlı. Profil doğrulaması tek başına agent kurma hakkı vermiyor.",
+          "**Reklam:** Ayrı bir kanal. Profil talebi reklam vermeyi gerektirmiyor; reklam da profil talebini gerektirmiyor."
+        ]
+      },
+      {
+        "h": "Ücretsiz sanıp sonra sürprizle karşılaşmamak için"
+      },
+      {
+        "p": "İki şeyi baştan netleştirin. Birincisi: profil yönetimi ile ekip aboneliği ayrı faturalardır; birini almak diğerini getirmez. İkincisi: ChatGPT'de görünürlük satın alınan bir şey değil. Profil talebi bir yönetim kanalı açar, sıralama satmaz."
+      },
+      {
+        "h": "Profil talebi bana ne kazandırır?"
+      },
+      {
+        "p": "Üç somut şey var: işletme bilgilerinizi tek yerden güncel tutmak, son 28 günün toplu içgörülerini görmek (anılmalar, web sitesi tıklamaları, keşif konuları) ve uygunsanız ürün feed'i bağlamak. Bunların hiçbiri \"ChatGPT beni önersin\" demek değil. OpenAI, bireysel kullanıcı istemlerini ve agent sohbetlerini işletmelerle paylaşmadığını da belirtiyor."
+      },
+      {
+        "h": "Karar: başvurmalı mıyım?"
+      },
+      {
+        "ul": [
+          "**Web sitesi olan çevrimiçi hizmet veya e-ticaret işletmesiyseniz:** başvuruyu denemek mantıklı; maliyeti zaman.",
+          "**Fiziksel mağaza veya restoransanız ve Türkiye'deyseniz:** şu anda yeni profil ekleme seçeneği görünmüyor; beklemek dışında yapılacak bir şey yok.",
+          "**ChatGPT'de daha çok görünmek istiyorsanız:** asıl iş profilde değil, sitenizin okunabilirliğinde ve içeriğinde."
+        ]
+      },
+      {
+        "note": "**ai-ulu'da:** Web sitenizin yapay zekâ asistanları tarafından okunabilir olup olmadığını ölçüyoruz; profil talebini sizin adınıza yapamayız. Ücretsiz görüşmede kapsamı konuşur, 24 saat içinde yazılı teklif göndeririz. Görünürlük garantisi vermiyoruz."
+      },
+      {
+        "h": "Resmî kaynaklar"
+      },
+      {
+        "links": [
+          {
+            "label": "OpenAI Help Center: Setting up your business on ChatGPT",
+            "href": "https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt"
+          },
+          {
+            "label": "OpenAI: Introducing Businesses in ChatGPT (10 Kasım 2026)",
+            "href": "https://openai.com/index/introducing-businesses-chatgpt/"
+          },
+          {
+            "label": "OpenAI: Businesses in ChatGPT Policy",
+            "href": "https://openai.com/policies/businesses-in-chatgpt/"
+          }
+        ]
+      }
+    ],
+    "cta": {
+      "text": "Hangi iş bana uygun, birlikte bakalım →",
+      "message": "Merhaba, ChatGPT Business Hub ve ChatGPT Business farkını kendi işletmem için konuşmak istiyorum."
+    }
+  },
+  {
+    "slug": "chatgpt-isletmemi-gostermiyor",
+    "title": "ChatGPT işletmemi göstermiyor: 6 maddelik kontrol listesi",
+    "metaTitle": "ChatGPT işletmemi göstermiyor: 6 kontrol",
+    "description": "ChatGPT'de işletmeniz çıkmıyor ya da profil boş mu görünüyor? Listeleme, doğrulama, veri eşiği ve sitenizin okunabilirliği için 6 adım.",
+    "targetQuery": "ChatGPT işletmemi göstermiyor, ChatGPT'de işletme görünmüyor, ChatGPT işletme profili görünmüyor",
+    "published": "2026-11-29",
+    "updated": "2026-11-29",
+    "related": [
+      "chatgpt-business-hub-nedir",
+      "chatgpt-business-hub-kurulumu",
+      "yapay-zeka-aramalarinda-gorunmek"
+    ],
+    "body": [
+      {
+        "p": "Profil talebini yaptınız ama ChatGPT hâlâ işletmenizi anmıyor. Bunun tek nedeni yok; altı ayrı yerde tıkanıyor olabilir. Aşağıdaki sıra en sık görülenden başlar."
+      },
+      {
+        "h": "1. Profil gerçekten onaylandı mı?"
+      },
+      {
+        "p": "Talep göndermek ile onaylanmak aynı şey değil. Business Hub'da profili açın ve durumuna bakın: talep incelemede mi, reddedildi mi, ek bilgi mi istendi? Karar e-postayla gelir; spam klasörüne de bakın."
+      },
+      {
+        "h": "2. Persona doğrulaması tamamlandı mı?"
+      },
+      {
+        "p": "Sahiplik onayı bilgi güncellemeye yetmez. Profilde \"Complete verification with Persona\" satırı duruyorsa kimlik doğrulaması bitmemiş demektir. Bu aşama tamamlanmadan mavi doğrulama işareti de görünmez."
+      },
+      {
+        "h": "3. Veri eşiği ve raporlama gecikmesi"
+      },
+      {
+        "p": "Business Hub içgörüleri son 28 günü toplu gösterir. Boş bir metrik, sıfır etkinlik demek değil. Sayı boş kalıyorsa eşiğe ulaşılmamış olabilir, veri hâlâ toplanıyor olabilir ya da raporlama o an kullanılamıyor olabilir. OpenAI böyle söylüyor. Yeni profilde ilk günlerde boş tablo normal."
+      },
+      {
+        "h": "4. İşletme türü kapsam içinde mi?"
+      },
+      {
+        "p": "Yerel mağaza ve restoranlar şu anda yalnızca mevcut ABD listelemeleri için talep açabiliyor. Türkiye'deki fiziksel bir işletmede yeni profil ekleme seçeneği görünmüyorsa bu bir hata değil, kapsam sınırı. Web sitesi olan çevrimiçi hizmet ve e-ticaret işletmeleri için durum farklı: 29 Kasım 2026 itibarıyla Türkiye'den bu işletmelerde başvuru seçeneği açılıyor."
+      },
+      {
+        "h": "5. Siteniz makineler için okunabilir mi?"
+      },
+      {
+        "p": "ChatGPT bir işletmeden bahsederken yalnızca Business Hub'a bakmaz; web sitenizi ve diğer kaynakları da kullanır. İçeriğin JavaScript çalışmadan gelmemesi, hizmetlerin sayfada açık yazılmaması ya da iletişim bilgisinin tutarsız olması, profiliniz doğru olsa bile görünmeyi zorlaştırır."
+      },
+      {
+        "ul": [
+          "**İçerik sunucudan gelsin:** Sayfa kaynağında metin yoksa asistanlar sayfayı boş görür.",
+          "**Hizmet adı sayfada geçsin:** \"Kurumsal çözümler\" yerine ne yaptığınızı açık yazın.",
+          "**Bilgiler tutarlı olsun:** Marka adı, telefon ve adres her yerde aynı olsun.",
+          "**Yapılandırılmış veri ekleyin:** Organization ve Service işaretlemesi işletmeyi tanımlar.",
+          "**AI tarayıcılarına izin verin:** `robots.txt` içinde GPTBot, OAI-SearchBot ve ClaudeBot gibi botlar engellenmemiş olsun."
+        ]
+      },
+      {
+        "h": "6. Aynı işletme başkası adına sahiplenilmiş mi?"
+      },
+      {
+        "p": "Listeleme başkası adına sahiplenilmişse profildeki üç nokta menüsünden \"Dispute ownership\" ile itiraz başlatılır. İtiraz süreci görünürlüğü kendiliğinden değiştirmez; yalnızca sahipliği düzeltir. OpenAI bunu açıkça söylüyor: sahiplenme ya da itiraz görünürlüğü değiştirmiyor."
+      },
+      {
+        "h": "Garanti yok, ama ölçülebilir iş var"
+      },
+      {
+        "p": "Yapılabilecek şey ölçülebilir: sitenin okunabilirliği, tutarlı işletme bilgisi, içeriğin gerçek sorulara cevap vermesi. Bunlar da garanti değil ama kontrol edilebilir. Aynı mantık Google dışındaki asistanlar için de geçerli: [yapay zekâ aramalarında görünmek](/blog/yapay-zeka-aramalarinda-gorunmek/) ayrı bir iş."
+      },
+      {
+        "note": "**ai-ulu'da:** Sitenizi bu maddelere göre ölçüyoruz: içerik sunucudan geliyor mu, hizmetler açık yazılmış mı, yapılandırılmış veri doğru mu, AI tarayıcıları engellenmiş mi. Sonuç bir puan değil, sırayla düzeltilecek maddeler listesi. Belirli bir platformda görünürlük garantisi vermiyoruz."
+      }
+    ],
+    "cta": {
+      "text": "Sitenizin 6 maddeye göre durumunu görelim →",
+      "message": "Merhaba, ChatGPT'de işletmem görünmüyor; sitemi 6 maddelik listeye göre değerlendirmek istiyorum."
+    }
+  },
+  {
+    "slug": "google-isletme-profili-nedir",
+    "title": "Google İşletme Profili nedir? Kurulum, doğrulama ve yerel arama rehberi",
+    "metaTitle": "Google İşletme Profili: kurulum rehberi",
+    "description": "Google İşletme Profili nedir, nasıl açılır ve doğrulama nasıl geçilir? Yerel sıralama faktörlerinden kategori ve yorumlara adım adım rehber.",
+    "targetQuery": "google işletme profili, google işletme profili nasıl yapılır, google haritalarda işletme",
+    "published": "2026-11-30",
+    "updated": "2026-11-30",
+    "related": [
+      "google-isletme-profili-dogrulama",
+      "haritada-gorunmuyor",
+      "yerel-seo-nedir"
+    ],
+    "body": [
+      {
+        "p": "Google İşletme Profili, işletmenizin Google Haritalar ve Google Arama'daki resmî kaydıdır. Ücretsizdir. Adresinizi, çalışma saatlerinizi, telefonunuzu, fotoğraflarınızı ve yorumlarınızı buradan yönetirsiniz. Müşteri \"yakınımda\" diye aradığında çıkan harita kutusu büyük ölçüde bu profilden beslenir."
+      },
+      {
+        "h": "Kısa cevap"
+      },
+      {
+        "p": "Profil, Google'ın işletme bilgilerinizi topladığı ve gösterdiği arayüzdür. Google'a göre doğrulanmış bir profil, müşterilerin sizi bulmasına ve işletmenize güven duymasına yardımcı olur. Haritalar ve Arama'daki görünürlüğünüzü ücretsiz yönetirsiniz. Google karşılığında sizden ücret istemez. Ama sıralama da satmaz."
+      },
+      {
+        "ul": [
+          "**Ne kazandırır:** arama ve haritada doğru adres, saat, telefon; fotoğrafla işinizi anlatma; yorumları toplama ve yanıtlama; ziyaretçiyi siteye yönlendirme.",
+          "**Kimler için uygun:** çalışma saatlerinde müşterilerle yüz yüze etkileşimi olan mağazalar ve müşterinin bulunduğu yere giden hizmet sağlayıcıları.",
+          "**Kimler için değil:** yalnızca internet üzerinden faaliyet gösteren işletmeler ve kiralık ya da satılık mülkler Google'a göre bu profile uygun değil.",
+          "**Ne garanti etmez:** ücretle üst sıra. Google, daha iyi yerel sıralama için istekte bulunulamayacağını veya ödeme yapılamayacağını açıkça yazıyor."
+        ]
+      },
+      {
+        "h": "1. Profili oluşturun ya da sahiplenin"
+      },
+      {
+        "p": "Google Arama'da işletmenizin adını ve şehrini arayın ya da \"benim işletmem\" yazın. Kayıt varsa hak talebinde bulunun, yoksa yeni profil ekleyin. İşletme bilgilerinizi yönetme ve hak talebi adımları Google'ın yardım sayfasında adım adım anlatılıyor."
+      },
+      {
+        "h": "2. İşletmenizi doğrulayın"
+      },
+      {
+        "p": "Doğrulama, Google'a işletmeyi temsil etme yetkinizin bildirilmesidir. Profili düzenlemek için zorunludur. Önemli ayrıntı: doğrulama yöntemlerini Google otomatik belirler, değiştiremezsiniz. Telefon ya da SMS, e-posta, canlı görüntülü görüşme ve video kaydı gibi seçenekler işletmenizin türüne göre sunulur. Google, uygunsa videolu doğrulamayı öneriyor. Adımlar ve sık takılan noktalar ayrı yazıda: [İşletme Profili doğrulama sorunları](/blog/google-isletme-profili-dogrulama/)."
+      },
+      {
+        "h": "3. Kategoriyi doğru seçin"
+      },
+      {
+        "p": "Kategori, Google'a ne iş yaptığınızı anlatır ve hangi aramalarda gösterileceğinizi belirler. Ana kategoriyi işinizin tam kendisiyle eşleştirin. Hizmetlerinizi ayrıca profildeki hizmetler bölümünde tek tek yazın."
+      },
+      {
+        "h": "4. Adresi ya da hizmet alanını doğru girin"
+      },
+      {
+        "p": "Müşteriler size geliyorsa tam adres gerekir. Siz müşterinin ayağına gidiyorsanız hizmet bölgesi gerekir. Fiziksel konumu olmayan bir işletmeyi mağaza gibi listelemeyin. Google, fiziki mağazası olan işletme ile hizmet bölgesi işletmesini ayrı tanımlıyor. Video doğrulama dâhil şartları da buna göre belirliyor."
+      },
+      {
+        "h": "5. Fotoğraf, duyuru ve yorumları ihmal etmeyin"
+      },
+      {
+        "p": "Fotoğraflar ve videolar işinizi anlatır. Duyurular yeni gelişmeleri gösterir. Yorumlara yanıt vermek, müşterilerin geri bildirimine değer verdiğinizi gösterir. Google'ın yerel sıralama sayfasında, olumlu yorumların ve faydalı yanıtların öne çıkmaya yardımcı olduğu yazıyor."
+      },
+      {
+        "h": "Yerel sıralama nasıl belirlenir?"
+      },
+      {
+        "p": "Google, sıralamanın üç faktörün kombinasyonu olduğunu söylüyor. Algoritmanın ayrıntılarını gizli tutuyor:"
+      },
+      {
+        "ul": [
+          "**Alaka düzeyi:** profilinizin aramayla ne kadar iyi eşleştiği. Eksiksiz ve ayrıntılı bilgi burada devreye giriyor.",
+          "**Mesafe:** müşterinin size ne kadar uzakta olduğu. Değiştiremezsiniz; ama doğru hizmet bölgesi tanımıyla yanlış eşleşmeleri önlersiniz.",
+          "**Belirginlik:** işletmenizin ne kadar iyi bilindiği. Sitenizi paylaşan yer sayısı ve aldığınız yorum sayısı gibi sinyaller."
+        ]
+      },
+      {
+        "p": "Ayrıntılar ve yapılacakların tamamı [Yerel SEO nedir](/blog/yerel-seo-nedir/) yazısında. Haritada çıkmama nedenleri için [İşletmeniz Haritalarda çıkmıyor](/blog/haritada-gorunmuyor/) yazısına bakın."
+      },
+      {
+        "h": "Profil ile site birlikte çalışır"
+      },
+      {
+        "p": "İşletme adı, adres ve telefon üç yerde birebir aynı olsun: siteniz, İşletme Profiliniz ve sosyal hesaplarınız. Sitede `LocalBusiness` yapılandırılmış verisi, bu bilgilerin makine tarafından doğru okunmasını kolaylaştırır. Yapay zekâ asistanlarının sizi anlatması için gereken altı adım [yapay zekâ aramalarında görünmek](/blog/yapay-zeka-aramalarinda-gorunmek/) yazısında. ChatGPT tarafı ayrı bir kanaldır. [ChatGPT Business Hub nedir](/blog/chatgpt-business-hub-nedir/) yazısı, iki sistemin aynı şey olmadığını anlatıyor."
+      },
+      {
+        "h": "Bir akşamlık kontrol listesi"
+      },
+      {
+        "ul": [
+          "Google Arama'da işletme adınızı arayın: harita kutusu çıkıyor mu?",
+          "Profilde adres, telefon ve çalışma saatleri doğru mu, sitedekiyle aynı mı?",
+          "Ana kategoriniz işinizi gerçekten anlatıyor mu?",
+          "En az birkaç gerçek fotoğraf var mı?",
+          "Son yorumlara yanıt verdiniz mi?",
+          "Doğrulama tamamlandı mı, profil yönetilebilir durumda mı?"
+        ]
+      },
+      {
+        "h": "Dürüst uyarı"
+      },
+      {
+        "p": "Profil açmak bir akşamlık iş. Sıralamayı garanti etmez. Google, üç faktörü değiştiremeyeceğinizi söylüyor. Yapabileceğiniz tek şey, bilgileri eksiksiz ve tutarlı tutup yorumları yönetmek. Gerisi zaman ve rekabet."
+      },
+      {
+        "h": "Resmî kaynaklar"
+      },
+      {
+        "links": [
+          {
+            "label": "Google İşletme Profili Yardım: Google İşletme Profili'ni kullanmaya başlama",
+            "href": "https://support.google.com/business/answer/7039811"
+          },
+          {
+            "label": "Google İşletme Profili Yardım: İşletme Profilinizi ekleme veya hak talebinde bulunma",
+            "href": "https://support.google.com/business/answer/2911778"
+          },
+          {
+            "label": "Google İşletme Profili Yardım: İşletmenizi Google'da doğrulayın",
+            "href": "https://support.google.com/business/answer/7107242"
+          },
+          {
+            "label": "Google İşletme Profili Yardım: Google'daki yerel sıralamanızı yükseltme ipuçları",
+            "href": "https://support.google.com/business/answer/7091"
+          },
+          {
+            "label": "Google Search Central: LocalBusiness yapılandırılmış verisi",
+            "href": "https://developers.google.com/search/docs/appearance/structured-data/local-business"
+          }
+        ]
+      },
+      {
+        "note": "**ai-ulu'da:** Kurduğumuz her sitede iletişim bilgileri tutarlı girilir, LocalBusiness işaretlemesi eklenir. Profil açma ve doğrulama sizin adınıza yapılır. Sahiplik sizde kalır."
+      }
+    ],
+    "cta": {
+      "text": "İşletme profilinizi birlikte kontrol edelim →",
+      "message": "Merhaba, Google İşletme Profili kurulum ve doğrulama için danışmak istiyorum."
+    }
+  },
+  {
+    "slug": "google-isletme-profili-dogrulama",
+    "title": "Google İşletme Profili doğrulama sorunları: video, posta ve askıya alma",
+    "metaTitle": "İşletme profili doğrulama sorunları",
+    "description": "Doğrulama kodu gelmiyor, video kaydı isteniyor ya da profil askıya mı alındı? Google'ın kendi sayfalarındaki adımlarla çözüm yolu.",
+    "targetQuery": "google işletme profili doğrulama, işletme profili doğrulanmıyor, google işletme profili askıya alındı",
+    "published": "2026-11-30",
+    "updated": "2026-11-30",
+    "related": [
+      "google-isletme-profili-nedir",
+      "haritada-gorunmuyor",
+      "yerel-seo-nedir"
+    ],
+    "body": [
+      {
+        "p": "İşletme Profili'nde en sık takılınan iki yer var: doğrulama kodu bir türlü ulaşmaz, profil bir sabah askıya alınmış olur. İkisinin de Google'ın kendi yardım sayfalarında yazılı çözümü var. Yöntemler, video kaydı kuralları ve itiraz adımı aşağıda."
+      },
+      {
+        "h": "Kısa cevap"
+      },
+      {
+        "p": "Doğrulama, işletmeyi temsil etme yetkinizin Google'a bildirilmesidir. Profil yönetimi için zorunludur. Yöntemleri Google otomatik belirler; seçen siz değilsiniz. Kod gelmiyorsa aranacak numarayı ve erişilebilirliğini kontrol edin. Video isteniyorsa canlı kaydetme kurallarına bakın. Profil askıya alındıysa itiraz aracına ve kabul edilen kanıt türlerine bakın."
+      },
+      {
+        "h": "Doğrulama yöntemleri ve kod neden gelmez"
+      },
+      {
+        "p": "Google'ın sunduğu başlıca yöntemler: telefon veya SMS, e-posta, canlı görüntülü görüşme ve video kaydı. Hangisinin sunulacağı işletmenizin türüne, herkese açık bilgilerinize, bölgenize ve çalışma saatlerinize bağlıdır. Bazı işletmelerden birden fazla yöntemle doğrulama istenebilir."
+      },
+      {
+        "ul": [
+          "**Telefon/SMS:** aramayı yanıtlayabileceğiniz veya SMS alabileceğiniz bir numara gerekir. Google özellikle uyarıyor: doğrulama kodu etkileşimli sesli yanıt (IVR / robot karşılama) sistemleriyle paylaşılmaz. Santralinizde kod okuyan bir menü varsa numarayı doğrudan açılan bir hatta verin.",
+          "**E-posta:** doğrulama ekranında kullandığınız adrese erişiminiz olmalı. Reklam klasörüne düşen onay bağlantısını kaçırmayın.",
+          "**Canlı görüntülü görüşme:** her işletme için sunulmayabilir. Google, size gelen seçeneği denemenizi öneriyor.",
+          "**Posta yolu:** bölgeye göre çıkabilir. Kart gelmediyse yardım merkezinden yeniden isteme hakkı doğabilir."
+        ]
+      },
+      {
+        "h": "Video doğrulama: canlı kaydedilir"
+      },
+      {
+        "p": "Google, uygun işletmeler için videolu doğrulamayı öneriyor. Kurallar net: kayıt önceden planlanmalı ve **canlı** yapılmalı. Önceden kaydedilmiş bir videoyu sonradan yükleyemezsiniz. Video düzenlenmemiş, benzersiz, kesintisiz ve en az 30 saniye olmalı. İşletme Profiliniz üzerinden bir mobil cihazla kaydedilip yüklenmeli."
+      },
+      {
+        "ul": [
+          "**Fiziki mağaza:** sokak tabelası, bina numarası, yakındaki işletmeler ve çevrenin bilinen yerleri görünmeli. Sonra iç mekân ve işin kendisi.",
+          "**Hizmet bölgesi işletmesi:** aracınız, ekipmanınız ve hizmet verdiğiniz çevreyi gösteren kaynaklar isteniyor.",
+          "**Olmaması gerekenler:** banka hesabı, vergi veya kimlik numarası gibi hassas bilgiler; size veya başkalarına ait özel bilgiler; başka kişilerin yüzleri."
+        ]
+      },
+      {
+        "h": "Profil askıya alındıysa: itiraz"
+      },
+      {
+        "p": "Kurallara uymayan profiller askıya alınabilir veya devre dışı bırakılabilir. Google'ın itiraz aracında kararın tarihi, nedeni ve ihlal edilen politikanın bağlantısı görünür. Ardından destekleyici kanıt ekleyebilirsiniz."
+      },
+      {
+        "ul": [
+          "Kabul edilen kanıt türleri: resmî işletme tescili, işletme ruhsatı, vergi sertifikası ve altyapı hizmeti faturaları (elektrik, telefon, su, internet).",
+          "Belgelerdeki işletme adı ve adresinin itiraz ettiğiniz profille eşleştiğinden emin olun.",
+          "İtiraz yalnızca bir kez gönderilebilir. Kanıtları topladıktan sonra gönderin.",
+          "Aynı işletme için yeni bir profil oluşturmayın. Bu çözüm değil, yeni bir sorundur.",
+          "Hesabınız kısıtlandıysa sıra belli: önce Hesaplar sayfasından hesap için itiraz edin, sonra profil için itiraz edin."
+        ]
+      },
+      {
+        "p": "İtiraz gönderildikten sonra Google kararı inceleyip e-posta ile bildiriyor. İtiraz, kararın otomatik değişeceği anlamına gelmez. Sadece dosyanız incelenir."
+      },
+      {
+        "h": "Sırasıyla yapın"
+      },
+      {
+        "ul": [
+          "Profilinizi açıp doğrulama durumuna bakın, sunulan yöntemleri tek tek deneyin.",
+          "Video isteniyorsa önce kuralları okuyup kayıt planını yapın, sonra canlı kaydedin.",
+          "Askıya alma varsa kararı ve politika bağlantısını not edip kanıtları hazırlayın.",
+          "İtiraz sonrası yeni profil açmayın, bekleyin."
+        ]
+      },
+      {
+        "h": "Dürüst uyarı"
+      },
+      {
+        "p": "Doğrulama ve itiraz süreçlerinde süre garantisi yoktur. Google zaman baskısı altında öncelik satmaz. Yapabileceğiniz tek şey, tek seferde eksiksiz dosya göndermek. Profiliniz açıldıktan sonra görünenler için [haritada çıkmama nedenlerine](/blog/haritada-gorunmuyor/) bakın. Kurulumu baştan yapmak isteyenler için [İşletme Profili rehberi](/blog/google-isletme-profili-nedir/) hazır."
+      },
+      {
+        "h": "Resmî kaynaklar"
+      },
+      {
+        "links": [
+          {
+            "label": "Google İşletme Profili Yardım: İşletmenizi Google'da doğrulayın",
+            "href": "https://support.google.com/business/answer/7107242"
+          },
+          {
+            "label": "Google İşletme Profili Yardım: Video kaydıyla işletmenizi doğrulama",
+            "href": "https://support.google.com/business/answer/14271705"
+          },
+          {
+            "label": "Google İşletme Profili Yardım: Askıya alınan veya devre dışı bırakılan profilleri düzeltme",
+            "href": "https://support.google.com/business/answer/4569145"
+          },
+          {
+            "label": "Google İşletme Profili Yardım: İçerik ve profil kısıtlamalarına itiraz etme",
+            "href": "https://support.google.com/business/answer/13597551"
+          }
+        ]
+      },
+      {
+        "note": "**ai-ulu'da:** Doğrulama sürecini sizin adınıza yürütüp kanıt listesini önceden hazırlıyoruz. Profil ve sahiplik her zaman sizin Google hesabınızda kalır."
+      }
+    ],
+    "cta": {
+      "text": "Doğrulama takıldıysa WhatsApp'tan yazın →",
+      "message": "Merhaba, Google İşletme Profili doğrulama sorunum var, danışmak istiyorum."
+    }
+  },
+  {
+    "slug": "haritada-gorunmuyor",
+    "title": "İşletmeniz Google Haritalarda çıkmıyor: 8 neden ve çözümü",
+    "metaTitle": "Haritalarda çıkmama nedenleri: 8 madde",
+    "description": "Profiliniz var ama Haritalarda çıkmıyor mu? Doğrulanmamış kayıt, eksik bilgi ve düşük belirginlik dâhil 8 neden; her biri için çözüm.",
+    "targetQuery": "google haritalarda çıkmıyor, google maps işletme görünmüyor, google aramada işletme çıkmıyor",
+    "published": "2026-11-30",
+    "updated": "2026-11-30",
+    "related": [
+      "google-isletme-profili-nedir",
+      "google-isletme-profili-dogrulama",
+      "yerel-seo-nedir"
+    ],
+    "body": [
+      {
+        "p": "\"İşletmem Google'da çıkmıyor\" cümlesi birbirinden farklı birçok durumu anlatır: profil hiç yok, profil var ama doğrulanmamış, askıya alınmış, bilgiler yarım ya da profil gayet sağlamdır ve siz yanlış yerden bakıyorsunuzdur. Önce sorunu doğru koymak gerekir."
+      },
+      {
+        "h": "Önce ölçün: gerçekten çıkmıyor mu?"
+      },
+      {
+        "p": "Google Arama'da tam işletme adınızı ve şehrinizi yazın. Harita kutusu ve işletme kaydı çıkıyor mu? Çıkmıyorsa şu kontrolleri yapın: farklı bir cihazdan arayın, konumunuzu kapatıp tekrar deneyin, giriş yapmadığınız bir sekmeden bakın. Google, `site:` sorgularının eksik sonuç verebileceğini ve kesin cevabın Search Console'dan alındığını söylüyor. Kayıt çıkıyorsa sorun görünürlük değil, sıralama olabilir. O zaman [yerel SEO yazısı](/blog/yerel-seo-nedir/) devreye girer."
+      },
+      {
+        "h": "1. Profil yok ya da sahiplenilmemiş"
+      },
+      {
+        "p": "Kayıt hiç yoksa ekleyin. Başkasının açtığı ya da otomatik oluşturulan bir kayıt varsa hak talebinde bulunun. Google'ın ekleme ve hak talebi sayfası iki yolu da ayrı ayrı anlatıyor."
+      },
+      {
+        "h": "2. Doğrulama tamamlanmamış"
+      },
+      {
+        "p": "Doğrulama olmadan profili düzenleyemez, müşterilerle etkileşime geçemezsiniz. Google'a göre doğrulama, işletmeyi temsil etme yetkinizi bildirir ve gösterilme olasılığını artırır. Yöntemi Google belirler. Kod gelmiyorsa veya video takıldıysa [doğrulama sorunları yazısı](/blog/google-isletme-profili-dogrulama/) adım adım çözüyor."
+      },
+      {
+        "h": "3. Profil askıya alınmış"
+      },
+      {
+        "p": "Kurallara uymayan profiller askıya alınabilir veya devre dışı bırakılabilir. Profilinizi açtığınızda karar ve neden görünür. İtiraz aracına kanıtla başvurursunuz. Aynı işletme için yeni profil açmak sorunu çözmez, ağırlaştırır."
+      },
+      {
+        "h": "4. Bilgiler eksik, yanlış veya tutarsız"
+      },
+      {
+        "p": "Google'ın yerel sıralama sayfasındaki ifadesi net: işletme bilgileriniz doğru değilse profiliniz bölgenizdeki alakalı aramalarda gösterilmeyebilir. Adres, telefon, özel çalışma saatleri, ana kategori ve hizmetler eksiksiz girilmeli. Sitedekiyle birebir aynı olmalı."
+      },
+      {
+        "h": "5. Yanlış konum tipi seçilmiş"
+      },
+      {
+        "p": "Fiziksel konumu olmayan bir işletme mağaza gibi listelenmemeli. Hizmet bölgesi işletmesi olarak girilmeli. Yanlış tip hem bilgi tutarsızlığı yaratır hem de doğrulama videonuzun şartlarını değiştirir."
+      },
+      {
+        "h": "6. Arayan kişi sizden uzakta"
+      },
+      {
+        "p": "Mesafe, yerel sıralamanın üç faktöründen biridir ve siz değiştiremezsiniz. Müşteri başka semtte arıyorsa ve hizmet bölgeniz o semti kapsamıyorsa çıkmamanız doğaldır. Çözüm: hizmet bölgenizi gerçekten hizmet verdiğiniz yerlerle sınırlayın, o yerler için gerçek içerikli sayfalar oluşturun."
+      },
+      {
+        "h": "7. Belirginlik düşük"
+      },
+      {
+        "p": "Google, belirginliği işletme bağlantısının paylaşıldığı web sitesi sayısı ve alınan yorum sayısı gibi sinyallerle açıklıyor. Yorum azsa ve siteniz hiçbir yerde anılmıyorsa, aynı bölgedeki rakiplerin gerisine düşersiniz. Daha fazla yorum ve zamanında yanıt bu faktörü zamanla güçlendirir."
+      },
+      {
+        "h": "8. Arama terimi işinizle örtüşmüyor"
+      },
+      {
+        "p": "Müşteri \"anahtar tamiri\" diye arıyor, siz \"kilitçi\" yazdınız: alaka düzeyi eşleşmez. Ana kategoriniz, hizmet adlarınız ve sitenizin metni müşterinin kullandığı dille örtüşmeli. Kategoriyi ve hizmetleri profilde açıkça yazmak Google'ın sizi doğru aramalarla eşleştirmesini kolaylaştırır."
+      },
+      {
+        "h": "Hangisinden başlamalı?"
+      },
+      {
+        "ul": [
+          "Ölçün: adınız aramada çıkıyor mu, sadece haritada mı, hiç mi?",
+          "Doğrulama ve askıya alma kontrolü. İkisi de birer dakikalık iş.",
+          "Adres, saat, telefon, kategori: hepsi eksiksiz ve tutarlı mı?",
+          "Son üç yoruma yanıt verdiniz mi, birkaç gerçek fotoğraf eklediniz mi?",
+          "Hizmet bölgeniz gerçekten hizmet verdiğiniz yerler mi?"
+        ]
+      },
+      {
+        "h": "Dürüst uyarı"
+      },
+      {
+        "p": "Google, daha iyi yerel sıralama için istekte bulunulamayacağını veya ödeme yapılamayacağını yazıyor. \"Ücretle haritada üst sıraya çıkarım\" vaadi bu yüzden bir yöntem değil, dolandırıcılık emaresidir. Yapılabilir olan şu: bilgiyi düzeltmek, doğrulamayı geçmek, yorumları yönetmek."
+      },
+      {
+        "h": "Resmî kaynaklar"
+      },
+      {
+        "links": [
+          {
+            "label": "Google İşletme Profili Yardım: Google'daki yerel sıralamanızı yükseltme ipuçları",
+            "href": "https://support.google.com/business/answer/7091"
+          },
+          {
+            "label": "Google İşletme Profili Yardım: İşletme Profilinizi ekleme veya hak talebinde bulunma",
+            "href": "https://support.google.com/business/answer/2911778"
+          },
+          {
+            "label": "Google İşletme Profili Yardım: İşletmenizi Google'da doğrulayın",
+            "href": "https://support.google.com/business/answer/7107242"
+          },
+          {
+            "label": "Google İşletme Profili Yardım: Askıya alınan veya devre dışı bırakılan profilleri düzeltme",
+            "href": "https://support.google.com/business/answer/4569145"
+          },
+          {
+            "label": "Google İşletme Profili Yardım: İşletme kategorinizi yönetme",
+            "href": "https://support.google.com/business/answer/7249669"
+          }
+        ]
+      },
+      {
+        "note": "**ai-ulu'da:** Sorunu tarif etmek yerine ölçüyoruz: profil durumu, kategori eşleşmesi, tutarlılık ve site tarafı ayrı ayrı bakılıyor. Hangi maddenin gerçekten engel olduğunu birlikte görüyoruz."
+      }
+    ],
+    "cta": {
+      "text": "Profilinizi birlikte inceleyelim →",
+      "message": "Merhaba, işletmem Haritalarda çıkmıyor, durumu birlikte değerlendirebilir miyiz?"
+    }
+  },
+  {
+    "slug": "yerel-seo-nedir",
+    "title": "Yerel SEO nedir? Yakınımda aramalarında üst sıralara çıkma rehberi",
+    "metaTitle": "Yerel SEO: yakın aramalarda üst sıra",
+    "description": "Yerel SEO, müşterilerinizi yakın aramalarda bulmanızı sağlar. Alaka, mesafe ve belirginlik faktörleri ile profilde ve sitede yapılacaklar listesi.",
+    "targetQuery": "yerel seo nedir, yakınımda arama, google haritalarda üst sıralara çıkma",
+    "published": "2026-11-30",
+    "updated": "2026-11-30",
+    "related": [
+      "google-isletme-profili-nedir",
+      "haritada-gorunmuyor",
+      "google-isletme-profili-dogrulama"
+    ],
+    "body": [
+      {
+        "p": "Yerel SEO, işletmenizin bulunduğunuz bölgede yapılan aramalarda çıkmanız için yaptığınız iştir. Müşteri \"yakınımda fırın\", \"Bornova diş kliniği\" ya da haritada \"kahveci\" diye arar. Çıkan sonuçlar bu çalışmanın ürünü. Fark şu: arama coğrafi. Aynı sorgu başka semtte başka sonuç verir."
+      },
+      {
+        "h": "Yerel sonuçlar nasıl belirlenir?"
+      },
+      {
+        "p": "Google, sıralamanın üç faktörün kombinasyonu olduğunu söylüyor; algoritmanın ayrıntılarını gizli tutuyor. Hangilerini değiştirebileceğinizi bilin, yanlış işe emek harcamayın:"
+      },
+      {
+        "ul": [
+          "**Alaka düzeyi — değiştirilebilir:** profilinizin aramayla eşleşmesi. Eksiksiz bilgi, doğru ana kategori, açıkça yazılmış hizmetler.",
+          "**Mesafe — değiştirilemez:** müşterinin sizden uzaklığı. Hizmet bölgenizi doğru tanımlayarak yalnızca yanlış eşleşmeleri önlersiniz.",
+          "**Belirginlik — zamanla büyür:** ne kadar iyi bilindiğiniz. Paylaşılabilir siteler, yorumlar ve olumlu puanlar bu faktörü besler."
+        ]
+      },
+      {
+        "p": "Google açıkça yazıyor: daha iyi yerel sıralama için istekte bulunamazsınız, ödeme yapamazsınız. Yerel SEO bu yüzden reklam satın almak değil, bilgi tutarlılığı ve itibar işidir."
+      },
+      {
+        "h": "Profil tarafı: İşletme Profili'ni tamamlayın"
+      },
+      {
+        "p": "Yerel aramaların büyük kısmı işletme profilinden beslenir. Doğrulama tamamlanmış olmalı. Ana kategori doğru olmalı. Adres ya da hizmet bölgesi gerçekçi olmalı. Çalışma saatleri özel günlerle birlikte girilmeli. Birkaç gerçek fotoğraf koyulmalı. Yorumlara zamanında yanıt verilmeli. Google'ın sıralama ipuçları sayfasındaki beklentilerin tamamı bunlar."
+      },
+      {
+        "h": "Site tarafı: tutarlılık ve yapı"
+      },
+      {
+        "ul": [
+          "**Ad, adres, telefon birebir aynı olsun:** siteniz, İşletme Profiliniz, Instagram ve rehber siteler. \"Ltd. Şti.\" bir yerde var, bir yerde yoksa tutarsızlıktır; düzeltmesi ücretsiz.",
+          "**Her hizmetin kendi sayfası olsun:** \"Tesisat\" tek başlık değil; müşteri sorduğu soruların cevapları sayfada dursun.",
+          "**Gerçekten hizmet verdiğiniz yerler için içerik yazın:** aynı metni şehir adı değiştirip kopyalamak işe yaramaz; Google ve kullanıcılar kopyayı ayırt eder.",
+          "**`LocalBusiness` işaretlemesi ekleyin:** ad, adres ve telefonun makine tarafından doğru okunmasını kolaylaştırır. İşaretleme bir sıralama hilesi değil, düzendir."
+        ]
+      },
+      {
+        "p": "Asistanların ve arama motorlarının sizi nasıl okuduğunu [yapay zekâ aramalarında görünmek](/blog/yapay-zeka-aramalarinda-gorunmek/) yazısında altı adımda anlattım. Sitenizin temel teknik sinyallerini de ücretsiz [site checkup](/checkup/) aracıyla ölçebilirsiniz."
+      },
+      {
+        "h": "İkinci kanal: ChatGPT"
+      },
+      {
+        "p": "Müşteriler aynı soruyu ChatGPT'ye de soruyor. ChatGPT'deki işletme kaydı Google İşletme Profili'nin yerine geçmez; ayrı bir kanaldır. İkisi arasındaki fark [ChatGPT Business Hub nedir](/blog/chatgpt-business-hub-nedir/) yazısında. İki kanalı birlikte yönetmenin adımları [İşletme Profili rehberinde](/blog/google-isletme-profili-nedir/)."
+      },
+      {
+        "h": "İşe yaramayanlar"
+      },
+      {
+        "ul": [
+          "\"Ücretle haritada birinci sıraya çıkarım\" vaadi. Google bunu açıkça reddediyor.",
+          "Her semt için kopyala-yapıştır aynı sayfalar.",
+          "Sahte yorum satın almak: hem etik değil, hem de yakalanırsa profili riske atar.",
+          "Profil bilgisi ile site bilgisinin çelişmesi.",
+          "Tek bir arama sonucuna bakıp karar vermek. Sonuçlar konuma ve zamana göre değişir."
+        ]
+      },
+      {
+        "h": "Bir akşamlık kontrol listesi"
+      },
+      {
+        "ul": [
+          "Google Arama'da adınızı arayın, harita kutusunu açın: bilgiler eksiksiz mi?",
+          "Ana kategoriniz ve hizmet adlarınız müşterinin kullandığı dille örtüşüyor mu?",
+          "İşletme adı, adres, telefon sitede ve profilde aynı mı?",
+          "Son yorumlara yanıt verdiniz mi?",
+          "Sitede `LocalBusiness` işaretlemesi var mı?",
+          "Üç asistana da aynı soruyu sorup cevapları not ettiniz mi?"
+        ]
+      },
+      {
+        "h": "Dürüst uyarı"
+      },
+      {
+        "p": "Yerel SEO, rekabetin yoğun olduğu bölgelerde haftalar değil aylar süren bir iş. Kimse sıralama garantisi veremez. Ölçebileceğiniz taraf net: bilgilerin tutarlılığı, profilin eksiksizliği, yorumlara yanıt süresi. Bunlar sizin kontrolünüzde. Gerisi rakiplerinizin ne yaptığına ve ne kadar süredir yaptığına bağlı."
+      },
+      {
+        "h": "Resmî kaynaklar"
+      },
+      {
+        "links": [
+          {
+            "label": "Google İşletme Profili Yardım: Google'daki yerel sıralamanızı yükseltme ipuçları",
+            "href": "https://support.google.com/business/answer/7091"
+          },
+          {
+            "label": "Google İşletme Profili Yardım: İşletmenizi Google'da doğrulayın",
+            "href": "https://support.google.com/business/answer/7107242"
+          },
+          {
+            "label": "Google İşletme Profili Yardım: Daha fazla yorum almak için ipuçları",
+            "href": "https://support.google.com/business/answer/3474122"
+          },
+          {
+            "label": "Google Search Central: LocalBusiness yapılandırılmış verisi",
+            "href": "https://developers.google.com/search/docs/appearance/structured-data/local-business"
+          }
+        ]
+      },
+      {
+        "note": "**ai-ulu'da:** Yerel görünürlüğü tek seferlik bir hizmet olarak kurmuyoruz; tutarlı bilgi ve ölçülebilir sinyaller olarak kuruyoruz. Nereden başlayacağınızı mevcut durumunuza göre birlikte belirliyoruz."
+      }
+    ],
+    "cta": {
+      "text": "Yerel görünürlüğünüzü birlikte ölçelim →",
+      "message": "Merhaba, yerel aramalarda görünürlüğümü artırmak istiyorum, danışmak istiyorum."
+    }
+  },
+  {
+    "slug": "web-sitesi-yaptirmak-istiyorum",
+    "title": "Web sitesi yaptırmak istiyorum: nereden başlamalı? Adım adım rehber",
+    "metaTitle": "Web sitesi yaptırmak istiyorum: nereden başlanır?",
+    "description": "Web sitesi yaptırmak isteyen işletme sahibi için adım adım yol: sitenin işi, hazırlıklar, kime yaptırılır, sorulacak sorular, süre ve yayın sonrası.",
+    "targetQuery": "web sitesi yaptırmak istiyorum, site yaptırmak istiyorum, internet sitesi yaptırmak",
+    "published": "2026-12-01",
+    "updated": "2026-12-01",
+    "body": [
+      {
+        "p": "Site yaptırmaya karar verdiniz ama nereden başlayacağınızı bilmiyorsunuz. En yaygın durum bu. Önce yapmanız gerekenleri sırayla yazdım."
+      },
+      {
+        "p": "Kısa özet: önce sitenin tek işini belirleyin, sonra malzemeleri toplayın, ardından kime yaptıracağınıza karar verip yazılı teklif isteyin. Yayından sonra da iş bitmiyor."
+      },
+      {
+        "h": "1. Sitenin tek işi ne olacak?"
+      },
+      {
+        "p": "Her şeyi yapmaya çalışan site, hiçbir şeyi iyi yapmaz. Ziyaretçi sitenize girdiğinde ne yapmasını istediğinizi tek cümleyle yazın."
+      },
+      {
+        "ul": [
+          "**Beni arasın:** telefon numarası ve tek dokunuşla arama butonu öne çıkar. Çilingir, tesisatçı, servis işleri.",
+          "**WhatsApp'tan yazsın:** hazır mesajlı bir WhatsApp butonu. Soru sorup fiyat öğrenmek isteyen müşteriler için.",
+          "**Randevu alsın:** form ya da takvim. Klinik, berber, danışmanlık.",
+          "**Kataloğa baksın:** ürün ya da hizmet listesi, fotoğraflar, fiyat bilgisi. Satış yine telefonla ya da dükkanda kapanır."
+        ]
+      },
+      {
+        "p": "Birden fazla iş seçebilirsiniz ama biri ana iş olmalı. Tasarımdaki en büyük buton o işe ait olur. Bu karar, sonraki bütün teklifleri de sadeleştirir."
+      },
+      {
+        "p": "Bir örnekle düşünün. Bir diş kliniği için ana iş randevu almaktır. Bu durumda ana sayfada hizmet listesinden önce randevu butonu görünür. Aynı klinik tüm tedavileri anlatmaya çalışırsa ziyaretçi ne yapacağını bulamadan çıkar."
+      },
+      {
+        "p": "Henüz elinizde Instagram'dan başka bir şey yoksa ve siteye gerçekten ihtiyacınız var mı emin değilseniz, önce bu soruyu netleştirmek de bir seçenek. Karar sizin; acele etmek zorunda değilsiniz."
+      },
+      {
+        "h": "2. Hazırlanacaklar"
+      },
+      {
+        "p": "Teslim tarihini en çok geciktiren şey müşterinin malzemeyi göndermemesi. Siteyi yaptırmadan önce şunları toplayın:"
+      },
+      {
+        "ul": [
+          "**Logo:** vektör ya da yüksek çözünürlüklü dosya. Yoksa sade bir yazı logosu da iş görür.",
+          "**Fotoğraflar:** kendi işyeriniz, ürününüz, ekibiniz. Telefonla çekilmiş net fotoğraf, bulanık stok görselden iyidir.",
+          "**Hizmet listesi:** ne yapıyorsunuz, kimlere, hangi bölgede. Her hizmet için iki üç cümle yeter.",
+          "**İletişim bilgileri:** telefon, WhatsApp numarası, adres, çalışma saatleri. Hepsi her yerde aynı yazılmalı.",
+          "**Alan adı:** `isletmeniz.com` gibi adres. Aşağıda ayrıntısı var."
+        ]
+      },
+      {
+        "h": "Alan adı ve .com.tr kuralları"
+      },
+      {
+        "p": "Alan adını yetkili bir kayıt kuruluşundan kendi adınıza alın. .tr uzantılı adların yönetimi 2022'den beri BTK'nın TRABİS sisteminde. Önceden nic.tr üzerinden istenen belgeler com.tr gibi uzantılar için bugün aranmıyor; başvurular ilk gelen alır esasıyla işliyor."
+      },
+      {
+        "p": "Kurallar değişebilir. Tahsis koşullarını ve ücretleri başvuru öncesinde resmî kaynaktan kontrol edin. Kayıt sırasında kimin adına işlem yapıldığına dikkat edin; adres sahibi kayıtta görünen kişidir."
+      },
+      {
+        "links": [
+          {
+            "label": "TRABİS (BTK alan adı sistemi)",
+            "href": "https://www.trabis.gov.tr/"
+          },
+          {
+            "label": "BTK: .tr alan adı tahsis usul ve esasları (2023)",
+            "href": "https://www.btk.gov.tr/uploads/boarddecisions/a-tr-yapisindaki-alan-adlarinin-tahsisine-iliskin-usul-ve-esaslar-ile-a-tr-yapisindaki-alan-adlarinin-ucretleri/244-2023-web.pdf"
+          }
+        ]
+      },
+      {
+        "h": "3. Kime yaptırılır?"
+      },
+      {
+        "p": "Üç yol var. Hiçbiri her işletme için doğru değildir; hepsinin bedeli ayrı yerden ödenir."
+      },
+      {
+        "ul": [
+          "**Hazır site kurucusu:** kendiniz kurarsınız. Başlangıç ucuz ve hızlıdır. Bedeli: zaman, sınırlı tasarım ve çoğu zaman sitenin o platforma bağlı kalması.",
+          "**Freelancer:** tek kişiyle çalışırsınız. Fiyat genelde makul, muhatap net. Bedeli: kişi bir ay sonra ulaşılamaz olursa destek de biter.",
+          "**Ajans:** tasarımcı, yazılımcı ve proje yönetimi bir arada gelir. Büyük ve özel işlerde mantıklıdır. Bedeli: fiyat ve süre yüksek; küçük işte gereğinden ağır kalabilir."
+        ]
+      },
+      {
+        "p": "İkinci ve üçüncü yol arasında kalıyorsanız [freelance mi ajans mı](/blog/freelance-mi-ajans-mi/) yazısındaki karşılaştırma işinizi görür."
+      },
+      {
+        "p": "Pratik bir yöntem: en az iki kaynaktan, aynı kapsam için teklif isteyin. Sayfa sayısını, metni kimin yazacağını ve hangi özelliklerin dahil olacağını ikisine de aynı şekilde anlatın. Böylece rakamlar gerçekten karşılaştırılabilir hale gelir."
+      },
+      {
+        "p": "Referans da isteyin. Daha önce yapılmış sitelerin adresine bakın, telefonunuzdan açın. Hızlı açılıyor mu, butonlar çalışıyor mu, bilgiler güncel mi? Bu üç kontrol bir sunum dosyasından daha çok şey anlatır."
+      },
+      {
+        "h": "4. Teklif alırken sorulacak yedi soru"
+      },
+      {
+        "p": "Cevapların yazılı gelmesini isteyin. Sözlü cevap, ileride tartışma çıkınca elinizde bir şey bırakmaz."
+      },
+      {
+        "ul": [
+          "**Alan adı ve hosting kimin adına kayıtlı olacak?** Cevap \"sizin adınıza\" olmalı.",
+          "**Kod ve dosyalar bana teslim edilecek mi?** Başka biriyle devam etmek isterseniz siteyi alıp gidebilmelisiniz.",
+          "**Yıllık yenileme ücretleri neler?** Alan adı, hosting ve varsa bakım için ikinci yılın toplamını sorun.",
+          "**Kaç revizyon hakkım var?** Tur sayısı ve takvim yazılı olsun.",
+          "**Telefonda düzgün görünecek mi?** Müşterilerinizin çoğu siteye telefondan girer; test edilmiş olmalı.",
+          "**KVKK metni ve çerez bildirimi dahil mi?** Form ya da ölçüm kullanıyorsanız gerekir; metni kimin hazırlayacağı belli olsun.",
+          "**Yayından sonra değişiklik yaptırmak ücretli mi?** Fiyat güncellemesi gibi küçük işlerin nasıl ücretlendiğini baştan öğrenin."
+        ]
+      },
+      {
+        "p": "Bu soruların sözleşmeye nasıl yazılacağı için [sözleşmede olması gerekenler](/blog/web-sitesi-sozlesmesinde-olmasi-gerekenler/) yazısına bakabilirsiniz."
+      },
+      {
+        "h": "5. Ne kadar sürer?"
+      },
+      {
+        "p": "Kesin süre vermek doğru olmaz; kapsama ve sizin dönüş hızınıza bağlı. Genel çerçeve şöyle:"
+      },
+      {
+        "ul": [
+          "**Tek sayfalık site:** birkaç gün ile birkaç hafta arası.",
+          "**Birkaç sayfalık kurumsal site:** genellikle birkaç hafta.",
+          "**E-ticaret ya da özel özellikli site:** bir iki ay, bazen daha uzun."
+        ]
+      },
+      {
+        "note": "Süreyi uzatan en sık neden metin ve fotoğrafların geç gelmesi. Malzemeyi önceden hazırlamak bu yüzden fiyat kadar önemli."
+      },
+      {
+        "p": "Süreç genelde şu sırayla ilerler: kapsamın yazılması, tasarım taslağı, sizin geri bildiriminiz, düzeltmeler, test ve yayın. Her adımda size dönüş beklenir. Geri dönüşünüz bir hafta gecikirse takvim de bir hafta kayar."
+      },
+      {
+        "h": "6. Ne kadar tutar?"
+      },
+      {
+        "p": "Rakamları burada tekrarlamıyoruz; kapsama göre çok değişir. Site türüne göre aralıkları ve fiyatı neyin değiştirdiğini [web sitesi fiyatları 2026](/blog/web-sitesi-fiyatlari-2026/) yazısında bulabilirsiniz. Teklifleri karşılaştırırken yalnızca ilk yıla değil, ikinci yıl toplam maliyetine bakın."
+      },
+      {
+        "h": "7. Yayından sonra ne yapılır?"
+      },
+      {
+        "p": "Site yayına girdiğinde iş bitmez; insanların sizi bulması gerekir. İki şeyi hemen yapın."
+      },
+      {
+        "ul": [
+          "**Google İşletme Profili:** haritada ve yerel aramalarda görünmenin temel adımı. Sitenizin adresini profile ekleyin. Ayrıntılar için [Google İşletme Profili nedir](/blog/google-isletme-profili-nedir/) yazısına bakın.",
+          "**Search Console:** Google'ın sitenizi nasıl gördüğünü gösteren ücretsiz araç. Siteyi ekleyip site haritasını gönderin, hata uyarılarını takip edin."
+        ]
+      },
+      {
+        "p": "Bunlar sıralama garantisi vermez. Yalnızca Google'ın sizi bulmasını ve sorunları görmenizi kolaylaştırır. Telefon numaranızın ve çalışma saatlerinizin her yerde aynı olması da işe yarar."
+      },
+      {
+        "links": [
+          {
+            "label": "Google Search Console",
+            "href": "https://search.google.com/search-console/about"
+          },
+          {
+            "label": "Google İşletme Profili",
+            "href": "https://www.google.com/business/"
+          }
+        ]
+      },
+      {
+        "p": "Yayından sonra ayda bir kez siteyi telefonunuzdan açıp kontrol edin. Telefon numarası doğru mu, fiyatlar ve çalışma saatleri güncel mi, form size ulaşıyor mu? Küçük bir hata, günlerce fark edilmeden müşteri kaybettirebilir."
+      },
+      {
+        "h": "Başlamadan önce kontrol listesi"
+      },
+      {
+        "ul": [
+          "Sitenin ana işini tek cümleyle yazdım.",
+          "Logo, fotoğraf, hizmet listesi ve iletişim bilgilerini topladım.",
+          "Alan adının kendi adıma kaydedileceğini öğrendim.",
+          "En az iki kaynaktan yazılı teklif istedim.",
+          "Her teklifte yedi sorunun cevabını gördüm.",
+          "İlk yıl ve ikinci yıl toplam maliyetini yazdırdım.",
+          "Yayından sonra Google İşletme Profili ve Search Console için zaman ayırdım."
+        ]
+      },
+      {
+        "p": "ai-ulu da bu sürece yazılı teklifle başlayan bir seçenek sunuyor. Kapsamı ücretsiz görüşmede birlikte netleştiriyoruz."
+      }
+    ],
+    "related": [
+      "web-sitesi-fiyatlari-2026",
+      "web-sitesi-sozlesmesinde-olmasi-gerekenler",
+      "freelance-mi-ajans-mi"
+    ],
+    "cta": {
+      "text": "Nereden başlayacağınızı birlikte netleştirelim →",
+      "message": "Merhaba, web sitesi yaptırmak istiyorum. Nereden başlayalım?"
+    }
+  },
+  {
+    "slug": "freelance-mi-ajans-mi",
+    "title": "Web sitesi için freelancer mı, ajans mı? Fiyat, risk ve karar rehberi",
+    "metaTitle": "Freelance mı ajans mı? Web sitesi karşılaştırma",
+    "description": "Web sitesi için freelancer mı ajans mı? 2026 fiyat aralıkları, hız, riskler ve karar listesi. Kime hangisi uyar, neye bakmalı: dürüst karşılaştırma.",
+    "targetQuery": "freelance web tasarım fiyatları, freelance web tasarımcı mı ajans mı, web sitesi yapan firmalar",
+    "published": "2026-12-01",
+    "updated": "2026-12-01",
+    "body": [
+      {
+        "p": "Web sitesi yaptırmak isteyen biri genelde iki seçenek görür: tek kişilik freelancer ya da ajans. İkisi de iş çıkarır. Fark, işin nasıl ilerlediğinde ve bir şey ters gittiğinde ne olduğunda."
+      },
+      {
+        "note": "Bu yazıyı yazan da tek kişilik bir stüdyo. Bunu göz önünde tutun. Ajansları kötülemek ya da freelancer'ı övmek amacım değil; aşağıdaki karşılaştırmayı iki tarafın da zayıf noktalarını yazarak kurdum."
+      },
+      {
+        "h": "Fark ne: kim yapar, kim muhatap?"
+      },
+      {
+        "p": "Freelancer'da tasarımı, kodu ve size gelen mesajı çoğu zaman aynı kişi yürütür. Muhatabınız işi yapan kişidir. Ajansta işi bir ekip bölüşür: satış, proje yöneticisi, tasarımcı, yazılımcı."
+      },
+      {
+        "p": "Bu ayrım iyi ya da kötü değil. Tek kişide iletişim kısadır ama kişi hastalanırsa ya da başka işe girerse her şey durur. Ekipte iş sürer ama sizinle konuşan kişi işi yapan kişi olmayabilir."
+      },
+      {
+        "h": "Fiyat: rakamlar nerede duruyor?"
+      },
+      {
+        "p": "Net bir \"freelancer şu kadar, ajans bu kadar\" tablosu yok. Yayınlanan rakamlar çoğunlukla satıcıların kendi blog yazıları ve fiyat sayfaları. Aşağıdakileri kesin fiyat değil, kaynaklara göre yön gösteren aralıklar olarak okuyun."
+      },
+      {
+        "ul": [
+          "**Armut:** web tasarım kategorisinde ortalama fiyat aralığı 3.500-120.000 ₺ olarak gösteriliyor. Sayfa, kullanıcıların açtığı taleplere dayanıyor; doğrulanmış teklif değil.",
+          "**Karekod (Mayıs 2026):** tek sayfa landing page için 10.000-22.000 ₺, kurumsal site için yaklaşık 17.000-122.000 ₺ aralığı veriliyor.",
+          "**Bravery Technology (ajans):** bir ajansın kendi yayınladığı 2026 fiyat tablosu. Satıcı kaynağı olduğu için rakamı yön göstergesi olarak okuyun; ajans tekliflerinin kurumsal sitede genelde daha yukarıda durduğu görülüyor."
+        ]
+      },
+      {
+        "note": "Bionluk için güvenilir, güncel bir rakam bulamadık; o yüzden burada sayı yazmıyoruz. Platformdaki ilanlar satıcıdan satıcıya çok değişiyor. Tüm aralıklar tahminidir ve kapsama göre değişir."
+      },
+      {
+        "p": "Genel eğilim: freelancer teklifleri çoğu zaman ajans tekliflerinin altında kalıyor. Ama ucuz teklif aynı kapsamı vermeyebilir. Önce neyin dahil olduğunu eşitleyin. Kalemler [web sitesi fiyatları 2026](/blog/web-sitesi-fiyatlari-2026/) yazısında."
+      },
+      {
+        "h": "Hız ve iletişim"
+      },
+      {
+        "ul": [
+          "**Freelancer:** karar zinciri kısa. Mesaj atarsınız, işi yapan kişi cevaplar. Aynı anda birkaç müşteriyle çalışıyorsa teslim kayabilir.",
+          "**Ajans:** süreç tanımlıdır, toplantı ve onay adımları vardır. Bu düzen sağlar ama küçük bir değişiklik bile bilet sırasına girebilir."
+        ]
+      },
+      {
+        "p": "Hangisinde olursanız olun, ilk görüşmede cevap sürelerine bakın. Teklif aşamasında geç dönen biri, iş başladığında hızlanmaz."
+      },
+      {
+        "h": "Freelancer riski: kaybolursa ne olur?"
+      },
+      {
+        "p": "Asıl risk fiyat değil, sahiplik. Freelancer ulaşılamaz hale gelirse sitenin kodu, alan adı ve hosting hesabı kimde, bu belirleyici olur. Üçü de onun adınaysa siteyi alıp gitmeniz zorlaşır."
+      },
+      {
+        "p": "Çözüm basit ve her iki taraf için de geçerli: her şey sizin adınıza olsun."
+      },
+      {
+        "ul": [
+          "Alan adı sizin adınıza, sizin hesabınızda kayıtlı olsun.",
+          "Hosting hesabını siz açın ya da yönetici erişimi alın.",
+          "Kod ve tasarım dosyaları yayında size teslim edilsin; bu yazılı olsun.",
+          "Şifreler ve paneller teslim listesinde tek tek yazsın."
+        ]
+      },
+      {
+        "h": "Ajansın riski"
+      },
+      {
+        "p": "Ajansların da kendine göre zayıf noktaları var. Hepsi için geçerli değil; ama teklifte sormaya değer."
+      },
+      {
+        "ul": [
+          "**Junior'a devredilme:** satış görüşmesini deneyimli biri yapar, işi ekibin yeni üyesi yürütebilir. İşi kimin yapacağını sorun.",
+          "**Yıllık bakım bağlaması:** siteyi yayına alırken yıllık bakım ya da barındırma sözleşmesi şart koşulabilir. İkinci yıl maliyetini baştan yazdırın.",
+          "**Kodu vermeme:** bazı ajanslar siteyi kendi sistemlerinde tutar ve kaynak dosyayı teslim etmez. Ayrılmak istediğinizde baştan başlamanız gerekebilir."
+        ]
+      },
+      {
+        "h": "Ne zaman freelancer, ne zaman ajans?"
+      },
+      {
+        "ul": [
+          "**Freelancer mantıklı olabilir:** bütçe sınırlıysa, kapsam net ve küçükse (tek sayfa, küçük kurumsal site), işi yapan kişiyle doğrudan konuşmak istiyorsanız.",
+          "**Ajans mantıklı olabilir:** marka kimliği, çok sayfalı yapı, e-ticaret ya da özel yazılım gerekiyorsa; tek kişiye bağımlı kalmak istemiyorsanız; sürekli reklam ve içerik desteği de arıyorsanız.",
+          "**Karar veremiyorsanız:** iki tarafa da aynı kapsamı yazılı verin, aynı soruları sorun, cevapları yan yana koyun."
+        ]
+      },
+      {
+        "h": "Nasıl doğrularsınız?"
+      },
+      {
+        "ul": [
+          "**Önceki iş linkleri:** canlı sitelere girin. Telefonda hızlı açılıyor mu, bilgiler güncel mi?",
+          "**Google yorumları:** işletmenin ya da kişinin profilinde gerçek müşteri yorumu var mı? Yorumların tarihine ve içeriğine bakın.",
+          "**Referans:** eski bir müşteriyle konuşmak mümkün mü? Rahat verilen referans iyi işarettir.",
+          "**Yazılı teklif:** sayfalar, revizyon sayısı, teslim tarihi ve ödeme planı yazılı olsun.",
+          "**Sözleşme:** sahiplik, teslim ve iade maddeleri sözleşmede yer almalı. Hangi maddelere bakacağınızı [sözleşme yazısı](/blog/web-sitesi-sozlesmesinde-olmasi-gerekenler/) anlatıyor."
+        ]
+      },
+      {
+        "h": "Bionluk, Armut gibi platformlarda dikkat edilecekler"
+      },
+      {
+        "p": "Platformlar tanışmayı kolaylaştırır; ödeme ve yorum sistemi bir güvence katmanı ekler. Ama sitenin kimin adına kurulacağını platform sizin yerinize çözmez."
+      },
+      {
+        "ul": [
+          "Kapsamı platformun mesaj ekranında bırakmayın; teklife ve sipariş açıklamasına yazın.",
+          "Alan adı ve hosting için kendi hesabınızı açın, satıcıdan yalnızca kurulum isteyin.",
+          "Çok düşük fiyatlı ilanlarda neyin dahil olmadığını sorun: metin, fotoğraf, revizyon, yayın sonrası destek.",
+          "Ödemeyi aşamalara bölün; teslimden önce tamamını ödemeyin.",
+          "Yorum sayısına değil, yorumların içeriğine bakın. Benzer bir işi yapıp yapmadığını arayın."
+        ]
+      },
+      {
+        "h": "Özet"
+      },
+      {
+        "p": "Doğru seçim, kimin daha iyi olduğundan çok işinizin büyüklüğüne ve ne kadar risk almak istediğinize bağlı. Hangisini seçerseniz seçin, alan adı, kod ve içerik sizin adınıza olsun; teklif yazılı olsun. Bunlar sağlanıyorsa iki yol da işler."
+      },
+      {
+        "h": "Kaynaklar"
+      },
+      {
+        "links": [
+          {
+            "label": "Armut: Web tasarım fiyatları",
+            "href": "https://armut.com/fiyatlari/web-tasarim_718"
+          },
+          {
+            "label": "Karekod: Web site fiyatı 2026 Mayıs",
+            "href": "https://www.karekod.org/blog/web-site-fiyati/"
+          },
+          {
+            "label": "Bravery Technology: Web sitesi fiyatları 2026 Türkiye",
+            "href": "https://braverytechnology.com/tr/web-sitesi-fiyatlari/"
+          }
+        ]
+      }
+    ],
+    "related": [
+      "web-sitesi-yaptirmak-istiyorum",
+      "web-sitesi-fiyatlari-2026",
+      "web-sitesi-sozlesmesinde-olmasi-gerekenler"
+    ],
+    "cta": {
+      "text": "Kapsamınızı konuşalım, yazılı teklif alın →",
+      "message": "Merhaba, web sitesi için teklif almak istiyorum."
+    }
+  },
+  {
+    "slug": "e-ticaret-sitesi-kurmak",
+    "title": "E-ticaret sitesi kurmak: gerekli evraklar, maliyet kalemleri ve kurulum sırası",
+    "metaTitle": "E-ticaret sitesi kurmak: evraklar ve maliyet 2026",
+    "description": "E-ticaret sitesi kurmak için gerekli evraklar, maliyet kalemleri ve doğru sıra. Şahıs şirketi, ETBİS, sanal POS ve pazaryeri kararı tek yazıda.",
+    "targetQuery": "e ticaret sitesi kurmak için gerekli evraklar, e ticaret sitesi kurmak maliyeti, e ticaret sitesi fiyatları",
+    "published": "2026-12-01",
+    "updated": "2026-12-01",
+    "body": [
+      {
+        "p": "İnternetten satış yapmaya karar verdiniz. İlk sorular genelde aynı: hangi evraklar lazım, ne kadar tutar, Trendyol mu kendi site mi? Üçünü sırayla cevaplayalım."
+      },
+      {
+        "p": "Rakamları resmî sayfalardan ve firmaların kendi fiyat sayfalarından aldım. Doğrulayamadığım yeri yazıda \"(doğrulanmadı)\" diye işaretledim."
+      },
+      {
+        "h": "1. Önce karar: şahıs şirketi mi, limited mi?"
+      },
+      {
+        "p": "Küçük başlangıçlarda çoğu kişi şahıs işletmesiyle başlar. Şirket türü; vergi, sorumluluk ve ödeme altyapısı başvurularını etkiler. Kesin tercih için mali müşavire danışın."
+      },
+      {
+        "ul": [
+          "**Şahıs şirketi:** Gerçek kişi adına kurulur ve kurulumu daha basittir. İşletmenin borçlarından kişinin kendisi sorumlu olur.",
+          "**Limited şirket:** Ayrı bir tüzel kişiliktir. Kuruluş süreci ve masrafı daha fazladır; ortakların sorumluluğu genel olarak sermaye payıyla sınırlıdır (doğrulanmadı)."
+        ]
+      },
+      {
+        "h": "2. Evde ürettiğiniz ürünler için esnaf muafiyeti"
+      },
+      {
+        "p": "Gelir İdaresi Başkanlığı (GİB), evde üretilen ürünlerin internetten satışı için iki ayrı muafiyet yolu anlatıyor. 2026 için sınırlar şöyle:"
+      },
+      {
+        "ul": [
+          "**GVK 9/1-(6):** İnternet satışı için sınır 396.360 TL. Sınır yalnızca internet satışına uygulanır, uygun diğer satışlar bu tutara eklenmez.",
+          "**GVK 9/1-(10):** Ürünler yalnızca internet ve benzeri elektronik ortamda satılır. Yıllık sınır 1.900.000 TL. Esnaf Vergi Muafiyeti Belgesi ve yalnızca bu satışlara özgü bir ticari banka hesabı gerekir. Bankalar bu hesaba giren tutardan yüzde 4 gelir vergisi keser; çalışan varsa oran yüzde 2 olur."
+        ]
+      },
+      {
+        "p": "İki yol aynı takvim yılında birlikte kullanılamaz. Sınır aşılırsa mükellefiyet başlar. Önemli ayrıntı: bu muafiyet **evde ürettiğiniz** ürünler içindir. Toptan alıp satmak ya da dropshipping bu kapsama girmez; bu son cümle GİB metninden değil, bir yazılım firmasının açıklamasından alındı (doğrulanmadı)."
+      },
+      {
+        "p": "Satacağınız ürünü başkasından alıyorsanız vergi mükellefiyeti ve fatura düzeni geçerlidir. Başlamadan önce mali müşavirinizle durumunuzu netleştirin."
+      },
+      {
+        "h": "3. Fatura ve e-Arşiv"
+      },
+      {
+        "p": "Muaf değilseniz müşteriye fatura kesmeniz gerekir. Birçok satıcı için bu, GİB e-Arşiv Portalı ya da bir özel entegratör üzerinden olur. Belirli bir ciro eşiğini aşan internet satıcıları e-Fatura ve e-Arşiv'e geçmek zorunda."
+      },
+      {
+        "p": "Bir yazılım firmasının sayfasında e-ticaret için eşik 500.000 TL brüt satış hasılatı olarak geçiyor. Bu tutarı ve 2026-2027 geçiş tarihlerini resmî tebliğden teyit edemedik (doğrulanmadı). Güncel eşiği mali müşavirinizden öğrenin."
+      },
+      {
+        "h": "4. ETBİS kaydı"
+      },
+      {
+        "p": "Ticaret Bakanlığı'na göre kendi satış ortamını işleten e-ticaret hizmet sağlayıcıları, faaliyete başlamadan önce ETBİS'e kayıt olmalıdır. Kayıt e-Devlet üzerinden yapılır; esnaf için T.C. kimlik ve vergi kimlik numarası, ayrıca alan adı bilgisi girilir."
+      },
+      {
+        "ul": [
+          "Bakanlığın sayfasına göre kayıt için evrak sunmak ya da ücret ödemek gerekmez.",
+          "Yurt içindeki bir pazaryeri üzerinden satan satıcının ETBİS kayıt ve bildirim yükümlülüğü yoktur.",
+          "Yurt dışı bir aracı platform kullanıyorsanız durum farklıdır; Bakanlık sayfasına bakın."
+        ]
+      },
+      {
+        "p": "Kayıt yapmamanın idari para cezası vardır. Sayfalarda farklı tutarlar yazdığı için burada rakam vermiyoruz (doğrulanmadı)."
+      },
+      {
+        "h": "5. Sitede bulunması gereken hukuki metinler"
+      },
+      {
+        "p": "Tüketiciye satış yapan bir sitede şu metinler olmalıdır. Sözleşme tarafı için [sözleşmede olması gereken 6 madde](/blog/web-sitesi-sozlesmesinde-olmasi-gerekenler/) yazısı da yardımcı olur."
+      },
+      {
+        "ul": [
+          "**Ön bilgilendirme formu ve mesafeli satış sözleşmesi:** Ürünün nitelikleri, toplam fiyat, satıcı bilgileri ve cayma şartları sipariş öncesinde açıkça gösterilir.",
+          "**Cayma hakkı:** 6502 sayılı Kanun'un 48. maddesine göre tüketici 14 gün içinde gerekçe göstermeden cayabilir. Satıcı, cayma bildirimi kendisine ulaştıktan sonra 14 gün içinde ödemeyi iade eder.",
+          "**Bilgilendirmeyi ispat:** Cayma hakkı konusunda bilgilendirmeyi ispat yükü satıcıdadır. Bilgilendirme yapılmazsa 14 günlük süre işlemez; hak en fazla bir yıl sonra sona erer.",
+          "**KVKK aydınlatma metni:** Kişisel veri toplandığı anda ya da öncesinde aydınlatma yapılmalıdır. Çerez kullanıyorsanız KVKK'nın çerez rehberine göre bilgilendirme, sayfa açıldığı anda yapılmalıdır.",
+          "**İade ve teslimat koşulları:** Kargo süresi ve iade adımları sitede açık yazılı olmalıdır."
+        ]
+      },
+      {
+        "p": "Cayma hakkının bazı ürünlerde istisnaları vardır; hangi ürünün kapsama girdiğini Mesafeli Sözleşmeler Yönetmeliği'nden kontrol edin."
+      },
+      {
+        "h": "6. Sanal POS başvurusu için istenenler"
+      },
+      {
+        "p": "Kartla ödeme almak için bir sanal POS ya da ödeme kuruluşu hesabı gerekir. iyzico'nun yardım merkezinde esnaf için şu belgeler sayılıyor:"
+      },
+      {
+        "ul": [
+          "İmza sirküleri",
+          "Vergi levhası",
+          "Ortakların kimlik fotokopileri",
+          "IBAN doğrulaması; doğrulama başarısız olursa hesap sahibinin adının göründüğü banka belgesi"
+        ]
+      },
+      {
+        "p": "Vergi levhasındaki ad ile ödemelerin yatacağı hesabın adı eşleşmelidir; eşleşmezse ödemeler askıda kalabilir. Banka sanal POS'u ve diğer ödeme kuruluşları farklı belge isteyebilir."
+      },
+      {
+        "h": "7. Maliyet kalemleri"
+      },
+      {
+        "p": "\"E-ticaret sitesi fiyatları\" tek bir rakam değildir. Aşağıdaki kalemler birbirinden bağımsız hesaplanır."
+      },
+      {
+        "p": "**Hazır altyapı (aylık abonelik).** Firmaların kendi sayfalarında yazan rakamlar, 1 Aralık 2026 itibarıyla şöyle:"
+      },
+      {
+        "ul": [
+          "**Shopify:** Basic aylık 27 dolar, yıllık ödemede ayda 19 dolar. Grow 72 dolar, yıllık ödemede 54 dolar. Advanced 399 dolar, yıllık ödemede 299 dolar. Fiyatlar dolar cinsindendir; Türkiye'deki vergi durumu sayfada belirtilmemiş. Shopify'ın kendi ödeme sistemi dışında üçüncü taraf ödeme sağlayıcısı kullanırsanız işlem başına ek ücret alınır: Basic'te yüzde 2, Grow'da yüzde 1, Advanced'te yüzde 0,6.",
+          "**ikas:** Ücretsiz Start paketinde sabit abonelik yok, sanal POS oranı sayfada yüzde 3,99 olarak geçiyor. Ücretli paketlerde Lift ayda 4.660 TL, Scale 6.998 TL, Scale Plus 11.618 TL. Sayfada KDV durumu belirtilmemiş.",
+          "**Ticimax:** Advantage ayda 3.833 TL (yıllık 46.000 TL), Premier 7.416 TL, Advance 8.250 TL, Advance Plus 9.991 TL. KDV durumu belirtilmemiş.",
+          "**IdeaSoft:** Starter ayda 3.119 TL (yıllık 37.425 TL), Booster 5.619 TL, Master 6.869 TL, Master+ 8.119 TL. Sayfada fiyatlara KDV dahildir yazıyor."
+        ]
+      },
+      {
+        "p": "Yıllık ödeme seçeneği genelde aylık rakamı düşürür; sözleşme süresini ve yenileme fiyatını sorun. Kampanyalı fiyatlar zamanla değişir."
+      },
+      {
+        "p": "**Özel yazılım.** Ajansa ya da yazılımcıya yaptırılan e-ticaret sitesi için 2026 rehberlerinden derlenen aralık 40.000-450.000 TL. Ayrıntısı [web sitesi fiyatları 2026](/blog/web-sitesi-fiyatlari-2026/) yazısında. Özel yazılım, hazır altyapının yetmediği durumlarda mantıklıdır."
+      },
+      {
+        "p": "**Sanal POS komisyonu.** iyzico'nun yardım sayfasında her başarılı işlem için yüzde 4,29 ve 0,25 TL ücret (BSMV dahil) yazıyor, başlangıç ya da sabit ücret yok. Sayfada tarih bulunmadığından güncel oranı paneliniz ya da satış temsilcinizden teyit edin. Taksit için bankaya göre vade farkı ayrıca uygulanır."
+      },
+      {
+        "p": "**Kargo, alan adı, fotoğraf.** Kargo anlaşması fiyatları firmaya ve hacme göre değişir; alan adı yıllık yenilenir. Bu kalemler için güvenilir bir ortalama rakam bulamadık, bu yüzden vermiyoruz. Önce teklif alın."
+      },
+      {
+        "h": "8. Pazaryeri mi, kendi site mi?"
+      },
+      {
+        "p": "İkisi rakip değildir. Pazaryeri trafik getirir ama komisyon alır; kendi siteniz marka ve müşteri verisi sizde kalır ama trafiği siz getirirsiniz."
+      },
+      {
+        "ul": [
+          "**Trendyol:** Satıcı Bilgi Merkezi'ne göre komisyon kategoriye ve satıcının ticari seviyesine göre değişir. Oranlar KDV dahildir ve satıcı panelindeki Komisyon ve Vade tablosunda görülür. Genel bir yüzde aralığı veremiyoruz (doğrulanmadı).",
+          "**Hepsiburada:** Komisyon oranlarını resmî sayfadan doğrulayamadık (doğrulanmadı). Başvuru sırasında kategoriniz için oranı sorun.",
+          "**Kendi site:** Abonelik, ödeme komisyonu ve reklam gideri sizindir. Ziyaretçiyi Google, Instagram ya da reklamla siz getirirsiniz."
+        ]
+      },
+      {
+        "p": "Yaygın bir yol şudur: pazaryerinde satışa başlayıp talebi ölçmek, bir yandan da kendi sitenizi eş zamanlı açıp markanızı ve müşteri listenizi kurmak. Bu bir tavsiye değil, bir yol önerisi; ürün marjınıza göre karar verin."
+      },
+      {
+        "h": "9. Kurulum sırası"
+      },
+      {
+        "ul": [
+          "Ne satacağınızı ve ürünü kimin ürettiğini netleştirin: evde üretim mi, alıp satma mı?",
+          "Mali müşavirle vergi türünü ve şirket tipini belirleyin; gerekirse şirketi kurun.",
+          "Vergi levhasını ve imza sirkülerini hazırlayın; banka hesabını işletme adına açın.",
+          "Platformu seçin: hazır altyapı mı, özel yazılım mı? İlk yıl ve ikinci yıl toplam maliyeti yazdırın.",
+          "Alan adını kendi adınıza alın.",
+          "Sanal POS ya da ödeme kuruluşu başvurusunu yapın.",
+          "Kendi sitenizde satacaksanız e-Devlet'ten ETBİS kaydını yapın.",
+          "Mesafeli satış sözleşmesi, ön bilgilendirme formu, iade ve KVKK metinlerini siteye ekleyin.",
+          "Kargo anlaşması yapın ve iade sürecini yazılı hale getirin.",
+          "Fatura düzenini (e-Arşiv ya da muafiyet) mali müşavirle kurun.",
+          "Sipariş verip ödemeyi, faturayı, kargoyu ve iadeyi baştan sona deneyin; sonra yayına alın."
+        ]
+      },
+      {
+        "p": "Aynı iş için hazır altyapı yetiyor mu, yoksa özel yazılım mı gerekiyor; bunu kapsam netleşince birlikte konuşabiliriz. Site sahipliği tarafını [web sitesi yaptırmak istiyorum](/blog/web-sitesi-yaptirmak-istiyorum/) yazısında anlattım."
+      },
+      {
+        "h": "Kaynaklar"
+      },
+      {
+        "links": [
+          {
+            "label": "GİB: Esnaf muaflığı (internet satışı, 9/1-6 ve 9/1-10 infografikleri)",
+            "href": "https://www.gib.gov.tr/vergi-konulari/2_isletme_ve_girisimci/3_esnaf_muafligi/3"
+          },
+          {
+            "label": "Ticaret Bakanlığı: ETBİS",
+            "href": "https://ticaret.gov.tr/ic-ticaret/elektronik-ticaret/elektronik-ticaret-bilgi-sistemi-etbis"
+          },
+          {
+            "label": "Ticaret Bakanlığı: Elektronik ticaret sıkça sorulan sorular",
+            "href": "https://ticaret.gov.tr/ic-ticaret/sikca-sorulan-sorular/elektronik-ticaret"
+          },
+          {
+            "label": "Ticaret Bakanlığı: Mesafeli sözleşmeler hakkında bilgilendirme",
+            "href": "https://tuketici.ticaret.gov.tr/yayinlar/tuketici-bilgi-rehberi/mesafeli-sozlesmeler-hakkinda-bilgilendirme"
+          },
+          {
+            "label": "KVKK: Aydınlatma yükümlülüğünün yerine getirilmesinde uyulacak usul ve esaslar",
+            "href": "https://www.kvkk.gov.tr/Icerik/4132/aydinlatma-yukumlulugunun-yerine-getirilmesinde-uyulacak-usul-ve-esaslar-hakkinda-teblig"
+          },
+          {
+            "label": "iyzico: Başvuru için gerekli evraklar",
+            "href": "https://www.iyzico.com/destek/yardim-merkezi/basvuru/gerekli-evraklar"
+          },
+          {
+            "label": "iyzico: Fiyatlandırma",
+            "href": "https://www.iyzico.com/fiyatlandirma"
+          },
+          {
+            "label": "Shopify: Fiyatlandırma",
+            "href": "https://www.shopify.com/pricing"
+          },
+          {
+            "label": "ikas: Fiyatlar",
+            "href": "https://ikas.com/tr/fiyatlar"
+          },
+          {
+            "label": "Ticimax: E-ticaret paketleri",
+            "href": "https://www.ticimax.com/e-ticaret-paketleri"
+          },
+          {
+            "label": "IdeaSoft: E-ticaret paketleri",
+            "href": "https://www.ideasoft.com.tr/e-ticaret-paketleri/"
+          },
+          {
+            "label": "Trendyol Satıcı Bilgi Merkezi: Komisyonlar",
+            "href": "https://akademi.trendyol.com/satici-bilgi-merkezi/detay/trendyol-komisyonlari"
+          }
+        ]
+      },
+      {
+        "note": "Bu yazı hukuki ya da vergi tavsiyesi değildir. Vergi türü, muafiyet, fatura ve şirket kuruluşu kararlarından önce mali müşavirinize danışın. Fiyat ve oranlar yayın tarihindeki resmî ve firma sayfalarına dayanır; değişebilir."
+      },
+      {
+        "note": "**ai-ulu'da:** İlk görüşme ücretsiz. Kapsam, takvim ve teslim edilecekler yazılı teklifte netleşir; alan adı, kod ve içerik yayında size teslim edilir."
+      }
+    ],
+    "related": [
+      "web-sitesi-fiyatlari-2026",
+      "web-sitesi-yaptirmak-istiyorum",
+      "web-sitesi-sozlesmesinde-olmasi-gerekenler"
+    ],
+    "cta": {
+      "text": "E-ticaret sitenizin kapsamını konuşalım →",
+      "message": "Merhaba, e-ticaret sitesi kurmak istiyorum. Kapsamı konuşabilir miyiz?"
+    }
   }
-},
-  {
-    slug: "chatgpt-business-hub-kurulumu",
-    title: "ChatGPT Business Hub kurulumu: adım adım işletme profili talebi",
-    metaTitle: "ChatGPT Business Hub kurulumu: adım adım rehber",
-    description: "Business Hub'da işletme profili nasıl talep edilir? Doğrulama yöntemleri, Persona kimlik kontrolü ve onay sonrası adımlar sırayla.",
-    targetQuery: "ChatGPT Business Hub kurulumu, ChatGPT işletme profili nasıl oluşturulur, ChatGPT business hub kayıt",
-    published: "2026-11-29",
-    updated: "2026-11-29",
-    related: ["chatgpt-business-hub-nedir", "chatgpt-business-hub-ucretli-mi", "chatgpt-isletmemi-gostermiyor"],
-    body: [
-      { p: "Kurulum tek ekranda bitmiyor; sıra şöyle: profil talebi, kimlik doğrulaması, bilgilerin yayımlanması. Adımlar OpenAI'nin 29 Kasım 2026 tarihli kurulum rehberine dayanıyor." },
-      { note: "Ekranlar OpenAI tarafından değiştirilebilir. Bir adım sizde farklı görünüyorsa resmi yardım sayfasındaki güncel metni esas alın. Bu bir rehber, garanti değil." },
-      { h: "0. Önce uygunluğu kontrol edin" },
-      { p: "Profil talebi her işletmeye açık değil. OpenAI'ye göre uygunluk işletmenin türüne ve bulunduğu yere bağlı. Web sitesi olan çevrimiçi hizmet ve e-ticaret işletmeleri profil talep edebiliyor ve uygun olduklarında Business Agent yayımlayabiliyor. Yerel mağaza ve restoranlar ise şu anda yalnızca mevcut ABD listelemelerini talep edebiliyor." },
-      { p: "Yani ilk soru şu: işletmeniz çevrimiçi hizmet/ticaret mi, fiziksel mağaza mı? Web sitesi olan çevrimiçi hizmet ve e-ticaret işletmeleri için Türkiye'de 29 Kasım 2026 itibarıyla yeni profil ekleme seçeneği görünüyor; başvuru ekranı açılıyor. Yerel mağaza ve restoranlar için hâlâ yalnızca mevcut ABD listelemeleri geçerli; bu bir hata değil, kapsam sınırı. Ayrıntı için [Business Hub nedir?](/blog/chatgpt-business-hub-nedir/) yazısına bakabilirsiniz." },
-      { h: "1. Business Hub'ı açın ve işletmeyi arayın" },
-      { p: "ChatGPT'ye giriş yapın, kenar çubuğundan Business Hub'ı açın ve işletmenizi adıyla arayın. Müşterilerin sizi tanıdığı adı kullanın; onaylı profilde görünecek ad budur. Ticari adınız farklıysa ikisini de deneyin." },
-      { h: "2. Listeyi seçin ya da yeni profil ekleyin" },
-      { p: "İşletmenizle eşleşen bir listeleme varsa onu seçin. Yoksa ve uygunsanız yeni profil ekleme seçeneği görünür. Bu seçenek her işletmede çıkmaz; çıkmıyorsa uygunluk koşulları sağlanmıyor demektir." },
-      { h: "3. Sahiplik doğrulamasını tamamlayın" },
-      { p: "Ekranda sunulan yöntemlerden birini seçin. Yöntemler listeye göre değişir; hepsi her profilde görünmez:" },
-      { ul: [
-        "**İşletme telefonu:** SMS veya otomatik arama ile kod. İkisi de sunuluyorsa ulaşabildiğinizi seçin.",
-        "**İşletme e-postası:** İşletmeyle ilişkili adrese gelen kod.",
-        "**Web alan adı:** ChatGPT'nin verdiği TXT kaydını DNS ayarlarına ekleyip doğrulama. Telefon numarasını değiştirmeden yapılan en pratik yöntem.",
-        "**Shopify mağazası:** Shopify yöneticisindeki ChatGPT uygulamasından veya Business Hub'dan mağazayı bağlayarak.",
-      ] },
-      { p: "Alan adı doğrulamasında TXT kaydının tür, ad ve değer alanlarını birebir kopyalayın; DNS değişikliği hemen görünmeyebilir. Alan adını başkası yönetiyorsa kaydı ona ekletin." },
-      { note: "Telefon doğrulamasında \"This phone verification attempt has ended without completing your claim\" görürseniz kod istemeyi bırakın; listede başka bir yöntem varsa onu kullanın. Tek seçenek telefon ve numaraya erişemiyorsanız OpenAI desteğine profil bağlantısıyla yazın. Doğrulama kodunu kimseyle, destek ekibiyle bile paylaşmayın." },
-      { h: "4. OpenAI'nin kararını bekleyin" },
-      { p: "Talep OpenAI tarafından incelenir ve karar e-postayla bildirilir; ek bilgi de istenebilir. İnceleme sürerken talebi iptal edebilirsiniz. Onay, işletmeyle bağlantınızı doğrular; tek başına profil üzerinde değişiklik yapma hakkı vermez." },
-      { h: "5. Persona ile kimlik doğrulaması" },
-      { p: "Bilgi güncellemek, içgörüleri görmek, ürün feed'i bağlamak veya Business Agent kurmak için Persona üzerinden kimlik doğrulaması gerekiyor. Devlet tarafından verilmiş kimlik, işletme kayıt bilgileri ve işletmeyi temsil etme yetkinizi gösteren belgeler istenebilir." },
-      { note: "**Belge aşamasına hazırlıklı gidin** — en sık takılınan yer burası. Önceden hazır bulundurun: kimlik belgeniz, işletme kayıt belgeniz (vergi levhası / sicil kaydı) ve sizi temsil etmeye yetkili olduğunuzu gösteren belge. \"Yasal işletme adı\" alanına belgelerinizdeki kayıtlı adı birebir yazın; ticari adı (\"şirket adı\" gibi) ayrı alana girin. Kayıtlı adres ve vergi numarası da belgelerinizle aynı olmalı. Red gelirse panik yok: OpenAI desteğine profil bağlantısı, hata metni, saat ve saat dilimiyle yazın." },
-      { p: "Mavi doğrulama işareti, sahiplik talebi onaylandığında değil, Persona doğrulaması da onaylandığında görünür. Yeni profil oluşturduysanız Persona onayı profili otomatik yayımlar; ayrı bir yayımlama adımı yoktur. Bu yüzden formu göndermeden önce bilgilerin doğru olduğundan emin olun." },
-      { h: "6. Profili doldurun" },
-      { p: "Onaydan sonra web sitesi, işletme açıklaması, ürün veya hizmet kategorisi, logo, teslimat ve iade politikası gibi alanları güncelleyebilirsiniz. Değişiklikleri OpenAI inceler ve yayımlar; yayına girmesi zaman alabilir. ChatGPT işletmeniz hakkında cevap verirken başka kaynakları da kullanabilir." },
-      { h: "Sık takılınan yerler" },
-      { ul: [
-        "**Liste görünmüyor:** İşletme adı farklı yazılmış olabilir; bilinen adı ve kayıtlı ticari adı ayrı ayrı deneyin.",
-        "**Numaraya veya e-postaya erişim yok:** Listede varsa alan adı doğrulamasını kullanın.",
-        "**Kurumsal hesap:** Liste bir yönetici gerektiriyorsa talebi ChatGPT Enterprise çalışma alanının yöneticisi başlatmalı.",
-        "**Profil başkası adına görünüyor:** Profildeki üç nokta menüsünden \"Dispute ownership\" ile itiraz başlatılır.",
-        "**Onay sonrası alanlar kilitli:** Persona doğrulaması bitmemiştir; profilde \"Complete verification with Persona\" satırını arayın.",
-      ] },
-      { h: "Kurulum ne kadar sürer?" },
-      { p: "Kesin bir süre vermek doğru olmaz: sahiplik incelemesi ve Persona değerlendirmesi ayrı ayrı e-postayla sonuçlanıyor. Takvimi iki onay üzerinden planlayın ve bekleme sırasında site tarafındaki işleri ilerletin." },
-      { h: "Kurulum bittikten sonra" },
-      { p: "Profil, ChatGPT'de görünmenin tek şartı değil. Sitenizin hızlı açılması, hizmetlerin sayfada açık yazılması ve yapılandırılmış verinin doğru olması da işin parçası. Profil talebi görünürlük veya satış garantisi vermiyor; OpenAI bunu açıkça belirtiyor. Profil onaylı olduğu hâlde işletme anılmıyorsa [şu kontrol listesine](/blog/chatgpt-isletmemi-gostermiyor/) bakın." },
-      { note: "**ai-ulu'da:** Profil talebini sizin adınıza yapamayız; sahiplik ve Persona doğrulaması işletme sahibinin kendi hesabından yürür. Yaptığımız iş, profilin dayandığı web sitesini makinelerin okuyabildiği hâle getirmek: hızlı sayfalar, açık hizmet metinleri, doğru yapılandırılmış veri. Belirli bir platformda görünürlük garantisi vermiyoruz." },
-      { h: "Resmî kaynaklar" },
-      { links: [
-        { label: "OpenAI Help Center: Setting up your business on ChatGPT", href: "https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt" },
-        { label: "OpenAI: Businesses in ChatGPT Policy", href: "https://openai.com/policies/businesses-in-chatgpt/" },
-        { label: "OpenAI: Business Agents Policy", href: "https://openai.com/policies/business-agents-policy/" },
-      ] },
-    ],
-    cta: { text: "Sitenizin bu profile hazır olup olmadığını birlikte bakalım →", message: "Merhaba, ChatGPT Business Hub profilim için web sitemin hazır olup olmadığını değerlendirmek istiyorum." },
-  },
-  {
-    slug: "chatgpt-business-hub-ucretli-mi",
-    title: "ChatGPT Business Hub ücretli mi? ChatGPT Business ile farkı ne?",
-    metaTitle: "ChatGPT Business Hub ücretli mi? Farkı ne?",
-    description: "Business Hub, ChatGPT Business ve Enterprise aynı şey değil. Profil talebi için ne gerekiyor, hangi özellik ayrı ve nereden bakılır?",
-    targetQuery: "ChatGPT Business Hub ücretli mi, ChatGPT Business Hub fiyat, ChatGPT Business ile Business Hub farkı",
-    published: "2026-11-29",
-    updated: "2026-11-29",
-    related: ["chatgpt-business-hub-nedir", "chatgpt-business-hub-kurulumu", "chatgpt-isletmemi-gostermiyor"],
-    body: [
-      { p: "En çok karışan nokta bu: üç ayrı ürünün adı birbirine benziyor. Business Hub işletme profili, ChatGPT Business ekip aboneliği, ChatGPT Enterprise ise kurumsal sözleşme. Biri diğerinin üst paketi değil." },
-      { h: "Kısa cevap" },
-      { p: "Business Hub bir işletme profil arayüzü; ChatGPT Business ise ekiplerin kullandığı ücretli çalışma alanı. Uygun bir işletme profilini talep etmek için reklam hesabı açmanız veya ChatGPT Enterprise sözleşmeniz olması gerekmiyor. OpenAI, profil sahiplenmenin daha yüksek görünürlük ya da satış garantisi vermediğini belirtiyor." },
-      { note: "Fiyat rakamı vermiyoruz: abonelik ücretleri ülkeye, para birimine ve döneme göre değişiyor; güncel tutarı OpenAI'nin kendi fiyatlandırma sayfasından kontrol edin. Burada anlatılan, hangi ürünün ne için ücretli olduğu." },
-      { h: "Üç ürün, üç farklı iş" },
-      { ul: [
-        "**Business Hub:** İşletmenizin ChatGPT'deki profilini talep ettiğiniz, doğruladığınız ve bilgilerini güncellediğiniz arayüz.",
-        "**ChatGPT Business:** Ekipler için ücretli çalışma alanı. İşletme profiliyle ilgisi yoktur; koltuk sayısına göre satılır.",
-        "**ChatGPT Enterprise:** Kurumlar için ayrı sözleşmeyle satılan sürüm. Profil talebi için şart değildir.",
-      ] },
-      { h: "Profil talebi için ne gerekiyor?" },
-      { p: "Reklam hesabı gerekmiyor, Enterprise sözleşmesi gerekmiyor. Gereken şey işletmeyi temsil yetkiniz ve doğrulama: önce sahiplik doğrulaması (telefon, e-posta, alan adı veya Shopify), ardından Persona ile kimlik doğrulaması. İkisi ayrı adımdır ve biri diğerinin yerine geçmez." },
-      { p: "Adımların sırası ve her adımda ne istendiği [kurulum rehberinde](/blog/chatgpt-business-hub-kurulumu/) yazılı." },
-      { h: "Peki ne ücretli?" },
-      { ul: [
-        "**ChatGPT Business veya Enterprise aboneliği:** Ayrı ürün, ayrı ücret. Business Hub için gerekmiyor.",
-        "**Business Agent:** İsteğe bağlı ve ayrı uygunluk koşullarına bağlı. Profil doğrulaması tek başına agent kurma hakkı vermiyor.",
-        "**Reklam:** Ayrı bir kanal. Profil talebi reklam vermeyi gerektirmiyor; reklam da profil talebini gerektirmiyor.",
-      ] },
-      { h: "Ücretsiz sanıp sonra sürprizle karşılaşmamak için" },
-      { p: "İki şeyi baştan netleştirin. Birincisi: profil yönetimi ile ekip aboneliği ayrı faturalardır; birini almak diğerini getirmez. İkincisi: ChatGPT'de görünürlük satın alınan bir şey değil. Profil talebi bir yönetim kanalı açıyor, sıralama satmıyor." },
-      { h: "Profil talebi bana ne kazandırır?" },
-      { p: "Üç somut şey: işletme bilgilerinizi tek yerden güncel tutmak, son 28 günün toplu içgörülerini görmek (anılmalar, web sitesi tıklamaları, keşif konuları) ve uygunsanız ürün feed'i bağlamak. Bunların hiçbiri \"ChatGPT beni önersin\" demek değil. OpenAI, bireysel kullanıcı istemlerini ve agent sohbetlerini işletmelerle paylaşmadığını da belirtiyor." },
-      { h: "Karar: başvurmalı mıyım?" },
-      { ul: [
-        "**Web sitesi olan çevrimiçi hizmet veya e-ticaret işletmesiyseniz:** başvuruyu denemek mantıklı; maliyeti zaman.",
-        "**Fiziksel mağaza veya restoransa ve Türkiye'deyseniz:** şu anda yeni profil ekleme seçeneği görünmüyor; beklemek dışında yapılacak bir şey yok.",
-        "**ChatGPT'de daha çok görünmek istiyorsanız:** asıl iş profilde değil, sitenizin okunabilirliğinde ve içeriğinde.",
-      ] },
-      { note: "**ai-ulu'da:** Web sitenizin yapay zekâ asistanları tarafından okunabilir olup olmadığını ölçüyoruz; profil talebini sizin adınıza yapamayız. Ücretsiz görüşmede kapsamı konuşur, 24 saat içinde yazılı teklif göndeririz. Görünürlük garantisi vermiyoruz." },
-      { h: "Resmî kaynaklar" },
-      { links: [
-        { label: "OpenAI Help Center: Setting up your business on ChatGPT", href: "https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt" },
-        { label: "OpenAI: Introducing Businesses in ChatGPT (10 Kasım 2026)", href: "https://openai.com/index/introducing-businesses-chatgpt/" },
-        { label: "OpenAI: Businesses in ChatGPT Policy", href: "https://openai.com/policies/businesses-in-chatgpt/" },
-      ] },
-    ],
-    cta: { text: "Hangi iş bana uygun, birlikte bakalım →", message: "Merhaba, ChatGPT Business Hub ve ChatGPT Business farkını kendi işletmem için konuşmak istiyorum." },
-  },
-  {
-    slug: "chatgpt-isletmemi-gostermiyor",
-    title: "ChatGPT işletmemi göstermiyor: 6 maddelik kontrol listesi",
-    metaTitle: "ChatGPT işletmemi göstermiyor: 6 kontrol",
-    description: "ChatGPT'de işletmeniz çıkmıyor ya da profil boş mu görünüyor? Listeleme, doğrulama, veri eşiği ve sitenizin okunabilirliği için 6 adım.",
-    targetQuery: "ChatGPT işletmemi göstermiyor, ChatGPT'de işletme görünmüyor, ChatGPT işletme profili görünmüyor",
-    published: "2026-11-29",
-    updated: "2026-11-29",
-    related: ["chatgpt-business-hub-nedir", "chatgpt-business-hub-kurulumu", "yapay-zeka-aramalarinda-gorunmek"],
-    body: [
-      { p: "Profil talebini yaptınız ama ChatGPT hâlâ işletmenizi anmıyor. Bunun tek bir nedeni yok; altı ayrı yerde tıkanıyor olabilir. Aşağıdaki sıra en sık görülen nedenden başlıyor." },
-      { h: "1. Profil gerçekten onaylandı mı?" },
-      { p: "Talep göndermek ile onaylanmak aynı şey değil. Business Hub'da profili açıp durumuna bakın: talep incelemede mi, reddedildi mi, ek bilgi mi istendi? Karar e-postayla geliyor; spam klasörünü de kontrol edin." },
-      { h: "2. Persona doğrulaması tamamlandı mı?" },
-      { p: "Sahiplik onayı bilgi güncellemeye yetmiyor. Profilde \"Complete verification with Persona\" satırı duruyorsa kimlik doğrulaması bitmemiş demektir. Bu aşama tamamlanmadan mavi doğrulama işareti de görünmez." },
-      { h: "3. Veri eşiği ve raporlama gecikmesi" },
-      { p: "Business Hub içgörüleri son 28 günü toplu gösteriyor ve boş bir metrik sıfır etkinlik anlamına gelmiyor. OpenAI, sayının boş kalmasının eşiğe ulaşılmamış olması, verinin hâlâ toplanıyor olması ya da raporlamanın o an kullanılamaması anlamına gelebileceğini söylüyor. Yeni bir profil için ilk günlerde boş tablo normal." },
-      { h: "4. İşletme türü kapsam içinde mi?" },
-      { p: "Yerel mağaza ve restoranlar şu anda yalnızca mevcut ABD listelemelerini talep edebiliyor; Türkiye'deki fiziksel bir işletmede yeni profil ekleme seçeneği görünmüyorsa bu bir hata değil, kapsam sınırı. Web sitesi olan çevrimiçi hizmet ve e-ticaret işletmeleri için durum farklı: 29 Kasım 2026 itibarıyla Türkiye'den bu işletmelerde başvuru seçeneği açılıyor." },
-      { h: "5. Siteniz makineler için okunabilir mi?" },
-      { p: "ChatGPT bir işletmeden bahsederken yalnızca Business Hub'a bakmıyor; web sitesini ve diğer kaynakları da kullanıyor. İçeriğin JavaScript çalışmadan gelmemesi, hizmetlerin sayfada açık yazılmaması veya iletişim bilgisinin tutarsız olması, profiliniz doğru olsa bile görünmeyi zorlaştırıyor." },
-      { ul: [
-        "**İçerik sunucudan gelsin:** Sayfa kaynağında metin yoksa asistanlar sayfayı boş görür.",
-        "**Hizmet adı sayfada geçsin:** \"Kurumsal çözümler\" yerine ne yaptığınızı yazın.",
-        "**Bilgiler tutarlı olsun:** Marka adı, telefon ve adres her yerde aynı olsun.",
-        "**Yapılandırılmış veri ekleyin:** Organization ve Service işaretlemesi işletmeyi tanımlar.",
-        "**AI tarayıcılarına izin verin:** `robots.txt` içinde GPTBot, OAI-SearchBot ve ClaudeBot gibi botlar engellenmemiş olsun.",
-      ] },
-      { h: "6. Aynı işletme başkası adına sahiplenilmiş mi?" },
-      { p: "Listeleme başkası adına sahiplenilmişse profildeki üç nokta menüsünden \"Dispute ownership\" ile itiraz başlatılır. İtiraz süreci görünürlüğü kendiliğinden değiştirmez; yalnızca sahipliği düzeltir. OpenAI, profil sahiplenmenin veya itirazın görünürlüğü değiştirmediğini açıkça belirtiyor." },
-      { h: "Garanti yok, ama ölçülebilir iş var" },
-      { p: "Yapılabilecek şey ölçülebilir: sitenin okunabilirliği, tutarlı işletme bilgisi ve içeriğin gerçek sorulara cevap vermesi. Bunlar da garanti değil; ama kontrol edilebilir. Aynı mantık Google dışındaki asistanlar için de geçerli: [yapay zekâ aramalarında görünmek](/blog/yapay-zeka-aramalarinda-gorunmek/) ayrı bir iş." },
-      { note: "**ai-ulu'da:** Sitenizi bu maddelere göre ölçüyoruz: içerik sunucudan geliyor mu, hizmetler açık yazılmış mı, yapılandırılmış veri doğru mu, AI tarayıcıları engellenmiş mi. Sonuç bir puan değil, sırayla düzeltilecek maddeler listesi. Belirli bir platformda görünürlük garantisi vermiyoruz." },
-    ],
-    cta: { text: "Sitenizin 6 maddeye göre durumunu görelim →", message: "Merhaba, ChatGPT'de işletmem görünmüyor; sitemi 6 maddelik listeye göre değerlendirmek istiyorum." },
-  },
-  {
-    slug: "google-isletme-profili-nedir",
-    title: "Google İşletme Profili nedir? Kurulum, doğrulama ve yerel arama rehberi",
-    metaTitle: "Google İşletme Profili: kurulum rehberi",
-    description: "Google İşletme Profili nedir, nasıl açılır ve doğrulama nasıl geçilir? Yerel sıralama faktörlerinden kategori ve yorumlara adım adım rehber.",
-    targetQuery: "google işletme profili, google işletme profili nasıl yapılır, google haritalarda işletme",
-    published: "2026-11-30",
-    updated: "2026-11-30",
-    related: ["google-isletme-profili-dogrulama", "haritada-gorunmuyor", "yerel-seo-nedir"],
-    body: [
-      { p: "Google İşletme Profili, işletmenizin Google Haritalar ve Google Arama'daki resmî kaydıdır. Ücretsizdir; adresinizi, çalışma saatlerinizi, telefonunuzu, fotoğraflarınızı ve yorumlarınızı yönetmenizi sağlar. Müşteri \"yakınımda\" diye aradığında çıkan harita kutusu büyük ölçüde bu profilden beslenir." },
-      { h: "Kısa cevap" },
-      { p: "Profil, Google'ın işletme bilgilerinizi topladığı ve gösterdiği arayüzdür. Google'a göre doğrulanmış bir profil, müşterilerin sizi bulmasına ve işletmenize güven duymasına yardımcı olur; Haritalar ve Arama'daki görünürlüğünüzü ücretsiz yönetirsiniz. Karşılığında Google sizden ücret istemez — ama sıralama da satmaz." },
-      { ul: [
-        "**Ne kazandırır:** arama ve haritada doğru adres, saat, telefon; fotoğrafla işinizi anlatma; yorumları toplama ve yanıtlama; ziyaretçiyi siteye yönlendirme.",
-        "**Kimler için uygun:** çalışma saatlerinde müşterilerle yüz yüze etkileşimi olan mağazalar ve müşterinin bulunduğu yere giden hizmet sağlayıcıları.",
-        "**Kimler için değil:** yalnızca internet üzerinden faaliyet gösteren işletmeler ve kiralık ya da satılık mülkler Google'a göre bu profile uygun değil.",
-        "**Ne garanti etmez:** ücretle üst sıra. Google, daha iyi yerel sıralama için istekte bulunulamayacağını veya ödeme yapılamayacağını açıkça yazıyor.",
-      ] },
-      { h: "1. Profili oluşturun ya da sahiplenin" },
-      { p: "Google Arama'da işletmenizin adını ve şehrini arayın ya da \"benim işletmem\" yazın. Kayıt zaten varsa hak talebinde bulunun, yoksa yeni profil ekleyin. İşletme bilgilerinizi yönetme ve hak talebi Google'ın yardım sayfasında adım adım anlatılıyor." },
-      { h: "2. İşletmenizi doğrulayın" },
-      { p: "Doğrulama, Google'a işletmeyi temsil etme yetkinizin bildirilmesidir; profili düzenlemek için zorunludur. Önemli ayrıntı: doğrulama yöntemleri Google tarafından otomatik olarak belirlenir ve değiştirilemez — telefon ya da SMS, e-posta, canlı görüntülü görüşme ve video kaydı gibi seçenekler işletmenizin türüne göre sunulur. Google, uygunsa videolu doğrulamayı öneriyor. Adımlar ve sıkı takılan noktalar ayrı yazıda: [İşletme Profili doğrulama sorunları](/blog/google-isletme-profili-dogrulama/)." },
-      { h: "3. Kategoriyi doğru seçin" },
-      { p: "Kategori, Google'ın sizin ne iş yaptığınızı anlayıp hangi aramalarda göstereceğini belirler. Ana kategoriyi işinizin tam kendisiyle eşleştirin; hizmetlerinizi ayrıca profildeki hizmetler bölümünde tek tek yazın." },
-      { h: "4. Adresi ya da hizmet alanını doğru girin" },
-      { p: "Müşteriler size geliyorsa tam adres, siz müşterinin ayağına gidiyorsanız hizmet bölgesi gerekir. Fiziksel konumu olmayan bir işletmeyi mağaza gibi listelememek gerekir; Google, fiziki mağazası olan işletme ile hizmet bölgesi işletmesini ayrı tanımlıyor ve video doğrulama dâhil şartları buna göre belirliyor." },
-      { h: "5. Fotoğraf, duyuru ve yorumları ihmal etmeyin" },
-      { p: "Fotoğraflar ve videolar işinizi anlatır; duyurular yeni gelişmeleri gösterir. Yorumlara yanıt vermek, müşterilerin geri bildirimine değer verdiğinizi gösterir — Google'ın yerel sıralama sayfasında olumlu yorumlar ve faydalı yanıtların öne çıkmaya yardımcı olduğu yazıyor." },
-      { h: "Yerel sıralama nasıl belirlenir?" },
-      { p: "Google üç faktörün kombinasyonu olduğunu söylüyor ve algoritmanın ayrıntılarını gizli tutuyor:" },
-      { ul: [
-        "**Alaka düzeyi:** profilinizin aramayla ne kadar iyi eşleştiği — eksiksiz ve ayrıntılı bilgi burada devreye giriyor.",
-        "**Mesafe:** müşterinin sizden ne kadar uzakta olduğu — değiştirilemez, ama doğru hizmet bölgesi tanımıyla yanlış eşleşmeleri önlersiniz.",
-        "**Belirginlik:** işletmenizin ne kadar iyi bilindiği — sitenizi paylaşan yer sayısı ve aldığınız yorum sayısı gibi sinyaller.",
-      ] },
-      { p: "Ayrıntılar ve yapılacakların tamamı [Yerel SEO nedir](/blog/yerel-seo-nedir/) yazısında; haritada çıkmama nedenleri için [İşletmeniz Haritalarda çıkmıyor](/blog/haritada-gorunmuyor/) yazısına bakın." },
-      { h: "Profil ile site birlikte çalışır" },
-      { p: "İşletme adı, adres ve telefon üç yerde birebir aynı olsun: siteniz, İşletme Profiliniz ve sosyal hesaplarınız. Sitede `LocalBusiness` yapılandırılmış verisi, bu bilgilerin makine tarafından doğru okunmasını kolaylaştırar; yapay zekâ asistanlarının sizi anlatması için gereken altı adım [yapay zekâ aramalarında görünmek](/blog/yapay-zeka-aramalarinda-gorunmek/) yazısında. ChatGPT tarafı ayrı bir kanaldır: [ChatGPT Business Hub nedir](/blog/chatgpt-business-hub-nedir/) yazısı iki sistimin aynı şey olmadığını anlatıyor." },
-      { h: "Bir akşamlık kontrol listesi" },
-      { ul: [
-        "Google Arama'da işletme adınızı arayın: harita kutusu çıkıyor mu?",
-        "Profilde adres, telefon ve çalışma saatleri doğru mu, sitedekiyle aynı mı?",
-        "Ana kategoriniz işinizi gerçekten anlatıyor mu?",
-        "En az birkaç gerçek fotoğraf var mı?",
-        "Son yorumlara yanıt verdiniz mi?",
-        "Doğrulama tamamlandı mı, profil yönetilebilir durumda mı?",
-      ] },
-      { h: "Dürüst uyarı" },
-      { p: "Profil açmak bir akşamlık iş; ama sıralama garanti etmez. Google üç faktörü değiştiremeyeceğinizi söylüyor. Yapabileceğiniz, bilgileri eksiksiz ve tutarlı tutup yorumları yönetmektir; gerisi zaman ve rekabettir." },
-      { h: "Resmî kaynaklar" },
-      { links: [
-        { label: "Google İşletme Profili Yardım: Google İşletme Profili'ni kullanmaya başlama", href: "https://support.google.com/business/answer/7039811" },
-        { label: "Google İşletme Profili Yardım: İşletme Profilinizi ekleme veya hak talebinde bulunma", href: "https://support.google.com/business/answer/2911778" },
-        { label: "Google İşletme Profili Yardım: İşletmenizi Google'da doğrulayın", href: "https://support.google.com/business/answer/7107242" },
-        { label: "Google İşletme Profili Yardım: Google'daki yerel sıralamanızı yükseltme ipuçları", href: "https://support.google.com/business/answer/7091" },
-        { label: "Google Search Central: LocalBusiness yapılandırılmış verisi", href: "https://developers.google.com/search/docs/appearance/structured-data/local-business" },
-      ] },
-      { note: "**ai-ulu'da:** Kurduğumuz her sitede iletişim bilgileri tutarlı girilir, LocalBusiness işaretlemesi eklenir. Profil açma ve doğrulama sizin adınıza yapılır; sahiplik sizde kalır." },
-    ],
-    cta: { text: "İşletme profilinizi birlikte kontrol edelim →", message: "Merhaba, Google İşletme Profili kurulum ve doğrulama için danışmak istiyorum." },
-  },
-  {
-    slug: "google-isletme-profili-dogrulama",
-    title: "Google İşletme Profili doğrulama sorunları: video, posta ve askıya alma",
-    metaTitle: "İşletme profili doğrulama sorunları",
-    description: "Doğrulama kodu gelmiyor, video kaydı isteniyor ya da profil askıya mı alındı? Google'ın kendi sayfalarındaki adımlarla çözüm yolu.",
-    targetQuery: "google işletme profili doğrulama, işletme profili doğrulanmıyor, google işletme profili askıya alındı",
-    published: "2026-11-30",
-    updated: "2026-11-30",
-    related: ["google-isletme-profili-nedir", "haritada-gorunmuyor", "yerel-seo-nedir"],
-    body: [
-      { p: "İşletme Profili'nde en sık takılınan iki yer var: doğrulama kodu bir türlü ulaşmıyor ve profil bir sabah askıya alınmış oluyor. İkisinin de Google'ın kendi yardım sayfalarında yazılı bir çözümü var; yöntemler, video kaydı kuralları ve itiraz adımı aşağıda." },
-      { h: "Kısa cevap" },
-      { p: "Doğrulama, işletmeyi temsil etme yetkinizin Google'a bildirilmesidir ve profil yönetimi için zorunludur. Yöntemleri Google otomatik belirler, seçen siz değilsinizdir. Kod gelmiyorsa aranacak numarayı ve erişilebilirliği; video isteniyorsa canlı kaydetme kurallarını; profil askıya alındıysa itiraz aracını ve kabul edilen kanıt türlerini kontrol edersiniz." },
-      { h: "Doğrulama yöntemleri ve kod neden gelmez" },
-      { p: "Google'ın sunduğu başlıca yöntemler: telefon veya SMS, e-posta, canlı görüntülü görüşme ve video kaydı. Hangisinin sunulacağı işletmenizin türüne, herkese açık bilgilerinize, bölgenize ve çalışma saatlerinize bağlıdır; bazı işletmelerden birden fazla yöntemle doğrulama istenebilir." },
-      { ul: [
-        "**Telefon/SMS:** aramayı yanıtlayabileceğiniz veya SMS alabileceğiniz bir numara gereklidir. Google, doğrulama kodunun etkileşimli sesli yanıt (IVR / robot karşılama) sistemleriyle paylaşılmadığını özellikle uyarıyor — santralde kod okuyan bir menü varsa numarayı doğrudan açılan bir hatta verin.",
-        "**E-posta:** doğrulama ekranında kullandığınız adrese erişiminiz olmalı; reklam klasörüne düşen onay bağlantısını kaçırmayın.",
-        "**Canlı görüntülü görüşme:** her işletme için sunulmayabilir; Google sizden gelen seçeneği denemenizi öneriyor.",
-        "**Posta yolu:** bölgeye göre çıkabilir; kart gelmediyse yardım merkezinden yeniden isteme hakkı doğabilir.",
-      ] },
-      { h: "Video doğrulama: canlı kaydedilir" },
-      { p: "Google, uygun işletmeler için videolu doğrulamayı öneriyor ve kuralları net: kayıt önceden planlanmalı, **canlı** yapılmalı — önceden kaydedilmiş bir videoyu sonradan yükleyemezsiniz. Video düzenlenmemiş, benzersiz, kesintisiz ve en az 30 saniye olmalı; İşletme Profiliniz üzerinden bir mobil cihazla kaydedilip yüklenmeli." },
-      { ul: [
-        "**Fiziki mağaza:** sokak tabelası, bina numarası, yakındaki işletmeler ve çevrenin bilinen yerleri görünmeli; ardından iç mekân ve işin kendisi.",
-        "**Hizmet bölgesi işletmesi:** aracınız, ekipmanınız ve hizmet verdiğiniz çevreyi gösteren kaynaklar isteniyor.",
-        "**Olmaması gerekenler:** banka hesabı, vergi veya kimlik numarası gibi hassas bilgiler; size veya başkalarına ait özel bilgiler; başka kişilerin yüzleri.",
-      ] },
-      { h: "Profil askıya alındıysa: itiraz" },
-      { p: "Kurallara uymayan profiller askıya alınabilir veya devre dışı bırakılabilir. Google'ın itiraz aracında kararın tarihi, nedeni ve ihlal edilen politikanın bağlantısı görünür; ardından destekleyici kanıt ekleyebilirsiniz." },
-      { ul: [
-        "Kabul edilen kanıt türleri: resmî işletme tescili, işletme ruhsatı, vergi sertifikası ve altyapı hizmeti faturaları (elektrik, telefon, su, internet).",
-        "Belgelerdeki işletme adı ve adresinin itiraz ettiğiniz profille eşleştiğinden emin olun.",
-        "İtiraz yalnızca bir kez gönderilebilir — kanıtları topladıktan sonra gönderin.",
-        "Aynı işletme için yeni bir profil oluşturmayın; bu çözüm değil, yeni bir sorundur.",
-        "Hesabınız kısıtlandıysa önce Hesaplar sayfasından hesap için itiraz, sonra profil için itiraz sırası işliyor.",
-      ] },
-      { p: "İtiraz gönderildikten sonra Google kararı inceleyip e-posta ile bildiriyor. İtiraz, kararın otomatik olarak değişeceği anlamına gelmez; yalnızca dosyanız incelenir." },
-      { h: "Sırasıyla yapın" },
-      { ul: [
-        "Profilinizi açıp doğrulama durumuna bakın, sunulan yöntemleri tek tek deneyin.",
-        "Video isteniyorsa önce kuralları okuyup kayıt planını yapın, sonra canlı kaydedin.",
-        "Askıya alma varsa kararı ve politika bağlantısını not edip kanıtları hazırlayın.",
-        "İtiraz sonrası yeni profil açmayın, bekleyin.",
-      ] },
-      { h: "Dürüst uyarı" },
-      { p: "Doğrulama ve itiraz süreçlerinde süre garantisi yoktur; Google zaman baskısı altında öncelik satmaz. Yapabileceğiniz, tek seferde eksiksiz dosya göndermektir. Profiliniz açıldıktan sonra görünenler için [haritada çıkmama nedenlerine](/blog/haritada-gorunmuyor/) bakın; kurulum baştan yapmak isteyenler için [İşletme Profili rehberi](/blog/google-isletme-profili-nedir/) hazır." },
-      { h: "Resmî kaynaklar" },
-      { links: [
-        { label: "Google İşletme Profili Yardım: İşletmenizi Google'da doğrulayın", href: "https://support.google.com/business/answer/7107242" },
-        { label: "Google İşletme Profili Yardım: Video kaydıyla işletmenizi doğrulama", href: "https://support.google.com/business/answer/14271705" },
-        { label: "Google İşletme Profili Yardım: Askıya alınan veya devre dışı bırakılan profilleri düzeltme", href: "https://support.google.com/business/answer/4569145" },
-        { label: "Google İşletme Profili Yardım: İçerik ve profil kısıtlamalarına itiraz etme", href: "https://support.google.com/business/answer/13597551" },
-      ] },
-      { note: "**ai-ulu'da:** Doğrulama sürecini sizin adınıza yürütüp kanıt listesini önceden hazırlıyoruz. Profil ve sahiplik her zaman sizin Google hesabınızda kalır." },
-    ],
-    cta: { text: "Doğrulama takıldıysa WhatsApp'tan yazın →", message: "Merhaba, Google İşletme Profili doğrulama sorunum var, danışmak istiyorum." },
-  },
-  {
-    slug: "haritada-gorunmuyor",
-    title: "İşletmeniz Google Haritalarda çıkmıyor: 8 neden ve çözümü",
-    metaTitle: "Haritalarda çıkmama nedenleri: 8 madde",
-    description: "Profiliniz var ama Haritalarda çıkmıyor mu? Doğrulanmamış kayıt, eksik bilgi ve düşük belirginlik dâhil 8 neden; her biri için çözüm.",
-    targetQuery: "google haritalarda çıkmıyor, google maps işletme görünmüyor, google aramada işletme çıkmıyor",
-    published: "2026-11-30",
-    updated: "2026-11-30",
-    related: ["google-isletme-profili-nedir", "google-isletme-profili-dogrulama", "yerel-seo-nedir"],
-    body: [
-      { p: "\"İşletmem Google'da çıkmıyor\" cümlesi birbirinden farklı pek çok durumu birden anlatıyor: profil hiç yok, profil var ama doğrulanmamış, askıya alınmış, bilgiler yarım ya da profil gayet sağlamdır ve siz yanlış yerden bakıyorsunuzdur. Önce sorunu doğru koymak gerekir." },
-      { h: "Önce ölçün: gerçekten çıkmıyor mu?" },
-      { p: "Google Arama'da tam işletme adınızı ve şehrinizi yazın. Harita kutusu ve işletme kaydı çıkıyor mu? Çıkmıyorsa şu kontrolleri yapın: farklı bir cihazdan arayın, konumunuzu kapatıp tekrar deneyin, giriş yapmadığınız bir sekmeden bakın. Google, `site:` sorgularının eksik sonuç verebileceğini ve kesin cevabın Search Console'dan alındığını söylüyor. Kayıt çıkıyorsa sorun görünürlük değil, sıralama olabilir — o zaman [yerel SEO yazısı](/blog/yerel-seo-nedir/) devreye girer." },
-      { h: "1. Profil yok ya da sahiplenilmemiş" },
-      { p: "Kayıt hiç yoksa ekleyin; başkasının açtığı ya da otomatik oluşturulan bir kayıt varsa hak talebinde bulunun. Google'ın ekleme ve hak talebi sayfası iki yolu da ayrı ayrı anlatıyor." },
-      { h: "2. Doğrulama tamamlanmamış" },
-      { p: "Doğrulama olmadan profili düzenleyemez, müşterilerle etkileşime geçemezsiniz; Google'a göre doğrulama, işletmeyi temsil etme yetkinizi bildirir ve gösterilme olasılığını artırır. Yöntem Google tarafından belirlenir; kod gelmiyorsa veya video takıldıysa [doğrulama sorunları yazısı](/blog/google-isletme-profili-dogrulama/) adım adım çözüyor." },
-      { h: "3. Profil askıya alınmış" },
-      { p: "Kurallara uymayan profiller askıya alınabilir veya devre dışı bırakılabilir. Profilinizi açtığınızda karar ve neden görünür; itiraz aracına kanıtla başvurulur. Aynı işletme için yeni profil açmak sorunu çözmez, ağırlaştırır." },
-      { h: "4. Bilgiler eksik, yanlış veya tutarsız" },
-      { p: "Google'ın yerel sıralama sayfasındaki ifadesi net: işletme bilgileriniz doğru değilse profiliniz bölgenizdeki alakalı aramalarda gösterilmeyebilir. Adres, telefon, özel çalışma saatleri, ana kategori ve hizmetler eksiksiz girilmeli; sitedekiyle birebir aynı olmalı." },
-      { h: "5. Yanlış konum tipi seçilmiş" },
-      { p: "Fiziksel konumu olmayan bir işletme mağaza gibi listelenmemeli; hizmet bölgesi işletmesi olarak girilmeli. Yanlış tip hem bilgi tutarsızlığı yaratır hem de doğrulama videonuzun şartlarını değiştirir." },
-      { h: "6. Arayan kişi sizden uzakta" },
-      { p: "Mesafe, yerel sıralamanın üç faktöründen biridir ve siz değiştiremezsiniz. Müşteri başka semtte arıyorsa ve hizmet bölgeniz o semti kapsamıyorsa çıkmamanız doğaldır. Çözüm: hizmet bölgenizi gerçekten hizmet verdiğiniz yerlerle sınırlayın, o yerler için gerçek içerikli sayfalar oluşturun." },
-      { h: "7. Belirginlik düşük" },
-      { p: "Google, belirginliği işletme bağlantısının paylaşıldığı web sitesi sayısı ve alınan yorum sayısı gibi sinyallerle açıklıyor. Yorum azsa ve siteniz hiçbir yerde anılmıyorsa, aynı bölgedeki rakiplerin gerisine düşersiniz. Daha fazla yorum ve zamanında yanıt bu faktörü zamanla güçlendirir." },
-      { h: "8. Arama terimi işinizle örtüşmüyor" },
-      { p: "Müşteri \"anahtar tamiri\" diye arıyor, siz \"kilitçi\" yazdınız: alaka düzeyi eşleşmez. Ana kategoriniz, hizmet adlarınız ve sitenizin metni müşterinin kullandığı dille örtüşmeli. Kategoriyi ve hizmetleri profilde açıkça yazmak Google'ın sizi doğru aramalarla eşleştirmesini kolaylaştırır." },
-      { h: "Hangisinden başlamalı?" },
-      { ul: [
-        "Ölçün: adınız aramada çıkıyor mu, sadece haritada mı, hiç mi?",
-        "Doğrulama ve askıya alma kontrolü — ikisi de birer dakikalık iş.",
-        "Adres, saat, telefon, kategori: hepsi eksiksiz ve tutarlı mı?",
-        "Son üç yoruma yanıt verdiniz mi, birkaç gerçek fotoğraf eklediniz mi?",
-        "Hizmet bölgeniz gerçekten hizmet verdiğiniz yerler mi?",
-      ] },
-      { h: "Dürüst uyarı" },
-      { p: "Google daha iyi yerel sıralama için istekte bulunulamayacağını veya ödeme yapılamayacağını yazıyor. \"Ücretle haritada üst sıraya çıkarım\" vaadi bu yüzden bir yöntem değil, dolandırıcılık emaresidir. Yapılabilir olan bilgiyi düzeltmek, doğrulamayı geçmek ve yorumları yönetmektir." },
-      { h: "Resmî kaynaklar" },
-      { links: [
-        { label: "Google İşletme Profili Yardım: Google'daki yerel sıralamanızı yükseltme ipuçları", href: "https://support.google.com/business/answer/7091" },
-        { label: "Google İşletme Profili Yardım: İşletme Profilinizi ekleme veya hak talebinde bulunma", href: "https://support.google.com/business/answer/2911778" },
-        { label: "Google İşletme Profili Yardım: İşletmenizi Google'da doğrulayın", href: "https://support.google.com/business/answer/7107242" },
-        { label: "Google İşletme Profili Yardım: Askıya alınan veya devre dışı bırakılan profilleri düzeltme", href: "https://support.google.com/business/answer/4569145" },
-        { label: "Google İşletme Profili Yardım: İşletme kategorinizi yönetme", href: "https://support.google.com/business/answer/7249669" },
-      ] },
-      { note: "**ai-ulu'da:** Sorunu tarif etmek yerine ölçüyoruz: profil durumu, kategori eşleşmesi, tutarlılık ve site tarafı ayrı ayrı bakılıyor. Hangi maddenin gerçekten engel olduğunu birlikte görüyoruz." },
-    ],
-    cta: { text: "Profilinizi birlikte inceleyelim →", message: "Merhaba, işletmem Haritalarda çıkmıyor, durumu birlikte değerlendirebilir miyiz?" },
-  },
-  {
-    slug: "yerel-seo-nedir",
-    title: "Yerel SEO nedir? Yakınımda aramalarında üst sıralara çıkma rehberi",
-    metaTitle: "Yerel SEO: yakın aramalarda üst sıra",
-    description: "Yerel SEO, müşterilerinizi yakın aramalarda bulmanızı sağlar. Alaka, mesafe ve belirginlik faktörleri ile profilde ve sitede yapılacaklar listesi.",
-    targetQuery: "yerel seo nedir, yakınımda arama, google haritalarda üst sıralara çıkma",
-    published: "2026-11-30",
-    updated: "2026-11-30",
-    related: ["google-isletme-profili-nedir", "haritada-gorunmuyor", "google-isletme-profili-dogrulama"],
-    body: [
-      { p: "Yerel SEO, işletmenizin bulunduğunuz bölgede yapılan aramalarda çıkması için yapılan iştir. Müşteri \"yakınımda fırın\", \"Bornova diş kliniği\" ya da haritada \"kahveci\" diye aradığında çıkan sonuçlar işte bu çalışmanın ürünüdür. Fark, aramanın coğrafi olmasıdır: aynı sorgu başka semtte başka sonuç verir." },
-      { h: "Yerel sonuçlar nasıl belirlenir?" },
-      { p: "Google üç faktörün kombinasyonu olduğunu söylüyor ve algoritmanın ayrıntılarını gizli tutuyor. Sizin değiştirebilecekleriniz ile değiştiremeyeceklerinizi bilmek, yanlış işe emek harcamamayı sağlar:" },
-      { ul: [
-        "**Alaka düzeyi — değiştirilebilir:** profilinizin aramayla eşleşmesi. Eksiksiz bilgi, doğru ana kategori, açıkça yazılmış hizmetler.",
-        "**Mesafe — değiştirilemez:** müşterinin sizden uzaklığı. Hizmet bölgenizi doğru tanımlayarak yalnızca yanlış eşleşmeleri önlersiniz.",
-        "**Belirginlik — zamanla büyür:** ne kadar iyi bilindiğiniz. Paylaşılabilir siteler, yorumlar ve olumlu puanlar bu faktörü besler.",
-      ] },
-      { p: "Google, daha iyi yerel sıralama için istekte bulunulamayacağını veya ödeme yapılamayacağını açıkça yazıyor. Bu yüzden yerel SEO bir reklam satın alımı değil, bilgi tutarlılığı ve itibar işidir." },
-      { h: "Profil tarafı: İşletme Profili'ni tamamlayın" },
-      { p: "Yerel aramaların büyük kısmı işletme profilinden beslenir. Doğrulama tamamlanmış, ana kategori doğru, adres ya da hizmet bölgesi gerçekçi, çalışma saatleri özel günlerle birlikte girilmiş, birkaç gerçek fotoğraf ve zamanında yanıtlanmış yorumlar — Google'ın sıralama ipuçları sayfasındaki beklentilerin tamamı bu cümlede." },
-      { h: "Site tarafı: tutarlılık ve yapı" },
-      { ul: [
-        "**Ad, adres, telefon birebir aynı olsun:** siteniz, İşletme Profiliniz, Instagram ve rehber siteler. \"Ltd. Şti.\" bir yerde var bir yerde yoksa bu bir tutarsızlıktır ve düzeltilmesi ücretsizdir.",
-        "**Her hizmetin kendi sayfası olsun:** \"Tesisat\" tek başlık değil; müşteri sorduğu soruların cevapları sayfada dursun.",
-        "**Gerçekten hizmet verdiğiniz yerler için içerik yazın:** aynı metni şehir adı değiştirip kopyalamak işe yaramaz; Google ve kullanıcılar kopyayı ayırt eder.",
-        "**`LocalBusiness` işaretlemesi ekleyin:** ad, adres ve telefonun makine tarafından doğru okunmasını kolaylaştırır. İşaretleme bir sıralama hilesi değil, düzendir.",
-      ] },
-      { p: "Asistanların ve arama motorlarının sizi nasıl okuduğunu anlatan altı adım [yapay zekâ aramalarında görünmek](/blog/yapay-zeka-aramalarinda-gorunmek/) yazısında; sitenizin temel teknik sinyallerini ücretsiz [site checkup](/checkup/) aracıyla ölçebilirsiniz." },
-      { h: "İkinci kanal: ChatGPT" },
-      { p: "Müşteriler aynı soruyu ChatGPT'ye de soruyor. ChatGPT'deki işletme kaydı Google İşletme Profili'nin yerine geçmez; ayrı bir kanaldır. İkisi arasındaki fark ve hangisinin ne işe yaradığı [ChatGPT Business Hub nedir](/blog/chatgpt-business-hub-nedir/) yazısında; iki kanalı birlikte yönetmenin adımları [İşletme Profili rehberinde](/blog/google-isletme-profili-nedir/) toplanıyor." },
-      { h: "İşe yaramayanlar" },
-      { ul: [
-        "\"Ücretle haritada birinci sıraya çıkarım\" vaadi — Google bunu açıkça reddediyor.",
-        "Her semt için kopyala-yapıştır aynı sayfalar.",
-        "Sahte yorum satın almak — hem etik değil hem bulursa profili riske atar.",
-        "Profil bilgisi ile site bilgisinin çelişmesi.",
-        "Tek bir arama sonucuna bakıp karar vermek — sonuçlar konum ve zamanla değişir.",
-      ] },
-      { h: "Bir akşamlık kontrol listesi" },
-      { ul: [
-        "Google Arama'da adınızı arayın, harita kutusunu açın: bilgiler eksiksiz mi?",
-        "Ana kategoriniz ve hizmet adlarınız müşterinin kullandığı dille örtüşüyor mu?",
-        "İşletme adı, adres, telefon sitede ve profilde aynı mı?",
-        "Son yorumlara yanıt verdiniz mi?",
-        "Sitede `LocalBusiness` işaretlemesi var mı?",
-        "Üç asistana da aynı soruyu sorup cevapları not ettiniz mi?",
-      ] },
-      { h: "Dürüst uyarı" },
-      { p: "Yerel SEO, rekabetin yoğun olduğu bölgelerde haftalar değil, aylar süren bir iştir ve kimse sıralama garantisi veremez. Ölçülebilir olan tarafı vardır: bilgilerin tutarlılığı, profilin eksiksizliği, yorumlara yanıt süresi. Bunlar sizin kontrolünüzde; gerisi rakiplerinizin de yaptığı işin kalitesi ve süresidir." },
-      { h: "Resmî kaynaklar" },
-      { links: [
-        { label: "Google İşletme Profili Yardım: Google'daki yerel sıralamanızı yükseltme ipuçları", href: "https://support.google.com/business/answer/7091" },
-        { label: "Google İşletme Profili Yardım: İşletmenizi Google'da doğrulayın", href: "https://support.google.com/business/answer/7107242" },
-        { label: "Google İşletme Profili Yardım: Daha fazla yorum almak için ipuçları", href: "https://support.google.com/business/answer/3474122" },
-        { label: "Google Search Central: LocalBusiness yapılandırılmış verisi", href: "https://developers.google.com/search/docs/appearance/structured-data/local-business" },
-      ] },
-      { note: "**ai-ulu'da:** Yerel görünürlüğü tek seferlik bir hizmet olarak değil, tutarlı bilgi ve ölçülebilir sinyaller olarak kuruyoruz. Hangi adımı önce atacağınızı mevcut durumunuza göre belirliyoruz." },
-    ],
-    cta: { text: "Yerel görünürlüğünüzü birlikte ölçelim →", message: "Merhaba, yerel aramalarda görünürlüğümü artırmak istiyorum, danışmak istiyorum." },
-  },
-  {
-    slug: "web-sitesi-yaptirmak-istiyorum",
-    title: "Web sitesi yaptırmak istiyorum: nereden başlamalı? Adım adım rehber",
-    metaTitle: "Web sitesi yaptırmak istiyorum: nereden başlanır?",
-    description: "Web sitesi yaptırmak isteyen işletme sahibi için adım adım yol: sitenin işi, hazırlıklar, kime yaptırılır, sorulacak sorular, süre ve yayın sonrası.",
-    targetQuery: "web sitesi yaptırmak istiyorum, site yaptırmak istiyorum, internet sitesi yaptırmak",
-    published: "2026-12-01",
-    updated: "2026-12-01",
-    body: [
-      { p: "Site yaptırmaya karar verdiniz ama nereden başlayacağınızı bilmiyorsunuz. Bu çok yaygın bir durum. Önce yapmanız gerekenler sırayla aşağıda." },
-      { p: "Kısa özet: önce sitenin tek işini belirleyin, sonra malzemeleri toplayın, ardından kime yaptıracağınıza karar verip yazılı teklif isteyin. Yayından sonra da iş bitmiyor." },
-      { h: "1. Sitenin tek işi ne olacak?" },
-      { p: "Her şeyi yapmaya çalışan site, hiçbir şeyi iyi yapmaz. Ziyaretçi sitenize girdiğinde ne yapmasını istediğinizi tek cümleyle yazın." },
-      { ul: [
-        "**Beni arasın:** telefon numarası ve tek dokunuşla arama butonu öne çıkar. Çilingir, tesisatçı, servis işleri.",
-        "**WhatsApp'tan yazsın:** hazır mesajlı bir WhatsApp butonu. Soru sorup fiyat öğrenmek isteyen müşteriler için.",
-        "**Randevu alsın:** form ya da takvim. Klinik, berber, danışmanlık.",
-        "**Kataloğa baksın:** ürün ya da hizmet listesi, fotoğraflar, fiyat bilgisi. Satış yine telefonla ya da dükkanda kapanır.",
-      ] },
-      { p: "Birden fazla iş seçebilirsiniz ama biri ana iş olmalı. Tasarımdaki en büyük buton o işe ait olur. Bu karar, sonraki bütün teklifleri de sadeleştirir." },
-      { p: "Bir örnekle düşünün. Bir diş kliniği için ana iş randevu almaktır. Bu durumda ana sayfada hizmet listesinden önce randevu butonu görünür. Aynı klinik tüm tedavileri anlatmaya çalışırsa ziyaretçi ne yapacağını bulamadan çıkar." },
-      { p: "Henüz Instagram'dan başka bir şeyiniz yoksa ve siteye gerçekten ihtiyacınız olup olmadığından emin değilseniz, önce bu soruyu netleştirmek de bir seçenektir. Karar sizin; acele etmek zorunda değilsiniz." },
-      { h: "2. Hazırlanacaklar" },
-      { p: "Teslim tarihini en çok geciktiren şey, müşterinin malzemeyi göndermemesidir. Siteyi yaptırmadan önce şunları toplayın:" },
-      { ul: [
-        "**Logo:** vektör ya da yüksek çözünürlüklü dosya. Yoksa sade bir yazı logosu da iş görür.",
-        "**Fotoğraflar:** kendi işyeriniz, ürününüz, ekibiniz. Telefonla çekilmiş net fotoğraf, bulanık bir stok görselden iyidir.",
-        "**Hizmet listesi:** ne yapıyorsunuz, kimlere, hangi bölgede. Her hizmet için iki üç cümle yeter.",
-        "**İletişim bilgileri:** telefon, WhatsApp numarası, adres, çalışma saatleri. Hepsi her yerde aynı yazılmalı.",
-        "**Alan adı:** `isletmeniz.com` gibi adres. Aşağıda ayrıntısı var.",
-      ] },
-      { h: "Alan adı ve .com.tr kuralları" },
-      { p: "Alan adını, yetkili bir kayıt kuruluşundan kendi adınıza alın. .tr uzantılı adların yönetimi 2022'den beri BTK'nın TRABİS sisteminde yürüyor. Daha önce nic.tr üzerinden istenen belgeler, com.tr gibi uzantılar için bugün aranmıyor ve başvurular ilk gelen önce esasıyla işliyor." },
-      { p: "Kurallar değişebildiği için tahsis koşullarını ve ücretleri başvuru öncesinde resmi kaynaktan kontrol edin. Kayıt sırasında kimin adına işlem yapıldığına dikkat edin, çünkü adres sahibi kayıtta görünen kişidir." },
-      { links: [
-        { label: "TRABİS (BTK alan adı sistemi)", href: "https://www.trabis.gov.tr/" },
-        { label: "BTK: .tr alan adı tahsis usul ve esasları (2023)", href: "https://www.btk.gov.tr/uploads/boarddecisions/a-tr-yapisindaki-alan-adlarinin-tahsisine-iliskin-usul-ve-esaslar-ile-a-tr-yapisindaki-alan-adlarinin-ucretleri/244-2023-web.pdf" },
-      ] },
-      { h: "3. Kime yaptırılır?" },
-      { p: "Üç yol var. Hiçbiri her işletme için doğru değildir; hepsinin bedeli ayrı yerden ödenir." },
-      { ul: [
-        "**Hazır site kurucusu:** kendiniz kurarsınız. Başlangıç ucuzdur ve hızlıdır. Bedeli: zaman, sınırlı tasarım ve çoğu zaman sitenin o platforma bağlı kalması.",
-        "**Freelancer:** tek kişiyle çalışırsınız. Fiyat genelde makuldür ve muhatap nettir. Bedeli: kişi bir ay sonra ulaşılamaz olursa destek de biter.",
-        "**Ajans:** tasarımcı, yazılımcı ve proje yönetimi bir arada gelir. Büyük ve özel işlerde mantıklıdır. Bedeli: fiyat ve süre daha yüksektir, küçük işte gereğinden ağır olabilir.",
-      ] },
-      { p: "İkinci ve üçüncü yol arasında kalıyorsanız [freelance mi ajans mı](/blog/freelance-mi-ajans-mi/) yazısındaki karşılaştırma işinizi görür." },
-      { p: "Pratik bir yöntem: en az iki kaynaktan, aynı kapsam üzerinden teklif isteyin. Sayfa sayısını, metni kimin yazacağını ve hangi özelliklerin olacağını her ikisine de aynı şekilde anlatın. Böylece rakamlar gerçekten karşılaştırılabilir hale gelir." },
-      { p: "Referans da isteyin. Daha önce yapılmış sitelerin adresine bakın ve telefonunuzdan açın. Hızlı açılıyor mu, butonlar çalışıyor mu, bilgiler güncel mi? Bu üç kontrol, bir sunum dosyasından daha çok şey söyler." },
-      { h: "4. Teklif alırken sorulacak yedi soru" },
-      { p: "Cevapların yazılı gelmesini isteyin. Sözlü cevap, ilerde tartışma çıkınca elinizde bir şey bırakmaz." },
-      { ul: [
-        "**Alan adı ve hosting kimin adına kayıtlı olacak?** Cevap \"sizin adınıza\" olmalı.",
-        "**Kod ve dosyalar bana teslim edilecek mi?** Başka biriyle devam etmek isterseniz siteyi alıp gidebilmelisiniz.",
-        "**Yıllık yenileme ücretleri neler?** Alan adı, hosting ve varsa bakım için ikinci yılın toplamını sorun.",
-        "**Kaç revizyon hakkım var?** Tur sayısı ve takvim yazılı olsun.",
-        "**Telefonda düzgün görünecek mi?** Müşterilerinizin çoğu siteye telefondan girer; test edilmiş olmalı.",
-        "**KVKK metni ve çerez bildirimi dahil mi?** Form ya da ölçüm kullanıyorsanız gerekir; metni kimin hazırlayacağı belli olsun.",
-        "**Yayından sonra değişiklik yaptırmak ücretli mi?** Fiyat güncellemesi gibi küçük işlerin nasıl ücretlendiğini baştan öğrenin.",
-      ] },
-      { p: "Bu soruların sözleşmeye nasıl yazılacağı için [sözleşmede olması gerekenler](/blog/web-sitesi-sozlesmesinde-olmasi-gerekenler/) yazısına bakabilirsiniz." },
-      { h: "5. Ne kadar sürer?" },
-      { p: "Kesin süre vermek doğru olmaz; kapsama ve sizin dönüş hızınıza bağlıdır. Genel çerçeve şöyle:" },
-      { ul: [
-        "**Tek sayfalık site:** birkaç gün ile birkaç hafta arası.",
-        "**Birkaç sayfalık kurumsal site:** genellikle birkaç hafta.",
-        "**E-ticaret ya da özel özellikli site:** bir iki ay, bazen daha uzun.",
-      ] },
-      { note: "Süreyi uzatan en sık neden, metin ve fotoğrafların geç gelmesi. Malzemeyi önceden hazırlamak bu yüzden fiyat kadar önemli." },
-      { p: "Süreç genelde şu sırayla ilerler: kapsamın yazılması, tasarım taslağı, sizin geri bildiriminiz, düzeltmeler, test ve yayın. Her adımda size dönüş beklenir. Geri dönüşünüz bir hafta gecikirse takvim de bir hafta kayar." },
-      { h: "6. Ne kadar tutar?" },
-      { p: "Rakamları burada tekrarlamıyoruz, çünkü kapsama göre çok değişiyor. Site türüne göre aralıkları ve fiyatı neyin değiştirdiğini [web sitesi fiyatları 2026](/blog/web-sitesi-fiyatlari-2026/) yazısında bulabilirsiniz. Teklifleri karşılaştırırken yalnızca ilk yıl değil, ikinci yıl toplam maliyetine de bakın." },
-      { h: "7. Yayından sonra ne yapılır?" },
-      { p: "Site yayına girdiğinde iş bitmez; insanların sizi bulması gerekir. İki şeyi hemen yapın." },
-      { ul: [
-        "**Google İşletme Profili:** haritada ve yerel aramalarda görünmenin temel adımı. Sitenizin adresini profile ekleyin. Ayrıntılar için [Google İşletme Profili nedir](/blog/google-isletme-profili-nedir/) yazısına bakın.",
-        "**Search Console:** Google'ın sitenizi nasıl gördüğünü gösteren ücretsiz araç. Siteyi ekleyip site haritasını gönderin, hata uyarılarını takip edin.",
-      ] },
-      { p: "Bunlar bir sıralama garantisi vermez; yalnızca Google'ın sizi bulmasını ve sorunları görmenizi kolaylaştırır. Telefon numaranızın ve çalışma saatlerinizin her yerde aynı olması da işe yarar." },
-      { links: [
-        { label: "Google Search Console", href: "https://search.google.com/search-console/about" },
-        { label: "Google İşletme Profili", href: "https://www.google.com/business/" },
-      ] },
-      { p: "Yayından sonra ayda bir kez siteyi telefonunuzdan açıp kontrol edin. Telefon numarası doğru mu, fiyatlar ve çalışma saatleri güncel mi, form size ulaşıyor mu? Küçük bir hata, günlerce fark edilmeden müşteri kaybettirebilir." },
-      { h: "Başlamadan önce kontrol listesi" },
-      { ul: [
-        "Sitenin ana işini tek cümleyle yazdım.",
-        "Logo, fotoğraf, hizmet listesi ve iletişim bilgilerini topladım.",
-        "Alan adının kendi adıma kaydedileceğini öğrendim.",
-        "En az iki kaynaktan yazılı teklif istedim.",
-        "Her teklifte yedi sorunun cevabını gördüm.",
-        "İlk yıl ve ikinci yıl toplam maliyetini yazdırdım.",
-        "Yayından sonra Google İşletme Profili ve Search Console için zaman ayırdım.",
-      ] },
-      { p: "ai-ulu da bu sürece yazılı teklifle başlayan bir seçenek sunuyor; kapsamı ücretsiz görüşmede birlikte netleştiriyoruz." },
-    ],
-    related: ["web-sitesi-fiyatlari-2026", "web-sitesi-sozlesmesinde-olmasi-gerekenler", "freelance-mi-ajans-mi"],
-    cta: { text: "Nereden başlayacağınızı birlikte netleştirelim →", message: "Merhaba, web sitesi yaptırmak istiyorum. Nereden başlayalım?" },
-  },
-  {
-    slug: "freelance-mi-ajans-mi",
-    title: "Web sitesi için freelancer mı, ajans mı? Fiyat, risk ve karar rehberi",
-    metaTitle: "Freelance mı ajans mı? Web sitesi karşılaştırma",
-    description: "Web sitesi için freelancer mı ajans mı? 2026 fiyat aralıkları, hız, riskler ve karar listesi. Kime hangisi uyar, neye bakmalı: dürüst karşılaştırma.",
-    targetQuery: "freelance web tasarım fiyatları, freelance web tasarımcı mı ajans mı, web sitesi yapan firmalar",
-    published: "2026-12-01",
-    updated: "2026-12-01",
-    body: [
-      { p: "Web sitesi yaptırmak isteyen biri genelde iki seçenek görür: tek kişilik bir freelancer ya da bir ajans. İkisi de iş çıkarır. Fark, işin nasıl ilerlediğinde ve bir şey ters gittiğinde ne olduğunda." },
-      { note: "Bu yazıyı yazan da tek kişilik bir stüdyo; bunu göz önünde tutun. Ajansları kötülemek ya da freelancer'ı övmek amacımız değil. Aşağıdaki karşılaştırmayı iki tarafın da zayıf noktalarını yazarak kurduk." },
-      { h: "Fark ne: kim yapar, kim muhatap?" },
-      { p: "Freelancer'da tasarımı, kodu ve size gelen mesajı çoğu zaman aynı kişi yürütür. Muhatabınız işi yapan kişidir. Ajansta işi bir ekip bölüşür: satış, proje yöneticisi, tasarımcı, yazılımcı." },
-      { p: "Bu ayrım iyi ya da kötü değil. Tek kişide iletişim kısadır ama kişi hastalanırsa ya da başka işe girerse her şey durur. Ekipte iş sürer ama sizinle konuşan kişi işi yapan kişi olmayabilir." },
-      { h: "Fiyat: rakamlar nerede duruyor?" },
-      { p: "Net bir \"freelancer şu kadar, ajans bu kadar\" tablosu yok. Yayınlanan rakamlar çoğunlukla satıcıların kendi blog yazıları ve fiyat sayfaları. Bu yüzden aşağıdakileri kesin fiyat değil, kaynaklara göre yön gösteren aralıklar olarak okuyun." },
-      { ul: [
-        "**Armut:** web tasarım kategorisinde ortalama fiyat aralığı 3.500-120.000 ₺ olarak gösteriliyor. Sayfa, kullanıcıların açtığı taleplere dayanıyor; doğrulanmış teklif değil.",
-        "**Karekod (Mayıs 2026):** tek sayfa landing page için 10.000-22.000 ₺, kurumsal site için yaklaşık 17.000-122.000 ₺ aralığı veriliyor.",
-        "**Bravery Technology (ajans):** bir ajansın kendi yayınladığı 2026 fiyat tablosu. Satıcı kaynağı olduğu için rakamı yön göstergesi olarak okuyun; ajans tekliflerinin kurumsal sitede genelde daha yukarıda durduğu görülüyor.",
-      ] },
-      { note: "Bionluk için güvenilir, güncel bir rakam bulamadık; o yüzden burada sayı yazmıyoruz. Platformdaki ilanlar satıcıdan satıcıya çok değişiyor. Tüm aralıklar tahminidir ve kapsama göre değişir." },
-      { p: "Genel eğilim: freelancer teklifleri çoğu zaman ajans tekliflerinin altında kalıyor. Ama ucuz teklif aynı kapsamı vermeyebilir. Önce neyin dahil olduğunu eşitleyin. Kalemleri [web sitesi fiyatları 2026](/blog/web-sitesi-fiyatlari-2026/) yazısında bulabilirsiniz." },
-      { h: "Hız ve iletişim" },
-      { ul: [
-        "**Freelancer:** karar zinciri kısa. Mesaj atarsınız, işi yapan kişi cevaplar. Aynı anda birkaç müşteriyle çalışıyorsa teslim kayabilir.",
-        "**Ajans:** süreç tanımlıdır, toplantı ve onay adımları vardır. Bu düzen sağlar ama küçük bir değişiklik bile bilet sırasına girebilir.",
-      ] },
-      { p: "Hangisinde olursanız olun, ilk görüşmede cevap sürelerine bakın. Teklif aşamasında geç dönen biri, iş başladığında hızlanmaz." },
-      { h: "Freelancer riski: kaybolursa ne olur?" },
-      { p: "Asıl risk fiyat değil, sahiplik. Freelancer ulaşılamaz hale gelirse sitenin kodu, alan adı ve hosting hesabı kimde olduğu belirleyici olur. Üçü de onun adınaysa siteyi alıp gitmeniz zorlaşır." },
-      { p: "Çözüm basit ve her iki taraf için de geçerli: her şey sizin adınıza olsun." },
-      { ul: [
-        "Alan adı sizin adınıza, sizin hesabınızda kayıtlı olsun.",
-        "Hosting hesabını siz açın ya da yönetici erişimi alın.",
-        "Kod ve tasarım dosyaları yayında size teslim edilsin; bu yazılı olsun.",
-        "Şifreler ve paneller teslim listesinde tek tek yazsın.",
-      ] },
-      { h: "Ajansın riski" },
-      { p: "Ajansların da kendine göre zayıf noktaları var. Hepsi için geçerli değil; ama teklifte sormaya değer." },
-      { ul: [
-        "**Junior'a devredilme:** satış görüşmesini deneyimli biri yapar, işi ekibin yeni üyesi yürütebilir. İşi kimin yapacağını sorun.",
-        "**Yıllık bakım bağlaması:** siteyi yayına alırken yıllık bakım ya da barındırma sözleşmesi şart koşulabilir. İkinci yıl maliyetini baştan yazdırın.",
-        "**Kodu vermeme:** bazı ajanslar siteyi kendi sistemlerinde tutar ve kaynak dosyayı teslim etmez. Ayrılmak istediğinizde baştan başlamanız gerekebilir.",
-      ] },
-      { h: "Ne zaman freelancer, ne zaman ajans?" },
-      { ul: [
-        "**Freelancer mantıklı olabilir:** bütçe sınırlıysa, kapsam net ve küçükse (tek sayfa, küçük kurumsal site), işi yapan kişiyle doğrudan konuşmak istiyorsanız.",
-        "**Ajans mantıklı olabilir:** marka kimliği, çok sayfalı yapı, e-ticaret ya da özel yazılım gerekiyorsa; tek kişiye bağımlı kalmak istemiyorsanız; sürekli reklam ve içerik desteği de arıyorsanız.",
-        "**Karar veremiyorsanız:** iki tarafa da aynı kapsamı yazılı verin, aynı soruları sorun, cevapları yan yana koyun.",
-      ] },
-      { h: "Nasıl doğrularsınız?" },
-      { ul: [
-        "**Önceki iş linkleri:** canlı sitelere girin. Telefonda hızlı açılıyor mu, bilgiler güncel mi?",
-        "**Google yorumları:** işletmenin ya da kişinin profilinde gerçek müşteri yorumu var mı? Yorumların tarihine ve içeriğine bakın.",
-        "**Referans:** eski bir müşteriyle konuşmak mümkün mü? Rahat verilen referans iyi işarettir.",
-        "**Yazılı teklif:** sayfalar, revizyon sayısı, teslim tarihi ve ödeme planı yazılı olsun.",
-        "**Sözleşme:** sahiplik, teslim ve iade maddeleri sözleşmede yer almalı. Hangi maddelere bakacağınızı [sözleşme yazısı](/blog/web-sitesi-sozlesmesinde-olmasi-gerekenler/) anlatıyor.",
-      ] },
-      { h: "Bionluk, Armut gibi platformlarda dikkat edilecekler" },
-      { p: "Platformlar tanışmayı kolaylaştırır; ödeme ve yorum sistemi bir güvence katmanı ekler. Ama sitenin kimin adına kurulacağını platform sizin yerinize çözmez." },
-      { ul: [
-        "Kapsamı platformun mesaj ekranında bırakmayın; teklife ve sipariş açıklamasına yazın.",
-        "Alan adı ve hosting için kendi hesabınızı açın, satıcıdan yalnızca kurulum isteyin.",
-        "Çok düşük fiyatlı ilanlarda neyin dahil olmadığını sorun: metin, fotoğraf, revizyon, yayın sonrası destek.",
-        "Ödemeyi aşamalara bölün; teslimden önce tamamını ödemeyin.",
-        "Yorum sayısına değil, yorumların içeriğine bakın. Benzer bir işi yapıp yapmadığını arayın.",
-      ] },
-      { h: "Özet" },
-      { p: "Doğru seçim, kimin daha iyi olduğundan çok işinizin büyüklüğüne ve ne kadar risk almak istediğinize bağlı. Hangisini seçerseniz seçin, alan adı, kod ve içerik sizin adınıza olsun; teklif yazılı olsun. Bunlar sağlanıyorsa iki yol da işleyebilir." },
-      { h: "Kaynaklar" },
-      { links: [
-        { label: "Armut: Web tasarım fiyatları", href: "https://armut.com/fiyatlari/web-tasarim_718" },
-        { label: "Karekod: Web site fiyatı 2026 Mayıs", href: "https://www.karekod.org/blog/web-site-fiyati/" },
-        { label: "Bravery Technology: Web sitesi fiyatları 2026 Türkiye", href: "https://braverytechnology.com/tr/web-sitesi-fiyatlari/" },
-      ] },
-    ],
-    related: ["web-sitesi-yaptirmak-istiyorum", "web-sitesi-fiyatlari-2026", "web-sitesi-sozlesmesinde-olmasi-gerekenler"],
-    cta: { text: "Kapsamınızı konuşalım, yazılı teklif alın →", message: "Merhaba, web sitesi için teklif almak istiyorum." },
-  },
-  {
-    slug: "e-ticaret-sitesi-kurmak",
-    title: "E-ticaret sitesi kurmak: gerekli evraklar, maliyet kalemleri ve kurulum sırası",
-    metaTitle: "E-ticaret sitesi kurmak: evraklar ve maliyet 2026",
-    description: "E-ticaret sitesi kurmak için gerekli evraklar, maliyet kalemleri ve doğru sıra. Şahıs şirketi, ETBİS, sanal POS ve pazaryeri kararı tek yazıda.",
-    targetQuery: "e ticaret sitesi kurmak için gerekli evraklar, e ticaret sitesi kurmak maliyeti, e ticaret sitesi fiyatları",
-    published: "2026-12-01",
-    updated: "2026-12-01",
-    body: [
-      { p: "İnternetten satış yapmaya karar verdiniz. İlk sorular genelde aynıdır: hangi evraklar lazım, ne kadar tutar, Trendyol mu kendi site mi? Üçünü sırayla ele alalım." },
-      { p: "Rakamları resmî sayfalardan ve firmaların kendi fiyat sayfalarından aldık. Doğrulayamadığımız yeri yazıda \"(doğrulanmadı)\" diye işaretledik." },
-      { h: "1. Önce karar: şahıs şirketi mi, limited mi?" },
-      { p: "Küçük başlangıçlarda çoğu kişi şahıs işletmesiyle başlar. Şirket türü; vergi, sorumluluk ve ödeme altyapısı başvurularını etkiler. Kesin tercih için mali müşavire danışın." },
-      { ul: [
-        "**Şahıs şirketi:** Gerçek kişi adına kurulur ve kurulumu daha basittir. İşletmenin borçlarından kişinin kendisi sorumlu olur.",
-        "**Limited şirket:** Ayrı bir tüzel kişiliktir. Kuruluş süreci ve masrafı daha fazladır; ortakların sorumluluğu genel olarak sermaye payıyla sınırlıdır (doğrulanmadı).",
-      ] },
-      { h: "2. Evde ürettiğiniz ürünler için esnaf muafiyeti" },
-      { p: "Gelir İdaresi Başkanlığı (GİB), evde üretilen ürünlerin internetten satışı için iki ayrı muafiyet yolu anlatıyor. 2026 için sınırlar şöyle:" },
-      { ul: [
-        "**GVK 9/1-(6):** İnternet satışı için sınır 396.360 TL. Sınır yalnızca internet satışına uygulanır, uygun diğer satışlar bu tutara eklenmez.",
-        "**GVK 9/1-(10):** Ürünler yalnızca internet ve benzeri elektronik ortamda satılır. Yıllık sınır 1.900.000 TL. Esnaf Vergi Muafiyeti Belgesi ve yalnızca bu satışlara özgü bir ticari banka hesabı gerekir. Bankalar bu hesaba giren tutardan yüzde 4 gelir vergisi keser; çalışan varsa oran yüzde 2 olur.",
-      ] },
-      { p: "İki yol aynı takvim yılında birlikte kullanılamaz. Sınır aşılırsa mükellefiyet başlar. Önemli ayrıntı: bu muafiyet **evde ürettiğiniz** ürünler içindir. Toptan alıp satmak ya da dropshipping bu kapsama girmez; bu son cümle GİB metninden değil, bir yazılım firmasının açıklamasından alındı (doğrulanmadı)." },
-      { p: "Satacağınız ürünü başkasından alıyorsanız vergi mükellefiyeti ve fatura düzeni geçerlidir. Başlamadan önce mali müşavirinizle durumunuzu netleştirin." },
-      { h: "3. Fatura ve e-Arşiv" },
-      { p: "Muaf değilseniz müşteriye fatura kesmeniz gerekir. Birçok satıcı için bu, GİB e-Arşiv Portalı ya da bir özel entegratör üzerinden olur. Belirli bir ciro eşiğini aşan internet satıcıları e-Fatura ve e-Arşiv'e geçmek zorundadır." },
-      { p: "Bir yazılım firmasının sayfasında e-ticaret için eşik 500.000 TL brüt satış hasılatı olarak geçiyor. Bu tutarı ve 2026-2027 geçiş tarihlerini resmî tebliğden teyit edemedik (doğrulanmadı). Güncel eşiği mali müşavirinizden öğrenin." },
-      { h: "4. ETBİS kaydı" },
-      { p: "Ticaret Bakanlığı'na göre kendi satış ortamını işleten e-ticaret hizmet sağlayıcıları, faaliyete başlamadan önce ETBİS'e kayıt olmalıdır. Kayıt e-Devlet üzerinden yapılır; esnaf için T.C. kimlik ve vergi kimlik numarası, ayrıca alan adı bilgisi girilir." },
-      { ul: [
-        "Bakanlığın sayfasına göre kayıt için evrak sunmak ya da ücret ödemek gerekmez.",
-        "Yurt içindeki bir pazaryeri üzerinden satan satıcının ETBİS kayıt ve bildirim yükümlülüğü yoktur.",
-        "Yurt dışı bir aracı platform kullanıyorsanız durum farklıdır; Bakanlık sayfasına bakın.",
-      ] },
-      { p: "Kayıt yapmamanın idari para cezası vardır. Sayfalarda farklı tutarlar yazdığı için burada rakam vermiyoruz (doğrulanmadı)." },
-      { h: "5. Sitede bulunması gereken hukuki metinler" },
-      { p: "Tüketiciye satış yapan bir sitede şu metinler olmalıdır. Sözleşme tarafı için [sözleşmede olması gereken 6 madde](/blog/web-sitesi-sozlesmesinde-olmasi-gerekenler/) yazısı da yardımcı olur." },
-      { ul: [
-        "**Ön bilgilendirme formu ve mesafeli satış sözleşmesi:** Ürünün nitelikleri, toplam fiyat, satıcı bilgileri ve cayma şartları sipariş öncesinde açıkça gösterilir.",
-        "**Cayma hakkı:** 6502 sayılı Kanun'un 48. maddesine göre tüketici 14 gün içinde gerekçe göstermeden cayabilir. Satıcı, cayma bildirimi kendisine ulaştıktan sonra 14 gün içinde ödemeyi iade eder.",
-        "**Bilgilendirmeyi ispat:** Cayma hakkı konusunda bilgilendirmeyi ispat yükü satıcıdadır. Bilgilendirme yapılmazsa 14 günlük süre işlemez; hak en fazla bir yıl sonra sona erer.",
-        "**KVKK aydınlatma metni:** Kişisel veri toplandığı anda ya da öncesinde aydınlatma yapılmalıdır. Çerez kullanıyorsanız KVKK'nın çerez rehberine göre bilgilendirme, sayfa açıldığı anda yapılmalıdır.",
-        "**İade ve teslimat koşulları:** Kargo süresi ve iade adımları sitede açık yazılı olmalıdır.",
-      ] },
-      { p: "Cayma hakkının bazı ürünlerde istisnaları vardır; hangi ürünün kapsama girdiğini Mesafeli Sözleşmeler Yönetmeliği'nden kontrol edin." },
-      { h: "6. Sanal POS başvurusu için istenenler" },
-      { p: "Kartla ödeme almak için bir sanal POS ya da ödeme kuruluşu hesabı gerekir. iyzico'nun yardım merkezinde esnaf için şu belgeler sayılıyor:" },
-      { ul: [
-        "İmza sirküleri",
-        "Vergi levhası",
-        "Ortakların kimlik fotokopileri",
-        "IBAN doğrulaması; doğrulama başarısız olursa hesap sahibinin adının göründüğü banka belgesi",
-      ] },
-      { p: "Vergi levhasındaki ad ile ödemelerin yatacağı hesabın adı eşleşmelidir; eşleşmezse ödemeler askıda kalabilir. Banka sanal POS'u ve diğer ödeme kuruluşları farklı belge isteyebilir." },
-      { h: "7. Maliyet kalemleri" },
-      { p: "\"E-ticaret sitesi fiyatları\" tek bir rakam değildir. Aşağıdaki kalemler birbirinden bağımsız hesaplanır." },
-      { p: "**Hazır altyapı (aylık abonelik).** Firmaların kendi sayfalarında yazan rakamlar, 1 Aralık 2026 itibarıyla şöyle:" },
-      { ul: [
-        "**Shopify:** Basic aylık 27 dolar, yıllık ödemede ayda 19 dolar. Grow 72 dolar, yıllık ödemede 54 dolar. Advanced 399 dolar, yıllık ödemede 299 dolar. Fiyatlar dolar cinsindendir; Türkiye'deki vergi durumu sayfada belirtilmemiş. Shopify'ın kendi ödeme sistemi dışında üçüncü taraf ödeme sağlayıcısı kullanırsanız işlem başına ek ücret alınır: Basic'te yüzde 2, Grow'da yüzde 1, Advanced'te yüzde 0,6.",
-        "**ikas:** Ücretsiz Start paketinde sabit abonelik yok, sanal POS oranı sayfada yüzde 3,99 olarak geçiyor. Ücretli paketlerde Lift ayda 4.660 TL, Scale 6.998 TL, Scale Plus 11.618 TL. Sayfada KDV durumu belirtilmemiş.",
-        "**Ticimax:** Advantage ayda 3.833 TL (yıllık 46.000 TL), Premier 7.416 TL, Advance 8.250 TL, Advance Plus 9.991 TL. KDV durumu belirtilmemiş.",
-        "**IdeaSoft:** Starter ayda 3.119 TL (yıllık 37.425 TL), Booster 5.619 TL, Master 6.869 TL, Master+ 8.119 TL. Sayfada fiyatlara KDV dahildir yazıyor.",
-      ] },
-      { p: "Yıllık ödeme seçeneği genelde aylık rakamı düşürür; sözleşme süresini ve yenileme fiyatını sorun. Kampanyalı fiyatlar zamanla değişir." },
-      { p: "**Özel yazılım.** Ajansa ya da yazılımcıya yaptırılan e-ticaret sitesi için 2026 rehberlerinden derlenen aralık 40.000-450.000 TL. Ayrıntısı [web sitesi fiyatları 2026](/blog/web-sitesi-fiyatlari-2026/) yazısında. Özel yazılım, hazır altyapının yetmediği durumlarda mantıklıdır." },
-      { p: "**Sanal POS komisyonu.** iyzico'nun yardım sayfasında her başarılı işlem için yüzde 4,29 ve 0,25 TL ücret (BSMV dahil) yazıyor, başlangıç ya da sabit ücret yok. Sayfada tarih bulunmadığından güncel oranı paneliniz ya da satış temsilcinizden teyit edin. Taksit için bankaya göre vade farkı ayrıca uygulanır." },
-      { p: "**Kargo, alan adı, fotoğraf.** Kargo anlaşması fiyatları firmaya ve hacme göre değişir; alan adı yıllık yenilenir. Bu kalemler için güvenilir bir ortalama rakam bulamadık, bu yüzden vermiyoruz. Önce teklif alın." },
-      { h: "8. Pazaryeri mi, kendi site mi?" },
-      { p: "İkisi rakip değildir. Pazaryeri trafik getirir ama komisyon alır; kendi siteniz marka ve müşteri verisi sizde kalır ama trafiği siz getirirsiniz." },
-      { ul: [
-        "**Trendyol:** Satıcı Bilgi Merkezi'ne göre komisyon kategoriye ve satıcının ticari seviyesine göre değişir. Oranlar KDV dahildir ve satıcı panelindeki Komisyon ve Vade tablosunda görülür. Genel bir yüzde aralığı veremiyoruz (doğrulanmadı).",
-        "**Hepsiburada:** Komisyon oranlarını resmî sayfadan doğrulayamadık (doğrulanmadı). Başvuru sırasında kategoriniz için oranı sorun.",
-        "**Kendi site:** Abonelik, ödeme komisyonu ve reklam gideri sizindir. Ziyaretçiyi Google, Instagram ya da reklamla siz getirirsiniz.",
-      ] },
-      { p: "Yaygın bir yol şudur: pazaryerinde satışa başlayıp talebi ölçmek, markanızı ve müşteri listenizi kurmak için kendi sitenizi de eş zamanlı açmak. Bu bir tavsiye değil, bir yol önerisidir; ürün marjınıza göre karar verin." },
-      { h: "9. Kurulum sırası" },
-      { ul: [
-        "Ne satacağınızı ve ürünü kimin ürettiğini netleştirin: evde üretim mi, alıp satma mı?",
-        "Mali müşavirle vergi türünü ve şirket tipini belirleyin; gerekirse şirketi kurun.",
-        "Vergi levhasını ve imza sirkülerini hazırlayın; banka hesabını işletme adına açın.",
-        "Platformu seçin: hazır altyapı mı, özel yazılım mı? İlk yıl ve ikinci yıl toplam maliyeti yazdırın.",
-        "Alan adını kendi adınıza alın.",
-        "Sanal POS ya da ödeme kuruluşu başvurusunu yapın.",
-        "Kendi sitenizde satacaksanız e-Devlet'ten ETBİS kaydını yapın.",
-        "Mesafeli satış sözleşmesi, ön bilgilendirme formu, iade ve KVKK metinlerini siteye ekleyin.",
-        "Kargo anlaşması yapın ve iade sürecini yazılı hale getirin.",
-        "Fatura düzenini (e-Arşiv ya da muafiyet) mali müşavirle kurun.",
-        "Sipariş verip ödemeyi, faturayı, kargoyu ve iadeyi baştan sona deneyin; sonra yayına alın.",
-      ] },
-      { p: "Aynı iş için hazır altyapı yetiyor mu, yoksa özel yazılım mı gerekiyor sorusunu kapsam netleşince birlikte konuşabiliriz. Site sahipliği tarafını da [web sitesi yaptırmak istiyorum](/blog/web-sitesi-yaptirmak-istiyorum/) yazısında anlattık." },
-      { h: "Kaynaklar" },
-      { links: [
-        { label: "GİB: Esnaf muaflığı (internet satışı, 9/1-6 ve 9/1-10 infografikleri)", href: "https://www.gib.gov.tr/vergi-konulari/2_isletme_ve_girisimci/3_esnaf_muafligi/3" },
-        { label: "Ticaret Bakanlığı: ETBİS", href: "https://ticaret.gov.tr/ic-ticaret/elektronik-ticaret/elektronik-ticaret-bilgi-sistemi-etbis" },
-        { label: "Ticaret Bakanlığı: Elektronik ticaret sıkça sorulan sorular", href: "https://ticaret.gov.tr/ic-ticaret/sikca-sorulan-sorular/elektronik-ticaret" },
-        { label: "Ticaret Bakanlığı: Mesafeli sözleşmeler hakkında bilgilendirme", href: "https://tuketici.ticaret.gov.tr/yayinlar/tuketici-bilgi-rehberi/mesafeli-sozlesmeler-hakkinda-bilgilendirme" },
-        { label: "KVKK: Aydınlatma yükümlülüğünün yerine getirilmesinde uyulacak usul ve esaslar", href: "https://www.kvkk.gov.tr/Icerik/4132/aydinlatma-yukumlulugunun-yerine-getirilmesinde-uyulacak-usul-ve-esaslar-hakkinda-teblig" },
-        { label: "iyzico: Başvuru için gerekli evraklar", href: "https://www.iyzico.com/destek/yardim-merkezi/basvuru/gerekli-evraklar" },
-        { label: "iyzico: Fiyatlandırma", href: "https://www.iyzico.com/fiyatlandirma" },
-        { label: "Shopify: Fiyatlandırma", href: "https://www.shopify.com/pricing" },
-        { label: "ikas: Fiyatlar", href: "https://ikas.com/tr/fiyatlar" },
-        { label: "Ticimax: E-ticaret paketleri", href: "https://www.ticimax.com/e-ticaret-paketleri" },
-        { label: "IdeaSoft: E-ticaret paketleri", href: "https://www.ideasoft.com.tr/e-ticaret-paketleri/" },
-        { label: "Trendyol Satıcı Bilgi Merkezi: Komisyonlar", href: "https://akademi.trendyol.com/satici-bilgi-merkezi/detay/trendyol-komisyonlari" },
-      ] },
-      { note: "Bu yazı hukuki ya da vergi tavsiyesi değildir. Vergi türü, muafiyet, fatura ve şirket kuruluşu kararlarından önce mali müşavirinize danışın. Fiyat ve oranlar yayın tarihindeki resmî ve firma sayfalarına dayanır, değişebilir." },
-      { note: "**ai-ulu'da:** İlk görüşme ücretsiz. Kapsam, takvim ve teslim edilecekler yazılı teklifte netleşir; alan adı, kod ve içerik yayında size teslim edilir." },
-    ],
-    related: ["web-sitesi-fiyatlari-2026", "web-sitesi-yaptirmak-istiyorum", "web-sitesi-sozlesmesinde-olmasi-gerekenler"],
-    cta: { text: "E-ticaret sitenizin kapsamını konuşalım →", message: "Merhaba, e-ticaret sitesi kurmak istiyorum. Kapsamı konuşabilir miyiz?" },
-  },
 ];
