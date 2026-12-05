@@ -496,6 +496,58 @@ const afyonBody = () => `<section class="s">
   </div>
 </section>`;
 
+// Big cities are served online, so they share ONE page instead of a page each:
+// a per-city clone would be a doorway page. Each city gets its own short section
+// so the page answers "do you work in X?" with something specific to X.
+const bigCities = [
+  { name: "İstanbul", focus: "Rekabet en yoğun şehir. Fark yaratan, sitenin hızla açılması ve teklif isteğinin tek dokunuşla WhatsApp'a düşmesi. E-ticaret ve hizmet firmaları için uygun." },
+  { name: "Ankara", focus: "Hukuk, danışmanlık, sağlık ve eğitim gibi güven satan meslekler ağırlıkta. Bu işlerde site, uzmanlığı ve iletişimi sade biçimde göstermeli." },
+  { name: "İzmir", focus: "İhracat yapan üreticiler ve turizm işletmeleri çok. Katalog, teklif formu ve gerekirse İngilizce sayfa öne çıkar." },
+  { name: "Bursa", focus: "Tekstil, otomotiv yan sanayi ve üretim firmaları. Ürün kataloğu ve kurumsal güven veren tanıtım sitesi işe yarar." },
+  { name: "Antalya", focus: "Otel, pansiyon, tur ve restoranlar. Randevu/rezervasyon talebi ve haritada doğru görünmek öncelikli." },
+];
+
+const onlineFaq = [
+  { q: "Yüz yüze görüşmeden web sitesi yaptırılır mı?", a: "Evet. Görüşme görüntülü ya da telefonla yapılır, teklif yazılı gelir, ara sürümleri canlı bağlantıdan izlersiniz. Süreç ve fiyat Afyon'daki müşterilerle aynıdır." },
+  { q: "İstanbul'daki ajanslardan farkı ne?", a: "Tasarım, kod ve metin aynı kişiden çıkar; aradaki proje yöneticisi ve ofis gideri fiyata yansımaz. Tanıtım siteleri 5.000 ₺'den başlar." },
+  { q: "Ödeme ve teslim nasıl oluyor?", a: "Kapsam ve takvim yazılı teklifte yer alır. Alan adı ve dosyalar sizin adınıza kaydedilir." },
+];
+
+const onlineServiceLd = () => ({
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": `${site.url}/online-web-tasarim/#service`,
+  name: "Online web tasarım: İstanbul, Ankara, İzmir, Bursa, Antalya",
+  serviceType: "Web sitesi tasarımı ve geliştirme",
+  url: `${site.url}/online-web-tasarim/`,
+  provider: { "@id": `${site.url}/#organization` },
+  areaServed: [...bigCities.map((c) => ({ "@type": "City", name: c.name })), { "@type": "Country", name: "Türkiye" }],
+  offers: { "@type": "AggregateOffer", lowPrice: site.priceFromAmount, priceCurrency: "TRY", availability: "https://schema.org/InStock" },
+});
+
+const onlineBody = () => `<section class="s">
+  <span class="eyebrow">Türkiye geneli</span>
+  <h1>İstanbul, Ankara, İzmir'de <em>online</em> web tasarım</h1>
+  <p class="lead">Büyük şehirlerdeki işletmelere uzaktan web sitesi yapıyorum. Görüşme online, teklif yazılı, tanıtım sitesi en fazla 3 günde yayında.</p>
+  <p><a class="btn" href="${waLink("Merhaba, işletmem için online web sitesi yaptırmak istiyorum.")}" rel="noopener">WhatsApp'tan yazın <span class="dot" aria-hidden="true"></span></a> <a class="btn ghost" href="/checkup/">Mevcut sitenizi ücretsiz test edin</a></p>
+  <div class="prose">
+    <h2>Uzaktan nasıl çalışıyoruz?</h2>
+    <ol>
+      <li><strong>Görüşme:</strong> ücretsiz, görüntülü ya da telefonla.</li>
+      <li><strong>Yazılı teklif:</strong> 24 saat içinde. Teklifte yazmayan iş kapsam dışıdır.</li>
+      <li><strong>Ara sürüm:</strong> site yapılırken canlı bağlantıdan izlersiniz.</li>
+      <li><strong>Yayın:</strong> alan adı ve dosyalar sizin adınıza.</li>
+    </ol>
+    <h2>Şehre göre neye dikkat ediyorum?</h2>
+    ${bigCities.map((c) => `<h3>${escapeHtml(c.name)}</h3>\n    <p>${escapeHtml(c.focus)}</p>`).join("\n    ")}
+    <p>Listede olmayan bir şehirdeyseniz süreç aynıdır. Afyonkarahisar'da yüz yüze görüşme için <a href="/afyon-web-tasarim/">Afyon sayfasına</a> bakın.</p>
+    <h2>Fiyat</h2>
+    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>, ajans ve serbest çalışan farkı <a href="/blog/freelance-mi-ajans-mi/">bu yazıda</a>.</p>
+    <h2>Sık sorulanlar</h2>
+    ${onlineFaq.map((f) => `<p><strong>${escapeHtml(f.q)}</strong> ${escapeHtml(f.a)}</p>`).join("\n    ")}
+  </div>
+</section>`;
+
 export const pages = [
   {
     path: "/",
@@ -556,6 +608,15 @@ export const pages = [
     jsonLd: [afyonServiceLd(), faqLd(afyonFaq)],
     crumbs: [{ href: "/", label: "Ana sayfa" }, { href: "/afyon-web-tasarim/", label: "Afyon web tasarım" }],
     body: afyonBody,
+  },
+  {
+    path: "/online-web-tasarim/",
+    file: "online-web-tasarim/index.html",
+    title: "Online web tasarım: İstanbul, Ankara, İzmir",
+    description: "İstanbul, Ankara, İzmir, Bursa ve Antalya'daki işletmelere online web sitesi. Tanıtım siteleri 5.000 ₺'den, yazılı teklif 24 saat içinde.",
+    jsonLd: [onlineServiceLd(), faqLd(onlineFaq)],
+    crumbs: [{ href: "/", label: "Ana sayfa" }, { href: "/online-web-tasarim/", label: "Online web tasarım" }],
+    body: onlineBody,
   },
   {
     path: "/calismalar/",
