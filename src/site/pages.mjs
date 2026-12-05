@@ -718,7 +718,7 @@ export const pages = [
   {
     path: "/blog/",
     file: "blog/index.html",
-    title: "Blog",
+    title: "Blog: web sitesi, SEO ve yapay zekâ görünürlüğü",
     description: "Web sitesi fiyatı, arama görünürlüğü ve müşteri kazanma üzerine pratik yazılar.",
     jsonLd: [blogLd()],
     styles: ["/blog.css"],
@@ -769,7 +769,7 @@ export const pages = [
   {
     path: "/calismalar/",
     file: "calismalar/index.html",
-    title: "Çalışmalar",
+    title: "Çalışmalar: açık kaynak projeler ve yazılar",
     description:
       "ai-ulu'nun kendi geliştirdiği yazılımlar: AI ajanları için doğrulama katmanı HUQAN, yerel hafıza aracı LEVH ve satış sistemi LeadScout.",
     jsonLd: workLd(),
@@ -780,7 +780,7 @@ export const pages = [
   {
     path: "/hakkimizda/",
     file: "hakkimizda/index.html",
-    title: "Hakkında",
+    title: "Hakkında: Ali Ulu, web tasarımcı ve geliştirici",
     description: "Lara'yı kim yürütüyor, nasıl çalışıyor ve neyi garanti etmiyor? Stüdyonun arkasındaki kişi ve çalışma şekli.",
     jsonLd: [aboutPageLd(), personLd()],
     crumbs: [{ href: "/", label: "Ana sayfa" }, { href: "/hakkimizda/", label: "Hakkında" }],
