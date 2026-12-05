@@ -123,6 +123,7 @@ test("every URL Search Console still reports from the old site 301s", async () =
     ["/tr/sablonlar/restoran/", "/sablonlar/"],
     ["/tr/sablonlar/fitness/", "/sablonlar/"],
     ["/tr/sablonlar/studyo/", "/sablonlar/"],
+    ["/tr/sablonlar/salon-holo/", "/sablonlar/"],
     ["/ornekler/", "/sablonlar/"],
     ["/ornekler/d-imza/", "/sablonlar/"],
     ["/ornekler/c-portfoy/", "/sablonlar/"],
