@@ -924,8 +924,8 @@ export const posts = [
   {
     "slug": "chatgpt-business-hub-nedir",
     "title": "ChatGPT Business Hub nedir, nasıl kayıt olunur? İşletme rehberi",
-    "metaTitle": "ChatGPT Business Hub nedir? 5 adımda işletme kaydı",
-    "description": "ChatGPT Business Hub nedir, kimler kaydolabilir, doğrulama nasıl yapılır? Türkiye'deki uygunluk, ücret ve Business Agent hakkında net cevaplar.",
+    "metaTitle": "ChatGPT Business Hub nedir? (2026 rehberi)",
+    "description": "ChatGPT Business Hub nedir, kimler kaydolabilir, Persona doğrulaması nasıl işler? Türkiye'de kayıt açıldı: ücret, uygunluk ve adımlar.",
     "targetQuery": "ChatGPT Business Hub, ChatGPT Business Hub nedir, ChatGPT işletme profili, ChatGPT işletme kaydı, Google İşletme Profili alternatifi",
     "published": "2026-11-12",
     "updated": "2026-11-29",
@@ -1107,8 +1107,8 @@ export const posts = [
   {
     "slug": "chatgpt-business-hub-kurulumu",
     "title": "ChatGPT Business Hub kurulumu: adım adım işletme profili talebi",
-    "metaTitle": "ChatGPT Business Hub kurulumu: adım adım rehber",
-    "description": "Business Hub'da işletme profili nasıl talep edilir? Doğrulama yöntemleri, Persona kimlik kontrolü ve onay sonrası adımlar sırayla.",
+    "metaTitle": "ChatGPT Business Hub kurulumu 2026: adım adım kayıt",
+    "description": "Türkiye'de kayıt açıldı (29 Kasım 2026): profil talebi, doğrulama yöntemleri, Persona kimlik kontrolü ve onay sonrası adımlar.",
     "targetQuery": "ChatGPT Business Hub kurulumu, ChatGPT işletme profili nasıl oluşturulur, ChatGPT business hub kayıt",
     "published": "2026-11-29",
     "updated": "2026-11-29",
@@ -1244,8 +1244,8 @@ export const posts = [
   {
     "slug": "chatgpt-business-hub-ucretli-mi",
     "title": "ChatGPT Business Hub ücretli mi? ChatGPT Business ile farkı ne?",
-    "metaTitle": "ChatGPT Business Hub ücretli mi? Farkı ne?",
-    "description": "Business Hub, ChatGPT Business ve Enterprise aynı şey değil. Profil talebi için ne gerekiyor, hangi özellik ayrı ve nereden bakılır?",
+    "metaTitle": "ChatGPT Business Hub ücretli mi? (2026 net cevap)",
+    "description": "Business Hub, ChatGPT Business ve Enterprise aynı şey değil. Hangisi kim için, Business Hub için ne gerekiyor? Net cevaplar.",
     "targetQuery": "ChatGPT Business Hub ücretli mi, ChatGPT Business Hub fiyat, ChatGPT Business ile Business Hub farkı",
     "published": "2026-11-29",
     "updated": "2026-11-29",
