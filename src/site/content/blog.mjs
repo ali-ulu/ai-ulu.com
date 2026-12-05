@@ -13,7 +13,7 @@ export const posts = [
     published: DATE,
     updated: "2026-11-23",
     body: [
-      { p: "Bu yazıda kendi fiyatımızı değil, 2026'da yayınlanmış ajans ve yazılım rehberlerinden derlenen aralıkları bulacaksınız. Amaç basit: teklif aldığınızda rakamın nereye oturduğunu görmeniz." },
+      { p: "Buradaki rakamlar bizim fiyatlarımız değil; 2026'da yayımlanan ajans ve yazılım rehberlerinden derlendi. Amaç tek: teklif aldığınızda rakamın nereye oturduğunu görmeniz." },
       { p: "Kısa cevap: \"web sitesi\" tek bir ürün değil. Aynı işe 8.000 lira da deniyor, 180.000 lira da. Aradaki fark keyfi değil; işin kapsamı ve kimin yaptığı belirliyor." },
       { h: "2026 aralıkları" },
       { ul: [
@@ -86,7 +86,7 @@ export const posts = [
     published: DATE,
     updated: DATE,
     body: [
-      { p: "Bu soruyu artık herkes soruyor: \"ChatGPT'ye yaptırsam olmaz mı?\" Dürüst cevap: birçok iş için olur. Bu yazı size araçları kötülemek için değil, hangi durumda hangisinin yettiğini göstermek için yazıldı. Karar sizin." },
+      { p: "Bu soruyu artık herkes soruyor: \"ChatGPT'ye yaptırsam olmaz mı?\" Dürüst cevap: birçok iş için olur. Amaç araçları kötülemek değil, hangi durumda hangisinin yettiğini göstermek. Karar sizin." },
       { h: "Yapay zekâ neyi gerçekten iyi yapıyor?" },
       { p: "İlk taslağı. Sayfa yapısını, genel bir metni, basit bir formu saniyeler içinde üretir. Eğer işiniz yalnızca \"internette bir adresim olsun\" ise, ücretsiz bir araçla bir akşamda halledebilirsiniz. Bunda yanlış bir şey yok." },
       { h: "Fark nerede başlıyor?" },
@@ -392,7 +392,7 @@ export const posts = [
     published: DATE,
     updated: "2026-11-23",
     body: [
-      { p: "Web sitesi işlerinde en pahalı sorunlar site yapılırken değil, bir yıl sonra çıkar: ajansla yollar ayrılır ve sitenin aslında sizin olmadığını öğrenirsiniz. Aşağıdaki altı madde yazılı değilse, imzalamadan önce yazdırın. Bu yazı hukuki tavsiye değildir; büyük projelerde sözleşmeyi bir avukata gösterin." },
+      { p: "Web sitesi işlerinde en pahalı sorunlar site yapılırken değil, bir yıl sonra çıkar: ajansla yollar ayrılır ve sitenin aslında sizin olmadığını öğrenirsiniz. Aşağıdaki altı madde yazılı değilse, imzalamadan önce yazdırın. Bu hukuki tavsiye değildir; büyük projelerde sözleşmeyi bir avukata gösterin." },
       { h: "1. Alan adı sizin adınıza kayıtlı olmalı" },
       { p: "`isletmeniz.com` adresi kimin hesabında? Yapan kişinin hesabındaysa, yenilemeyi unuttuğunda ya da aranız bozulduğunda adresinizi kaybedebilirsiniz. Alan adını kendi adınıza, kendi e-postanızla alın; yönetim yetkisini yapan kişiye siz verirsiniz, tersi değil." },
       { p: "Kontrol: alan adı firmasının sitesine kendi hesabınızla girebiliyor musunuz? Kayıt sahibi olarak adınız ya da şirket unvanınız görünüyor mu? Yenileme tarihi ve yenileme uyarılarının gideceği e-posta da sizin olmalı." },
@@ -631,8 +631,8 @@ export const posts = [
     updated: "2026-11-29",
     related: ["chatgpt-business-hub-nedir", "chatgpt-business-hub-ucretli-mi", "chatgpt-isletmemi-gostermiyor"],
     body: [
-      { p: "Kurulum tek ekranda bitmiyor: önce profil talebi, sonra kimlik doğrulaması, sonra bilgilerin yayımlanması. Bu yazı sırayı ve her adımda ne istendiğini anlatıyor. Adımlar OpenAI'nin 29 Kasım 2026 tarihli kurulum rehberine dayanıyor." },
-      { note: "Ekranlar OpenAI tarafından değiştirilebilir. Bir adım sizde farklı görünüyorsa resmi yardım sayfasındaki güncel metni esas alın. Bu yazı bir rehberdir, garanti değil." },
+      { p: "Kurulum tek ekranda bitmiyor; sıra şöyle: profil talebi, kimlik doğrulaması, bilgilerin yayımlanması. Adımlar OpenAI'nin 29 Kasım 2026 tarihli kurulum rehberine dayanıyor." },
+      { note: "Ekranlar OpenAI tarafından değiştirilebilir. Bir adım sizde farklı görünüyorsa resmi yardım sayfasındaki güncel metni esas alın. Bu bir rehber, garanti değil." },
       { h: "0. Önce uygunluğu kontrol edin" },
       { p: "Profil talebi her işletmeye açık değil. OpenAI'ye göre uygunluk işletmenin türüne ve bulunduğu yere bağlı. Web sitesi olan çevrimiçi hizmet ve e-ticaret işletmeleri profil talep edebiliyor ve uygun olduklarında Business Agent yayımlayabiliyor. Yerel mağaza ve restoranlar ise şu anda yalnızca mevcut ABD listelemelerini talep edebiliyor." },
       { p: "Yani ilk soru şu: işletmeniz çevrimiçi hizmet/ticaret mi, fiziksel mağaza mı? Web sitesi olan çevrimiçi hizmet ve e-ticaret işletmeleri için Türkiye'de 29 Kasım 2026 itibarıyla yeni profil ekleme seçeneği görünüyor; başvuru ekranı açılıyor. Yerel mağaza ve restoranlar için hâlâ yalnızca mevcut ABD listelemeleri geçerli; bu bir hata değil, kapsam sınırı. Ayrıntı için [Business Hub nedir?](/blog/chatgpt-business-hub-nedir/) yazısına bakabilirsiniz." },
@@ -693,7 +693,7 @@ export const posts = [
       { p: "En çok karışan nokta bu: üç ayrı ürünün adı birbirine benziyor. Business Hub işletme profili, ChatGPT Business ekip aboneliği, ChatGPT Enterprise ise kurumsal sözleşme. Biri diğerinin üst paketi değil." },
       { h: "Kısa cevap" },
       { p: "Business Hub bir işletme profil arayüzü; ChatGPT Business ise ekiplerin kullandığı ücretli çalışma alanı. Uygun bir işletme profilini talep etmek için reklam hesabı açmanız veya ChatGPT Enterprise sözleşmeniz olması gerekmiyor. OpenAI, profil sahiplenmenin daha yüksek görünürlük ya da satış garantisi vermediğini belirtiyor." },
-      { note: "Bu yazıda fiyat rakamı yok. Abonelik ücretleri ülkeye, para birimine ve döneme göre değişiyor; güncel tutarı OpenAI'nin kendi fiyatlandırma sayfasından kontrol edin. Burada anlatılan şey hangi ürünün ne için ücretli olduğu." },
+      { note: "Fiyat rakamı vermiyoruz: abonelik ücretleri ülkeye, para birimine ve döneme göre değişiyor; güncel tutarı OpenAI'nin kendi fiyatlandırma sayfasından kontrol edin. Burada anlatılan, hangi ürünün ne için ücretli olduğu." },
       { h: "Üç ürün, üç farklı iş" },
       { ul: [
         "**Business Hub:** İşletmenizin ChatGPT'deki profilini talep ettiğiniz, doğruladığınız ve bilgilerini güncellediğiniz arayüz.",
@@ -837,7 +837,7 @@ export const posts = [
     updated: "2026-11-30",
     related: ["google-isletme-profili-nedir", "haritada-gorunmuyor", "yerel-seo-nedir"],
     body: [
-      { p: "İşletme Profili'nde en sık takılınan iki yer var: doğrulama kodu bir türlü ulaşmıyor ve profil bir sabah askıya alınmış oluyor. İkisinin de Google'ın kendi yardım sayfalarında yazılı bir çözümü var; bu yazıda yöntemleri, video kaydının kurallarını ve itiraz adımını topladık." },
+      { p: "İşletme Profili'nde en sık takılınan iki yer var: doğrulama kodu bir türlü ulaşmıyor ve profil bir sabah askıya alınmış oluyor. İkisinin de Google'ın kendi yardım sayfalarında yazılı bir çözümü var; yöntemler, video kaydı kuralları ve itiraz adımı aşağıda." },
       { h: "Kısa cevap" },
       { p: "Doğrulama, işletmeyi temsil etme yetkinizin Google'a bildirilmesidir ve profil yönetimi için zorunludur. Yöntemleri Google otomatik belirler, seçen siz değilsinizdir. Kod gelmiyorsa aranacak numarayı ve erişilebilirliği; video isteniyorsa canlı kaydetme kurallarını; profil askıya alındıysa itiraz aracını ve kabul edilen kanıt türlerini kontrol edersiniz." },
       { h: "Doğrulama yöntemleri ve kod neden gelmez" },
@@ -1006,7 +1006,7 @@ export const posts = [
     published: "2026-12-01",
     updated: "2026-12-01",
     body: [
-      { p: "Site yaptırmaya karar verdiniz ama nereden başlayacağınızı bilmiyorsunuz. Bu çok yaygın bir durum. Bu yazı, kimseyi aramadan önce yapmanız gereken işleri sırayla anlatıyor." },
+      { p: "Site yaptırmaya karar verdiniz ama nereden başlayacağınızı bilmiyorsunuz. Bu çok yaygın bir durum. Önce yapmanız gerekenler sırayla aşağıda." },
       { p: "Kısa özet: önce sitenin tek işini belirleyin, sonra malzemeleri toplayın, ardından kime yaptıracağınıza karar verip yazılı teklif isteyin. Yayından sonra da iş bitmiyor." },
       { h: "1. Sitenin tek işi ne olacak?" },
       { p: "Her şeyi yapmaya çalışan site, hiçbir şeyi iyi yapmaz. Ziyaretçi sitenize girdiğinde ne yapmasını istediğinizi tek cümleyle yazın." },
@@ -1184,7 +1184,7 @@ export const posts = [
     published: "2026-12-01",
     updated: "2026-12-01",
     body: [
-      { p: "İnternetten satış yapmaya karar verdiniz. İlk sorular genelde aynıdır: hangi evraklar lazım, ne kadar tutar, Trendyol mu kendi site mi? Bu yazı bu üç soruyu sırayla ele alır." },
+      { p: "İnternetten satış yapmaya karar verdiniz. İlk sorular genelde aynıdır: hangi evraklar lazım, ne kadar tutar, Trendyol mu kendi site mi? Üçünü sırayla ele alalım." },
       { p: "Rakamları resmî sayfalardan ve firmaların kendi fiyat sayfalarından aldık. Doğrulayamadığımız yeri yazıda \"(doğrulanmadı)\" diye işaretledik." },
       { h: "1. Önce karar: şahıs şirketi mi, limited mi?" },
       { p: "Küçük başlangıçlarda çoğu kişi şahıs işletmesiyle başlar. Şirket türü; vergi, sorumluluk ve ödeme altyapısı başvurularını etkiler. Kesin tercih için mali müşavire danışın." },
