@@ -1,0 +1,29 @@
+# Kelime verisi
+
+Günlük SEO görevinin kaynağı. Aynı kelimeyi tekrar sorgulamadan önce buraya bakın.
+Kaynak: OR = OpenRush (Türkiye, Türkçe), US = Ubersuggest (locId 2792, tr). Zorluk: OR rekabet seviyesi (reklam) veya US SD (0-100).
+
+| Tarih | Kaynak | Kelime | Hacim/ay | Zorluk | Hedef sayfa | Karar |
+|---|---|---|---|---|---|---|
+| 2026-12-05 | US | kurumsal web tasarım | 2.900 | SD 7 | /kurumsal-web-tasarim/ | Sayfa açıldı (#125) |
+| 2026-12-05 | US | antalya web tasarım | 1.600 | SD 9 | /antalya-web-tasarim/ | Sayfa açıldı (#125) |
+| 2026-12-05 | US | gaziantep web tasarım | 1.300 | SD 6 | /gaziantep-web-tasarim/ | Sayfa açıldı (#125) |
+| 2026-12-05 | US | ankara web tasarım | 2.900 | SD 48 | — | Sıradaki şehir sayfası |
+| 2026-12-05 | US | izmir web tasarım | 1.900 | SD 16 | — | Ankara'dan sonra |
+| 2026-12-05 | US | mersin web tasarım | 1.900 | SD 18 | — | Aday |
+| 2026-12-05 | US | alanya web tasarım | 1.300 | SD 10 | — | Aday |
+| 2026-12-05 | US | kayseri web tasarım | 1.300 | SD 30 | — | Aday |
+| 2026-12-05 | US | bursa web tasarım | 1.000 | SD 25 | — | Aday |
+| 2026-12-05 | US | adana web tasarım | 1.000 | SD 45 | — | Aday |
+| 2026-12-05 | US | web sitesi fiyatları | 1.900 | SD 12 | /blog/web-sitesi-fiyatlari-2026/ | Mevcut yazı |
+| 2026-12-05 | US | diş kliniği / avukat web sitesi | ~0 | — | — | Hedefleme |
+| 2026-12-05 | OR | istanbul web tasarım | 1.000 | MEDIUM | /istanbul-web-tasarim/ | Sayfa açıldı (bu PR) |
+| 2026-12-06 | OR | web tasarım istanbul | 320 | LOW | /istanbul-web-tasarim/ | Aynı sayfa |
+| 2026-12-06 | OR | istanbul web tasarım ajansları | 170 | MEDIUM | /istanbul-web-tasarim/ | Aynı sayfa (dolaylı) |
+| 2026-12-06 | OR | istanbul web tasarım ajansı | 170 | MEDIUM | /istanbul-web-tasarim/ | Aynı sayfa (dolaylı) |
+| 2026-12-06 | OR | istanbul üniversitesi web tasarım ve kodlama | 140 | LOW | — | Alakasız (eğitim), hedefleme |
+
+## Notlar
+
+- 2026-12-05 SERP (OR, istanbul web tasarım): ilk 10'da bulurum.com, yandex gibi dizinler, "en iyi firmalar" listesi, Instagram hesabı; harita paketi ve reklam var. Trend 12 ay: 720-1.600 arası, Kasım zirve.
+- 2026-12-06 Search Console (son 28 gün): 512 gösterim, 10 tık, ort. sıra 11,6. Business Hub kümesi gösterimin yarısı; meta yenileme #130 ve iki yeni yazı #131 dün yayına girdi, etkisi ölçülmeden tekrar dokunulmadı.
