@@ -932,8 +932,10 @@ export const posts = [
     "related": [
       "chatgpt-business-hub-kurulumu",
       "chatgpt-business-hub-ucretli-mi",
-      "chatgpt-isletmemi-gostermiyor"
-    ],
+      "chatgpt-isletmemi-gostermiyor",
+    "chatgpt-business-hub-persona-dogrulama",
+    "chatgpt-business-hub-domain-dogrulama"
+  ],
     "body": [
       {
         "p": "İşletmeler Google'ın yanı sıra ChatGPT gibi yapay zekâ asistanlarında da keşfediliyor. Kullanıcılar bir ihtiyacını tarif ediyor, seçenekleri karşılaştırıyor ve işletmeler hakkında doğrudan soru soruyor. OpenAI, 10 Kasım 2026'da bu süreci işletmeler açısından yönetilebilir hâle getirmeyi amaçlayan Businesses in ChatGPT sistemini beta olarak duyurdu."
@@ -959,7 +961,7 @@ export const posts = [
       {
         "ul": [
           "**Kim başvurabilir:** web sitesi olan çevrimiçi hizmet ve e-ticaret işletmeleri. Yerel mağaza ve restoranlar şu anda yalnızca mevcut ABD listelemelerini talep edebiliyor.",
-          "**Ne gerekir:** sahiplik doğrulaması (telefon, e-posta, alan adı veya Shopify) ve ardından Persona ile kimlik doğrulaması.",
+          "**Ne gerekir:** sahiplik doğrulaması (telefon, e-posta, alan adı veya Shopify) ve ardından [Persona doğrulaması](/blog/chatgpt-business-hub-persona-dogrulama/) ile kimlik doğrulaması.",
           "**Ne kazandırır:** profil bilgilerini güncelleme, 28 günlük toplu içgörüler ve uygunsanız ürün feed'i.",
           "**Ne garanti etmez:** ChatGPT önerilerinde üst sıra, daha yüksek görünürlük veya satış."
         ]
@@ -1115,8 +1117,10 @@ export const posts = [
     "related": [
       "chatgpt-business-hub-nedir",
       "chatgpt-business-hub-ucretli-mi",
-      "chatgpt-isletmemi-gostermiyor"
-    ],
+      "chatgpt-isletmemi-gostermiyor",
+    "chatgpt-business-hub-persona-dogrulama",
+    "chatgpt-business-hub-domain-dogrulama"
+  ],
     "body": [
       {
         "p": "Kurulum tek ekranda bitmiyor. Sıra şu: profil talebi, kimlik doğrulaması, bilgilerin yayımlanması. Adımlar OpenAI'nin 29 Kasım 2026 tarihli kurulum rehberine dayanıyor."
@@ -1252,8 +1256,9 @@ export const posts = [
     "related": [
       "chatgpt-business-hub-nedir",
       "chatgpt-business-hub-kurulumu",
-      "chatgpt-isletmemi-gostermiyor"
-    ],
+      "chatgpt-isletmemi-gostermiyor",
+    "chatgpt-business-hub-persona-dogrulama"
+  ],
     "body": [
       {
         "p": "En çok karışan nokta bu: üç ayrı ürünün adı birbirine benziyor. Business Hub işletme profili, ChatGPT Business ekip aboneliği, ChatGPT Enterprise kurumsal sözleşmedir. Biri diğerinin üst paketi değil."
@@ -1357,8 +1362,9 @@ export const posts = [
     "related": [
       "chatgpt-business-hub-nedir",
       "chatgpt-business-hub-kurulumu",
-      "yapay-zeka-aramalarinda-gorunmek"
-    ],
+      "yapay-zeka-aramalarinda-gorunmek",
+    "chatgpt-business-hub-persona-dogrulama"
+  ],
     "body": [
       {
         "p": "Profil talebini yaptınız ama ChatGPT hâlâ işletmenizi anmıyor. Bunun tek nedeni yok; altı ayrı yerde tıkanıyor olabilir. Aşağıdaki sıra en sık görülenden başlar."
@@ -2525,4 +2531,176 @@ export const posts = [
       "message": "Merhaba, e-ticaret sitesi kurmak istiyorum. Kapsamı konuşabilir miyiz?"
     }
   }
+,
+{
+  "slug": "chatgpt-business-hub-persona-dogrulama",
+  "title": "ChatGPT Business Hub Persona doğrulaması: belgeler ve adımlar",
+  "metaTitle": "Business Hub Persona doğrulaması: belgeler ve adımlar",
+  "description": "Persona kimlik kontrolü hangi belgeleri istiyor? Kimlik, şirket kaydı, imza yetkisi: adım adım süreç ve sık reddedilme nedenleri.",
+  "targetQuery": "chatgpt business hub persona doğrulama, chatgpt business hub kimlik doğrulama belgeleri, chatgpt işletme profili persona",
+  "published": "2026-12-06",
+  "updated": "2026-12-06",
+  "related": [
+    "chatgpt-business-hub-kurulumu",
+    "chatgpt-business-hub-nedir",
+    "chatgpt-business-hub-domain-dogrulama"
+  ],
+  "body": [
+    {
+      "p": "Profil talebiniz onaylandı. Henüz işiniz bitmedi. Onaydan sonra OpenAI sizi Persona adlı kimlik doğrulama servisine yönlendirir ve bilgileri siz yayınlayana kadar profilinizde gerçekten görünür hiçbir şey değişmez."
+    },
+    {
+      "p": "Persona, OpenAI'nin işletme profilini kullanan kişiyi doğrulamak için kullandığı üçüncü parti kimlik doğrulama hizmeti. Claim aşaması \"bu işletme size mi ait\" sorusunu, Persona aşaması \"siz gerçekten o kişi misiniz\" sorusunu çözer."
+    },
+    {
+      "p": "Mavi tik ancak Persona onayından sonra verilir. Onay gelmeden profil bilgilerini yayınlayamaz, içgörüleri göremez, ürün feed'i bağlayamaz, Business Agent oluşturamazsınız."
+    },
+    {
+      "h": "Hangi belgeler istenir?"
+    },
+    {
+      "p": "OpenAI'nin yardım sayfasında üç tür belgeden söz ediliyor: devlet tarafından verilmiş fotoğraflı kimlik, işletme kayıt bilgileri ve işletmeyi temsil yetkinizi gösteren belge. Ülkeye ve işletme türüne göre istenilenler değişir; ekranda size gösterilen listeyi esas alın."
+    },
+    {
+      "ul": [
+        "**Kimlik:** Nüfus cüzdanı/kimlik kartı, pasaport, sürücü belgesi veya oturma izni. Belge geçerli ve süresi dolmamış olmalı.",
+        "**İşletme kaydı:** Vergi levhası, ticaret sicil kaydı veya şirketin vergi numarası ve ünvanı.",
+        "**Temsil yetkisi:** İmza sirküsü, vekalet ya da yetki belgesi. Şirket sahibiyseniz bu genellikle tek başınıza hallolur; ortak/müdürseniz imza yetkinizi gösteren belge gerekir."
+      ]
+    },
+    {
+      "p": "Türkiye'den başvuranlar için pratik sıra: vergi levhanız ve ticaret sicil gazetesi elinizde olsun, kimliğiniz güncel olsun. Şahıs işletmesiyseniz süreç genellikle daha kısadır; şirketseniz imza sirküsü eksikse başvuru orada bekler."
+    },
+    {
+      "h": "Adım adım süreç"
+    },
+    {
+      "ul": [
+        "Claim e-postasını alın ya da Business Hub'da profilinizi açın; Persona doğrulama adımı orada görünür.",
+        "Kimliğinizdeki adı, işletme kaydındaki ünvanı ve profilde görünen adı karşılaştırın. Üçü tutmuyorsa Persona başlamadan düzeltin.",
+        "Fotoğraflı kimliğinizin fotoğrafını çekin. Işık iyi olsun, dört köşe görünsün, yansıma olmasın.",
+        "Selfie adımı: telefonunuzun kamerasıyla canlı çekilir, ekran görüntüsü kabul edilmez.",
+        "İşletme belgelerini yükleyin (PDF ya da fotoğraf; tek belgede birden fazla sayfa tek dosya olabilir).",
+        "Gönderin ve e-postayı bekleyin. Sonuç e-postayla gelir; Business Hub içinde de durum görünür."
+      ]
+    },
+    {
+      "h": "Neden reddedilir?"
+    },
+    {
+      "ul": [
+        "**İsim uyumsuzluğu:** Kimlikteki ad ile profildeki işletme sahibi/yetkili adı farklı.",
+        "**Okunaksız fotoğraf:** Parlama, kırpık köşe, bulanıklık. En sık ret sebebi bu.",
+        "**Süresi geçmiş belge:** Eski kimlik kartı ya da süresi dolmuş yetki belgesi.",
+        "**Yetki eksikliği:** Şirket adına başvuruyorsunuz ama imza yetkiniz belgelenmemiş.",
+        "**Kayıt eşleşmiyor:** Ticaret unvanı ile profildeki ad farklı yazılmış (Ltd. / Ltd. Şti. farkı bile önemli olabiliyor)."
+      ]
+    },
+    {
+      "p": "Ret gelirse aynı belgeleri tekrar göndermeyin; önce hangi maddenin işaretlendiğini okuyun, düzeltip öyle gönderin. Aynı hatayla ikinci deneme yine ret demek."
+    },
+    {
+      "h": "Ne kadar sürer?"
+    },
+    {
+      "p": "OpenAI süre taahhüdü vermiyor. Uygulamada bazı işletmeler aynı gün, bazıları birkaç gün içinde sonuç alıyor. Belgeler tamsa süreç hızlı ilerliyor; eksikse e-posta ile ek belge isteniyor. Garanti yok; sabır ve doğru belge seti en iyi strateji."
+    },
+    {
+      "h": "Doğrulandıktan sonra"
+    },
+    {
+      "p": "Mavi tik ve içgörüler (anılma, web sitesi tıklamaları, keşif konuları) açılır; profil bilgilerini yayınlayabilir, uygunsanız ürün feed'i bağlayabilir ya da Business Agent kurabilirsiniz."
+    },
+    {
+      "note": "Ekranlar OpenAI tarafından değiştirilebilir ve belge listesi ülkeye göre farklılaşabilir. Resmi yardım sayfasındaki güncel metni esas alın. Bu yazı hukuki tavsiye değildir; yetki belgenizde tereddüt varsa mali müşavirinize danışın."
+    }
+  ],
+  "cta": {
+    "text": "Persona adımında takılırsanız WhatsApp'tan yazın →",
+    "message": "Merhaba, ChatGPT Business Hub Persona doğrulamasında takıldım, bakmak ister misiniz?"
+  }
+},
+{
+  "slug": "chatgpt-business-hub-domain-dogrulama",
+  "title": "ChatGPT Business Hub alan adı doğrulama: DNS TXT adım adım",
+  "metaTitle": "Business Hub DNS TXT doğrulaması: adım adım",
+  "description": "Business Hub'da web sitenizi alan adıyla doğrulama nasıl yapılır? TXT kaydı ekleme, yayılma süresi ve en sık hata: çift domain yazımı.",
+  "targetQuery": "chatgpt business hub dns txt kaydı, business hub alan adı doğrulama, openai business hub dns",
+  "published": "2026-12-06",
+  "updated": "2026-12-06",
+  "related": [
+    "chatgpt-business-hub-kurulumu",
+    "chatgpt-business-hub-persona-dogrulama",
+    "chatgpt-business-hub-nedir"
+  ],
+  "body": [
+    {
+      "p": "Business Hub'da claim sırasında size doğrulama yöntemi sorulur: telefon, iş e-postası, alan adı veya Shopify. İşletmenizin sitesi varsa ve DNS'e erişiminiz varsa alan adı yöntemi en sağlamı; Shopify mağazanız varsa Shopify bağlantısı daha da kısa."
+    },
+    {
+      "p": "Bu yazı, DNS TXT kaydı ile alan adı doğrulamanın adım adım nasıl yapılacağını anlatıyor. Ekranda gördüğünüz tam değerleri kullanmak şart; aşağıdaki örnek değerler sizin kaydınız değildir."
+    },
+    {
+      "h": "1. DNS'inizi nerede yönetiyorsunuz?"
+    },
+    {
+      "p": "Önce bunu netleştirin: alan adını aldığınız firma mı (Natro, GoDaddy, İsimtescil gibi), yoksa Cloudflare ya da hosting paneliniz mi? Kaydı, nameserver'ların işaret ettiği yere girmelisiniz. Yanlış yere girilen kayıt hiç görünmez."
+    },
+    {
+      "h": "2. Kaydı Hub'dan kopyalayın"
+    },
+    {
+      "p": "Business Hub'da alan adı seçeneğini seçin; size bir tür (TXT), bir ad/host ve bir değer (value) gösterir. Üçünü de olduğu gibi kopyalayın. Değer genellikle size özel bir koddur; başka kimseyle paylaşmayın."
+    },
+    {
+      "h": "3. DNS kaydını ekleyin"
+    },
+    {
+      "ul": [
+        "DNS yönetiminize girin ve yeni kayıt ekleyin.",
+        "Tür: TXT.",
+        "Ad/Host: Hub'da gösterilen adın aynısı. Sağlayıcınız domaini otomatik ekliyorsa sadece öneki yazın; tam adı yazarsanız kayıt 'ad.siteniz.com.siteniz.com' gibi bozulur.",
+        "Değer: Hub'daki kodun tamamı, baştaki ve sondaki boşluklar olmadan.",
+        "TTL: varsayılanı bırakın (300-3600 arası)."
+      ]
+    },
+    {
+      "h": "4. Yayılmasını bekleyin"
+    },
+    {
+      "p": "Kaydın görünmesi birkaç dakika da sürebilir, bazı sağlayıcılarda birkaç saat (nadiren 24-48 saate kadar) sürebilir. Kontrol için komut satırında `nslookup -type=TXT sizindomaininiz.com` çalıştırabilir ya da herhangi bir 'DNS lookup' sitesinde TXT kaydınızı arayabilirsiniz. Kayıt görünüyorsa Hub'a dönüp doğrulayın."
+    },
+    {
+      "h": "5. Doğrulayın"
+    },
+    {
+      "p": "Kayıt göründükten sonra Business Hub'daki 'Doğrula' düğmesine basın. Onaylanırsa işletme sahipliğiniz doğrulanır; Persona kimlik adımı yine ayrı bir adımdır ve ondan sonra mavi tik gelir."
+    },
+    {
+      "h": "En sık yapılan hatalar"
+    },
+    {
+      "ul": [
+        "**Host alanına tam domaini yazmak:** En yaygın hata. Sağlayıcı domaini zaten ekler; siz sadece öneki yazın.",
+        "**Değeri eksik kopyalamak:** Baştaki/sondaki boşluk ya da kesilmiş kod. Kopyala-yapıştır kullanın, elle yazmayın.",
+        "**Yanlış yerde kayıt açmak:** Alan adının nameserver'ları Cloudflare'e bakıyorsa kayıdı registrar'a girmek işe yaramaz.",
+        "**Acele edip erken doğrulamak:** Yayılmadan doğrularsanız hata alırsınız; 10 dakika bekleyip tekrar deneyin.",
+        "**Kayıt süresi dolduktan sonra doğrulamak:** Değer belli bir süre geçerli olabilir; süresi dolarsa Hub'dan yeni değer alıp kaydı güncelleyin."
+      ]
+    },
+    {
+      "h": "Shopify kullanıyorsanız"
+    },
+    {
+      "p": "Shopify mağazanızı Business Hub'a bağlamak DNS adımlarını atlamanın en kısa yoludur; bağlantıyı Shopify onaylar. DNS tarafına hiç girmeden doğrulama tamamlanır."
+    },
+    {
+      "note": "Ekranlar ve alan adları OpenAI tarafından değiştirilebilir. Hub'da gördüğünüz talimat, bu yazıdan önce gelir. DNS kaydı eklemek sitenizi etkilemez; yalnızca doğrulama içindir."
+    }
+  ],
+  "cta": {
+    "text": "DNS adımında takıldıysanız WhatsApp'tan yazın →",
+    "message": "Merhaba, ChatGPT Business Hub alan adı doğrulamasında takıldım, bakar mısınız?"
+  }
+}
 ];
