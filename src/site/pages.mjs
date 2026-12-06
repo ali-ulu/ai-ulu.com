@@ -500,7 +500,7 @@ const afyonBody = () => `<section class="s">
 // a per-city clone would be a doorway page. Each city gets its own short section
 // so the page answers "do you work in X?" with something specific to X.
 const bigCities = [
-  { name: "İstanbul", focus: "Rekabet en yoğun şehir. Fark yaratan, sitenin hızla açılması ve teklif isteğinin tek dokunuşla WhatsApp'a düşmesi. E-ticaret ve hizmet firmaları için uygun." },
+  { name: "İstanbul", href: "/istanbul-web-tasarim/", focus: "Rekabet en yoğun şehir. Fark yaratan, sitenin hızla açılması ve teklif isteğinin tek dokunuşla WhatsApp'a düşmesi. E-ticaret ve hizmet firmaları için uygun." },
   { name: "Ankara", focus: "Hukuk, danışmanlık, sağlık ve eğitim gibi güven satan meslekler ağırlıkta. Bu işlerde site, uzmanlığı ve iletişimi sade biçimde göstermeli." },
   { name: "İzmir", focus: "İhracat yapan üreticiler ve turizm işletmeleri çok. Katalog, teklif formu ve gerekirse İngilizce sayfa öne çıkar." },
   { name: "Bursa", focus: "Tekstil, otomotiv yan sanayi ve üretim firmaları. Ürün kataloğu ve kurumsal güven veren tanıtım sitesi işe yarar." },
@@ -681,7 +681,43 @@ gaziantep.body = landingBody({
     <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; ek diller ve katalog büyüklüğü teklifte ayrı yazılır. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>.</p>`,
 });
 
+// "istanbul web tasarım" 1.000/ay, rekabet MEDIUM (OpenRush, TR, Dec 2026); SERP is
+// directories, "best agencies" lists and a map pack, so the page leans on district
+// targeting and the map, not on claiming to be the biggest agency.
+const istanbulFaq = [
+  { q: "İstanbul'da yüz yüze görüşüyor musunuz?", a: "Hayır, görüşme ve teslim online yapılır: görüntülü görüşme, yazılı teklif ve canlı bağlantıdan izlenen ara sürüm. Yüz yüze görüşme yalnızca Afyonkarahisar'da." },
+  { q: "Sitede ilçemi mi yazmalıyım, İstanbul'u mu?", a: "İkisini de. Müşteri çoğu zaman \"Kadıköy kuaför\" ya da \"Beşiktaş diş hekimi\" gibi ilçeyle arar. Hizmet verdiğiniz ilçeler sitede ve Google İşletme Profili'nde aynı biçimde yazmalı." },
+  { q: "E-ticaret sitesi de yapılıyor mu?", a: "Evet, ama kapsamı tanıtım sitesinden büyüktür; süre ve fiyat ürün sayısına, ödeme ve kargo entegrasyonuna göre teklifte ayrıca yazılır. 3 günlük süre yalnızca tanıtım siteleri için geçerli." },
+];
+
+const istanbul = {
+  slug: "istanbul-web-tasarim",
+  name: "İstanbul web tasarım",
+  area: { "@type": "City", name: "İstanbul" },
+  faq: istanbulFaq,
+};
+istanbul.body = landingBody({
+  eyebrow: "İstanbul",
+  h1: "İstanbul <em>web tasarım</em>: ilçenizde bulunan site",
+  lead: "İstanbul'daki işletmelere online web sitesi. Rakibin bir sokak ötede olduğu şehirde site, müşterinin sizi aradığında ilk bulduğu ve hemen ulaştığı yer olmalı.",
+  wa: "Merhaba, İstanbul'daki işletmem için web sitesi yaptırmak istiyorum.",
+  faq: istanbulFaq,
+  prose: `<h2>İstanbul'da sitenin işi ne?</h2>
+    <ul>
+      <li><strong>İlçe bazlı görünmek:</strong> kuaför, klinik, tamirci, emlakçı gibi hizmet işletmeleri müşteriyi çoğu zaman kendi ilçesinden ve yakın semtlerden alır. Sitede hizmet verdiğiniz ilçeler açıkça yazar; Google İşletme Profili ile aynı adres ve telefon. Haritada neden çıkmadığınızı <a href="/blog/haritada-gorunmuyor/">bu yazıda</a>, yerel aramanın mantığını <a href="/blog/yerel-seo-nedir/">bu yazıda</a> anlattım.</li>
+      <li><strong>Rekabette hız:</strong> aynı aramada onlarca firma var. Telefonda hızlı açılan, ilk ekranda ne iş yaptığınızı ve fiyat/teklif yolunu gösteren site, ziyaretçiyi geri tuşuna basmadan tutar.</li>
+      <li><strong>Tek dokunuşla iletişim:</strong> WhatsApp'a hazır mesajla düşen teklif ya da randevu isteği.</li>
+      <li><strong>Dizinlere bağımlı kalmamak:</strong> "İstanbul web tasarım" gibi aramalarda ilk sırada çoğu zaman dizin siteleri ve "en iyi firmalar" listeleri çıkıyor. Kendi siteniz, o listelerden gelen müşterinin sizi kontrol ettiği yer.</li>
+    </ul>
+    <h2>E-ticaret ve Instagram'dan satanlar</h2>
+    <p>Instagram'dan satış yapan markalar için site, hesabın kapanma ya da erişim riskine karşı kendi adresinizdir. Instagram yeterli mi sorusunu <a href="/blog/instagram-varken-web-sitesi-gerekli-mi/">bu yazıda</a>, online satış için gerekenleri <a href="/blog/e-ticaret-sitesi-kurmak/">e-ticaret yazısında</a> bulabilirsiniz. Firmalar için kapsam <a href="/kurumsal-web-tasarim/">kurumsal web tasarım</a> sayfasında.</p>
+    ${processHtml}
+    <h2>Fiyat</h2>
+    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; e-ticaret, ek dil ve özel modüller teklifte ayrı yazılır. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>, ajans ve serbest çalışan farkı <a href="/blog/freelance-mi-ajans-mi/">bu yazıda</a>.</p>`,
+});
+
 const landings = [
+  { ...istanbul, title: "İstanbul web tasarım: ilçe ve e-ticaret odaklı site", description: "İstanbul web tasarım: ilçenizde aranınca bulunan, hızlı açılan ve WhatsApp'tan teklif alan web sitesi. Online süreç, tanıtım siteleri 5.000 ₺'den." },
   { ...kurumsal, title: "Kurumsal web tasarım: firmaya özel, kod sizin", description: "Kurumsal web tasarım: firmanıza özel tasarım, hızlı ve mobil uyumlu kurumsal web sitesi. Yazılı teklif 24 saat içinde, kod ve alan adı sizin." },
   { ...antalya, title: "Antalya web tasarım: otel ve turizm siteleri", description: "Antalya web tasarım: otel, tur ve restoranlar için çok dilli, doğrudan rezervasyon talebi alan web sitesi. Tanıtım siteleri 5.000 ₺'den." },
   { ...gaziantep, title: "Gaziantep web tasarım: katalog ve ihracat siteleri", description: "Gaziantep web tasarım: üretici ve ihracatçılar için İngilizce/Arapça katalog ve teklif sitesi. Tanıtım siteleri 5.000 ₺'den, online süreç." },

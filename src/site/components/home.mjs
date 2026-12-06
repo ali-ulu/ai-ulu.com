@@ -136,6 +136,7 @@ const shortFaq = `<section class="s split" id="sorular" aria-labelledby="sorular
 // the strongest internal link the site has. Add a city here when its page ships.
 const areaPages = {
   Afyonkarahisar: "/afyon-web-tasarim/",
+  İstanbul: "/istanbul-web-tasarim/",
   Antalya: "/antalya-web-tasarim/",
   Gaziantep: "/gaziantep-web-tasarim/",
 };
