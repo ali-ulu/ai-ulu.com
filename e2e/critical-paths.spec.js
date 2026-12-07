@@ -42,6 +42,48 @@ test("@crossbrowser WhatsApp links point at wa.me with the number", async ({ pag
   expect(href).toContain("wa.me/905079581642");
 });
 
+test("@crossbrowser checkup offers a site-specific quote and a free report", async ({ page }) => {
+  await page.route("**/api/checkup?*", async (route) => {
+    const host = new URL(route.request().url()).searchParams.get("site");
+    const scored = host === "ornek.com";
+    await route.fulfill({
+      json: {
+        host,
+        score: scored ? 72 : null,
+        grade: scored ? "C" : null,
+        categories: [],
+        checks: scored ? [{
+          status: "fail", label: "Telefon bağlantısı", detail: "Bulunamadı",
+          fix: "Tıklanabilir telefon numarası ekleyin.", max: 4, points: 0,
+        }] : [],
+      },
+    });
+  });
+  await page.goto("/checkup/");
+  const quote = page.getByRole("link", { name: "WhatsApp’tan teklif iste" });
+  const address = page.getByRole("textbox", { name: "Site adresi" });
+  const run = page.getByRole("button", { name: "Test et" });
+  await expect(quote).toBeHidden();
+
+  await address.fill("ornek.com");
+  await run.click();
+  await expect(quote).toBeVisible();
+  const url = new URL(await quote.getAttribute("href"));
+  expect(url.origin + url.pathname).toBe("https://wa.me/905079581642");
+  expect(url.searchParams.get("text")).toContain("ornek.com adresindeki sitem için teklif");
+  expect(url.searchParams.get("text")).toContain("Telefon bağlantısı");
+
+  const report = page.getByRole("link", { name: "Ücretsiz raporu iste" });
+  await expect(report).toHaveAttribute("href", "#ck-lead");
+  await expect(page.locator('#ck-lead input[type="email"]')).toBeVisible();
+
+  await address.fill("baska-ornek.com");
+  await run.click();
+  await expect(quote).toBeVisible();
+  const newMessage = new URL(await quote.getAttribute("href")).searchParams.get("text");
+  expect(newMessage).toBe("Merhaba, baska-ornek.com adresindeki sitem için teklif almak istiyorum.");
+});
+
 test("unknown paths render the custom 404 with a way out", async ({ page }) => {
   const res = await page.goto("/bu-sayfa-yok/");
   expect(res.status()).toBe(404);
