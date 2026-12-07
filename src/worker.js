@@ -340,10 +340,9 @@ async function handleLead(request, env) {
   return json({ ok: true });
 }
 
-// Page-view beacon. Deliberately narrow: the client sends only the path, and
-// the server derives the day, the referrer host and the country itself. Nothing
-// here identifies a visitor, and a failure is swallowed — analytics must never
-// cost a page a request.
+// The client sends the page path and the previous page's hostname. The beacon
+// request's Referer points to the current page in browsers, so it is only a
+// fallback for older clients. The worker adds the day and country.
 async function handleHit(request, env) {
   if (request.method !== "POST") return json({ error: "Yöntem desteklenmiyor." }, 405);
   if (crossOrigin(request)) return json({ error: "Geçersiz istek." }, 403);
@@ -367,17 +366,22 @@ async function handleHit(request, env) {
   const ip = clientIp(request);
   const day = new Date().toISOString().slice(0, 10);
   const country = sanitize(request.headers.get("cf-ipcountry"), 8);
+  const reportedHost = typeof payload.referrerHost === "string" ? payload.referrerHost.toLowerCase() : "";
   let referrerHost = "";
-  const referer = request.headers.get("referer");
-  if (referer) {
-    try {
-      // Capped like every other hits key component: the host is part of the
-      // primary key, so an unbounded value would let one caller mint rows.
-      const host = sanitize(new URL(referer).host, 253);
-      if (host && host !== new URL(request.url).host) referrerHost = host;
-    } catch {
-      /* a malformed referrer is simply not counted */
-    }
+  try {
+    const source = new URL(reportedHost
+      ? `https://${reportedHost}`
+      : request.headers.get("referer") || request.url);
+    const host = source.hostname;
+    const siteHost = new URL(request.url).hostname;
+    if (
+      (source.protocol === "https:" || source.protocol === "http:") &&
+      (!reportedHost || reportedHost === host) &&
+      host.length <= 253 &&
+      host.replace(/\.$/, "").replace(/^www\./, "") !== siteHost.replace(/\.$/, "").replace(/^www\./, "")
+    ) referrerHost = host;
+  } catch {
+    /* ignore malformed referrers */
   }
 
   try {
