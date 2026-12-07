@@ -8,7 +8,7 @@ Kaynak: OR = OpenRush (Türkiye, Türkçe), US = Ubersuggest (locId 2792, tr). Z
 | 2026-12-05 | US | kurumsal web tasarım | 2.900 | SD 7 | /kurumsal-web-tasarim/ | Sayfa açıldı (#125) |
 | 2026-12-05 | US | antalya web tasarım | 1.600 | SD 9 | /antalya-web-tasarim/ | Sayfa açıldı (#125) |
 | 2026-12-05 | US | gaziantep web tasarım | 1.300 | SD 6 | /gaziantep-web-tasarim/ | Sayfa açıldı (#125) |
-| 2026-12-05 | US | ankara web tasarım | 2.900 | SD 48 | — | Sıradaki şehir sayfası |
+| 2026-12-05 | US | ankara web tasarım | 2.900 | SD 48 | /ankara-web-tasarim/ | Sayfa açıldı (bu PR, 2026-12-07) |
 | 2026-12-05 | US | izmir web tasarım | 1.900 | SD 16 | — | Ankara'dan sonra |
 | 2026-12-05 | US | mersin web tasarım | 1.900 | SD 18 | — | Aday |
 | 2026-12-05 | US | alanya web tasarım | 1.300 | SD 10 | — | Aday |
@@ -22,8 +22,12 @@ Kaynak: OR = OpenRush (Türkiye, Türkçe), US = Ubersuggest (locId 2792, tr). Z
 | 2026-12-06 | OR | istanbul web tasarım ajansları | 170 | MEDIUM | /istanbul-web-tasarim/ | Aynı sayfa (dolaylı) |
 | 2026-12-06 | OR | istanbul web tasarım ajansı | 170 | MEDIUM | /istanbul-web-tasarim/ | Aynı sayfa (dolaylı) |
 | 2026-12-06 | OR | istanbul üniversitesi web tasarım ve kodlama | 140 | LOW | — | Alakasız (eğitim), hedefleme |
+| 2026-12-07 | OR | ankara web tasarım | 2.900 | MEDIUM, CPC $3,87 (US SD 48) | /ankara-web-tasarim/ | Sayfa açıldı (bu PR) |
 
 ## Notlar
 
 - 2026-12-05 SERP (OR, istanbul web tasarım): ilk 10'da bulurum.com, yandex gibi dizinler, "en iyi firmalar" listesi, Instagram hesabı; harita paketi ve reklam var. Trend 12 ay: 720-1.600 arası, Kasım zirve.
 - 2026-12-06 Search Console (son 28 gün): 512 gösterim, 10 tık, ort. sıra 11,6. Business Hub kümesi gösterimin yarısı; meta yenileme #130 ve iki yeni yazı #131 dün yayına girdi, etkisi ölçülmeden tekrar dokunulmadı.
+- 2026-12-07 SERP (OR, ankara web tasarım): ilk 10'da ajans ana sayfaları (mikroarea, makrokey, dijitra, dogucanguler, isimizdijital, webkod), "nasıl seçilir" rehberleri, Yandex dizini; harita paketi var. Trend: 12 ay 1.600-4.400, aralık-ocak zirve. Niyet navigational.
+- 2026-12-07 Search Console (son 28 gün): 553 gösterim, 11 tık, ort. sıra 11,7. Sorgu tarafında marka dışı tek anlamlı grup Business Hub (dün meta yenilendi, ölçülmeden dokunulmadı); "afyon web tasarım" 4 gösterim sıra 26. Ankara sayfası için GSC'de henüz veri yok.
+- Sıradaki: İzmir (1.900, SD 16).
