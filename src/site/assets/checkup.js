@@ -102,8 +102,13 @@ function render(d) {
   const priorities = [...new Set(findings)].slice(0, 3);
   const quote = [`Merhaba, ${d.host} adresindeki sitem için teklif almak istiyorum.`];
   if (priorities.length) quote.push("Testte çıkan ve görüşmek istediğim konular", ...priorities.map((label) => `• ${label}`));
-  const whatsapp = $("ck-wa");
-  whatsapp.href = `${whatsapp.dataset.base}?text=${encodeURIComponent(quote.join("\n"))}`;
+  const quoteLink = $("ck-quote");
+  quoteLink.href = `${quoteLink.dataset.base}?text=${encodeURIComponent(quote.join("\n"))}`;
+
+  const call = $("ck-wa");
+  const score = graded ? ` (test puanı ${d.score}/100)` : "";
+  const callMessage = `Merhaba, ${d.host} için yaptığım site testi${score} hakkında 30 dakikalık bir görüşme yapmak istiyorum.`;
+  call.href = `${call.dataset.base}?text=${encodeURIComponent(callMessage)}`;
   $("ck-out").hidden = false;
 }
 
