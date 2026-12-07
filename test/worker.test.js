@@ -334,6 +334,24 @@ test("hit records an anonymous row with day, path, referrer host and country", a
   assert.match(row.day, /^\d{4}-\d{2}-\d{2}$/);
 });
 
+test("hit records the navigation referrer when the beacon refers to the current page", async () => {
+  const env = makeEnv();
+  const res = await worker.fetch(hit(
+    { path: "/afyon-web-tasarim/", referrerHost: "www.google.com" },
+    { origin: "https://ai-ulu.com", referer: "https://ai-ulu.com/afyon-web-tasarim/" },
+  ), env);
+  assert.equal(res.status, 200);
+  assert.equal(env.DB.hits[0].referrer_host, "www.google.com");
+});
+
+test("hit ignores internal hosts and refuses full URLs, paths and credentials as hostnames", async () => {
+  const env = makeEnv();
+  for (const referrerHost of ["ai-ulu.com", "www.ai-ulu.com", "ai-ulu.com.", "https://example.com/", "example.com/path", "user@example.com"]) {
+    await worker.fetch(hit({ path: "/", referrerHost }, { referer: "https://ai-ulu.com/" }), env);
+  }
+  assert.deepEqual(env.DB.hits.map(({ referrer_host, views }) => [referrer_host, views]), [["", 6]]);
+});
+
 test("hits to the same path on the same day increment one row", async () => {
   const env = makeEnv();
   await worker.fetch(hit({ path: "/" }), env);
