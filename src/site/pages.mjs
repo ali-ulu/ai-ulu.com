@@ -411,7 +411,7 @@ const checkupBody = () => `<section class="s ck">
         </div>
       </div>
       <p class="ck-row">
-        <a class="btn" id="ck-wa" data-base="${site.whatsapp}" href="${waLink("Merhaba, web sitem için teklif almak istiyorum.")}" target="_blank" rel="noopener">WhatsApp’tan teklif iste</a>
+        <a class="btn" id="ck-quote" data-base="${site.whatsapp}" href="${waLink("Merhaba, web sitem için teklif almak istiyorum.")}" target="_blank" rel="noopener">WhatsApp’tan teklif iste</a>
         <a class="btn ghost" href="#ck-lead">Ücretsiz raporu iste</a>
       </p>
       <ul id="ck-cats" class="ck-cats"></ul>
@@ -447,6 +447,7 @@ const checkupBody = () => `<section class="s ck">
         <button class="btn" type="submit">Raporu e-postama gönder</button>
         <p id="ck-lead-status" role="status" aria-live="polite"></p>
       </form>
+      <p class="ck-cta-alt">Raporu beklemeden konuşmak isterseniz: <a id="ck-wa" data-base="${site.whatsapp}" href="${waLink("Merhaba, sitem hakkında 30 dakikalık görüşme yapmak istiyorum.")}" target="_blank" rel="noopener">30 dakika konuşalım</a></p>
     </div>
   </div>
 </section>
