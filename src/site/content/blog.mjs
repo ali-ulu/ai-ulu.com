@@ -2738,5 +2738,89 @@ export const posts = [
     "text": "DNS adımında takıldıysanız WhatsApp'tan yazın →",
     "message": "Merhaba, ChatGPT Business Hub alan adı doğrulamasında takıldım, bakar mısınız?"
   }
+},
+{
+  "slug": "web-sitesi-efekt-promptlari",
+  "title": "Şablon kokmayan 10 site efekti: hazır promptlar",
+  "metaTitle": "10 site efekti için hazır promptlar",
+  "description": "Sıvı imleç, 3D ürün çevirme, ışık hızı tüneli ve 7 efekt daha. Her biri için Claude veya ChatGPT'ye yapıştırılacak hazır prompt.",
+  "targetQuery": "web sitesi efektleri, site animasyon promptu, three.js efekt promptu",
+  "published": "2026-12-09",
+  "updated": "2026-12-09",
+  "body": [
+    {
+      "p": "Instagram'daki \"Şablon kokmayan 10 site efekti\" videosunda gördüğün efektlerin hepsini kendi sitende kurabilirsin. Aşağıdaki her promptu Claude, ChatGPT ya da Cursor'a yapıştır; tek HTML dosyasında çalışan bir örnek verir, sonra kendi görsellerin ve renklerinle değiştirirsin."
+    },
+    {
+      "note": "Promptlar ücretsiz. Kopyalamak için kutudaki metni seçip kopyala."
+    },
+    {
+      "h": "1. Sıvı imleç"
+    },
+    {
+      "note": "Benim siteme sıvı imleç efekti ekle. Fare hareket ettikçe imlecin ardında jöle gibi akan bir leke (metaball) oluşsun; leke ilk görselin üstünü açıp altındaki ikinci görseli göstersin, iz yavaşça kapanıp eski haline dönsün. Three.js ile tam ekran bir düzlem üzerinde fragment shader yaz; son 40 fare konumunu uniform dizisi olarak ver, kenarı sin ile dalgalandır. Leke yarıçapı yaklaşık 90 px, iz süresi 1 saniye olsun. Pixel ratio en fazla 2, dokunmatikte parmak imlecin yerini alsın, prefers-reduced-motion açıksa efekti kapat. Tek HTML+JS dosyasında çalışan örnek ver; iki görsel için yer tutucu URL kullan."
+    },
+    {
+      "h": "2. 3D sayfa uçuşu"
+    },
+    {
+      "note": "Benim siteme 3D sayfa uçuşu efekti ekle. Sitemin ekran görüntüsü yere yatık bir düzlem olarak yukarıdan görünsün; kullanıcı scroll ettikçe kamera yavaşça yatsın ve sayfanın üstünden süzülsün, yanlarda diğer sayfalar şehir gibi dikey duran paneller olarak dizilsin. Three.js kullan, scroll ilerlemesini 0-1 değerine çevirip kameranın konumuna ve eğimine bağla (GSAP ScrollTrigger, scrub: 1). Arka plan #07080c, sis 12-46 birim, görüş açısı 68 olsun. Mobilde panel sayısını azalt, pixel ratio en fazla 2, reduced-motion açıksa düz sayfayı göster. Tek HTML+JS örnek ver, görseller için yer tutucu kullan."
+    },
+    {
+      "h": "3. Fizikli nesneler"
+    },
+    {
+      "note": "Benim siteme fizikli nesneler efekti ekle. Koyu bir zeminde 25 parlak, kalın artı şekli yığın halinde dursun; imleç aralarından geçtikçe parçalar ağırlıklı biçimde itilsin, sallansın, hafifçe zıplasın; tıklayınca renk dalgası halkası yayılsın. Three.js ile kur, basit bir fizik döngüsü yaz (sabit 1/60 adım, sürtünme, çarpışma yarıçapı 0.68), yansıma için RoomEnvironment kullan. Renkler turuncu-kırmızı olsun (#e0451f, #ff7a3a), birkaç parçada krem vurgu. Dokunmatikte parmak imleç yerine geçsin, pixel ratio en fazla 2, reduced-motion açıksa nesneler sabit kalsın. Tek HTML+JS çalışan örnek ver."
+    },
+    {
+      "h": "4. Parçacık dağılması"
+    },
+    {
+      "note": "Benim siteme parçacık dağılması efekti ekle. Yaklaşık 100 bin parlak nokta bir kelimeyi (örneğin markamın adını) oluştursun; imleç üstünden geçince yakındaki noktalar girdap gibi savrulsun, sonra yaylanarak yerine dönsün. Kelimeyi gizli bir canvas 2D'ye çizip piksellerinden nokta konumlarını örnekle; Three.js Points ve vertex shader ile imleç etkisini GPU'da hesapla. Etki yarıçapı yaklaşık 1.2 birim, geri dönüş 1.5 saniye, zemin #050406 olsun. Mobilde nokta sayısını 30 bine indir, pixel ratio en fazla 2, reduced-motion açıksa noktalar sabit dursun. Tek HTML+JS örnek ver."
+    },
+    {
+      "h": "5. Genie kaydırma"
+    },
+    {
+      "note": "Benim siteme Genie kaydırma efekti ekle. Kullanıcı bir bölümden diğerine geçerken eski bölüm, alttaki bir dock simgesine doğru daralarak emilsin, sonra yeni bölüm aynı noktadan genişleyip yerine otursun. Bölümü canvas 2D'ye çiz ve 3 piksellik yatay şeritlere böl; her şeridin genişliğini ve x konumunu easing ile dock noktasına doğru küçült. Geçiş yaklaşık 0.5 saniye, easeInOut olsun. Tetikleyici scroll ya da tıklama olabilir, ilerlemeyi GSAP ile sür. Mobilde şerit kalınlığını 4 px yap, reduced-motion açıksa şeritler yerine düz opacity geçişi kullan. Tek HTML+JS örnek ver."
+    },
+    {
+      "h": "6. 3D ürün çevirme"
+    },
+    {
+      "note": "Benim siteme 3D ürün çevirme efekti ekle. Koyu kaide üzerinde köşeli, yassı, fasetli bir cam parfüm şişesi ve altın kapak dursun; kullanıcı imleçle sürükleyince şişe 360° dönsün, yarım turda ön etiket (NOIR) başka bir etikete (ATELIER) geçsin. Three.js ile kur: cam için MeshPhysicalMaterial (transmission 1, ior 1.5, thickness 0.5), kapak için metalik altın, sıcak tek anahtar ışık (#ffb15e SpotLight) ve RoomEnvironment yansıması. Bırakınca dönüş ataletle yavaşlasın. Pixel ratio en fazla 2, dokunmatikte parmak sürüklesin, reduced-motion açıksa otomatik dönme olmasın. Tek HTML+JS örnek ver."
+    },
+    {
+      "h": "7. Işık hızı tüneli"
+    },
+    {
+      "note": "Benim siteme ışık hızı tüneli efekti ekle. Kullanıcı scroll ettikçe kare kesitli bir tünelde ileri uçsun; dört duvar sitemin sayfa görüntüleriyle kaplı olsun, hız arttıkça duvarlar çizgiye dönüşüp bulanıklaşsın. Three.js kullan, scroll ilerlemesini kameranın z konumuna bağla (GSAP ScrollTrigger, scrub), 26 halka, halka aralığı 2.1, görüş açısı 62'den 90'a çıksın, sis #05060a olsun. Bulanıklık için hıza göre hafif radial blur ya da birkaç kareyi ortalama yöntemini kullan. Mobilde halka sayısını 14'e düşür, pixel ratio en fazla 2, reduced-motion açıksa tüneli sabit göster. Tek HTML+JS örnek ver."
+    },
+    {
+      "h": "8. Çizgiden açılış"
+    },
+    {
+      "note": "Benim siteme çizgiden açılış efekti ekle. Sayfa açılırken koyu ekranda ortada ince, ışıklı bir çizgi iki yana doğru çizilsin, sonra çizgi dikeyde açılarak kapak görselini ortaya çıkarsın; görsel açılırken %115'ten %100'e yavaşça küçülsün. CSS clip-path ya da canvas 2D ile GSAP timeline kullan: çizgi 0.6 saniye, açılış yaklaşık 1.2 saniye, easing power3.out. Çizgi rengi #fff6e6, hafif sıcak parıltı (blur 24 px) olsun. Sayfa yüklenince bir kez çalışsın, bitince içerik tıklanabilir kalsın. Reduced-motion açıksa görseli doğrudan göster; mobilde tam genişlikte çalışsın. Tek HTML+JS örnek ver."
+    },
+    {
+      "h": "9. Silindir karusel"
+    },
+    {
+      "note": "Benim siteme silindir karusel efekti ekle. 14 sayfa kartı, hafif yana yatık bir silindirin dış yüzeyine iki sıra halinde sarılsın; kullanıcı scroll ya da sürükleme yaptıkça silindir hızlanıp dönsün, sonra yavaşlayarak dursun. Three.js ile CylinderGeometry parçalarına kart dokusu ver; yarıçap 2.5, eğim yaklaşık 0.3 rad, kamera yakın, görüş açısı 58 olsun. Dönüş hızını ataletle yumuşat (lerp 0.08). Karta tıklayınca ilgili bağlantıya gitsin. Mobilde kart sayısını 8'e düşür, pixel ratio en fazla 2, reduced-motion açıksa silindir dönmesin. Tek HTML+JS örnek ver, görseller için yer tutucu kullan."
+    },
+    {
+      "h": "10. İmleç sürüsü"
+    },
+    {
+      "note": "Benim siteme imleç sürüsü efekti ekle. Altı farklı renkte, üstünde isim etiketi olan sahte imleç sayfada dolaşsın ve bir otel sayfasını sıfırdan kursun: biri başlığı yazsın, biri görseli yerleştirsin, biri kartları yerine sürüklesin; her şey yaklaşık 2.5 saniyede bitsin. DOM ya da canvas 2D ile yaz; her imlecin rotası [zaman, x, y] noktalarından oluşsun, aralarda easeInOut kullan. Etiketler yuvarlak köşeli renkli kapsül, imleç SVG ok olsun. Sayfa görününce bir kez çalışsın (IntersectionObserver). Mobilde imleç sayısını 3'e indir, reduced-motion açıksa son hali doğrudan göster. Tek HTML+JS örnek ver."
+    },
+    {
+      "p": "Efekti kurarken takılırsan ya da siteni baştan bizim yapmamızı istersen aşağıdan yaz."
+    }
+  ],
+  "cta": {
+    "text": "Efekti siteme kurar mısınız? WhatsApp'tan yazın →",
+    "message": "Merhaba, Instagram'daki 10 site efekti videosunu gördüm, sitem için konuşabilir miyiz?"
+  }
 }
 ];
