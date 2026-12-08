@@ -471,11 +471,11 @@ const afyonServiceLd = () => ({
 
 const afyonBody = () => `<section class="s">
   <span class="eyebrow">Afyonkarahisar</span>
-  <h1>Afyon'da <em>web sitesi</em> yaptırmak</h1>
-  <p class="lead">Lara Afyonkarahisar'da. Afyon'daki işletmeler için web sitesi yapıyorum: tasarım, kod ve metin aynı elden çıkar.</p>
+  <h1>Afyonkarahisar <em>web tasarım</em>: Afyon'da web sitesi</h1>
+  <p class="lead">Lara Afyonkarahisar'da. Afyon web tasarım işini baştan sona ben yapıyorum: tasarım, kod ve metin aynı elden çıkar.</p>
   <p><a class="btn" href="${waLink("Merhaba, Afyon'daki işletmem için web sitesi yaptırmak istiyorum.")}" rel="noopener">WhatsApp'tan yazın <span class="dot" aria-hidden="true"></span></a> <a class="btn ghost" href="/checkup/">Mevcut sitenizi ücretsiz test edin</a></p>
   <div class="prose">
-    <h2>Ne yapıyorum?</h2>
+    <h2>Afyon web tasarımı: ne yapıyorum?</h2>
     <ul>
       <li><strong>Tanıtım sitesi:</strong> ne iş yaptığınızı, nerede olduğunuzu ve nasıl ulaşılacağını ilk ekranda söyleyen, telefonda hızlı açılan site.</li>
       <li><strong>Katalog ve teklif sitesi:</strong> ürün listesi ve "fiyat isteyin" formu. Afyon'un mermer, gıda ve üretim firmaları için uygun.</li>
@@ -823,8 +823,8 @@ export const pages = [
   {
     path: "/afyon-web-tasarim/",
     file: "afyon-web-tasarim/index.html",
-    title: "Afyon web tasarım: web sitesi 5.000 ₺'den",
-    description: "Afyon web tasarım: Afyonkarahisar'daki işletmeler için web sitesi. Tanıtım siteleri 5.000 ₺'den başlar, yazılı teklif 24 saat içinde.",
+    title: "Afyonkarahisar web tasarım: web sitesi 5.000 ₺'den",
+    description: "Afyon web tasarım: Afyonkarahisar web tasarım arayan işletmeler için web sitesi. Tanıtım siteleri 5.000 ₺'den başlar, yazılı teklif 24 saat içinde.",
     jsonLd: [afyonServiceLd(), faqLd(afyonFaq)],
     crumbs: [{ href: "/", label: "Ana sayfa" }, { href: "/afyon-web-tasarim/", label: "Afyon web tasarım" }],
     body: afyonBody,

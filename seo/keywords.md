@@ -23,6 +23,9 @@ Kaynak: OR = OpenRush (Türkiye, Türkçe), US = Ubersuggest (locId 2792, tr). Z
 | 2026-12-06 | OR | istanbul web tasarım ajansı | 170 | MEDIUM | /istanbul-web-tasarim/ | Aynı sayfa (dolaylı) |
 | 2026-12-06 | OR | istanbul üniversitesi web tasarım ve kodlama | 140 | LOW | — | Alakasız (eğitim), hedefleme |
 | 2026-12-07 | OR | ankara web tasarım | 2.900 | MEDIUM, CPC $3,87 (US SD 48) | /ankara-web-tasarim/ | Sayfa açıldı (bu PR) |
+| 2026-12-08 | GSC (OR) | afyon web tasarım / web tasarım afyon / afyonkarahisar web tasarım / afyon web tasarımı | 6 / 3 / 2 / 2 gösterim | sıra 25-58 | /afyon-web-tasarim/ | Başlık, H1, lead ve H2'ye ifade eklendi (bu PR) |
+| 2026-12-08 | GSC (OR) | chatgpt enterprise fiyat / chatgpt enterprise nedir | 7 / 1 gösterim | sıra 9,4 / 11 | /blog/chatgpt-business-hub-ucretli-mi/ | İki kısa cevap bölümü eklendi (bu PR) |
+| 2026-12-08 | GSC (OR) | konum çıkmıyor / işletme profilim / chatgpt'de görünmek | 1 gösterim each | sıra 8 / 11 / 25 | haritada-gorunmuyor, google-isletme-profili-nedir, yapay-zeka-aramalarinda-gorunmek | Birer ara başlık eklendi (bu PR) |
 
 ## Notlar
 
@@ -31,3 +34,4 @@ Kaynak: OR = OpenRush (Türkiye, Türkçe), US = Ubersuggest (locId 2792, tr). Z
 - 2026-12-07 SERP (OR, ankara web tasarım): ilk 10'da ajans ana sayfaları (mikroarea, makrokey, dijitra, dogucanguler, isimizdijital, webkod), "nasıl seçilir" rehberleri, Yandex dizini; harita paketi var. Trend: 12 ay 1.600-4.400, aralık-ocak zirve. Niyet navigational.
 - 2026-12-07 Search Console (son 28 gün): 553 gösterim, 11 tık, ort. sıra 11,7. Sorgu tarafında marka dışı tek anlamlı grup Business Hub (dün meta yenilendi, ölçülmeden dokunulmadı); "afyon web tasarım" 4 gösterim sıra 26. Ankara sayfası için GSC'de henüz veri yok.
 - Sıradaki: İzmir (1.900, SD 16).
+- 2026-12-08 İçerik boşluğu analizi (GSC 3 ay, 70 sorgu): chatgpt kurumsal üyelik / şirket üyeliği / işletme hesabı / business plan (~17 gösterim, sıra 9-26) ucretli-mi yazısına bölüm olarak eklendi (#136). Henüz ele alınmayanlar: e-ticaret belgeleri ve şirket kurma (3 gösterim, sıra 71-97, hizmet dışı), sultandağı web tasarım (1 gösterim).

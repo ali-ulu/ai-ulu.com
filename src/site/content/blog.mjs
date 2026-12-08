@@ -491,7 +491,7 @@ export const posts = [
     "description": "Müşterileriniz artık ChatGPT ve Gemini'ye de soruyor. Sitenizin yapay zekâ yanıtlarında yer alabilmesi için yapılması gereken 6 teknik adım.",
     "targetQuery": "web sitesi google'da nasıl üst sıralara çıkar, yapay zeka aramalarında görünmek, llms.txt nedir",
     "published": "2026-11-11",
-    "updated": "2026-11-23",
+    "updated": "2026-12-08",
     "body": [
       {
         "p": "İnsanlar artık \"en iyi X hangisi\" sorusunu Google'ın yanı sıra ChatGPT, Gemini ve Perplexity gibi asistanlara da soruyor. Bu asistanlar cevabı büyük ölçüde web sayfalarını okuyarak kurar. Siteniz okunmuyor ya da bilgileri tutarsızsa cevapta yer almanız zorlaşır. Aşağıdaki altı adımı kendiniz kontrol edebilirsiniz; çoğu bir akşamlık iş."
@@ -576,6 +576,12 @@ export const posts = [
       },
       {
         "p": "Google İşletme Profili'ni doğrulayın, çalışma saatlerini, hizmetleri ve fotoğrafları güncel tutun. Adımlar [Google İşletme Profili rehberinde](/blog/google-isletme-profili-nedir/). Uygunsa ChatGPT'deki işletme kaydını da kontrol edin; ayrıntılar için [ChatGPT Business Hub nedir](/blog/chatgpt-business-hub-nedir/) yazısına bakın."
+      },
+      {
+        "h": "ChatGPT'de görünmek ne demek?"
+      },
+      {
+        "p": "ChatGPT'de görünmek, asistanın sorulan soruya cevap verirken sitenizi kaynak olarak okuyup anması demektir. Bunu satın alamazsınız ve kimse garanti edemez; yapılabilen, yukarıdaki adımlarla sitenizi okunabilir ve tutarlı tutmaktır. ChatGPT'nin işletme profili tarafı ayrı bir kanaldır: [Business Hub nedir](/blog/chatgpt-business-hub-nedir/) yazısına bakın."
       },
       {
         "h": "Neler işe yaramaz?"
@@ -1252,7 +1258,7 @@ export const posts = [
     "description": "Business Hub, ChatGPT Business ve Enterprise aynı şey değil. Hangisi kim için, Business Hub için ne gerekiyor? Net cevaplar.",
     "targetQuery": "ChatGPT Business Hub ücretli mi, ChatGPT Business Hub fiyat, ChatGPT Business ile Business Hub farkı",
     "published": "2026-11-29",
-    "updated": "2026-11-29",
+    "updated": "2026-12-08",
     "related": [
       "chatgpt-business-hub-nedir",
       "chatgpt-business-hub-kurulumu",
@@ -1281,6 +1287,24 @@ export const posts = [
           "**ChatGPT Business:** Ekipler için ücretli çalışma alanı; koltuk sayısına göre satılır. İşletme profiliyle ilgisi yok.",
           "**ChatGPT Enterprise:** Kurumlar için ayrı sözleşmeyle satılan sürüm. Profil talebi için şart değildir."
         ]
+      },
+      {
+        "h": "ChatGPT Enterprise nedir?"
+      },
+      {
+        "p": "Enterprise, kurumlar için ayrı sözleşmeyle satılan ChatGPT sürümüdür. ChatGPT Business'ın üst paketi değil, ayrı bir üründür; Business Hub'da işletme profili talep etmek için de gerekmez."
+      },
+      {
+        "h": "ChatGPT Enterprise fiyatı ne kadar?"
+      },
+      {
+        "p": "Bu yazıda rakam yok: Enterprise ayrı sözleşmeyle satıldığı için tutar kuruma ve kapsama göre değişir, abonelik ücretleri de ülkeye, para birimine ve döneme göre farklılaşır. Güncel bilgiyi OpenAI'nin kendi fiyatlandırma ve satış sayfalarından alın. Business Hub için bu ücretlerin hiçbiri gerekmiyor."
+      },
+      {
+        "h": "Kurumsal üyelik, şirket hesabı, business plan: hangisi ne?"
+      },
+      {
+        "p": "Aramalarda \"kurumsal üyelik\", \"şirket üyeliği\", \"işletme hesabı\" ve \"business plan\" gibi farklı adlar geçiyor; çoğu aynı iki üründen birini kastediyor. Ekip için ücretli çalışma alanı arıyorsanız aradığınız ChatGPT Business'tır. Büyük kurum için ayrı sözleşme arıyorsanız ChatGPT Enterprise'tır. İşletmenizin ChatGPT'de görünmesi için profil talep etmekse üçüncü, ayrı bir iştir: Business Hub. Plan adları ve koşullar değişebildiği için satın almadan önce güncel bilgiyi OpenAI'nin kendi sayfalarından kontrol edin."
       },
       {
         "h": "Profil talebi için ne gerekiyor?"
@@ -1436,7 +1460,7 @@ export const posts = [
     "description": "Google İşletme Profili nedir, nasıl açılır ve doğrulama nasıl geçilir? Yerel sıralama faktörlerinden kategori ve yorumlara adım adım rehber.",
     "targetQuery": "google işletme profili, google işletme profili nasıl yapılır, google haritalarda işletme",
     "published": "2026-11-30",
-    "updated": "2026-11-30",
+    "updated": "2026-12-08",
     "related": [
       "google-isletme-profili-dogrulama",
       "haritada-gorunmuyor",
@@ -1511,6 +1535,12 @@ export const posts = [
       },
       {
         "p": "İşletme adı, adres ve telefon üç yerde birebir aynı olsun: siteniz, İşletme Profiliniz ve sosyal hesaplarınız. Sitede `LocalBusiness` yapılandırılmış verisi, bu bilgilerin makine tarafından doğru okunmasını kolaylaştırır. Yapay zekâ asistanlarının sizi anlatması için gereken altı adım [yapay zekâ aramalarında görünmek](/blog/yapay-zeka-aramalarinda-gorunmek/) yazısında. ChatGPT tarafı ayrı bir kanaldır. [ChatGPT Business Hub nedir](/blog/chatgpt-business-hub-nedir/) yazısı, iki sistemin aynı şey olmadığını anlatıyor."
+      },
+      {
+        "h": "İşletme profilim ne durumda? Hızlı bakış"
+      },
+      {
+        "p": "Kendi profilinizi görmek için Google'da işletme adınızı arayın; profili yönettiğiniz hesapla giriş yapmışsanız sonuçta düzenleme seçenekleri de görünür. Profil doğrulanmamışsa bilgilerini düzenleyemezsiniz; adımlar yukarıda ve [doğrulama sorunları yazısında](/blog/google-isletme-profili-dogrulama/)."
       },
       {
         "h": "Bir akşamlık kontrol listesi"
@@ -1691,7 +1721,7 @@ export const posts = [
     "description": "Profiliniz var ama Haritalarda çıkmıyor mu? Doğrulanmamış kayıt, eksik bilgi ve düşük belirginlik dâhil 8 neden; her biri için çözüm.",
     "targetQuery": "google haritalarda çıkmıyor, google maps işletme görünmüyor, google aramada işletme çıkmıyor",
     "published": "2026-11-30",
-    "updated": "2026-11-30",
+    "updated": "2026-12-08",
     "related": [
       "google-isletme-profili-nedir",
       "google-isletme-profili-dogrulama",
@@ -1706,6 +1736,12 @@ export const posts = [
       },
       {
         "p": "Google Arama'da tam işletme adınızı ve şehrinizi yazın. Harita kutusu ve işletme kaydı çıkıyor mu? Çıkmıyorsa şu kontrolleri yapın: farklı bir cihazdan arayın, konumunuzu kapatıp tekrar deneyin, giriş yapmadığınız bir sekmeden bakın. Google, `site:` sorgularının eksik sonuç verebileceğini ve kesin cevabın Search Console'dan alındığını söylüyor. Kayıt çıkıyorsa sorun görünürlük değil, sıralama olabilir. O zaman [yerel SEO yazısı](/blog/yerel-seo-nedir/) devreye girer."
+      },
+      {
+        "h": "Konum çıkmıyor derken neyi kastediyorsunuz?"
+      },
+      {
+        "p": "Üç farklı durum olabilir: işletmenizin konumu hiç görünmüyor, harita pini yanlış yerde ya da siz kendi cihazınızda konum izni verilmediği için yakınınızdaki sonuçları göremiyorsunuz. İlkinde aşağıdaki 1-4. maddeler (profil, doğrulama, askıya alma, eksik bilgi), ikincisinde adres ve pin kontrolü, üçüncüsünde tarayıcı ya da telefonun konum iznine bakın."
       },
       {
         "h": "1. Profil yok ya da sahiplenilmemiş"
