@@ -1301,6 +1301,12 @@ export const posts = [
         "p": "Bu yazıda rakam yok: Enterprise ayrı sözleşmeyle satıldığı için tutar kuruma ve kapsama göre değişir, abonelik ücretleri de ülkeye, para birimine ve döneme göre farklılaşır. Güncel bilgiyi OpenAI'nin kendi fiyatlandırma ve satış sayfalarından alın. Business Hub için bu ücretlerin hiçbiri gerekmiyor."
       },
       {
+        "h": "Kurumsal üyelik, şirket hesabı, business plan: hangisi ne?"
+      },
+      {
+        "p": "Aramalarda \"kurumsal üyelik\", \"şirket üyeliği\", \"işletme hesabı\" ve \"business plan\" gibi farklı adlar geçiyor; çoğu aynı iki üründen birini kastediyor. Ekip için ücretli çalışma alanı arıyorsanız aradığınız ChatGPT Business'tır. Büyük kurum için ayrı sözleşme arıyorsanız ChatGPT Enterprise'tır. İşletmenizin ChatGPT'de görünmesi için profil talep etmekse üçüncü, ayrı bir iştir: Business Hub. Plan adları ve koşullar değişebildiği için satın almadan önce güncel bilgiyi OpenAI'nin kendi sayfalarından kontrol edin."
+      },
+      {
         "h": "Profil talebi için ne gerekiyor?"
       },
       {
