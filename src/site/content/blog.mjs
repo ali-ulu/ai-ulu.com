@@ -1540,6 +1540,9 @@ export const posts = [
         "h": "İşletme profilim ne durumda? Hızlı bakış"
       },
       {
+        "p": "Karıştırılmasın: Google'ın 2026'da açtığı Arama Profili (Search profiles) ayrı bir üründür; en az 10.000 takipçili içerik üreticileri ve markalar içindir, haritada görünmeyi sağlamaz. Ayrıntılar [Google Arama Profili](/blog/google-arama-profili/) yazısında."
+      },
+      {
         "p": "Kendi profilinizi görmek için Google'da işletme adınızı arayın; profili yönettiğiniz hesapla giriş yapmışsanız sonuçta düzenleme seçenekleri de görünür. Profil doğrulanmamışsa bilgilerini düzenleyemezsiniz; adımlar yukarıda ve [doğrulama sorunları yazısında](/blog/google-isletme-profili-dogrulama/)."
       },
       {
@@ -2821,6 +2824,154 @@ export const posts = [
   "cta": {
     "text": "Efekti siteme kurar mısınız? WhatsApp'tan yazın →",
     "message": "Merhaba, Instagram'daki 10 site efekti videosunu gördüm, sitem için konuşabilir miyiz?"
+  }
+},
+{
+  "slug": "google-arama-profili",
+  "title": "Google Arama Profili nedir? 10.000 takipçi şartı, kurulum ve doğru bilinen yanlışlar",
+  "metaTitle": "Google Arama Profili: şartlar ve kurulum",
+  "description": "Google Arama Profili dünya geneline açıldı: 10.000 takipçi şartı, kurulum adımları, 8 sabit gönderi ve sıralamaya etkisi hakkında Google ne diyor?",
+  "targetQuery": "google arama profili, google search profile, google profil 10 bin takipçi, profile.google.com claim",
+  "published": "2026-12-09",
+  "updated": "2026-12-09",
+  "related": [
+    "google-isletme-profili-nedir",
+    "instagram-varken-web-sitesi-gerekli-mi",
+    "yapay-zeka-aramalarinda-gorunmek"
+  ],
+  "body": [
+    {
+      "p": "Google Arama Profili (İngilizcesi Search profiles), içerik üreticilerinin, yayıncıların ve markaların Instagram, YouTube, TikTok ve X hesaplarını, web sitesini ve kısa tanıtımını Google'da tek bir sayfada toplamasını sağlayan özellik. Adınız aratıldığında bilgi panelinden bu sayfaya geçilebiliyor. Google, 1 Aralık 2026'da özelliğin dünya geneline açıldığını duyurdu."
+    },
+    {
+      "h": "Kısa cevap"
+    },
+    {
+      "ul": [
+        "**Kimler alabilir:** YouTube, Instagram, X veya TikTok'tan en az birinde 10.000 ya da daha fazla takipçisi olan, 18 yaşını doldurmuş hesap sahipleri.",
+        "**Nereden:** `profile.google.com/claim` adresinden, Google hesabınızla.",
+        "**Ne eklenir:** ad, kısa tanıtım, profil ve kapak görseli, bağlı platformlar, en fazla 8 sabit gönderi ve en fazla 8 web bağlantısı.",
+        "**Ne yapmaz:** Google'ın yardım sayfasına göre profil değişiklikleri arama sıralamanızı etkilemez.",
+        "**Ücret:** Google bir ücret istemiyor."
+      ]
+    },
+    {
+      "h": "Nasıl ortaya çıktı?"
+    },
+    {
+      "p": "Google özelliği Haziran 2026'da yalnızca ABD'de, \"kayda değer takipçisi olan\" yayıncı ve üreticiler için açtı. Ağustos 2026'da eşik YouTube, Instagram ve X için 35.000'e, TikTok için 100.000'e indi. Aralık 2026'da eşik 10.000'e indi ve Google özelliğin dünya geneline açıldığını duyurdu. Duyuruda ülke listesi yok; Türkiye ayrıca anılmıyor, ama uygun hesap sahipleri profil talep edebiliyor."
+    },
+    {
+      "h": "Şartlar"
+    },
+    {
+      "ul": [
+        "**Takipçi:** desteklenen dört platformdan en az birinde 10.000 abone veya takipçi. Diğer platformları isteğe bağlı eklersiniz.",
+        "**Yaş:** 18 yaş ve üstü. 18 yaşından küçük bir üreticinin profilini 18 yaşından büyük birinin Google hesabı yönetebilir.",
+        "**İçerik:** Google'ın politika yönergelerine uygun olmalı.",
+        "**Hesap sınırı:** bir Google hesabı en fazla 10 profil yönetebilir. Bir profili yalnızca tek hesap sahiplenir; birden fazla yönetici rolü yok.",
+        "**Doğrulama:** Google gerekli görürse kimlik doğrulaması (örneğin kimlikle selfie) isteyebilir."
+      ]
+    },
+    {
+      "h": "Adım adım kurulum"
+    },
+    {
+      "p": "**1. Önce hazır profil var mı bakın.** Bilgi paneli olan kişi, marka ve yayıncılar için Google kendiliğinden bir profil oluşturmuş olabilir. Adınızı aratın, bilgi panelindeki \"Daha fazla\" menüsünden \"Arama profilini görüntüle\" seçeneğine bakın. Varsa yeni profil açmak yerine onu sahiplenin."
+    },
+    {
+      "p": "**2. Talep sayfasına girin.** `profile.google.com/claim` adresine gidip profili yönetecek Google hesabıyla giriş yapın. YouTube kanalınız varsa kanalın bağlı olduğu Google hesabını kullanın."
+    },
+    {
+      "p": "**3. Eşiği geçen hesabı bağlayın.** 10.000 takipçili platform hesabınıza giriş yapın. İsterseniz diğer platformları da ekleyin."
+    },
+    {
+      "p": "**4. Profili oluşturun ve düzenleyin.** \"Profil oluştur\" ile tamamlayın, ardından tanıtım metnini, görselleri, sabit gönderileri ve bağlantıları ekleyin."
+    },
+    {
+      "h": "Profilde neler düzenlenebilir?"
+    },
+    {
+      "ul": [
+        "**Ad ve tanıtım:** değişiklikler Google incelemesinden geçer; onaylanana kadar bekliyor simgesi görünür.",
+        "**Platformlar:** eklemek Google onayına bağlı; kaldırma ve sıralama hemen uygulanır.",
+        "**Görseller:** profil görseli için en az 256 × 256 piksel, kapak için 1080 × 1350 piksel öneriliyor. Kırpma önizlemesini mutlaka kontrol edin.",
+        "**Sabit gönderiler:** en fazla 8. Yalnızca son 365 günün en yeni 100 gönderisi arasından seçilebiliyor.",
+        "**Web bağlantıları:** en fazla 8, yalnızca `http` ve `https` adresleri. İşletmeniz varsa bunlardan biri kendi siteniz olmalı.",
+        "**İstatistikler (beta):** öne çıkan içerikler, toplam tıklama, gösterim ve ülkelere göre erişim. Yalnızca profili sahiplenen hesap görür."
+      ]
+    },
+    {
+      "h": "Dolaşan iddialar: doğru mu?"
+    },
+    {
+      "p": "Instagram'da paylaşılan özetlerin çoğu doğru, ama dört noktada Google'ın kendi belgeleriyle çelişiyor:"
+    },
+    {
+      "ul": [
+        "**\"Takip et butonu var\":** Google'ın belgelerinde düğmenin adı \"Favorilere ekle\". Ziyaretçi sizi favorilerine eklerse içeriğinizi Discover'da ve Arama'da daha sık görebilir. Bu bir sosyal medya takibi değil.",
+        "**\"Sıralamayı yükseltir\":** Google, profil değişikliklerinin arama sıralamasını etkilemediğini yazıyor. Profil, adınız aratıldığında derli toplu görünmenizi sağlar; \"web tasarım\" gibi genel bir aramada sizi öne çıkarmaz.",
+        "**\"10 bini geçince hemen açılır\":** Google'ın takipçi sayısını ne sıklıkla güncellediğine dair resmî bir açıklama yok. Destek forumunda sayının geç güncellendiğini yazan kullanıcılar var; bekleme süresi belirsiz.",
+        "**\"İşletme profilinin yerine geçer\":** geçmez. Fiziksel mekânı ya da hizmet bölgesi olan işletmenin haritada görünmesi [Google İşletme Profili](/blog/google-isletme-profili-nedir/) ile olur. Google'ın yardım sayfasına göre markaların mevcut bilgi paneli de değişmiyor."
+      ]
+    },
+    {
+      "h": "10.000 takipçiniz yoksa ne yapmalı?"
+    },
+    {
+      "p": "Çoğu küçük işletmenin bu eşiğe ihtiyacı yok. Müşteri sizi adınızla, ilçenizle ya da hizmetinizle arıyor ve karşısına üç şey çıkıyor: Google İşletme Profili, web siteniz ve sosyal hesaplarınız. Bu üçünde ad, adres ve telefon aynı olmalı. Arama Profili bunların üstüne eklenen bir vitrin; temeli yoksa boş kalır."
+    },
+    {
+      "ul": [
+        "**Haritada görünmek için:** [Google İşletme Profili](/blog/google-isletme-profili-nedir/) ve [doğrulama](/blog/google-isletme-profili-dogrulama/).",
+        "**Instagram yetmez mi sorusu için:** [Instagram varken web sitesi gerekli mi?](/blog/instagram-varken-web-sitesi-gerekli-mi/)",
+        "**ChatGPT ve Gemini'de anılmak için:** [yapay zekâ aramalarında görünmek](/blog/yapay-zeka-aramalarinda-gorunmek/)."
+      ]
+    },
+    {
+      "h": "Profiliniz varsa: sitenize rozet ekleyin"
+    },
+    {
+      "p": "Google, profili olanların sitelerine koyabileceği bir rozet yayımladı. Profil adresi `profile.google.com/@kullaniciadi` biçiminde. En basit hâli metin bağlantısı: `<a href=\"https://profile.google.com/@kullaniciadi\">Find us on Google Search</a>`. Görsel rozet kullanırsanız tıklama alanı en az 44 × 44 piksel olmalı ve Google logosunun rengi, oranı değiştirilmemeli. Ziyaretçi rozete tıklayıp sizi favorilerine eklerse içeriğiniz Discover'da daha sık çıkabilir."
+    },
+    {
+      "h": "Resmî kaynaklar"
+    },
+    {
+      "links": [
+        {
+          "label": "Google Arama Yardım: Yeni bir Arama profili oluşturma",
+          "href": "https://support.google.com/websearch/answer/16904498?hl=en"
+        },
+        {
+          "label": "Google Arama Yardım: Mevcut bir Arama profilini sahiplenme",
+          "href": "https://support.google.com/websearch/answer/16905608?hl=en"
+        },
+        {
+          "label": "Google Arama Yardım: Arama profilinizi yönetme",
+          "href": "https://support.google.com/websearch/answer/16904750?hl=en"
+        },
+        {
+          "label": "Google Search Central: Sitenize Arama profili rozeti ekleme",
+          "href": "https://developers.google.com/search/docs/appearance/search-profiles"
+        },
+        {
+          "label": "Google for Creators: Search profile",
+          "href": "https://creators.google/profile"
+        },
+        {
+          "label": "Google Blog: Yayıncı ve üreticiler için Arama profili (Haziran 2026)",
+          "href": "https://blog.google/products-and-platforms/products/search/a-new-profile-to-help-publishers-and-creators-highlight-their-work-on-search/"
+        }
+      ]
+    },
+    {
+      "note": "Tarihler ve eşikler 9 Aralık 2026 itibarıyla Google'ın yardım sayfalarından ve duyurularından alındı. Google şartları bu yıl iki kez değiştirdi; başvurmadan önce yardım sayfasını kontrol edin."
+    }
+  ],
+  "cta": {
+    "text": "Arama profilinize bağlanacak bir siteniz yok mu? WhatsApp'tan yazın →",
+    "message": "Merhaba, Google Arama Profili yazısını okudum. Profilime ve işletme profilime bağlanacak bir web sitesi için konuşabilir miyiz?"
   }
 }
 ];
