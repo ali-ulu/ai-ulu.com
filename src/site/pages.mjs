@@ -503,6 +503,7 @@ const bigCities = [
   { name: "İstanbul", href: "/istanbul-web-tasarim/", focus: "Rekabet en yoğun şehir. Fark yaratan, sitenin hızla açılması ve teklif isteğinin tek dokunuşla WhatsApp'a düşmesi. E-ticaret ve hizmet firmaları için uygun." },
   { name: "Ankara", href: "/ankara-web-tasarim/", focus: "Hukuk, danışmanlık, sağlık ve eğitim gibi güven satan meslekler ağırlıkta. Bu işlerde site, uzmanlığı ve iletişimi sade biçimde göstermeli." },
   { name: "İzmir", href: "/izmir-web-tasarim/", focus: "İhracat yapan üreticiler ve turizm işletmeleri çok. Katalog, teklif formu ve gerekirse İngilizce sayfa öne çıkar." },
+  { name: "Mersin", href: "/mersin-web-tasarim/", focus: "Liman, lojistik ve serbest bölge şehri; ilçelerde narenciye ve sera üreticileri. Hizmet türü, belge ve teklif formu net olan site işe yarar." },
   { name: "Bursa", focus: "Tekstil, otomotiv yan sanayi ve üretim firmaları. Ürün kataloğu ve kurumsal güven veren tanıtım sitesi işe yarar." },
   { name: "Gaziantep", href: "/gaziantep-web-tasarim/", focus: "Üretim ve ihracat şehri. Yabancı alıcı için İngilizce ve Arapça katalog, teklif formu ve güven veren firma sayfası." },
   { name: "Antalya", href: "/antalya-web-tasarim/", focus: "Otel, pansiyon, tur ve restoranlar. Randevu/rezervasyon talebi ve haritada doğru görünmek öncelikli." },
@@ -788,10 +789,47 @@ izmir.body = landingBody({
     <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; ek diller, katalog büyüklüğü ve rezervasyon modülü teklifte ayrı yazılır. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>, piyasa aralıkları <a href="/blog/web-sitesi-fiyatlari-2026/">2026 fiyat rehberinde</a>.</p>`,
 });
 
+// "mersin web tasarım" 1.600/ay, rekabet MEDIUM, CPC $3,50 (OpenRush, TR, Dec 2026; US SD 18).
+// SERP: local agency home pages, Facebook pages and directories (yelp, firmaekle, armut);
+// map pack present. Mersin's demand is port/free-zone logistics, citrus and greenhouse
+// producers in the districts, and coastal tourism, so the page covers those.
+const mersinFaq = [
+  { q: "Mersin'de yüz yüze görüşüyor musunuz?", a: "Hayır, görüşme ve teslim online yapılır: görüntülü görüşme, yazılı teklif ve canlı bağlantıdan izlenen ara sürüm. Yüz yüze görüşme yalnızca Afyonkarahisar'da." },
+  { q: "Lojistik ya da gümrük firmasıyız, hangi sayfalar gerekir?", a: "Hizmet türleri, çalışılan hatlar, belgeler ve teklif isteme formu yeterli bir başlangıçtır. Yabancı müşteri varsa İngilizce sayfa eklenir; her dil teklifte ayrı kalem olarak yazılır." },
+  { q: "Tanıtım sitesi 3 günde biter mi?", a: "Evet, yalnızca tanıtım siteleri için. Çok dilli yapı, ürün kataloğu ya da e-ticaret için süre teklifte ayrıca yazılır." },
+];
+
+const mersin = {
+  slug: "mersin-web-tasarim",
+  name: "Mersin web tasarım",
+  area: { "@type": "City", name: "Mersin" },
+  faq: mersinFaq,
+};
+mersin.body = landingBody({
+  eyebrow: "Mersin",
+  h1: "Mersin <em>web tasarım</em>: lojistik, tarım ve turizm işletmeleri için",
+  lead: "Mersin'deki firmalara online web sitesi. Liman ve serbest bölge şehrinde müşteri sizi önce Google'da arar; ilçelerdeki üretici ve sahil işletmeleri için de site, telefonu çaldıran ilk yer.",
+  wa: "Merhaba, Mersin'deki firmam için web sitesi yaptırmak istiyorum.",
+  faq: mersinFaq,
+  prose: `<h2>Mersin'de sitenin işi ne?</h2>
+    <ul>
+      <li><strong>Liman, lojistik ve gümrük hizmetleri:</strong> nakliye, depolama, gümrük müşavirliği ve forwarding firmalarında müşteri teklif istemeden önce firmanın hangi hatlarda ve hangi belgelerle çalıştığına bakar. Hizmet türleri, çalışılan yönler ve yetkili iletişimi tek sayfada okunmalı. Firma ölçeği için <a href="/kurumsal-web-tasarim/">kurumsal web tasarım</a> sayfasına bakın.</li>
+      <li><strong>Serbest bölge ve ihracatçı firmalar:</strong> yurt dışı alıcıya dönük ürün grupları, kapasite ve belgeler İngilizce sayfada da aynı düzende durmalı; her ürüne teklif isteme düğmesi konur, fiyat göstermek zorunlu değildir.</li>
+      <li><strong>İlçelerdeki üreticiler:</strong> Erdemli, Silifke ya da Anamur gibi ilçelerde sera, narenciye ve muz üretenler için ürün listesi, sevkiyat bilgisi ve doğrudan sipariş ya da toptan teklif yolu yeterlidir. Haritada kayıt doğruysa yöre aramalarında da görünürsünüz; haritada çıkmama nedenleri <a href="/blog/haritada-gorunmuyor/">bu yazıda</a>.</li>
+      <li><strong>Sahil turizmi ve şehir içi hizmetler:</strong> Kızkalesi, Erdemli ya da merkez ilçelerdeki pansiyon, restoran ve klinik gibi işletmelerde sitedeki adres ve telefon <a href="/blog/google-isletme-profili-nedir/">Google İşletme Profili</a> ile aynı olmalı; rezervasyon ya da randevu talebi WhatsApp'a düşmeli.</li>
+    </ul>
+    <h2>Tanıtım sitesi mi, katalog mu, e-ticaret mi?</h2>
+    <p>Hizmet firmasında birkaç sayfalık tanıtım sitesi yeter. Ürün sayısı büyüdükçe kategori ve ürün sayfalarıyla katalog yapısı gerekir. Online satış yapılacaksa gerekenler <a href="/blog/e-ticaret-sitesi-kurmak/">e-ticaret yazısında</a>.</p>
+    ${processHtml}
+    <h2>Fiyat</h2>
+    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; ek diller, katalog büyüklüğü ve rezervasyon modülü teklifte ayrı yazılır. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>, piyasa aralıkları <a href="/blog/web-sitesi-fiyatlari-2026/">2026 fiyat rehberinde</a>.</p>`,
+});
+
 const landings = [
   { ...istanbul, title: "İstanbul web tasarım: ilçe ve e-ticaret odaklı site", description: "İstanbul web tasarım: ilçenizde aranınca bulunan, hızlı açılan ve WhatsApp'tan teklif alan web sitesi. Online süreç, tanıtım siteleri 5.000 ₺'den." },
   { ...ankara, title: "Ankara web tasarım: avukat, danışman ve klinik siteleri", description: "Ankara web tasarım: avukat, danışman, klinik ve tedarikçiler için güven veren, hızlı web sitesi. Online süreç, tanıtım siteleri 5.000 ₺'den." },
   { ...izmir, title: "İzmir web tasarım: ihracat, katalog ve turizm siteleri", description: "İzmir web tasarım: ihracatçı, üretici ve turizm işletmeleri için çok dilli katalog ve teklif sitesi. Online süreç, tanıtım siteleri 5.000 ₺'den." },
+  { ...mersin, title: "Mersin web tasarım: lojistik, tarım ve turizm siteleri", description: "Mersin web tasarım: lojistik, ihracat, üretici ve turizm işletmeleri için hızlı, çok dilli web sitesi. Online süreç, tanıtım siteleri 5.000 ₺'den." },
   { ...kurumsal, title: "Kurumsal web tasarım: firmaya özel, kod sizin", description: "Kurumsal web tasarım: firmanıza özel tasarım, hızlı ve mobil uyumlu kurumsal web sitesi. Yazılı teklif 24 saat içinde, kod ve alan adı sizin." },
   { ...antalya, title: "Antalya web tasarım: otel ve turizm siteleri", description: "Antalya web tasarım: otel, tur ve restoranlar için çok dilli, doğrudan rezervasyon talebi alan web sitesi. Tanıtım siteleri 5.000 ₺'den." },
   { ...gaziantep, title: "Gaziantep web tasarım: katalog ve ihracat siteleri", description: "Gaziantep web tasarım: üretici ve ihracatçılar için İngilizce/Arapça katalog ve teklif sitesi. Tanıtım siteleri 5.000 ₺'den, online süreç." },
