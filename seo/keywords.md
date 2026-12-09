@@ -29,6 +29,9 @@ Kaynak: OR = OpenRush (Türkiye, Türkçe), US = Ubersuggest (locId 2792, tr). Z
 | 2026-12-08 | OR | izmir web tasarım | 1.900 | MEDIUM, CPC $2,59 (US SD 16) | /izmir-web-tasarim/ | Sayfa açıldı (#137) |
 | 2026-12-09 | OR | google arama profili / google search profile (+ öneriler) | 0-10 (veri Ekim 2026'ya kadar; özellik 1 Aralık'ta açıldı) | ölçülemedi | /blog/google-arama-profili/ | Kullanıcı isteğiyle haber/rehber yazısı; talep henüz ölçülemiyor |
 | 2026-12-09 | OR | mersin web tasarım | 1.600 | MEDIUM, CPC $3,50 (US SD 18) | /mersin-web-tasarim/ | Sayfa açıldı (bu PR) |
+| 2026-12-09 | US | konya web tasarım | 880 | SD 25 | — | Aday |
+| 2026-12-09 | US | eskişehir web tasarım | 880 | SD 34 | — | Aday |
+| 2026-12-09 | US | denizli web tasarım | 390 | SD 43 | — | Düşük öncelik |
 
 ## Notlar
 
@@ -38,6 +41,7 @@ Kaynak: OR = OpenRush (Türkiye, Türkçe), US = Ubersuggest (locId 2792, tr). Z
 - 2026-12-07 Search Console (son 28 gün): 553 gösterim, 11 tık, ort. sıra 11,7. Sorgu tarafında marka dışı tek anlamlı grup Business Hub (dün meta yenilendi, ölçülmeden dokunulmadı); "afyon web tasarım" 4 gösterim sıra 26. Ankara sayfası için GSC'de henüz veri yok.
 - 2026-12-08 SERP (OR, izmir web tasarım): ilk 10'da Facebook sayfası, dizinler (compatlas, yelp, 1007medya firma rehberi, webtasarimsitesi.com), yerel ajans siteleri (izmirweb, webtasarimciizmir, corebytetech, arcewebajans); harita paketi ve reklam var. Niyet navigational. Trend 24 ay: çoğu ay 1.300-1.900; Mart 2026 4.400, Mayıs 2025 9.900 tepe.
 - 2026-12-08 Search Console (son 28 gün, ön veri): 618 gösterim, 12 tık, ort. sıra 11,6. Gösterimi olan sayfalar #136 ile ele alındı (bugün yayında); ölçülmeden tekrar dokunulmadı.
+- 2026-12-09: #146 merge edildi, yayında, IndexNow 200 (40 URL). Google için Search Console indeksleme isteği elle yapılmalı.
 - İstanbul, Ankara, İzmir, Mersin sayfaları tamam. Sıradaki aday (sayfası yok, hacim yüksek, düşük SD): alanya 1.300/SD 10, kayseri 1.300/SD 30, bursa 1.000/SD 25 (Bursa /online-web-tasarim/ içinde kısa bölüm olarak var).
 - 2026-12-08 İçerik boşluğu analizi (GSC 3 ay, 70 sorgu): chatgpt kurumsal üyelik / şirket üyeliği / işletme hesabı / business plan (~17 gösterim, sıra 9-26) ucretli-mi yazısına bölüm olarak eklendi (#136). Henüz ele alınmayanlar: e-ticaret belgeleri ve şirket kurma (3 gösterim, sıra 71-97, hizmet dışı), sultandağı web tasarım (1 gösterim).
 - 2026-12-09 SERP (OR, mersin web tasarım): ilk 10'da yerel ajans ana sayfaları (aratsana, mersintasarim.web.tr, kasvaajans), Facebook sayfaları, dizinler (yelp, firmaekle, armut), about.me; harita paketi var. Niyet navigational. Trend 24 ay: 480-2.900, Ocak ve Mayıs 2026 zirve (2.900), Eylül-Ekim 2026 720-880.
