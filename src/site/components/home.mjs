@@ -139,6 +139,7 @@ const areaPages = {
   İstanbul: "/istanbul-web-tasarim/",
   Ankara: "/ankara-web-tasarim/",
   İzmir: "/izmir-web-tasarim/",
+  Mersin: "/mersin-web-tasarim/",
   Antalya: "/antalya-web-tasarim/",
   Gaziantep: "/gaziantep-web-tasarim/",
 };
