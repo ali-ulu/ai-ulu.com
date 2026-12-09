@@ -26,7 +26,8 @@ Kaynak: OR = OpenRush (Türkiye, Türkçe), US = Ubersuggest (locId 2792, tr). Z
 | 2026-12-08 | GSC (OR) | afyon web tasarım / web tasarım afyon / afyonkarahisar web tasarım / afyon web tasarımı | 6 / 3 / 2 / 2 gösterim | sıra 25-58 | /afyon-web-tasarim/ | Başlık, H1, lead ve H2'ye ifade eklendi (bu PR) |
 | 2026-12-08 | GSC (OR) | chatgpt enterprise fiyat / chatgpt enterprise nedir | 7 / 1 gösterim | sıra 9,4 / 11 | /blog/chatgpt-business-hub-ucretli-mi/ | İki kısa cevap bölümü eklendi (bu PR) |
 | 2026-12-08 | GSC (OR) | konum çıkmıyor / işletme profilim / chatgpt'de görünmek | 1 gösterim each | sıra 8 / 11 / 25 | haritada-gorunmuyor, google-isletme-profili-nedir, yapay-zeka-aramalarinda-gorunmek | Birer ara başlık eklendi (bu PR) |
-| 2026-12-08 | OR | izmir web tasarım | 1.900 | MEDIUM, CPC $2,59 (US SD 16) | /izmir-web-tasarim/ | Sayfa açıldı (bu PR) |
+| 2026-12-08 | OR | izmir web tasarım | 1.900 | MEDIUM, CPC $2,59 (US SD 16) | /izmir-web-tasarim/ | Sayfa açıldı (#137) |
+| 2026-12-09 | OR | google arama profili / google search profile (+ öneriler) | 0-10 (veri Ekim 2026'ya kadar; özellik 1 Aralık'ta açıldı) | ölçülemedi | /blog/google-arama-profili/ | Kullanıcı isteğiyle haber/rehber yazısı; talep henüz ölçülemiyor |
 
 ## Notlar
 
