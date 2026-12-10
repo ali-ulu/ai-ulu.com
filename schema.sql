@@ -53,3 +53,19 @@ CREATE TABLE IF NOT EXISTS hits (
 
 CREATE INDEX IF NOT EXISTS idx_hits_day
   ON hits(day DESC);
+
+-- AI crawler hits. The page-view beacon above only fires in a browser, so a
+-- crawler leaves no trace unless the Worker records the request itself. One row
+-- per (day, bot, path); no IP and no identifier. The bot name is what the
+-- User-Agent claimed — Cloudflare's verified-bot signal or the crawler's
+-- published IP ranges are what prove it.
+CREATE TABLE IF NOT EXISTS bot_hits (
+  day   TEXT NOT NULL,
+  bot   TEXT NOT NULL,
+  path  TEXT NOT NULL,
+  views INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (day, bot, path)
+);
+
+CREATE INDEX IF NOT EXISTS idx_bot_hits_day
+  ON bot_hits(day DESC);

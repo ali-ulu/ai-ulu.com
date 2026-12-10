@@ -30,7 +30,14 @@ npm run geo:audit -- ai-ulu.com --max-pages 8 --out geo-report.html  # score a s
 
 - `robots.txt` allows every crawler and lists the sitemap; AI crawlers (GPTBot, PerplexityBot,
   ClaudeBot, Google-Extended) are named so the site stays eligible for AI answers. `llms.txt` is
-  published for the same reason.
+  published for the same reason, and `/.well-known/ai.txt` states the policy per crawler role
+  (search, training, user-triggered) — training access is allowed on purpose, not by accident.
+- Crawlers never run the page-view beacon, so the Worker records their own requests in D1
+  (`bot_hits`: day, bot, path, counter — no IP). Read it back with the token that also guards the
+  report queue:
+  `curl -H "Authorization: Bearer $REPORT_QUEUE_TOKEN" https://ai-ulu.com/api/bot-hits?days=30`
+  The `bot` column is what the User-Agent claimed; treat Cloudflare's verified-bot signal as the
+  authoritative check before drawing conclusions from a name.
 - Deploying from `main` runs `npm run ping` after the Cloudflare deploy. It posts the sitemap
   URLs to [IndexNow](https://www.indexnow.org/) (Bing, Yandex and partners) using the key in
   `src/site/config.mjs`. The build serves the matching key file at `/<key>.txt`.

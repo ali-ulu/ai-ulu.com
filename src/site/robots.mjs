@@ -18,7 +18,45 @@ export const AI_CRAWLERS = [
   "MistralAI-User",
 ];
 
+// Why each crawler is allowed. The three roles partition AI_CRAWLERS; a test
+// keeps the lists and AI_CRAWLERS from drifting apart. robots.txt treats every
+// name the same, but ai.txt states the reasoning so the choice is on record.
+export const CRAWLER_ROLES = {
+  // Fetch a page to answer a search query; without them the site cannot appear.
+  search: ["OAI-SearchBot", "Claude-SearchBot", "PerplexityBot", "DuckAssistBot"],
+  // Collect text for model training. Allowed on purpose: the owner trades
+  // training access for a better chance of being described correctly.
+  training: ["GPTBot", "ClaudeBot", "Google-Extended", "Applebot-Extended", "Amazonbot", "meta-externalagent"],
+  // Fetch one page because a person asked about it right now.
+  user: ["ChatGPT-User", "Claude-User", "Perplexity-User", "MistralAI-User"],
+};
+
+// Longest name first: the Claude-SearchBot User-Agent also contains
+// "claudebot" (its contact address), so a plain includes() over AI_CRAWLERS
+// would file search traffic under the training crawler.
+const CRAWLERS_LONGEST_FIRST = [...AI_CRAWLERS].sort((a, b) => b.length - a.length);
+
+// The User-Agent a crawler sends is self-declared and trivially spoofed. This
+// only answers "did something claiming to be GPTBot reach us"; Cloudflare's
+// verified-bot signal or the published IP ranges answer "was it really GPTBot".
+export function aiCrawlerFromUserAgent(userAgent) {
+  const ua = String(userAgent ?? "").toLowerCase();
+  if (!ua) return "";
+  return CRAWLERS_LONGEST_FIRST.find((name) => ua.includes(name.toLowerCase())) ?? "";
+}
+
 const groups = (list) => list.map((ua) => `User-agent: ${ua}\nAllow: /\nDisallow: /api/`).join("\n\n");
+
+const policy = () => `# Policy:
+# - Search and answer crawlers may fetch every public page. Quotes must carry
+#   attribution and a link to the source.
+#   ${CRAWLER_ROLES.search.join(", ")}
+# - Training crawlers are allowed on purpose: the owner trades training access
+#   for visibility in answers. Blocking them means removing the group from this
+#   file and from robots.txt.
+#   ${CRAWLER_ROLES.training.join(", ")}
+# - User-triggered fetchers may read a page when a person asks about it.
+#   ${CRAWLER_ROLES.user.join(", ")}`;
 
 export function robotsTxt(site) {
   const host = new URL(site.url).host;
@@ -48,6 +86,8 @@ export function aiTxt(site) {
 # attribution and a link to the source. Do not present generated answers as the
 # owner's own words. Personal data sent through the contact form is not
 # licensed for any use beyond answering that message.
+#
+${policy()}
 
 User-agent: *
 Allow: /
