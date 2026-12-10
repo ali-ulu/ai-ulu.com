@@ -851,7 +851,7 @@ alanya.body = landingBody({
   prose: `<h2>Alanya'da sitenin işi ne?</h2>
     <ul>
       <li><strong>Emlak ofisleri:</strong> yabancı alıcı ilanı uzaktan inceler. Her ilanda mahalle (Mahmutlar, Oba, Kestel gibi), metrekare, oda sayısı, denize uzaklık ve fotoğraf aynı sırayla durmalı; soru sorma düğmesi ilanın adını mesaja hazır yazmalı.</li>
-      <li><strong>Kiralık villa ve apart:</strong> müsaitlik sorusu, kişi sayısı ve tarih tek mesajda gelmeli. Konutu 100 günden kısa süreyle turistlere kiralıyorsanız 7464 sayılı Kanun izin belgesi ister; belge bilgisini sayfada göstermek güven verir.</li>
+      <li><strong>Kiralık villa ve apart:</strong> müsaitlik sorusu, kişi sayısı ve tarih tek mesajda gelmeli. Konutu 100 gün veya daha kısa süreyle turistlere kiralıyorsanız 7464 sayılı Kanun izin belgesi ister; belge bilgisini sayfada göstermek güven verir.</li>
       <li><strong>Tur, tekne ve transfer:</strong> güzergâh, kalkış saati, fiyata dahil olanlar ve buluşma noktası telefonda okunacak kadar kısa yazılmalı. Misafir çoğu zaman Alanya'dayken, aynı gün karar verir.</li>
       <li><strong>Yerleşik yabancılara hizmet:</strong> klinik, güzellik, tadilat ve danışmanlık işletmelerinde konuşulan diller açıkça yazılmalı; adres ve telefon <a href="/blog/google-isletme-profili-nedir/">Google İşletme Profili</a> ile aynı olmalı. Haritada çıkmama nedenleri <a href="/blog/haritada-gorunmuyor/">bu yazıda</a>.</li>
     </ul>
