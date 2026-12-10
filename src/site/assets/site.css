@@ -175,6 +175,14 @@ section.s{padding:clamp(6rem,16vh,11rem) var(--pad) clamp(4rem,10vh,7rem);max-wi
 /* Lists keep their markers inside the text column (the reset zeroes list padding). */
 .prose :is(ul,ol){margin:.8rem 0 0;padding-left:1.4rem;display:grid;gap:.45rem;color:var(--soft)}
 .prose li::marker{color:var(--amber)}
+/* A client quote needs a visible edge and its own block, or it reads as a
+   paragraph that lost its heading (the /yorumlar/ page). */
+.prose blockquote{margin:1.4rem 0 0;padding:.15rem 0 .15rem 1.1rem;border-left:2px solid var(--line);color:var(--soft)}
+.prose blockquote p{margin:0 0 .4rem}
+.prose blockquote p:last-child{margin:0;font-size:.92rem}
+.prose blockquote cite{font-style:normal;font-weight:600;color:var(--bone)}
+.prose blockquote time{color:var(--dim)}
+.rev-cta{margin-top:1.8rem}
 
 .site-footer{padding:clamp(4rem,10vh,7rem) var(--pad) calc(2rem + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;flex-wrap:wrap;gap:1.4rem;color:var(--soft);font-size:1rem;max-width:90rem;margin:0 auto}
 .site-footer nav{display:flex;flex-wrap:wrap;gap:1.4rem}
