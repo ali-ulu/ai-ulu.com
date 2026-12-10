@@ -11,7 +11,7 @@ Kaynak: OR = OpenRush (Türkiye, Türkçe), US = Ubersuggest (locId 2792, tr). Z
 | 2026-12-05 | US | ankara web tasarım | 2.900 | SD 48 | /ankara-web-tasarim/ | Sayfa açıldı (bu PR, 2026-12-07) |
 | 2026-12-05 | US | izmir web tasarım | 1.900 | SD 16 | /izmir-web-tasarim/ | Sayfa açıldı (2026-12-08) |
 | 2026-12-05 | US | mersin web tasarım | 1.900 | SD 18 | /mersin-web-tasarim/ | Sayfa açıldı (2026-12-09) |
-| 2026-12-05 | US | alanya web tasarım | 1.300 | SD 10 | — | Aday |
+| 2026-12-05 | US | alanya web tasarım | 1.300 | SD 10 | /alanya-web-tasarim/ | Sayfa açıldı (2026-12-10) |
 | 2026-12-05 | US | kayseri web tasarım | 1.300 | SD 30 | — | Aday |
 | 2026-12-05 | US | bursa web tasarım | 1.000 | SD 25 | — | Aday |
 | 2026-12-05 | US | adana web tasarım | 1.000 | SD 45 | — | Aday |
@@ -32,6 +32,7 @@ Kaynak: OR = OpenRush (Türkiye, Türkçe), US = Ubersuggest (locId 2792, tr). Z
 | 2026-12-09 | US | konya web tasarım | 880 | SD 25 | — | Aday |
 | 2026-12-09 | US | eskişehir web tasarım | 880 | SD 34 | — | Aday |
 | 2026-12-09 | US | denizli web tasarım | 390 | SD 43 | — | Düşük öncelik |
+| 2026-12-10 | OR | alanya web tasarım | 1.000 | MEDIUM, CPC $1,95 (US SD 10) | /alanya-web-tasarim/ | Sayfa açıldı (bu PR) |
 
 ## Notlar
 
@@ -48,3 +49,6 @@ Kaynak: OR = OpenRush (Türkiye, Türkçe), US = Ubersuggest (locId 2792, tr). Z
 - 2026-12-09 Search Console (son 28 gün, ön veri): 679 gösterim, 13 tık, ort. sıra 11,1. Marka dışı sayfa düzeyi: Business Hub yazıları (#130, #136 sonrası ölçülmeden dokunulmadı); yapay-zeka-ile-web-sitesi-yapmak sıra 6,3 ama gösterim yalnızca "ulu ai" marka sorgusundan, işlem yok; yerel-seo-nedir 28 gösterim sıra 66 ("yerel seo" sıra 69), sayfa 1'e uzak, bu turda dokunulmadı. Hizmet sayfalarında (afyon dışı) henüz GSC verisi yok.
 - 2026-12-09 SERP (US, yenilendi, 4 kredi; yalnızca 3 harita paketi + 2 organik döndü, kısmi): alanya web tasarım, organik #1 alanyayazilim.tr blog yazısı (DA 1), #2 armut.com (DA 42), harita paketinde yerel ajanslar. kayseri web tasarım, organik #1 a2adijital.com şehir sayfası (DA 9), #2 sevenajans.com (DA 8), harita paketinde yerel ajanslar. Her iki şehirde organik rakiplerin DA'sı düşük; güçlü domain yalnızca armut.com.
 - 2026-12-09 SERP (US, eski veri 27 Kasım): konya web tasarım organik DA 5-18, yalnızca dijintrum.com DA 57. Aylık Ubersuggest SERP kredisi: 6/10 kaldı.
+- 2026-12-10 SERP (OR, alanya web tasarım): ilk 10'da küçük alan adı eşleşmeli siteler (alanyawebtasarimi.com.tr, webtasarimalanya.com, alanyawebtasarim.org), yerel ajans blog/etiket sayfaları, yandex.ru dizini; harita paketi var. Niyet navigational. Trend 24 ay: 320-2.400, Mart 2026 zirve, Ekim 2026 1.600.
+- 2026-12-10 Search Console (son 28 gün, ön veri): 679 gösterim, 13 tık, ort. sıra 11,1 (dünle aynı pencere). chatgpt-isletmemi-gostermiyor sayfasında sorgu düzeyi yalnızca 5 gösterim (sıra 17-30); #136'da değişen sayfalar ölçülmeden dokunulmadı.
+- Uyarı: önceki 7 hizmet/şehir sayfası ve /online-web-tasarim/ (Afyon hariç) 28 günlük GSC verisinde yok. İndekslenme doğrulanmadan yeni şehir sayfası eklemek doorway riskini büyütür.
