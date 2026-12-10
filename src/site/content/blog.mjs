@@ -2973,5 +2973,185 @@ export const posts = [
     "text": "Arama profilinize bağlanacak bir siteniz yok mu? WhatsApp'tan yazın →",
     "message": "Merhaba, Google Arama Profili yazısını okudum. Profilime ve işletme profilime bağlanacak bir web sitesi için konuşabilir miyiz?"
   }
+},
+{
+  "slug": "web-tasarim-ajansi-nedir",
+  "title": "Web tasarım ajansı nedir, ne iş yapar? Firma seçerken 8 soru",
+  "metaTitle": "Web tasarım ajansı nedir? 8 soru",
+  "description": "Web tasarım ajansı ne yapar, neyi yapmaz? Roller, fiyatı belirleyen kalemler ve firma seçerken sorulacak 8 soru; abartısız bir rehber.",
+  "targetQuery": "web tasarım ajansı nedir, web tasarım ajansı ne iş yapar, web tasarım firması nasıl seçilir",
+  "published": "2026-12-10",
+  "updated": "2026-12-10",
+  "body": [
+    {
+      "p": "Kısa cevap: web tasarım ajansı, bir web sitesinin tasarımını, kodunu ve yayına alınmasını birlikte yürüten ekiptir. Ama bu tanım işin yarısı. Asıl fark, o ekibin hangi işleri üstlendiği ve hangi işleri üstlenmediğinde ortaya çıkıyor."
+    },
+    {
+      "h": "Ajans ne yapar?"
+    },
+    {
+      "ul": [
+        "**İhtiyacı tanımlar:** siteyi kimin, hangi cihazda ve hangi soruyu sorarak açacağını belirler. Bu yapılmazsa gerisi süs olur.",
+        "**Bilgi mimarisini kurar:** hangi sayfa, hangi sırayla ve birbirine nasıl bağlanacak. Menü, başlıklar ve iç bağlantılar buradan çıkar.",
+        "**Arayüzü tasarlar:** marka dili, tipografi, renk, fotoğraf ve mobil görünüm.",
+        "**Kodu yazar:** HTML, CSS, JavaScript ya da bir içerik yönetim sistemi; hız, erişilebilirlik ve arama motoruna okunabilirlik dahil.",
+        "**Test eder:** formun gerçekten e-posta gönderdiği, sitenin telefonda açıldığı ve hiçbir bağlantının kırık olmadığı denenmeden site yayına alınmaz.",
+        "**Yayına alır:** alan adı, SSL, yönlendirmeler ve site haritası. Sonrasında bakım ve değişiklik kimde, bu baştan yazılı olmalı."
+      ]
+    },
+    {
+      "h": "Ajans neyi yapmaz?"
+    },
+    {
+      "p": "İyi bir ajansın sınırlarını bilmesi, yeteneklerinden daha çok güven verir. Şunları kim söylüyorsa teklifi dikkatle okuyun:"
+    },
+    {
+      "ul": [
+        "**\"Google'da birinci olacaksınız\"** diyorsa: kimse bunu garanti edemez. Sıralamayı arama motorunun kendi algoritması belirler.",
+        "**\"Şu kadar satış getirecek\"** diyorsa: site bir kanal, satışın tamamı değil. Ürün, fiyat ve satış süreci de işin içinde.",
+        "**\"Sınırsız revizyon\"** diyorsa: sınırsız iş, sınırsız takvim demektir. Revizyon sayısı teklifte yazılı olmalı.",
+        "**İçeriği sizin yerinize uyduruyorsa:** olmayan müşteri, uydurma istatistik ve sahte yorum siteye girerse, o site itibar kaybeder. Metin ya sizden gelir ya da kaynakla yazılır."
+      ]
+    },
+    {
+      "note": "Bu sitede uydurma istatistik ve sahte referans yok. Fiyat aralıkları yayımlanmış sektör rehberlerinden derlenir ve kaynağıyla [fiyat yazısında](/blog/web-sitesi-fiyatlari-2026/) durur."
+    },
+    {
+      "h": "Ajans türleri: hangisi kime uyar?"
+    },
+    {
+      "ul": [
+        "**Butik stüdyo (birkaç kişi):** tasarımı ve kodu aynı kişiler yapar. Fiyat orta, muhatap tek. Küçük ve orta ölçekli işletme için çoğu zaman en verimli seçenek.",
+        "**Büyük ajans:** strateji ve reklam da işin içindeyse mantıklı. Bedeli, araya giren proje yöneticileri ve daha yüksek fiyattır; işi yapan ekibi görmeden teklif gelir.",
+        "**Serbest çalışan:** en düşük maliyet, en kısa iletişim yolu. Riski tek kişiye bağlı olmak: izin, hastalık ya da ilgi kaybı takvimi durdurur.",
+        "**Hazır platform:** aylık ücretle hızlı başlangıç. Tasarım size özel değil, taşınabilirlik sınırlı ve kod genelde platformda kalır.",
+        "**Yapay zekâ araçları:** ilk taslağı dakikalar içinde üretir, ama kapsam, içerik ve yayın sorumluluğu hâlâ birinde olmalı. Bu araçları nasıl kullandığımı [yapay zekâ ile web sitesi yapmak](/blog/yapay-zeka-ile-web-sitesi-yapmak/) yazısında anlattım."
+      ]
+    },
+    {
+      "p": "Hangi türün size uyduğu bütçeden çok, işin karmaşıklığına bağlı. Tek hizmet sayfası için büyük ajans gereksiz; çok dilli katalog ya da e-ticaret için tek kişi riskli olabilir."
+    },
+    {
+      "h": "Bir site kaç aşamada çıkar?"
+    },
+    {
+      "p": "Aşamaları bilmek teklifi okumayı kolaylaştırır. Çoğu projede sıra şu:"
+    },
+    {
+      "ul": [
+        "**Brief:** ne satıyorsunuz, kime satıyorsunuz ve hangi soruyu soran kişi siteye geliyor. Bu aşamada verilen bilgi sitenin tamamını belirler.",
+        "**Yapı:** hangi sayfalar olacak, hangisi hangisine bağlanacak. Menü ve başlıklar burada netleşir.",
+        "**Metin ve görsel:** sizden gelir ya da ayrıca yazılır. Gecikmelerin çoğu bu adımda çıkar.",
+        "**Tasarım:** önce ana sayfa ve bir iç sayfa çizilir; onaylanınca diğerleri aynı dille üretilir.",
+        "**Kod ve test:** telefon, tablet ve masaüstünde denenir. Form gerçekten e-posta gönderiyor mu, bağlantıların hepsi çalışıyor mu, bakılır.",
+        "**Yayın:** alan adı, SSL, yönlendirmeler ve site haritası. Ardından arama motoruna bildirim."
+      ]
+    },
+    {
+      "h": "Süre neye bağlı?"
+    },
+    {
+      "p": "Süreyi teknoloji değil iki şey belirliyor: kapsam ve içeriğin hazır olması."
+    },
+    {
+      "ul": [
+        "Tanıtım sitesi en fazla 3 günde yayında; bu söz yalnızca o kapsam için geçerli.",
+        "Kurumsal sitede süre sayfa sayısına ve metinlerin hazır olmasına bağlı, takvim teklifte yazılı gelir.",
+        "Katalog ve e-ticarette ürün sayısı, ödeme ve kargo entegrasyonu süreyi doğrudan uzatır.",
+        "En sık gecikme nedeni ajans değil, müşteri tarafında bekleyen metin ve fotoğraftır. Bunları baştan toplamak takvimi kısaltır."
+      ]
+    },
+    {
+      "h": "Portfolyo nasıl okunur?"
+    },
+    {
+      "p": "\"Güzel site\" bir ölçüt değil. Referanslara şu gözle bakın:"
+    },
+    {
+      "ul": [
+        "**Telefonda açılış:** bağlantıyı kendi telefonunuzda, mobil veriyle açın. İki saniyede gelmiyorsa o site ziyaretçi kaybediyor.",
+        "**Hâlâ yayında mı:** iş bitmiş ve site kapanmışsa bu bir referans değil, anıdır. Yayındaki işleri sorun.",
+        "**İçerik kimden çıkmış:** metinleri ajans mı yazmış, müşteri mi? Sizin için de aynı kaliteyi bekleyin.",
+        "**Yapı tutarlı mı:** menü, başlık düzeni ve sayfa sayısı. Rastgele eklenmiş bölümler ileride bakım maliyeti demektir.",
+        "**Sahipliği sorun:** o sitenin alan adı kimin adına kayıtlı? Cevap \"bizim\" ise, sizin siteniz de öyle olacak demektir."
+      ]
+    },
+    {
+      "h": "Fiyatı ne belirler?"
+    },
+    {
+      "p": "Aynı işe 8.000 lira da denir, 180.000 lira da. Fark keyfi değil; şu yedi kalem belirler:"
+    },
+    {
+      "ul": [
+        "Sayfa sayısı ve her sayfanın işi",
+        "Metin ve fotoğrafın kimden çıktığı",
+        "Tasarımın hazır tema mı, özel mi olduğu",
+        "Özellikler: form, rezervasyon, üyelik, ödeme, çok dil",
+        "Revizyon hakkı ve tur sayısı",
+        "Yayın sonrası destek ve bakım",
+        "Siteyi ve alan adını kimin sahiplendiği"
+      ]
+    },
+    {
+      "p": "Teklifleri bu yedi başlıkla karşılaştırın; fark kendiliğinden görünür. Aralıkların piyasadaki karşılığı [2026 fiyat rehberinde](/blog/web-sitesi-fiyatlari-2026/), kalem kalem açıklaması [fiyatı ne belirler](/blog/web-sitesi-fiyatini-ne-belirler/) yazısında."
+    },
+    {
+      "h": "Firma seçerken sorulacak 8 soru"
+    },
+    {
+      "ul": [
+        "**Siteyi kim yapacak?** Teklifi veren kişi mi, alt yüklenici mi? İşi yapan kişiyi görün.",
+        "**Alan adı kimin adına kayıtlı olacak?** Cevap \"bizim\" ise, o site sizin değildir.",
+        "**Kod ve dosyalar teslim edilecek mi?** Yönetim paneli olmayan bir sitede dosyalar sizin olmalı.",
+        "**Teklifte kaç sayfa var, adları ne?** \"Kurumsal site\" tek başına bir kapsam değil.",
+        "**Revizyon hakkı kaç tur?** Yazılı değilse tartışma çıkar.",
+        "**Süre neye bağlı?** Metin ve fotoğrafın sizden gelmesi takvimi doğrudan etkiler.",
+        "**Yayın sonrası ilk 30 günde ne oluyor?** Hata düzeltme ücretsiz mi?",
+        "**Aynı işi başka birine kaça yaptırabilirim?** Karşılaştırma yapmadan fiyat iyi mi kötü mü anlaşılmaz."
+      ]
+    },
+    {
+      "h": "Freelance mı, ajans mı?"
+    },
+    {
+      "p": "Ajansın avantajı ekip ve süreç; dezavantajı araya giren proje yöneticisi ve ofis giderinin fiyata yansıması. Freelance'ın avantajı tek muhatap ve daha düşük fiyat; riski, kişinin bir ay sonra ulaşılabilir olup olmaması. Hangi işin hangisine uyduğunu [freelance mi ajans mı](/blog/freelance-mi-ajans-mi/) yazısında ayırdım."
+    },
+    {
+      "h": "Sözleşmede ne olmalı?"
+    },
+    {
+      "p": "Kapsam, süre, ödeme planı, revizyon hakkı, fikri mülkiyet ve yayın sonrası destek. Bunlardan biri yoksa o madde tartışmaya açık demektir. Madde madde listeyi [sözleşme yazısında](/blog/web-sitesi-sozlesmesinde-olmasi-gerekenler/) bulabilirsiniz. Firmalar için kapsam örneği [kurumsal web tasarım](/kurumsal-web-tasarim/) sayfasında."
+    },
+    {
+      "h": "Yayın sonrası ilk 30 gün"
+    },
+    {
+      "ul": [
+        "**Hata düzeltme:** kırık bağlantı, form hatası ve yazım düzeltmeleri genelde bu dönemde çıkar. Kimin ücretsiz düzelteceği sözleşmede yazılı olmalı.",
+        "**Ölçüm:** Search Console ve analitik kurulumu. Hangi sayfaya kaç kişi geldiğini görmeden hiçbir şeyi iyileştiremezsiniz.",
+        "**Dizinlenme:** Google siteyi tarayıp dizine alana kadar birkaç hafta geçer; site haritası ve robots ayarı bunu hızlandırır.",
+        "**Devir:** yönetim paneli, alan adı ve e-posta erişimi size teslim edilmeli. Teslim edilmiyorsa site sizin değildir."
+      ]
+    },
+    {
+      "h": "Karar verirken tek cümle"
+    },
+    {
+      "p": "Siteyi yapan kişiyi görün, alan adının kimin adına kayıtlı olduğunu sorun ve teklifte yazmayan hiçbir işi kapsam sanmayın. Bu üçü netse, gerisi fiyat ve zevk meselesi."
+    }
+  ],
+  "related": [
+    "freelance-mi-ajans-mi",
+    "web-sitesi-sozlesmesinde-olmasi-gerekenler",
+    "web-sitesi-fiyatini-ne-belirler",
+    "web-sitesi-fiyatlari-2026",
+    "yapay-zeka-ile-web-sitesi-yapmak",
+    "web-sitesi-yaptirmak-istiyorum"
+  ],
+  "cta": {
+    "text": "Teklifinizi birlikte okuyalım mı? WhatsApp'tan yazın →",
+    "message": "Merhaba, web tasarım ajansı yazısını okudum. Aldığım teklifi birlikte değerlendirebilir miyiz?"
+  }
 }
 ];
