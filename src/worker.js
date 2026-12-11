@@ -3,6 +3,7 @@
 // run_worker_first so the www redirect also covers page requests).
 
 import { parseHost, collect, evaluate, evaluateGeo } from "./checkup.js";
+import { aiCrawlerFromUserAgent } from "./site/robots.mjs";
 
 const JSON_HEADERS = {
   "content-type": "application/json; charset=utf-8",
@@ -444,6 +445,29 @@ async function handleError(request, env) {
   return json({ ok: true });
 }
 
+// AI crawlers do not run the page-view beacon, so their own request is the only
+// trace that they reached the site. A row is (day, bot, path) and a counter: no
+// IP, no cookie, nothing that identifies a person.
+function isPagePath(pathname) {
+  if (!pathname.startsWith("/") || pathname.length > 120) return false;
+  // A stylesheet or an image fetch says nothing about whether an answer engine
+  // can read the page, so only extension-less paths are counted.
+  return !pathname.split("/").pop().includes(".");
+}
+
+async function recordBotHit(env, bot, path) {
+  const day = new Date().toISOString().slice(0, 10);
+  try {
+    await env.DB.prepare(
+      `INSERT INTO bot_hits (day, bot, path, views)
+       VALUES (?1, ?2, ?3, 1)
+       ON CONFLICT(day, bot, path) DO UPDATE SET views = views + 1`
+    ).bind(day, bot, path).run();
+  } catch (err) {
+    console.error("bot hit insert failed", err);
+  }
+}
+
 // Checkup leads wait here for the report builder that runs on Ali's machine.
 // The rows carry personal contact data, so the endpoint is token-guarded and
 // returns 404 until REPORT_QUEUE_TOKEN exists — a deploy without the secret
@@ -498,8 +522,38 @@ async function handleReportQueue(request, env) {
   return json({ since, leads });
 }
 
+// Owner-only view of the bot log: which AI crawlers fetched which pages, and
+// when they were last seen. Token-guarded like the report queue and 404 until a
+// token exists, so a deploy without the secret exposes nothing.
+async function handleBotHits(request, env) {
+  if (request.method !== "GET") return json({ error: "Yöntem desteklenmiyor." }, 405);
+  const token = env.BOT_LOG_TOKEN || env.REPORT_QUEUE_TOKEN;
+  if (!token) return json({ error: "Kayıt kapalı." }, 404);
+
+  const auth = request.headers.get("authorization") || "";
+  if (!sameToken(auth.replace(/^Bearer\s+/i, ""), token)) return json({ error: "Yetkisiz." }, 401);
+
+  const url = new URL(request.url);
+  const days = Math.min(Math.max(Number(url.searchParams.get("days")) || 30, 1), 400);
+  const since = new Date(Date.now() - days * 86400000).toISOString().slice(0, 10);
+  try {
+    const { results: bots } = await env.DB.prepare(
+      `SELECT bot, SUM(views) AS views, COUNT(DISTINCT day) AS days, MAX(day) AS last_seen
+       FROM bot_hits WHERE day >= ?1 GROUP BY bot ORDER BY views DESC`
+    ).bind(since).all();
+    const { results: pages } = await env.DB.prepare(
+      `SELECT bot, path, SUM(views) AS views
+       FROM bot_hits WHERE day >= ?1 GROUP BY bot, path ORDER BY views DESC LIMIT 20`
+    ).bind(since).all();
+    return json({ since, bots: bots ?? [], pages: pages ?? [] });
+  } catch (err) {
+    console.error("bot hit query failed", err);
+    return json({ error: "Kayıt okunamadı." }, 503);
+  }
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     // Single canonical host: www is a duplicate of the apex for search engines.
     if (url.hostname === "www.ai-ulu.com") {
@@ -521,7 +575,19 @@ export default {
     if (url.pathname === "/api/rapor-kuyrugu") {
       return handleReportQueue(request, env);
     }
+    if (url.pathname === "/api/bot-hits") {
+      return handleBotHits(request, env);
+    }
     if (url.pathname.startsWith("/api/")) return new Response("Not found", { status: 404 });
+    // Logged before the asset fetch so a page that the origin answers with 404
+    // still shows up: a crawler that asks for a dead URL is worth seeing.
+    if (request.method === "GET" && isPagePath(url.pathname)) {
+      const bot = aiCrawlerFromUserAgent(request.headers.get("user-agent"));
+      if (bot) {
+        const task = recordBotHit(env, bot, url.pathname);
+        if (ctx && ctx.waitUntil) ctx.waitUntil(task);
+      }
+    }
     return env.ASSETS.fetch(request);
   },
 
@@ -539,6 +605,7 @@ export default {
         env.DB.prepare("DELETE FROM leads WHERE created_at < ?1").bind(leadCutoff),
         env.DB.prepare("DELETE FROM rate_limits WHERE window_started_at < ?1").bind(rateCutoff),
         env.DB.prepare("DELETE FROM hits WHERE day < ?1").bind(hitCutoff),
+        env.DB.prepare("DELETE FROM bot_hits WHERE day < ?1").bind(hitCutoff),
       ]);
     } catch (err) {
       console.error("retention cleanup failed", err);
