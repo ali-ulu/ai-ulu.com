@@ -565,7 +565,7 @@ const afyonBody = () => `<section class="s">
     <p>İlk görüşme için işletmenizin faaliyet alanını, mevcut web sitenizi (varsa) ve müşterilerinizin sizden hangi ürün veya hizmet için teklif almasını istediğinizi paylaşmanız yeterli. İhtiyacı netleştirip kapsamı yazılı olarak sunarım.</p>
     <p><a class="btn" href="${waLink("Merhaba, Afyonkarahisar'daki işletmem için web sitesi teklifi almak istiyorum. Faaliyet alanım: ____. İstediğim site/özellikler: ____. Ürün veya hizmetlerim: ____. Mevcut sitem: ____.")}" rel="noopener">Afyon web tasarım için teklif isteyin <span class="dot" aria-hidden="true"></span></a></p>
     <h2>Sık sorulanlar</h2>
-    ${afyonFaq.map((f) => `<p><strong>${escapeHtml(f.q)}</strong> ${escapeHtml(f.a)}</p>`).join("\\n    ")}
+    ${afyonFaq.map((f) => `<p><strong>${escapeHtml(f.q)}</strong> ${escapeHtml(f.a)}</p>`).join("\n    ")}
   </div>
 </section>`;
 
