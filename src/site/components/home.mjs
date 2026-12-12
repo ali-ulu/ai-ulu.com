@@ -142,7 +142,6 @@ const areaPages = {
   Mersin: "/mersin-web-tasarim/",
   Bursa: "/bursa-web-tasarim/",
   Antalya: "/antalya-web-tasarim/",
-  Alanya: "/alanya-web-tasarim/",
   Gaziantep: "/gaziantep-web-tasarim/",
   Konya: "/konya-web-tasarim/",
   Kayseri: "/kayseri-web-tasarim/",

@@ -286,7 +286,6 @@ ${feedItems}
 - [Mersin web tasarım](${site.url}/mersin-web-tasarim/): lojistik, ihracat, üretici ve turizm işletmeleri için online web sitesi
 - [Kurumsal web tasarım](${site.url}/kurumsal-web-tasarim/): firmalar için kurumsal web sitesi, kapsam ve süreç
 - [Antalya web tasarım](${site.url}/antalya-web-tasarim/): otel, tur ve restoranlar için çok dilli site
-- [Alanya web tasarım](${site.url}/alanya-web-tasarim/): emlak ofisi, kiralık villa ve tur işletmeleri için çok dilli online web sitesi
 - [Gaziantep web tasarım](${site.url}/gaziantep-web-tasarim/): üretici ve ihracatçılar için katalog ve teklif sitesi
 - [Bursa web tasarım](${site.url}/bursa-web-tasarim/): otomotiv tedarikçisi ve tekstil firmaları için kurumsal site
 - [Konya web tasarım](${site.url}/konya-web-tasarim/): tarım makinesi ve yan sanayi için teknik tablolu katalog
