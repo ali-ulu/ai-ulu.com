@@ -132,25 +132,6 @@ const shortFaq = `<section class="s split" id="sorular" aria-labelledby="sorular
   </ul>
 </section>`;
 
-// Service areas that have their own landing page get a link from the home page,
-// the strongest internal link the site has. Add a city here when its page ships.
-const areaPages = {
-  Afyonkarahisar: "/afyon-web-tasarim/",
-  İstanbul: "/istanbul-web-tasarim/",
-  Ankara: "/ankara-web-tasarim/",
-  İzmir: "/izmir-web-tasarim/",
-  Mersin: "/mersin-web-tasarim/",
-  Bursa: "/bursa-web-tasarim/",
-  Antalya: "/antalya-web-tasarim/",
-  Gaziantep: "/gaziantep-web-tasarim/",
-  Konya: "/konya-web-tasarim/",
-  Kayseri: "/kayseri-web-tasarim/",
-  Adana: "/adana-web-tasarim/",
-  Eskişehir: "/eskisehir-web-tasarim/",
-  Denizli: "/denizli-web-tasarim/",
-  Alanya: "/alanya-web-tasarim/",
-};
-
 const packages = `<section class="s" id="paketler" aria-labelledby="paketler-title">
   <div class="pk-head">
     <h2 id="paketler-title">Paketi seçin, <em>net teklif</em> alın.</h2>
