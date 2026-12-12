@@ -132,31 +132,12 @@ const shortFaq = `<section class="s split" id="sorular" aria-labelledby="sorular
   </ul>
 </section>`;
 
-// Service areas that have their own landing page get a link from the home page,
-// the strongest internal link the site has. Add a city here when its page ships.
-const areaPages = {
-  Afyonkarahisar: "/afyon-web-tasarim/",
-  İstanbul: "/istanbul-web-tasarim/",
-  Ankara: "/ankara-web-tasarim/",
-  İzmir: "/izmir-web-tasarim/",
-  Mersin: "/mersin-web-tasarim/",
-  Bursa: "/bursa-web-tasarim/",
-  Antalya: "/antalya-web-tasarim/",
-  Gaziantep: "/gaziantep-web-tasarim/",
-  Konya: "/konya-web-tasarim/",
-  Kayseri: "/kayseri-web-tasarim/",
-  Adana: "/adana-web-tasarim/",
-  Eskişehir: "/eskisehir-web-tasarim/",
-  Denizli: "/denizli-web-tasarim/",
-  Alanya: "/alanya-web-tasarim/",
-};
-
 const packages = `<section class="s" id="paketler" aria-labelledby="paketler-title">
   <div class="pk-head">
     <h2 id="paketler-title">Paketi seçin, <em>net teklif</em> alın.</h2>
     <p class="lead"><a href="/hizmetler/">Tüm hizmetleri inceleyin</a> — SEO, GEO, e-ticaret, özel yazılım ve bakım.</p>
     <p class="lead">${site.priceFrom ? `Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; kalan kapsam projeye göre netleşir.` : "Fiyat listesi yok; her proje kendi kapsamıyla fiyatlanır."} Fiyatı neyin belirlediğini <a href="/blog/web-sitesi-fiyatini-ne-belirler/">rehberde</a> anlattık.</p>${site.serviceAreas.length ? `
-    <p class="pk-areas">Hizmet bölgeleri: ${site.serviceAreas.map((a) => (areaPages[a] ? `<a href="${areaPages[a]}">${escapeHtml(a)}</a>` : escapeHtml(a))).join(", ")}. Diğer şehirler için <a href="/online-web-tasarim/">online web tasarım</a>, firmalar için <a href="/kurumsal-web-tasarim/">kurumsal web tasarım</a>.</p>` : ""}
+    <p class="pk-areas">Şehir bazlı çalışma için <a href="/online-web-tasarim/">online web tasarım</a> ve <a href="/afyon-web-tasarim/">Afyon web tasarım</a> sayfalarına bakın.</p>` : ""}
   </div>
   <div class="grid g3">
     <div class="card"><h3>Tanıtım sitesi</h3><ul><li>Markanıza özel tasarım</li><li>Hızlı açılış</li><li>Google ve yapay zekâ aramalarına hazır</li><li>Yayın ve sonrası destek</li></ul></div>
