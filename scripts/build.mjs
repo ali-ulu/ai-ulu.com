@@ -287,6 +287,13 @@ ${feedItems}
 - [Kurumsal web tasarım](${site.url}/kurumsal-web-tasarim/): firmalar için kurumsal web sitesi, kapsam ve süreç
 - [Antalya web tasarım](${site.url}/antalya-web-tasarim/): otel, tur ve restoranlar için çok dilli site
 - [Gaziantep web tasarım](${site.url}/gaziantep-web-tasarim/): üretici ve ihracatçılar için katalog ve teklif sitesi
+- [Bursa web tasarım](${site.url}/bursa-web-tasarim/): otomotiv tedarikçisi ve tekstil firmaları için kurumsal site
+- [Konya web tasarım](${site.url}/konya-web-tasarim/): tarım makinesi ve yan sanayi için teknik tablolu katalog
+- [Kayseri web tasarım](${site.url}/kayseri-web-tasarim/): mobilya, gıda ve sanayi firmaları için ürün kataloğu
+- [Adana web tasarım](${site.url}/adana-web-tasarim/): tarım, gıda ve tekstil firmaları için katalog ve teklif sitesi
+- [Eskişehir web tasarım](${site.url}/eskisehir-web-tasarim/): kafe, kurs ve küçük işletmeler için hızlı tek sayfa site
+- [Denizli web tasarım](${site.url}/denizli-web-tasarim/): havlu tekstili ihracatçıları ve Pamukkale otelleri için site
+- [Alanya web tasarım](${site.url}/alanya-web-tasarim/): otel, tur ve yabancı yerleşikler için çok dilli site
 - [SSS](${site.url}/sss/): fiyat, süre, sahiplik ve görünürlük hakkında en çok sorulan sorular
 - [Gizlilik ve KVKK](${site.url}/gizlilik/)
 - [Kullanım şartları](${site.url}/kullanim-sartlari/): hizmet kapsamı, ödeme, fikri mülkiyet ve sorumluluk

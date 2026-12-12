@@ -29,12 +29,18 @@ Kaynak: OR = OpenRush (Türkiye, Türkçe), US = Ubersuggest (locId 2792, tr). Z
 | 2026-12-08 | OR | izmir web tasarım | 1.900 | MEDIUM, CPC $2,59 (US SD 16) | /izmir-web-tasarim/ | Sayfa açıldı (#137) |
 | 2026-12-09 | OR | google arama profili / google search profile (+ öneriler) | 0-10 (veri Ekim 2026'ya kadar; özellik 1 Aralık'ta açıldı) | ölçülemedi | /blog/google-arama-profili/ | Kullanıcı isteğiyle haber/rehber yazısı; talep henüz ölçülemiyor |
 | 2026-12-09 | OR | mersin web tasarım | 1.600 | MEDIUM, CPC $3,50 (US SD 18) | /mersin-web-tasarim/ | Sayfa açıldı (bu PR) |
-| 2026-12-09 | US | konya web tasarım | 880 | SD 25 | — | Aday |
-| 2026-12-09 | US | eskişehir web tasarım | 880 | SD 34 | — | Aday |
-| 2026-12-09 | US | denizli web tasarım | 390 | SD 43 | — | Düşük öncelik |
+| 2026-12-09 | US | konya web tasarım | 880 | SD 25 | /konya-web-tasarim/ | Sayfa açıldı (2026-12-10) |
+| 2026-12-09 | US | eskişehir web tasarım | 880 | SD 34 | /eskisehir-web-tasarim/ | Sayfa açıldı (2026-12-10) |
+| 2026-12-09 | US | denizli web tasarım | 390 | SD 43 | /denizli-web-tasarim/ | Sayfa açıldı (2026-12-10) |
+| 2026-12-10 | US | alanya web tasarım | 1.300 | SD 10 | /alanya-web-tasarim/ | Sayfa açıldı (bu PR) |
+| 2026-12-10 | US | kayseri web tasarım | 1.300 | SD 30 | /kayseri-web-tasarim/ | Sayfa açıldı (bu PR) |
+| 2026-12-10 | US | bursa web tasarım | 1.000 | SD 25 | /bursa-web-tasarim/ | Sayfa açıldı (bu PR) |
+| 2026-12-10 | US | adana web tasarım | 1.000 | SD 45 | /adana-web-tasarim/ | Sayfa açıldı (bu PR) |
+| 2026-12-10 | — | web tasarım ajansı nedir / ne iş yapar | ölçülmedi | — | /blog/web-tasarim-ajansi-nedir/ | Açıklayıcı yazı açıldı (bu PR); AI cevaplarında tanım isteyen sorulara hedef |
 
 ## Notlar
 
+- 2026-12-10 Yorum altyapısı: `config.reviews` boşken aggregateRating ve /yorumlar/ sayfası üretilmiyor; liste dolunca puan ortalaması listeden hesaplanıp JSON-LD'ye giriyor. İlk müşteri yorumu gelince tek yapılacak `reviews` dizisine kayıt eklemek.
 - 2026-12-05 SERP (OR, istanbul web tasarım): ilk 10'da bulurum.com, yandex gibi dizinler, "en iyi firmalar" listesi, Instagram hesabı; harita paketi ve reklam var. Trend 12 ay: 720-1.600 arası, Kasım zirve.
 - 2026-12-06 Search Console (son 28 gün): 512 gösterim, 10 tık, ort. sıra 11,6. Business Hub kümesi gösterimin yarısı; meta yenileme #130 ve iki yeni yazı #131 dün yayına girdi, etkisi ölçülmeden tekrar dokunulmadı.
 - 2026-12-07 SERP (OR, ankara web tasarım): ilk 10'da ajans ana sayfaları (mikroarea, makrokey, dijitra, dogucanguler, isimizdijital, webkod), "nasıl seçilir" rehberleri, Yandex dizini; harita paketi var. Trend: 12 ay 1.600-4.400, aralık-ocak zirve. Niyet navigational.

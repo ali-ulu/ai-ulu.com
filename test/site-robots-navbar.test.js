@@ -18,6 +18,20 @@ test("robots.txt allows crawling, lists AI crawlers and the sitemap", () => {
   assert.ok(txt.includes(`Sitemap: ${site.url}/sitemap.xml`), "must point at the sitemap");
 });
 
+test("ai.txt declares the AI usage policy and discovery endpoints", () => {
+  const txt = aiTxt(site);
+  assert.match(txt, /^# ai\.txt — AI access and usage policy/m);
+  assert.match(txt, new RegExp(`^# Owner: ${site.owner} <${site.email}>$`, "m"));
+  assert.match(txt, /Quote the page with\s+# attribution and a link to the source\./);
+  for (const bot of ["GPTBot", "OAI-SearchBot", "Claude-SearchBot"]) {
+    assert.ok(txt.includes(`User-agent: ${bot}\nAllow: /\nDisallow: /api/`), `${bot} should be allowed but not /api/`);
+  }
+  assert.ok(txt.includes(`Sitemap: ${site.url}/sitemap.xml`));
+  assert.ok(txt.includes(`LLMs: ${site.url}/llms.txt`));
+  assert.ok(txt.includes(`RSS: ${site.url}/feed.xml`));
+  assert.ok(txt.includes(`Contact: mailto:${site.email}`));
+});
+
 test("IndexNow key file matches the configured key", async () => {
   const body = (await read(`dist/${site.indexNowKey}.txt`)).trim();
   assert.equal(body, site.indexNowKey);

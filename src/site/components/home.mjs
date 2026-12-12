@@ -140,8 +140,15 @@ const areaPages = {
   Ankara: "/ankara-web-tasarim/",
   İzmir: "/izmir-web-tasarim/",
   Mersin: "/mersin-web-tasarim/",
+  Bursa: "/bursa-web-tasarim/",
   Antalya: "/antalya-web-tasarim/",
   Gaziantep: "/gaziantep-web-tasarim/",
+  Konya: "/konya-web-tasarim/",
+  Kayseri: "/kayseri-web-tasarim/",
+  Adana: "/adana-web-tasarim/",
+  Eskişehir: "/eskisehir-web-tasarim/",
+  Denizli: "/denizli-web-tasarim/",
+  Alanya: "/alanya-web-tasarim/",
 };
 
 const packages = `<section class="s" id="paketler" aria-labelledby="paketler-title">

@@ -24,6 +24,8 @@ npm run dev        # build + local preview (wrangler dev)
 npm run deploy     # build + deploy to Cloudflare
 npm run ping       # submit sitemap URLs to IndexNow (Bing, Yandex)
 npm run geo:audit -- ai-ulu.com --max-pages 8 --out geo-report.html  # score a site for AI search
+npm run geo:audit -- ai-ulu.com --llms-out public/llms.txt --fix-dir .geo-fixes  # generate llms.txt and fix files
+npm run geo:audit -- ai-ulu.com --ua-check --out geo-report.html  # also probe citation-bot UAs
 ```
 
 ## Search engines and AI crawlers
@@ -45,6 +47,31 @@ npm run geo:audit -- ai-ulu.com --max-pages 8 --out geo-report.html  # score a s
   [Google Search Console](https://search.google.com/search-console) and in
   [Bing Webmaster Tools](https://www.bing.com/webmasters). Use `npm run ping -- --dry-run` to see
   what would be sent.
+
+## GEO audit
+
+`scripts/geo-audit.mjs` scores a public site 0–100 across five categories
+(structured data, content, technical SEO, AI access, brand) using only the
+site's own HTML, robots.txt, sitemap, llms.txt, ai.txt and feeds.
+
+- AI access separates citation crawlers (OAI-SearchBot, Claude-SearchBot,
+  PerplexityBot, Googlebot, Applebot, Bingbot) from training and user-fetch
+  crawlers, so blocking GPTBot is not scored as a loss. robots.txt is parsed
+  per RFC 9309, including path rules, `*`, `$` and longest-match precedence.
+- An access gate caps the score at 67 when the page is noindex, every citation
+  bot is blocked, or the HTML is an empty JavaScript shell. `--ua-check` also
+  probes the four main citation UAs to catch CDN rules that robots.txt cannot show.
+- `llms.txt` is graded for structure (H1, blockquote summary, links), drift
+  against the sitemap is reported, and `/ai/summary.json`, `/ai/faq.json`,
+  `/ai/service.json` count as discovery endpoints.
+- Structured data is checked for visibility (JSON-LD names and FAQ questions
+  must appear in the page text) and richness (5+ fields).
+- Content is scored for BLUF, front-loaded facts, lists/tables and external
+  citations; repeated headings/paragraphs and boilerplate add a penalty.
+- Prompt-injection, hidden-text, stuffing and boilerplate signals subtract 1–5
+  points and are listed in the report; they never add points.
+- `--llms-out FILE` writes a generated `llms.txt`; `--fix-dir DIR` writes
+  `robots.txt`, `llms.txt`, `ai/summary.json` and `fix-plan.md`.
 
 ## Structure
 

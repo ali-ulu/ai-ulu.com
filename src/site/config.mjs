@@ -17,10 +17,19 @@ export const site = {
   // ProfessionalService JSON-LD (see pages.mjs). Empty values are omitted, so no
   // placeholder data ever goes live.
   address: { streetAddress: "", addressLocality: "", postalCode: "", addressCountry: "TR" },
-  // Service-area business: no shopfront, so no address to publish. List the
-  // places actually served and they become areaServed in the JSON-LD. Left empty
-  // on purpose — the country alone is emitted until real areas are added.
-  serviceAreas: ["Afyonkarahisar", "İstanbul", "Ankara", "İzmir", "Mersin", "Bursa", "Antalya", "Gaziantep", "Türkiye"],
+  // Service-area business: no shopfront, so no address to publish. Each place
+  // listed here becomes areaServed in the JSON-LD, and links to its own page on
+  // the home page once that page exists.
+  serviceAreas: ["Afyonkarahisar", "İstanbul", "Ankara", "İzmir", "Mersin", "Bursa", "Antalya", "Gaziantep", "Konya", "Kayseri", "Adana", "Eskişehir", "Denizli", "Alanya", "Türkiye"],
+  // Google İşletme Profili (Maps) bağlantısı. Profil onaylanana kadar boş: hiçbir
+  // yere gitmeyen bir bağlantı, bağlantı olmamasından kötüdür. Dolu olduğunda
+  // ProfessionalService JSON-LD'sine hasMap olarak girer.
+  gbpUrl: "",
+  // Müşteri yorumları, teslimden sonra toplanır. Liste boşken aggregateRating
+  // yayınlanmaz ve /yorumlar/ sayfası üretilmez; böylece olmayan bir puan
+  // hiçbir zaman siteye giremez. Ortalama, bu listeden hesaplanır.
+  // Biçim: { author, rating (1-5), date (YYYY-MM-DD), body, service }
+  reviews: [],
   priceRange: "5.000 ₺'den başlar",
   // Shown on the packages section when set ("Tanıtım siteleri X'den başlar").
   // Left empty on purpose: a real number beats a placeholder, so nothing ships

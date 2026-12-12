@@ -9,7 +9,10 @@ export const ENTER_SCRIPT = 'document.documentElement.classList.add("m-enter")';
 function head({ title, description, path, jsonLd, styles = [], noscript = "", canonical = true, noindex = false }) {
   const fullTitle = title ? `${title} · ${site.name}` : site.title;
   const url = `${site.url}${path}`;
-  const ld = jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` : "";
+  // JSON.stringify leaves "<" alone, so a string containing "</script>" would
+  // close the tag and break out of the block. Escaping "<" as \u003c keeps the
+  // JSON valid and the script intact, whatever text ends up in the data.
+  const ld = jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, "\\u003c")}</script>` : "";
   const css = styles.map((href) => `<link rel="stylesheet" href="${href}">`).join("\n");
   // The 404 has no canonical: it is served for many unknown URLs, so naming one
   // would be a lie. Everything else points at its own absolute URL.
