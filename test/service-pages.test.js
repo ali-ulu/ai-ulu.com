@@ -87,9 +87,9 @@ test("additional local SEO and commercial articles link to the relevant service"
     "haritada-gorunmuyor": "/seo-hizmeti/",
     "google-isletme-profili-nedir": "/seo-hizmeti/",
     "google-isletme-profili-dogrulama": "/seo-hizmeti/",
-    "web-sitesi-sozlesmesinde-olmasi-gerekenler": "/hizmetler/",
-    "instagram-varken-web-sitesi-gerekli-mi": "/hizmetler/",
-    "web-tasarim-ajansi-nedir": "/hizmetler/",
+    "web-sitesi-sozlesmesinde-olmasi-gerekenler": "/kurumsal-web-tasarim/",
+    "instagram-varken-web-sitesi-gerekli-mi": "/kurumsal-web-tasarim/",
+    "web-tasarim-ajansi-nedir": "/kurumsal-web-tasarim/",
   };
   for (const [slug, href] of Object.entries(links)) {
     const html = postBody(slug);
