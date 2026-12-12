@@ -173,12 +173,8 @@ export const servicePages = [
         "Evet. İlişkili işler tek kapsamda planlanabilir; ortak kalemler ayrıca gösterilir."
       ],
       [
-        "Fiyatlar neden sabit değil?",
-        "İçerik, entegrasyon, iş kuralları ve test gereksinimi projeden projeye değişir. Yazılı teklif kapsamı netleştirir."
-      ],
-      [
-        "Belirli Google sıralaması garanti ediliyor mu?",
-        "Hayır. Arama ve yapay zekâ yanıt sistemlerinin sıralama veya kaynak seçimi kontrol edilemez."
+        "Teklifte neler yer alır?",
+        "Kapsam, teslim ölçütü, takvim, ödeme, sahiplik ve destek koşulları yazılı olarak belirtilir."
       ]
     ]
   }
