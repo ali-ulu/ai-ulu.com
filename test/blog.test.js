@@ -186,7 +186,8 @@ test("local SEO guide routes qualified demand to the SEO service", () => {
   assert.equal(post.cta.text, "Yerel SEO için teklif isteyin →");
   const html = postBody(post.slug);
   assert.match(html, /SEO hizmetinin kapsamını/);
-  assert.match(html, /İşletme Profilim, web sitem ve hizmet bölgelerim/);
+  assert.match(html, /Yerel SEO için teklif isteyin/);
+  assert.ok(post.cta.message.includes("İşletme Profilim, web sitem ve hizmet bölgelerim"));
 
   const service = servicePages.find((p) => p.slug === "seo-hizmeti");
   assert.ok(service, "SEO service page is registered");
