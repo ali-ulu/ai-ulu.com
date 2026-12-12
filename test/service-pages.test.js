@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { pages } from "../src/site/pages.mjs";
+import { posts } from "../src/site/content/blog.mjs";
+import { postBody } from "../src/site/components/blog.mjs";
 
 const slugs = [
   "hizmetler",
@@ -38,6 +40,13 @@ test("service pages have canonical route metadata, service schema and visible FA
   }
 });
 
+test("all 23 blog posts link to a relevant service page", () => {
+  for (const post of posts) {
+    const html = postBody(post.slug);
+    assert.match(html, /href="\/(?:hizmetler|seo-hizmeti|geo-hizmeti|e-ticaret-sitesi|ozel-web-yazilimi|web-sitesi-bakim)\//, `${post.slug} needs a contextual service link`);
+  }
+});
+
 test("legacy service hub URLs redirect to the new directory", async () => {
   const { readFile } = await import("node:fs/promises");
   const build = await readFile(new URL("../scripts/build.mjs", import.meta.url), "utf8");
@@ -49,6 +58,6 @@ test("legacy service hub URLs redirect to the new directory", async () => {
 
 test("the service hub is reachable from the main navigation and footer", async () => {
   const { nav, footerLinks } = await import("../src/site/content/site-content.mjs");
-  assert.ok(nav.some((item) => item.href === "/hizmetler/"));
-  assert.ok(footerLinks.some((item) => item.href === "/hizmetler/"));
+  assert.equal(nav.filter((item) => item.href === "/hizmetler/").length, 1);
+  assert.equal(footerLinks.filter((item) => item.href === "/hizmetler/").length, 1);
 });
