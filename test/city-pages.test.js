@@ -139,3 +139,26 @@ test("corporate web design landing page answers buyer questions and offers a quo
   }
   assert.match(html, /href="https:\/\/wa\.me\//, "corporate landing has a WhatsApp quote CTA");
 });
+
+test("custom web software page explains fit, use cases and delivery before requesting a quote", () => {
+  const page = pages.find((p) => p.path === "/ozel-web-yazilimi/");
+  assert.ok(page, "custom web software service page exists");
+  const html = renderPage(page);
+  for (const text of [
+    "Hangi işler için özel web yazılımı gerekir?",
+    "Müşteri veya bayi portalı",
+    "Randevu ve başvuru yönetimi",
+    "Teklif ve iş takibi",
+    "Özel yazılım mı, hazır araç mı?",
+    "Hazır araç daha doğru olabilir",
+    "Proje sonunda ne teslim edilir?",
+    "Sunucu tarafı yetki kontrolleri",
+    "Hazır yazılım ile özel web uygulaması arasındaki fark nedir?",
+    "Özel yazılım için teklif isteyin",
+    "müşteri referansı olarak değil, kendi geliştirdiğim ürünler",
+  ]) {
+    assert.ok(html.includes(text), `custom software page should include: ${text}`);
+  }
+  assert.ok(html.includes('href="/calismalar/"'), "page links to the owner's actual product work");
+  assert.equal((html.match(/<h1[\\s>]/g) ?? []).length, 1, "page has exactly one h1");
+});
