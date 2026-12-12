@@ -155,9 +155,24 @@ test("valid submission stores a lead and sends email", async () => {
   assert.equal(res.status, 200);
   const data = await res.json();
   assert.equal(data.ok, true);
+  assert.equal(data.mail, "sent");
   assert.equal(env.DB.leads.length, 1);
   assert.equal(env.DB.leads[0].name, "Ayşe Yılmaz");
   assert.equal(env.EMAIL.sent.length, 1);
+  assert.equal(env.EMAIL.sent[0].replyTo, "ayse@example.com");
+});
+
+test("a failed email is reported but the lead is still stored", async () => {
+  const env = makeEnv();
+  env.EMAIL.send = async () => {
+    throw Object.assign(new Error("sender domain not available"), { code: "E_SENDER_DOMAIN_NOT_AVAILABLE" });
+  };
+  const res = await worker.fetch(post({ name: "Ayşe Yılmaz", reach: "ayse@example.com", type: "business" }), env);
+  assert.equal(res.status, 200);
+  const data = await res.json();
+  assert.equal(data.ok, true);
+  assert.equal(data.mail, "failed");
+  assert.equal(env.DB.leads.length, 1, "the lead must survive an email outage");
 });
 
 test("honeypot silently accepts but stores nothing", async () => {

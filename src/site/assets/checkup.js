@@ -193,8 +193,17 @@ lead.addEventListener("submit", async (e) => {
       }),
     });
     const data = await res.json();
-    status.textContent = res.ok ? "Aldım. Raporu bugün içinde e-postanıza gönderiyorum." : data.error || "Gönderilemedi.";
-    if (res.ok) lead.reset();
+    if (!res.ok) {
+      status.textContent = data.error || "Gönderilemedi.";
+      return;
+    }
+    if (data.mail === "failed") {
+      const wa = $("ck-wa");
+      status.innerHTML = `Talebiniz alındı. E-posta bildirimi şu an gönderilemedi. <a href="${wa.href}">WhatsApp'tan yazın</a>.`;
+    } else {
+      status.textContent = "Aldım. Raporu bugün içinde e-postanıza gönderiyorum.";
+    }
+    lead.reset();
   } catch {
     status.textContent = "Bağlantı hatası. Lütfen tekrar deneyin.";
   } finally {

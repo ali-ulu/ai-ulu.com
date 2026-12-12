@@ -292,10 +292,12 @@ async function handleLead(request, env) {
   }
 
   // Notify by e-mail (best effort — never fail the request over this).
+  let mail = "sent";
   try {
     await env.EMAIL.send({
       to: env.TO_EMAIL,
       from: env.FROM_EMAIL,
+      ...(reach.includes("@") ? { replyTo: reach } : {}),
       subject,
       text: [
         `Ad: ${name}`,
@@ -310,7 +312,8 @@ async function handleLead(request, env) {
       ].join("\n"),
     });
   } catch (err) {
-    console.error("email send failed", err);
+    mail = "failed";
+    console.error("email send failed", err?.code || "", err?.message || err);
   }
 
   // Also ping Telegram, so a lead is seen within minutes even when e-mail is
@@ -339,7 +342,7 @@ async function handleLead(request, env) {
     }
   }
 
-  return json({ ok: true });
+  return json({ ok: true, mail });
 }
 
 // The client sends the page path and the previous page's hostname. The beacon
