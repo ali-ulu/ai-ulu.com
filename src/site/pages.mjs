@@ -704,6 +704,16 @@ kurumsal.body = landingBody({
       <li><strong>Teklif yolu:</strong> kısa iletişim formu, WhatsApp ve telefon bağlantısı; talebin doğru adrese ulaşması.</li>
       <li><strong>Teknik temel:</strong> mobil uyum, HTTPS, hızlı sayfa, temel SEO alanları, indekslenebilir içerik ve yapılandırılmış veri.</li>
     </ul>
+    <h2>Web sitesi yapan firmalar nasıl karşılaştırılır?</h2>
+    <p>Teklif alırken yalnızca toplam rakama bakmayın. Aynı kapsamı karşılaştırmak için her firmaya aynı soruları sorun:</p>
+    <ul>
+      <li><strong>Kapsam:</strong> Kaç sayfa hazırlanacak? Metin, fotoğraf, ürün kataloğu, çoklu dil ve formlar fiyata dahil mi?</li>
+      <li><strong>Teslim:</strong> Takvim, revizyon sayısı, test ve yayına alma ölçütleri yazılı mı?</li>
+      <li><strong>Sahiplik:</strong> Alan adı, yönetim hesapları ve kaynak kod kimin adına olacak; size nasıl teslim edilecek?</li>
+      <li><strong>Yayın sonrası:</strong> Hosting, e-posta, lisans, bakım ve içerik değişikliklerinin yıllık maliyeti nedir?</li>
+      <li><strong>Gerçek örnek:</strong> Gösterilen siteler yayında mı; yapılan işin kapsamı ve kimin tarafından geliştirildiği açık mı?</li>
+    </ul>
+    <p>AI-ULU'nun <a href="/calismalar/">çalışmalar sayfasındaki</a> HUQAN, LEVH ve LeadScout müşteri referansı değil, kendi geliştirdiğim ürünlerdir. Bir web sitesi teklifi değerlendirirken bu ayrımı ve örnek işlerin gerçek kapsamını sorun.</p>
     <h2>Kurumsal web tasarım fiyatı nasıl belirlenir?</h2>
     <p>Tanıtım siteleri 5.000 ₺'den başlar. Net teklif; sayfa sayısı, metin ve görsel üretimi, dil seçenekleri, ürün kataloğu, form alanları ve özel entegrasyonlara göre hazırlanır. Alan adı, hosting, e-posta ve lisans gibi yenilenen üçüncü taraf ücretleri teklifte ayrı gösterilir. <a href="/blog/web-sitesi-fiyatlari-2026/">2026 web sitesi fiyat rehberi</a> piyasa aralıklarını; <a href="/blog/web-sitesi-fiyatini-ne-belirler/">fiyatı belirleyen kalemler</a> ise kapsam farklarını açıklar.</p>
     <h2>Teklif sürecini hızlandırmak için</h2>
@@ -1157,7 +1167,7 @@ const landings = [
   { ...ankara, title: "Ankara web tasarım: avukat, danışman ve klinik siteleri", description: "Ankara web tasarım: avukat, danışman, klinik ve tedarikçiler için güven veren, hızlı web sitesi. Online süreç, tanıtım siteleri 5.000 ₺'den." },
   { ...izmir, title: "İzmir web tasarım: ihracat, katalog ve turizm siteleri", description: "İzmir web tasarım: ihracatçı, üretici ve turizm işletmeleri için çok dilli katalog ve teklif sitesi. Online süreç, tanıtım siteleri 5.000 ₺'den." },
   { ...mersin, title: "Mersin web tasarım: lojistik, tarım ve turizm siteleri", description: "Mersin web tasarım: lojistik, ihracat, üretici ve turizm işletmeleri için hızlı, çok dilli web sitesi. Online süreç, tanıtım siteleri 5.000 ₺'den." },
-  { ...kurumsal, title: "Kurumsal web tasarım: firmaya özel, kod sizin", description: "Kurumsal web tasarım: firmanıza özel tasarım, hızlı ve mobil uyumlu kurumsal web sitesi. Yazılı teklif 24 saat içinde, kod ve alan adı sizin." },
+  { ...kurumsal, title: "Web sitesi yapan firmalar | Kurumsal web tasarım", description: "Web sitesi yapan firmaları seçerken kapsamı, teslimi, kod ve alan adı sahipliğini karşılaştırın. AI-ULU'dan kurumsal site için yazılı teklif alın." },
   { ...antalya, title: "Antalya web tasarım: otel ve turizm siteleri", description: "Antalya web tasarım: otel, tur ve restoranlar için çok dilli, doğrudan rezervasyon talebi alan web sitesi. Tanıtım siteleri 5.000 ₺'den." },
   { ...gaziantep, title: "Gaziantep web tasarım: katalog ve ihracat siteleri", description: "Gaziantep web tasarım: üretici ve ihracatçılar için İngilizce/Arapça katalog ve teklif sitesi. Tanıtım siteleri 5.000 ₺'den, online süreç." },
   { ...alanya, title: "Alanya web tasarım: otel, tur ve yabancı yerleşikler için", description: "Alanya web tasarım: otel, dalış ve emlak işletmeleri için Rusça-Almanca sayfalı, doğrudan rezervasyon talebi alan site. 5.000 ₺'den." },
