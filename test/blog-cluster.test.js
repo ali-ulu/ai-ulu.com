@@ -22,7 +22,7 @@ test("related posts render as an internal-link nav on the article page", () => {
     assert.ok(pillar.includes(`href="/blog/${slug}/"`), `pillar should link to ${slug}`);
   }
   // Posts without a cluster stay clean: no empty nav, no stray whitespace line.
-  const plain = postBody("web-sitesi-fiyatlari-2026");
+  const plain = postBody("web-sitesi-efekt-promptlari");
   assert.ok(!plain.includes("bl-related"), "no related nav without related posts");
   assert.doesNotMatch(plain, /[ \t]+\n/, "no trailing whitespace in the article chrome");
 });
