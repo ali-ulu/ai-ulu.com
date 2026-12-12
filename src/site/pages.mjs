@@ -500,6 +500,8 @@ ${checkupExplain()}`;
 const afyonFaq = [
   { q: "Afyon'da web sitesi kaç para?", a: "Tanıtım siteleri 5.000 ₺'den başlar. Kesin fiyat, kapsamı konuştuktan sonra 24 saat içinde yazılı teklifte netleşir." },
   { q: "Ne kadar sürede hazır olur?", a: "Tanıtım sitesi en fazla 3 günde yayında. Büyük siteler ve uygulamalar daha uzun sürer; takvim teklifte yazılıdır." },
+  { q: "Afyon'daki üretim ve ticaret firmaları için katalog sitesi yapıyor musunuz?", a: "Evet. Mermer, gıda ve üretim firmaları için ürünleri kategoriyle sunan, teknik bilgileri gösteren ve teklif talebi toplayan katalog siteleri hazırlanabilir. Kapsam ürün sayısı ve ihtiyaçlara göre belirlenir." },
+  { q: "Mevcut web sitemi yenileyebilir misiniz?", a: "Evet. Önce mevcut sitenin içerik, mobil kullanım, teknik durum ve iletişim akışını incelerim. İşe yarayan sayfaları koruyup gerekli değişiklikleri kapsam ve teklif içinde netleştiririz." },
   { q: "Afyon dışındaki işletmelerle çalışıyor musunuz?", a: "Evet. Diğer şehirlerde görüşme ve teslim online yapılır; süreç ve fiyat aynıdır." },
 ];
 
@@ -537,6 +539,15 @@ const afyonBody = () => `<section class="s">
     </ol>
     <h2>Fiyat</h2>
     <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>, piyasa aralıkları <a href="/blog/web-sitesi-fiyatlari-2026/">2026 fiyat rehberinde</a>.</p>
+    <h2>Web sitesi ve Google görünürlüğü</h2>
+    <p>Bir web sitesinin yayında olması, Google'da otomatik olarak üst sıralarda çıkacağı anlamına gelmez. Sayfa yapısı, teknik SEO, işletme bilgilerinin tutarlılığı ve yerel arama sinyalleri birlikte değerlendirilmelidir. Teknik inceleme için <a href="/seo-hizmeti/">SEO hizmeti</a> sayfasına, temel adımlar için <a href="/blog/yerel-seo-nedir/">yerel SEO rehberine</a> bakabilirsiniz.</p>
+    <h2>İhtiyacınıza göre doğru başlangıç</h2>
+    <ul>
+      <li><strong>Yeni kurumsal site:</strong> <a href="/kurumsal-web-tasarim/">kurumsal web tasarım</a> kapsamını inceleyin.</li>
+      <li><strong>Ürün kataloğu ve online satış:</strong> <a href="/e-ticaret-sitesi/">e-ticaret sitesi</a> hizmetine bakın.</li>
+      <li><strong>Mevcut sitenin sorunu:</strong> <a href="/checkup/">ücretsiz site checkup</a> ile başlayın; kapsamlı teknik çalışma için <a href="/seo-hizmeti/">SEO hizmetini</a> değerlendirin.</li>
+    </ul>
+    <p>Diğer çalışma alanlarını <a href="/hizmetler/">hizmetler sayfasında</a> görebilirsiniz.</p>
     <h2>Sık sorulanlar</h2>
     ${afyonFaq.map((f) => `<p><strong>${escapeHtml(f.q)}</strong> ${escapeHtml(f.a)}</p>`).join("\n    ")}
   </div>
