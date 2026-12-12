@@ -45,6 +45,12 @@ const SOURCES = {
   "/blog/": ["src/site/components/blog.mjs", "src/site/content/blog.mjs"],
   "/calismalar/": ["src/site/components/work.mjs", "src/site/content/work.mjs"],
   "/checkup/": ["src/site/pages.mjs", "src/checkup.js"],
+  "/hizmetler/": ["src/site/content/services.mjs", "src/site/pages.mjs"],
+  "/seo-hizmeti/": ["src/site/content/services.mjs"],
+  "/geo-hizmeti/": ["src/site/content/services.mjs"],
+  "/e-ticaret-sitesi/": ["src/site/content/services.mjs"],
+  "/ozel-web-yazilimi/": ["src/site/content/services.mjs"],
+  "/web-sitesi-bakim/": ["src/site/content/services.mjs"],
   "/sablonlar/": ["apps/sablonlar/index.html", "apps/sablonlar/src"],
 };
 function lastmod(path) {
@@ -92,17 +98,17 @@ async function build() {
 /iletisim/           /#iletisim     301
 /contact             /#iletisim     301
 /contact/            /#iletisim     301
-# old service pages → the packages section on the home page
-/services            /#paketler     301
-/services/           /#paketler     301
+# legacy service hub URLs → the new service directory
+/services            /hizmetler/   301
+/services/           /hizmetler/   301
 /services/apps       /#paketler     301
 /services/apps/      /#paketler     301
 /services/site-app   /#paketler     301
 /services/site-app/  /#paketler     301
 /services/websites   /#paketler     301
 /services/websites/  /#paketler     301
-/tr/hizmetler        /#paketler     301
-/tr/hizmetler/       /#paketler     301
+/tr/hizmetler        /hizmetler/   301
+/tr/hizmetler/       /hizmetler/   301
 /tr/hizmetler/site-uygulama  /#paketler  301
 /tr/hizmetler/site-uygulama/ /#paketler  301
 /tr/hizmetler/uygulamalar    /#paketler  301
@@ -278,6 +284,12 @@ ${feedItems}
 - [Örnek tasarımlar](${site.url}/sablonlar/): sektöre göre site tarzı örnekleri
 - [Blog](${site.url}/blog/): web sitesi fiyatı, arama görünürlüğü ve müşteri kazanma üzerine yazılar
 - [Ücretsiz test](${site.url}/checkup/): bir sitenin arama motorları ve yapay zekâ asistanları için hazırlığını ölçen ücretsiz araç; GEO ve teknik maddeler, kayıt gerekmez
+- [Hizmetler](${site.url}/hizmetler/): SEO, GEO/AEO, e-ticaret, özel web yazılımı ve web sitesi bakımı
+- [SEO hizmeti](${site.url}/seo-hizmeti/): teknik SEO, indekslenme, sayfa içi yapı ve dönüşüm kontrolleri
+- [GEO / AEO hizmeti](${site.url}/geo-hizmeti/): yapay zekâ sistemleri için erişim ve içerik okunabilirliği
+- [E-ticaret sitesi](${site.url}/e-ticaret-sitesi/): ürün, sepet, ödeme ve teslimat akışları
+- [Özel web yazılımı](${site.url}/ozel-web-yazilimi/): iş akışına özel panel, portal ve entegrasyonlar
+- [Web sitesi bakımı](${site.url}/web-sitesi-bakim/): erişim, form, yedek ve teknik kontroller
 - [Afyon web tasarım](${site.url}/afyon-web-tasarim/): Afyonkarahisar'da yüz yüze görüşmeyle web sitesi
 - [Online web tasarım](${site.url}/online-web-tasarim/): İstanbul, Ankara, İzmir, Bursa, Antalya ve diğer şehirlere uzaktan web sitesi
 - [İstanbul web tasarım](${site.url}/istanbul-web-tasarim/): ilçe bazlı hizmet işletmeleri ve e-ticaret için online web sitesi
