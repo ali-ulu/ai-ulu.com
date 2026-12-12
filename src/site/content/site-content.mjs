@@ -1,6 +1,7 @@
 // Copy shared by more than one output (page markup, JSON-LD, llms.txt) lives here.
 
 export const nav = [
+  { href: "/hizmetler/", label: "Hizmetler", keep: true },
   { href: "/#nasil", label: "Nasıl çalışır" },
   { href: "/calismalar/", label: "Çalışmalar", keep: true },
   { href: "/sablonlar/", label: "Örnek tasarımlar", keep: true },
