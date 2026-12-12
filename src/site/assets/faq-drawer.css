@@ -7,8 +7,8 @@
    disclosure, sharing a `name` so only one opens at a time. Nothing runs at
    rest and no JavaScript is needed — the markup is written at build time.
 
-   Adaptations for this site: the drawer is graphite (dark) to sit in the
-   vortex field while the cards stay warm-white paper; type is the site's own
+   Adaptations for this site: the drawer is graphite (dark) as a contrast
+   piece on the light page while the cards stay warm-white paper; type is the site's own
    Hanken Grotesk / JetBrains Mono (no embedded webfonts — the site's CSP is
    font-src 'self'); the one accent key wears the amber. Grain is a data-URI
    SVG, allowed by img-src 'self' data:. */
@@ -79,7 +79,7 @@
   font: 500 10.5px/1.2 var(--fq-sans);
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: var(--fq-ink-2);
+  color: var(--soft);
 }
 .fq .fq-title {
   font: 400 clamp(32px, 4cqi, 52px)/1.02 var(--serif);
@@ -87,9 +87,8 @@
   text-wrap: balance;
   margin: 0;
   max-width: none;
-  text-shadow: 0 2px 30px rgba(6,7,9,.85);
 }
-.fq .fq-lead { margin-top: 20px; max-width: 36ch; font-size: clamp(15px, 1.3cqi, 17px); color: var(--fq-ink-2); text-wrap: pretty; }
+.fq .fq-lead { margin-top: 20px; max-width: 36ch; font-size: clamp(15px, 1.3cqi, 17px); color: var(--soft); text-wrap: pretty; }
 
 /* ------------------------------------------------------------------ the drawer */
 .fq-drawer {
@@ -266,7 +265,7 @@
   margin-top: 28px;
   padding-inline: 4px;
 }
-.fq-note { font-size: 14.5px; color: var(--fq-ink-2); max-width: 44ch; }
+.fq-note { font-size: 14.5px; color: var(--soft); max-width: 44ch; }
 /* The one contrast key on the section: the site's amber. */
 .fq-key {
   display: inline-flex;
@@ -285,8 +284,9 @@
     0 3px 0 var(--fq-cap-skirt),
     0 4px 2px rgb(0 0 0 / 0.4),
     0 9px 14px -6px rgb(0 0 0 / 0.5);
-  transition: transform 70ms var(--fq-ease), box-shadow 70ms var(--fq-ease);
+  transition: transform 160ms var(--fq-ease), box-shadow 160ms var(--fq-ease);
 }
+.fq-key:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 5px 0 var(--fq-cap-skirt), 0 7px 4px rgb(0 0 0 / 0.4), 0 14px 20px -6px rgb(0 0 0 / 0.55); }
 .fq-key:active { transform: translateY(3px); box-shadow: inset 0 5px 5px -4px rgb(0 0 0 / 0.5); }
 .fq-key:focus-visible { outline: 2px solid var(--bone); outline-offset: 3px; }
 
@@ -297,11 +297,14 @@
 }
 @container fq (max-width: 559px) {
   .fq-drawer { padding: 8px 8px 0; }
-  .fq-tray { padding: 34px 6px 12px; }
-  .fq-card { margin-inline: calc(var(--depth, 0) * 3px); }
-  .fq-edge { grid-template-columns: minmax(0, 1fr) auto; padding: 14px 14px 20px; font-size: 14px; line-height: 21px; }
+  .fq-tray { padding: 16px 6px 12px; row-gap: 8px; }
+  /* A phone shows the drawer as a plain list: the staggered tabs and the
+     overlapping card edges read as clipped labels once the column is narrow. */
+  .fq-card { margin-inline: 0; border-radius: 6px; }
+  .fq-card[open] { margin-top: 0; transform: none; }
+  .fq-tab { display: none; }
+  .fq-edge { grid-template-columns: minmax(0, 1fr) auto; padding: 14px 14px 16px; font-size: 14px; line-height: 21px; }
   .fq-no { display: none; }
-  .fq-tab { font-size: 9.5px; padding-inline: 8px; }
   .fq-face { margin-inline: 14px; padding-left: 0; font-size: 13.5px; }
   .fq-front { margin-inline: -8px; }
   .fq-ask { flex-direction: column; align-items: stretch; }

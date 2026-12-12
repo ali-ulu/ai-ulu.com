@@ -35,12 +35,19 @@ function articleRow(a) {
   </li>`;
 }
 
-export const workBody = () => `<section class="s wk">
+// The intro has to stay true as the studio fills up: with no reviews yet it says
+// so, and once site.reviews has entries it points at them instead. Computed per
+// render so the sentence follows the config rather than the import order.
+export const workBody = () => {
+  const lead = site.reviews.length
+    ? `${site.reviews.length} müşteri yorumu <a href="/yorumlar/">yorumlar sayfasında</a>. Aşağıda ayrıca kendi yazdığım, kaynak kodu açık ürünler var: bir siteyi ya da uygulamayı baştan sona kurup yayında tutabiliyorsam, sizinki için de aynı işi yaparım.`
+    : "Ajans yeni; müşteri referansı henüz yok. O yüzden şunu göstereyim: çalışan, kaynak kodu açık, kendi ürünlerim. Bir siteyi ya da uygulamayı baştan sona kurup yayında tutabiliyorsam, sizinki için de aynı işi yaparım.";
+  return `<section class="s wk">
   <div class="wk-wrap">
     <header class="wk-intro">
       <p class="eyebrow">Çalışmalar</p>
       <h1>Kendi yazdığım <em>yazılımlar</em></h1>
-      <p class="lead">Ajans yeni; müşteri referansı henüz yok. O yüzden şunu göstereyim: çalışan, kaynak kodu açık, kendi ürünlerim. Bir siteyi ya da uygulamayı baştan sona kurup yayında tutabiliyorsam, sizinki için de aynı işi yaparım.</p>
+      <p class="lead">${lead}</p>
     </header>
 
     <ul class="wk-list">
@@ -66,6 +73,7 @@ export const workBody = () => `<section class="s wk">
     </nav>
   </div>
 </section>`;
+};
 
 // JSON-LD: the products are the owner's own software, so they are listed as
 // SoftwareApplication, each pointing at its source. Articles keep their original
@@ -78,7 +86,7 @@ export function workLd() {
       name: `Çalışmalar · ${site.name}`,
       url: `${site.url}/calismalar/`,
       inLanguage: site.lang,
-      isPartOf: { "@type": "WebSite", name: site.name, url: site.url },
+      isPartOf: { "@id": `${site.url}/#website` },
       about: products.map((p) => ({
         "@type": "SoftwareApplication",
         name: p.name,
@@ -86,7 +94,7 @@ export function workLd() {
         applicationCategory: "DeveloperApplication",
         operatingSystem: "Cross-platform",
         url: p.links.find((l) => l.kind === "live")?.href ?? p.links[0].href,
-        author: { "@type": "Person", name: site.owner, url: site.url },
+        author: { "@id": `${site.url}/hakkimizda/#ali-ulu` },
       })),
     },
     {

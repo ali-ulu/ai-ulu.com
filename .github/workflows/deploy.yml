@@ -19,10 +19,14 @@ permissions:
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
+    # A hung job holds the main concurrency queue and blocks later deploys.
+    timeout-minutes: 15
     steps:
       # Actions are pinned to commit SHAs; Dependabot keeps them current.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          fetch-depth: 0 # sitemap lastmod reads git history
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm
@@ -36,17 +40,31 @@ jobs:
         run: npm run build
       - name: Lint
         run: npm run lint
-      - name: Test
-        run: npm test
+      - name: Test with coverage
+        run: npm run test:coverage > coverage.txt 2>&1
+      - name: Show coverage summary
+        if: always()
+        run: tail -45 coverage.txt
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage-report
+          path: coverage.txt
+          retention-days: 7
       - name: Verify build output
         run: npm run check
 
   e2e:
     needs: build-and-test
     runs-on: ubuntu-latest
+    # A hung job holds the main concurrency queue and blocks later deploys.
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          fetch-depth: 0 # sitemap lastmod reads git history
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm
@@ -76,9 +94,13 @@ jobs:
     # Only deploy from main; pull requests just build and test.
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
+    # A hung job holds the main concurrency queue and blocks later deploys.
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          fetch-depth: 0 # sitemap lastmod reads git history
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm

@@ -1,9 +1,9 @@
 import { test, expect } from "@playwright/test";
 
 // Visual regression: catch a CSS change that silently breaks layout. Only the
-// stable, deterministic pages are snapshotted — the home page carries a live
-// WebGL hero and a particle canvas, so it is excluded. The first run writes the
-// baselines under e2e/__screenshots__/; commit them and later runs compare.
+// stable, deterministic pages are snapshotted — the home page scrubs a 3D film
+// on scroll, so it is excluded. The first run writes the baselines under
+// e2e/visual.spec.js-snapshots/; commit them and later runs compare.
 //
 // Update baselines on purpose with: npx playwright test --update-snapshots
 const PAGES = [
@@ -20,6 +20,8 @@ test.describe("visual regression", () => {
       // Baselines are engine-specific, so the snapshots only run on the desktop
       // chromium project. Mobile viewports are covered by the responsive test.
       test.skip(testInfo.project.name !== "chromium", "baselines are chromium-only");
+      // The Lara chat widget is served live from agent.ai-ulu.com; keep it out of baselines.
+      await page.route("https://agent.ai-ulu.com/**", (route) => route.abort());
       await page.goto(path);
       // Let fonts settle so the text raster is identical between runs.
       await page.evaluate(() => document.fonts.ready);

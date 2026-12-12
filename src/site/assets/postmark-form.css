@@ -11,10 +11,11 @@
   --pm-line: rgba(35, 50, 74, 0.16);
   --pm-rule: rgba(35, 50, 74, 0.42);
   --pm-post: #ff7a4d;
+  --pm-post-ink: #a83c0c;
   --pm-stamp: #b4552f;
   --pm-hand: "Caveat", "Segoe Script", cursive;
   --pm-sans: var(--sans);
-  --pm-mono: var(--mono);
+  --pm-mono: var(--sans);
   --pm-rule-h: 42px;
   --pm-tilt: -0.6deg;
   container: pm / inline-size;
@@ -35,15 +36,8 @@
   gap: clamp(1rem, 2.2cqi, 1.6rem);
   padding: clamp(1.4rem, 3.2cqi, 2.4rem) clamp(1.4rem, 3.4cqi, 2.6rem) clamp(1.1rem, 2.4cqi, 1.8rem);
   border-radius: 6px;
-  background:
-    radial-gradient(120% 90% at 12% 0%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 55%),
-    linear-gradient(168deg, var(--pm-paper), var(--pm-paper-2));
+  background: var(--pm-paper);
   color: var(--pm-ink);
-  transform: rotate(var(--pm-tilt));
-  box-shadow:
-    0 2px 0 rgba(0, 0, 0, 0.08),
-    0 30px 80px -20px rgba(0, 0, 0, 0.62),
-    0 0 0 1px rgba(255, 255, 255, 0.06);
 }
 .pm-body {
   display: grid;
@@ -101,10 +95,12 @@
   caret-color: var(--pm-post);
 }
 .pm textarea::placeholder {
-  color: rgba(35, 50, 74, 0.34);
+  color: rgba(35, 50, 74, 0.72);
 }
 .pm textarea:focus {
-  outline: none;
+  outline: 2px solid var(--pm-post);
+  outline-offset: 6px;
+  border-radius: 3px;
 }
 .pm textarea:focus-visible {
   outline: 2px solid var(--pm-post);
@@ -115,9 +111,9 @@
   position: absolute;
   top: -0.2rem;
   right: 0;
-  font: 500 0.7rem/1 var(--pm-mono);
+  font: 500 0.9375rem/1.2 var(--pm-mono);
   letter-spacing: 0.08em;
-  color: rgba(35, 50, 74, 0.5);
+  color: rgba(35, 50, 74, 0.72);
   font-variant-numeric: tabular-nums;
 }
 .pm-sign {
@@ -128,7 +124,7 @@
 }
 .pm-sign b {
   font-weight: 600;
-  color: var(--pm-post);
+  color: var(--pm-ink);
 }
 
 /* ------------------------------------------------------------------ stamps */
@@ -139,23 +135,22 @@
   min-width: 0;
 }
 .pm-stamps {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
   gap: 0.5rem;
   border: 0;
   padding: 0;
   margin: 0;
 }
 .pm-stamps legend {
-  font: 500 0.62rem/1 var(--pm-mono);
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: rgba(35, 50, 74, 0.55);
+  font: 500 0.9375rem/1.2 var(--pm-mono);
+      color: rgba(35, 50, 74, 0.72);
   margin-bottom: 0.5rem;
 }
 .pm-stamps label {
   position: relative;
-  display: inline-flex;
+  display: flex;
+  width: 100%;
   cursor: pointer;
 }
 .pm-stamp {
@@ -163,14 +158,14 @@
   display: grid;
   place-items: center;
   gap: 0.1rem;
-  width: 3.1rem;
+  width: 100%;
+  min-width: 0;
   min-height: 3.6rem;
-  padding: 0.35rem 0.2rem 0.3rem;
+  padding: 0.35rem 0.55rem 0.3rem;
   color: var(--pm-stamp);
   background: rgba(255, 255, 255, 0.42);
   border: 1.5px dashed rgba(35, 50, 74, 0.32);
   border-radius: 3px;
-  transform: rotate(var(--pm-tilt-stamp, 0deg));
   transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
 }
 .pm-stamp .pm-glyph {
@@ -179,10 +174,12 @@
   color: inherit;
 }
 .pm-stamp span {
-  font: 500 0.52rem/1 var(--pm-mono);
+  font: 500 0.9375rem/1.2 var(--pm-mono);
   letter-spacing: 0.02em;
   color: var(--pm-ink-2);
   text-align: center;
+  overflow-wrap: break-word;
+  hyphens: none;
 }
 .pm-stamps input {
   position: absolute;
@@ -195,12 +192,11 @@
   cursor: pointer;
 }
 .pm-stamps input:checked + .pm-stamp {
-  color: var(--pm-post);
+  color: var(--pm-ink);
   border-color: var(--pm-post);
   border-style: solid;
   background: rgba(255, 122, 77, 0.12);
-  transform: rotate(0deg) translateY(-3px);
-  box-shadow: 0 6px 14px -6px rgba(255, 122, 77, 0.6);
+  transform: translateY(-3px);
 }
 .pm-stamps input:checked + .pm-stamp span {
   color: var(--pm-ink);
@@ -215,15 +211,19 @@
   border-top: 1px solid var(--pm-rule);
   padding-top: 0.5rem;
 }
+/* A field already ends in its own rule; a second rule under it read as an empty field. */
+.pm-block + .pm-block {
+  border-top: 0;
+  margin-top: 1.1rem;
+}
 .pm-block:first-of-type {
   border-top: 0;
   padding-top: 0;
 }
 .pm-label {
-  font: 500 0.62rem/1 var(--pm-mono);
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: rgba(35, 50, 74, 0.55);
+  display: block;
+  font: 500 0.9375rem/1.2 var(--pm-mono);
+      color: rgba(35, 50, 74, 0.72);
   margin-bottom: 0.4rem;
 }
 .pm-addr {
@@ -260,7 +260,7 @@
   background-repeat: no-repeat;
 }
 .pm-fields input::placeholder {
-  color: rgba(35, 50, 74, 0.36);
+  color: rgba(35, 50, 74, 0.72);
   font-family: var(--pm-hand);
 }
 .pm-fields input:focus,
@@ -278,13 +278,12 @@
 /* ------------------------------------------------------------------- seal */
 .pm-seal {
   position: absolute;
-  top: -1.6rem;
-  right: -1.1rem;
-  width: 6.4rem;
-  height: 6.4rem;
-  color: var(--pm-post);
+  top: 0.6rem;
+  right: 0.6rem;
+  width: 5rem;
+  height: 5rem;
+  color: var(--pm-ink);
   opacity: 0.85;
-  transform: rotate(9deg);
   pointer-events: none;
   mix-blend-mode: multiply;
 }
@@ -295,10 +294,8 @@
 .pm-seal text {
   font-family: var(--pm-mono);
   font-size: 8.6px;
-  letter-spacing: 0.16em;
-  fill: currentColor;
-  text-transform: uppercase;
-}
+    fill: currentColor;
+  }
 .pm-seal .pm-seal-c {
   font-size: 20px;
   letter-spacing: 0;
@@ -319,12 +316,12 @@
   border: 0;
   border-radius: 999px;
   cursor: pointer;
-  background: var(--pm-post);
-  color: #2a1408;
+  /* Dark on the paper card: a bone button on bone paper read as disabled. */
+  background: var(--pm-ink);
+  color: #fff;
   font: 600 1.02rem/1 var(--pm-sans);
   letter-spacing: 0.01em;
-  box-shadow: 0 14px 30px -12px rgba(255, 122, 77, 0.75);
-  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+  transition: transform 0.16s ease-out, filter 0.16s ease-out;
 }
 .pm-btn span {
   display: grid;
@@ -337,7 +334,6 @@
 }
 .pm-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 20px 38px -14px rgba(255, 122, 77, 0.85);
   filter: saturate(1.06);
 }
 .pm-btn:focus-visible {
@@ -355,7 +351,7 @@
   max-width: 34ch;
 }
 .pm .form__note a {
-  color: var(--pm-stamp);
+  color: #8f4425;
 }
 .pm .form__status {
   min-height: 1.4em;
@@ -392,10 +388,7 @@
   min-height: 16rem;
   padding: clamp(1.4rem, 3.2cqi, 2.4rem);
   border-radius: 6px;
-  background: linear-gradient(168deg, var(--pm-paper), var(--pm-paper-2));
-  box-shadow:
-    0 2px 0 rgba(0, 0, 0, 0.08),
-    0 30px 80px -20px rgba(0, 0, 0, 0.62);
+  background: var(--pm-paper);
   font-family: var(--pm-hand);
   color: var(--pm-ink);
   animation: pm-land 0.5s ease both;
@@ -412,7 +405,7 @@
 .pm-thanks b {
   font-size: clamp(1.8rem, 3.4cqi, 2.4rem);
   font-weight: 600;
-  color: var(--pm-post);
+  color: var(--pm-post-ink);
 }
 .pm-thanks p {
   font-size: 1.25rem;
@@ -434,6 +427,9 @@
    the WhatsApp button bone-on-bone (1.47:1). Only plain links get --soft. */
 .pm-aside a:not(.btn) {
   color: var(--soft);
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
 }
 @container pm (max-width: 780px) {
   .pm-body {
@@ -446,19 +442,26 @@
     order: 1;
   }
   .pm-seal {
-    width: 5rem;
-    height: 5rem;
-    top: -1.2rem;
+    width: 4rem;
+    height: 4rem;
+    top: 0.4rem;
     right: -0.6rem;
   }
 }
 @container pm (max-width: 440px) {
   .pm-stamp {
-    width: 2.8rem;
+    width: 100%;
     min-height: 3.3rem;
   }
   .pm-card {
     transform: none;
+  }
+  .pm-left {
+    gap: 1rem;
+  }
+  /* 34px handwriting fills a phone; cap it so the placeholder reads in one glance. */
+  .pm textarea {
+    font-size: min(var(--pm-size, 34px), 24px);
   }
 }
 
@@ -472,5 +475,25 @@
   }
   .pm.is-sent .pm-card {
     animation-duration: 0.001ms;
+  }
+}
+
+/* Phone: one typeface, no decoration, a short message box. The postcard keeps
+   its paper and stamps; the handwriting, seal, greeting, signature and the
+   fixed "Kime" address are desktop flourishes that doubled the form's height. */
+@container pm (max-width: 440px) {
+  .pm-card {
+    --pm-hand: var(--sans);
+  }
+  .pm-seal,
+  .pm-greet,
+  .pm-sign,
+  .pm-right > .pm-block:first-of-type {
+    display: none;
+  }
+  .pm textarea {
+    --pm-rule-h: 28px;
+    min-height: 7rem;
+    font-size: 1rem;
   }
 }

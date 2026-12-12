@@ -1,6 +1,7 @@
 import { site, waLink } from "../config.mjs";
 import { posts } from "../content/blog.mjs";
 import { escapeHtml } from "../lib/html.mjs";
+import { trDate } from "../lib/date.mjs";
 
 // Newest first; posts sharing a date keep their order in the file (stable sort).
 export const byDateDesc = [...posts].sort((a, b) =>
@@ -13,7 +14,9 @@ export const findPost = (slug) => posts.find((p) => p.slug === slug);
 function inline(text) {
   return escapeHtml(text)
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-    .replace(/`([^`]+)`/g, "<code>$1</code>");
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    // Internal links only: [text](/path/). External sources go through `links` blocks.
+    .replace(/\[([^\]]+)\]\((\/[^)\s"'<>]*)\)/g, '<a href="$2">$1</a>');
 }
 
 function block(b) {
@@ -30,16 +33,26 @@ function block(b) {
   return `<p>${inline(b.p)}</p>`;
 }
 
-// "2026-11-11" → "11 Kasım 2026" (Turkish month names, no Intl dependency).
-const MONTHS = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
-function trDate(iso) {
-  const [y, m, d] = String(iso).split("-").map(Number);
-  return m >= 1 && m <= 12 ? `${d} ${MONTHS[m - 1]} ${y}` : iso;
-}
+// "2026-11-11" → "11 Kasım 2026" lives in lib/date.mjs so the footer can use it.
 
 export function postBody(slug) {
   const post = findPost(slug);
   const cta = post.cta;
+  const related = (post.related || []).map(findPost).filter((p) => p && p.slug !== slug);
+  const relatedNav = related.length
+    ? `<nav class="bl-related" aria-labelledby="bl-related-title">
+        <h2 id="bl-related-title">İlgili yazılar</h2>
+        <ul class="bl-list">
+          ${related.map((p) => `<li>
+          <a class="bl-card" href="/blog/${p.slug}/">
+            <span class="bl-card-eyebrow">${escapeHtml(p.targetQuery.split(",")[0].trim())}</span>
+            <h3>${escapeHtml(p.title)}</h3>
+            <p>${escapeHtml(p.description)}</p>
+          </a>
+        </li>`).join("\n          ")}
+        </ul>
+      </nav>`
+    : "";
   const updated = post.updated && post.updated !== post.published
     ? ` · <span class="bl-updated">Güncellendi: <time datetime="${post.updated}">${trDate(post.updated)}</time></span>`
     : "";
@@ -49,12 +62,12 @@ export function postBody(slug) {
         <p class="eyebrow">Blog</p>
         <h1>${escapeHtml(post.title)}</h1>
         <p class="lead">${escapeHtml(post.description)}</p>
-        <p class="bl-meta"><span class="bl-author">${escapeHtml(site.owner)}</span> · <time datetime="${post.published}">${trDate(post.published)}</time>${updated}</p>
+        <p class="bl-meta"><span class="bl-author">Yazan: <a href="/hakkimizda/" rel="author">${escapeHtml(site.owner)}</a></span> · <time datetime="${post.published}">${trDate(post.published)}</time>${updated}</p>
       </header>
       <article class="prose bl-post">
         ${post.body.map(block).join("\n        ")}
         <p class="bl-cta"><a class="btn" href="${waLink(cta.message)}" rel="noopener">${escapeHtml(cta.text)}</a></p>
-      </article>
+      </article>${relatedNav ? `\n      ${relatedNav}` : ""}
       <nav class="bl-back" aria-label="Blog">
         <a href="/blog/">← Tüm yazılar</a>
         <a href="/#iletisim">İletişim</a>

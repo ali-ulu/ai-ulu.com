@@ -11,7 +11,7 @@ const read = (rel) => readFile(join(root, rel), "utf8");
 
 test("the contact form is a postcard, not a stacked field list", async () => {
   const html = await read("dist/index.html");
-  assert.match(html, /<section class="s" id="iletisim">/, "the section keeps its anchor");
+  assert.match(html, /<section class="s" id="iletisim"/, "the section keeps its anchor");
   assert.match(html, /<form class="pm-card" id="lead-form" novalidate>/, "the form is the postcard");
   assert.match(html, /class="pm-body"/, "the card has a two-part body");
   assert.match(html, /class="pm-left"/, "the message half is present");
@@ -47,7 +47,7 @@ test("the topic stamps are radios bound to the existing type field", async () =>
 test("each field keeps an accessible label and the text limit is honest", async () => {
   const html = await read("dist/index.html");
   for (const id of ["msg", "name", "reach"]) {
-    assert.match(html, new RegExp(`<label class="visually-hidden" for="${id}">`), `${id} has a label`);
+    assert.match(html, new RegExp(`<label class="pm-label" for="${id}">`), `${id} has a visible label`);
   }
   assert.match(html, /id="msg" name="msg" maxlength="280"/, "the limit matches the counter");
   assert.match(html, /id="pm-count"[^>]*>0 \/ 280</, "the counter starts at zero");
@@ -68,7 +68,7 @@ test("Caveat is self-hosted, because the CSP only allows this origin", async () 
 
 test("the postcard is one stylesheet, loaded only on the home page", async () => {
   const html = await read("dist/index.html");
-  assert.match(html, /<link rel="stylesheet" href="\/postmark-form\.css">/, "the page links it");
+  assert.match(html, /<link rel="stylesheet" href="\/postmark-form\.css(\?v=[0-9a-f]+)?">/, "the page links it");
   const privacy = await read("dist/gizlilik/index.html");
   assert.doesNotMatch(privacy, /postmark-form\.css/, "other pages do not load it");
   const css = await read("src/site/assets/postmark-form.css");
@@ -79,7 +79,7 @@ test("the postcard is one stylesheet, loaded only on the home page", async () =>
 test("the form asks for a budget range and carries campaign attribution", async () => {
   const html = await read("dist/index.html");
   assert.match(html, /<select id="budget" name="budget">/, "budget is a range select");
-  assert.match(html, /<label class="visually-hidden" for="budget">/, "budget has a label");
+  assert.match(html, /<label class="pm-label" for="budget">Bütçe<\/label>/, "budget has a visible label");
   assert.match(html, /name="utm_source"/, "utm_source rides along");
   assert.match(html, /name="utm_campaign"/, "utm_campaign rides along");
   assert.doesNotMatch(html, /name="utm_source"[^>]*required/, "attribution is never required");
@@ -111,10 +111,24 @@ test("local SEO signals are emitted only when configured", async () => {
   const ld = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
   const org = Array.isArray(ld) ? ld.find((o) => o["@type"] === "ProfessionalService") : ld;
   assert.equal(org.address, undefined, "no placeholder address ships");
-  assert.equal(org.priceRange, undefined, "no placeholder price ships");
+  // Emitted only from config, and always the configured value: no placeholder.
+  assert.equal(org.priceRange, site.priceRange || undefined, "priceRange mirrors the config");
   // A service-area business: the served places carry the local signal. With
   // nothing configured the country is the fallback, and it is structured.
-  assert.deepEqual(org.areaServed, [{ "@type": "AdministrativeArea", name: "TR" }], "the country fallback is emitted");
+  const areas = site.serviceAreas.length ? site.serviceAreas : ["TR"];
+  assert.deepEqual(
+    org.areaServed,
+    areas.map((name) => ({ "@type": "AdministrativeArea", name })),
+    "areaServed mirrors the config",
+  );
+  if (site.priceFromAmount) {
+    assert.equal(org.offers?.["@type"], "AggregateOffer", "a starting price is a floor");
+    assert.equal(org.offers.lowPrice, site.priceFromAmount, "AggregateOffer.lowPrice is the configured number");
+    assert.equal(typeof org.offers.lowPrice, "number", "schema.org price is numeric, not a display string");
+    assert.equal(org.offers.priceCurrency, "TRY");
+  } else {
+    assert.equal(org.offers, undefined, "no Offer without a number");
+  }
   const pages = await read("src/site/pages.mjs");
   assert.match(pages, /\.\.\.\(hasAddress \?/, "address is emitted when set");
   assert.match(pages, /\.\.\.\(site\.priceRange \?/, "priceRange is emitted when set");

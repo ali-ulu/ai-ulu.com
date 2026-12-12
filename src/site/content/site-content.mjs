@@ -6,8 +6,9 @@ export const nav = [
   { href: "/sablonlar/", label: "Örnek tasarımlar", keep: true },
   { href: "/#paketler", label: "Paketler" },
   { href: "/blog/", label: "Blog", keep: true },
+  { href: "/hakkimizda/", label: "Hakkında" },
   { href: "/checkup/", label: "Ücretsiz test" },
-  { href: "/#sss", label: "SSS" },
+  { href: "/sss/", label: "SSS" },
 ];
 
 // tab: the subject on the card's staggered tab (the FAQ drawer's filing label).
@@ -16,12 +17,17 @@ export const faq = {
     {
       tab: "Süre",
       q: "Bir site ne kadar sürede hazır olur?",
-      a: "Odaklı bir tanıtım sitesi ilk görüşmeden yayına genelde iki ile dört hafta sürer. Büyük siteler ve uygulamalar daha uzun sürer; takvim teklifte yazılıdır.",
+      a: "Tanıtım sitesi en fazla 3 günde yayında. Büyük siteler ve uygulamalar daha uzun sürer; takvim teklifte yazılıdır.",
     },
     {
       tab: "Fiyat",
       q: "Fiyatı ne belirler?",
       a: "Sayfa sayısı, içerik hazırlığı ve ek özellikler (form, randevu, çoklu dil, uygulama). Ücretsiz görüşmeden sonra 24 saat içinde yazılı teklif gönderilir.",
+    },
+    {
+      tab: "Fiyat",
+      q: "2026'da bir web sitesi ne kadar?",
+      a: "Lara'da tanıtım siteleri 5.000 ₺'den başlar; üst sınır yok, kapsam büyüdükçe fiyat artar. Piyasadaki genel bantları (tek sayfa, kurumsal, e-ticaret) kaynaklarıyla birlikte fiyat rehberinde topladık. Kesin fiyat, kapsam görüşmesinden sonra yazılı teklifte netleşir.",
     },
     {
       tab: "Sahiplik",
@@ -46,7 +52,12 @@ export const faq = {
     {
           "tab": "ChatGPT",
           "q": "Türkiye'deki işletmeler ChatGPT'de profil talep edebilir mi?",
-          "a": "Uygun çevrimiçi işletmeler, gerekli doğrulama yöntemleri destekleniyorsa profil talep edebilir veya yeni profil ekleme seçeneği görebilir. OpenAI'nin güncel rehberine göre yerel mağaza ve restoranlar şu anda yalnızca mevcut ABD listelemelerini talep edebiliyor. Uygunluk işletme türüne ve konumuna bağlıdır."
+          "a": "Evet — 29 Kasım 2026 itibarıyla Türkiye'den, web sitesi olan çevrimiçi hizmet ve e-ticaret işletmelerinde Business Hub'da yeni profil ekleme seçeneği açılıyor. Yerel mağaza ve restoranlar için hâlâ yalnızca mevcut ABD listelemeleri geçerli. En sık takılınan adım belge aşaması (Persona): kimlik, işletme kayıt belgesi ve temsil yetkisi isteniyor; bunları önceden hazırlayın. Ayrıntılı kurulum blogda.",
+    },
+    {
+          "tab": "ChatGPT",
+          "q": "ChatGPT Business Hub kurulumu nasıl yapılır?",
+          "a": "ChatGPT'de Business Hub'ı açıp işletmenizi adıyla ararsınız; eşleşen listeleme varsa seçip sahiplik doğrulamasını (telefon, e-posta, alan adı veya Shopify) tamamlarsınız. OpenAI talebi inceler ve e-postayla karar verir. Ardından Persona ile kimlik doğrulaması gerekir; bilgi güncelleme ve içgörüler bu onaydan sonra açılır. Adım adım anlatım blogdaki kurulum rehberinde."
     },
     {
           "tab": "ChatGPT",
@@ -81,11 +92,20 @@ export const faq = {
   ],
 };
 
+// The three questions the home page answers inline. The answers are the /sss/
+// copy, looked up rather than repeated, so a fix in one place reaches both.
+export const homeFaq = [
+  "Bir site ne kadar sürede hazır olur?",
+  "Site ve kodlar bana mı ait olur?",
+  "Site yapay zekâ aramalarında nasıl görünür?",
+].map((q) => faq.items.find((f) => f.q === q));
+
+
 // The form's topic stamps reuse these labels; `glyph` is the symbol on the stamp.
 export const projectTypes = [
   { value: "site", label: "Tanıtım sitesi", glyph: "⌂" },
   { value: "app", label: "Web uygulaması", glyph: "▤" },
-  { value: "both", label: "Site + uygulama", glyph: "✦" },
+  { value: "both", label: "Site + uygulama", glyph: "+" },
   { value: "unsure", label: "Emin değilim", glyph: "◌" },
 ];
 
@@ -95,16 +115,21 @@ export const projectTypes = [
 export const budgets = [
   { value: "", label: "Belirtmek istemiyorum" },
   { value: "0-25", label: "25.000 ₺ altı" },
-  { value: "25-50", label: "25.000 – 50.000 ₺" },
-  { value: "50-100", label: "50.000 – 100.000 ₺" },
+  { value: "25-50", label: "25.000-50.000 ₺" },
+  { value: "50-100", label: "50.000-100.000 ₺" },
   { value: "100+", label: "100.000 ₺ üzeri" },
 ];
 
 export const footerLinks = [
+  { href: "/hakkimizda/", label: "Hakkında" },
   { href: "/calismalar/", label: "Çalışmalar" },
   { href: "/sablonlar/", label: "Örnek tasarımlar" },
   { href: "/blog/", label: "Blog" },
+  { href: "/afyon-web-tasarim/", label: "Afyon web tasarım" },
+  { href: "/kurumsal-web-tasarim/", label: "Kurumsal web tasarım" },
+  { href: "/online-web-tasarim/", label: "Online web tasarım" },
   { href: "/checkup/", label: "Ücretsiz site testi" },
+  { href: "/sss/", label: "SSS" },
   { href: "/#iletisim", label: "İletişim" },
   { href: "/gizlilik/", label: "Gizlilik ve KVKK" },
   { href: "/kullanim-sartlari/", label: "Kullanım şartları" },
@@ -115,4 +140,7 @@ export const footerLinks = [
 // belong here: a link to someone else's work under our name misleads visitors.
 export const socials = [
   { href: "https://www.linkedin.com/in/aliulu777/", label: "LinkedIn", icon: "linkedin" },
+  { href: "https://github.com/ali-ulu", label: "GitHub", icon: "github" },
+  { href: "https://www.fiverr.com/ali_ulu_", label: "Fiverr", icon: "fiverr" },
+  { href: "https://www.instagram.com/lara.cinematic/", label: "Instagram", icon: "instagram" },
 ];

@@ -6,7 +6,12 @@ dist/
 .DS_Store
 playwright-report/
 test-results/
+.jury/
 .openhands/
 .env
 .env.*
 !.env.example
+.agents/
+.claude/
+.taste-skill/
+skills-lock.json

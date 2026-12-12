@@ -1,7 +1,8 @@
-// Cloudflare Worker: handles /api/lead only. All other routes are served
-// by the static assets binding (see wrangler.jsonc -> run_worker_first).
+// Cloudflare Worker: handles /api/* and redirects www to the apex host. Every
+// other request is passed to the static assets binding (wrangler.jsonc sets
+// run_worker_first so the www redirect also covers page requests).
 
-import { parseHost, collect, evaluate } from "./checkup.js";
+import { parseHost, collect, evaluate, evaluateGeo } from "./checkup.js";
 
 const JSON_HEADERS = {
   "content-type": "application/json; charset=utf-8",
@@ -157,9 +158,12 @@ async function errorRateLimited(env, ip) {
   return row && row.submissions > ERROR_MAX_PER_HOUR;
 }
 
-// Each checkup makes four outbound requests, so it gets a tight per-IP budget
-// under its own key, separate from the lead form.
-const CHECKUP_MAX_PER_HOUR = 10;
+// Each checkup makes eight outbound requests, so it keeps its own per-IP budget,
+// separate from the lead form. Ten was too tight for the tool's own audience: a
+// single office trying three domains locks itself out, and someone comparing
+// their site with a competitor's hits the wall on the third try. Thirty still
+// bounds the outbound fan-out at 240 requests per IP per hour.
+const CHECKUP_MAX_PER_HOUR = 30;
 async function checkupRateLimited(env, ip) {
   const now = Date.now();
   const windowStart = now - 60 * 60 * 1000;
@@ -186,14 +190,15 @@ async function handleCheckup(request, env) {
     console.error("checkup rate limit failed", err);
     return json({ error: "Şu anda test yapılamıyor. Lütfen biraz sonra tekrar deneyin." }, 503);
   }
-  if (limited) return json({ error: "Bir saatte en fazla 10 test yapılabilir. Lütfen sonra tekrar deneyin." }, 429);
+  if (limited) return json({ error: `Bir saatte en fazla ${CHECKUP_MAX_PER_HOUR} test yapılabilir. Lütfen sonra tekrar deneyin.` }, 429);
   const name = sanitize(new URL(request.url).searchParams.get("name"), 120);
   const data = await collect(host, env, name);
   // Cloudflare answers 530 when the hostname does not resolve: almost always a typo.
   if (!data.page.ok && data.https.status === 530 && data.http.status === 530) {
     return json({ error: `${host} adresi bulunamadı. Yazımı kontrol edin (örnek: siteniz.com).` }, 422);
   }
-  return json({ host, ...evaluate(data) });
+  const base = evaluate(data);
+  return json({ host, ...base, geo: base.reachable ? evaluateGeo(data) : null });
 }
 
 const MAX_BODY_BYTES = 16 * 1024;
@@ -243,9 +248,15 @@ async function handleLead(request, env) {
   const budget = sanitize(payload.budget, 40);
   const utmSource = sanitize(payload.utm_source, 120);
   const utmCampaign = sanitize(payload.utm_campaign, 120);
+  const consent = payload.consent === true;
 
   if (name.length < 2) return json({ error: "Lütfen adınızı yazın." }, 422);
   if (!validReach(reach)) return json({ error: "Geçerli bir e-posta veya telefon girin." }, 422);
+  // A checkup lead is a request for a report by e-mail: without consent there is
+  // no lawful basis to send it, so reject instead of storing an unusable row.
+  if (type === "checkup" && !consent) {
+    return json({ error: "Raporu gönderebilmem için onay kutusunu işaretleyin." }, 422);
+  }
 
   const ip = clientIp(request);
   let limited;
@@ -265,6 +276,9 @@ async function handleLead(request, env) {
   const createdAt = new Date().toISOString();
   const ua = sanitize(request.headers.get("user-agent"), 400);
   const page = sanitize(payload.page || request.headers.get("referer"), 300);
+  const isCheckup = type === "checkup";
+  // The inbox line decides whether the reply happens today or never.
+  const subject = isCheckup ? `Checkup raporu istendi: ${name}` : `Yeni teklif isteği: ${name}`;
 
   try {
     await env.DB.prepare(
@@ -281,7 +295,7 @@ async function handleLead(request, env) {
     await env.EMAIL.send({
       to: env.TO_EMAIL,
       from: env.FROM_EMAIL,
-      subject: `Yeni teklif isteği: ${name}`,
+      subject,
       text: [
         `Ad: ${name}`,
         `İletişim: ${reach}`,
@@ -308,7 +322,7 @@ async function handleLead(request, env) {
         body: JSON.stringify({
           chat_id: env.TELEGRAM_CHAT_ID,
           text: [
-            "🔔 Yeni teklif isteği",
+            isCheckup ? "🔔 Checkup raporu istendi" : "🔔 Yeni teklif isteği",
             `Ad: ${name}`,
             `İletişim: ${reach}`,
             `Tür: ${type}`,
@@ -327,10 +341,9 @@ async function handleLead(request, env) {
   return json({ ok: true });
 }
 
-// Page-view beacon. Deliberately narrow: the client sends only the path, and
-// the server derives the day, the referrer host and the country itself. Nothing
-// here identifies a visitor, and a failure is swallowed — analytics must never
-// cost a page a request.
+// The client sends the page path and the previous page's hostname. The beacon
+// request's Referer points to the current page in browsers, so it is only a
+// fallback for older clients. The worker adds the day and country.
 async function handleHit(request, env) {
   if (request.method !== "POST") return json({ error: "Yöntem desteklenmiyor." }, 405);
   if (crossOrigin(request)) return json({ error: "Geçersiz istek." }, 403);
@@ -354,17 +367,22 @@ async function handleHit(request, env) {
   const ip = clientIp(request);
   const day = new Date().toISOString().slice(0, 10);
   const country = sanitize(request.headers.get("cf-ipcountry"), 8);
+  const reportedHost = typeof payload.referrerHost === "string" ? payload.referrerHost.toLowerCase() : "";
   let referrerHost = "";
-  const referer = request.headers.get("referer");
-  if (referer) {
-    try {
-      // Capped like every other hits key component: the host is part of the
-      // primary key, so an unbounded value would let one caller mint rows.
-      const host = sanitize(new URL(referer).host, 253);
-      if (host && host !== new URL(request.url).host) referrerHost = host;
-    } catch {
-      /* a malformed referrer is simply not counted */
-    }
+  try {
+    const source = new URL(reportedHost
+      ? `https://${reportedHost}`
+      : request.headers.get("referer") || request.url);
+    const host = source.hostname;
+    const siteHost = new URL(request.url).hostname;
+    if (
+      (source.protocol === "https:" || source.protocol === "http:") &&
+      (!reportedHost || reportedHost === host) &&
+      host.length <= 253 &&
+      host.replace(/\.$/, "").replace(/^www\./, "") !== siteHost.replace(/\.$/, "").replace(/^www\./, "")
+    ) referrerHost = host;
+  } catch {
+    /* ignore malformed referrers */
   }
 
   try {
@@ -427,9 +445,68 @@ async function handleError(request, env) {
   return json({ ok: true });
 }
 
+// Checkup leads wait here for the report builder that runs on Ali's machine.
+// The rows carry personal contact data, so the endpoint is token-guarded and
+// returns 404 until REPORT_QUEUE_TOKEN exists — a deploy without the secret
+// exposes nothing.
+const CHECKUP_TAG = /\[checkup\]\s+site=(\S+)\s+site_score=(\d*)\s+geo=(\d*)/;
+
+function sameToken(a, b) {
+  if (!a || !b || a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i += 1) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
+async function handleReportQueue(request, env) {
+  if (request.method !== "GET") return json({ error: "Yöntem desteklenmiyor." }, 405);
+  const token = env.REPORT_QUEUE_TOKEN;
+  if (!token) return json({ error: "Kuyruk kapalı." }, 404);
+
+  const auth = request.headers.get("authorization") || "";
+  if (!sameToken(auth.replace(/^Bearer\s+/i, ""), token)) return json({ error: "Yetkisiz." }, 401);
+
+  const url = new URL(request.url);
+  const since = sanitize(url.searchParams.get("since"), 40) || new Date(Date.now() - 7 * 86400000).toISOString();
+  const limit = Math.min(Math.max(Number(url.searchParams.get("limit")) || 20, 1), 50);
+
+  let rows;
+  try {
+    ({ results: rows } = await env.DB.prepare(
+      `SELECT id, name, reach, msg, created_at FROM leads
+       WHERE project_type = 'checkup' AND created_at > ?1
+       ORDER BY created_at ASC LIMIT ?2`
+    ).bind(since, limit).all());
+  } catch (err) {
+    console.error("report queue query failed", err);
+    return json({ error: "Kuyruk okunamadı." }, 503);
+  }
+
+  const leads = [];
+  for (const row of rows || []) {
+    const m = CHECKUP_TAG.exec(row.msg || "");
+    if (!m) continue;
+    leads.push({
+      id: row.id,
+      name: row.name,
+      reach: row.reach,
+      site: m[1],
+      site_score: m[2] ? Number(m[2]) : null,
+      geo: m[3] ? Number(m[3]) : null,
+      created_at: row.created_at,
+    });
+  }
+  return json({ since, leads });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    // Single canonical host: www is a duplicate of the apex for search engines.
+    if (url.hostname === "www.ai-ulu.com") {
+      url.hostname = "ai-ulu.com";
+      return Response.redirect(url.toString(), 301);
+    }
     if (url.pathname === "/api/lead") {
       return handleLead(request, env);
     }
@@ -442,7 +519,11 @@ export default {
     if (url.pathname === "/api/error") {
       return handleError(request, env);
     }
-    return new Response("Not found", { status: 404 });
+    if (url.pathname === "/api/rapor-kuyrugu") {
+      return handleReportQueue(request, env);
+    }
+    if (url.pathname.startsWith("/api/")) return new Response("Not found", { status: 404 });
+    return env.ASSETS.fetch(request);
   },
 
   // Cron: drop stale rate-limit rows and leads past the retention window so the

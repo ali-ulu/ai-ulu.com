@@ -83,18 +83,73 @@ test("the built site exposes no inline event handlers", async () => {
 test("guessed about/contact URLs redirect instead of 404ing", async () => {
   if (!built) return;
   const redirects = await read("dist/_redirects");
-  // There is no separate about page: the work stands in for it. The English
-  // spelling and the bare contact URL people type must still land somewhere.
-  for (const from of ["/hakkimizda", "/hakkimizda/", "/about", "/about/"]) {
-    assert.match(redirects, new RegExp(`^${from}\\s+/calismalar/\\s+301$`, "m"), `${from} must 301 to /calismalar/`);
+  // /hakkimizda/ is a real page now. The English spelling and the bare contact
+  // URLs people type must still land somewhere useful.
+  for (const from of ["/about", "/about/"]) {
+    assert.match(redirects, new RegExp(`^${from}\\s+/hakkimizda/\\s+301$`, "m"), `${from} must 301 to /hakkimizda/`);
   }
   for (const from of ["/iletisim", "/iletisim/", "/contact", "/contact/"]) {
     assert.match(redirects, new RegExp(`^${from}\\s+/#iletisim\\s+301$`, "m"), `${from} must 301 to the contact section`);
   }
+  assert.match(redirects, /^\/ai\.txt\s+\/\.well-known\/ai\.txt\s+301$/m, "the root ai.txt points at the canonical copy");
 });
 
-test("the sitemap never lists a page that only redirects", async () => {
+test("every URL Search Console still reports from the old site 301s", async () => {
+  if (!built) return;
+  const redirects = await read("dist/_redirects");
+  // The exact paths the indexing report listed as 404 / robots-blocked / a
+  // stray 4xx on 30 Nov 2026. If one of these stops redirecting, Google keeps
+  // a dead URL in the report forever.
+  const expected = new Map([
+    ["/services/apps/", "/#paketler"],
+    ["/services/site-app/", "/#paketler"],
+    ["/services/websites/", "/#paketler"],
+    ["/tr/hizmetler/site-uygulama/", "/#paketler"],
+    ["/tr/hizmetler/uygulamalar/", "/#paketler"],
+    ["/work/hydrelon/", "/calismalar/"],
+    ["/work/attalia/", "/calismalar/"],
+    ["/work/hercules-investments/", "/calismalar/"],
+    ["/tr/isler/hydrelon/", "/calismalar/"],
+    ["/tr/isler/attalia/", "/calismalar/"],
+    ["/tr/isler/hercules-investments/", "/calismalar/"],
+    ["/templates/", "/sablonlar/"],
+    ["/templates/holo/", "/sablonlar/"],
+    ["/templates/studio/", "/sablonlar/"],
+    ["/templates/fitness/", "/sablonlar/"],
+    ["/templates/restaurant/", "/sablonlar/"],
+    ["/templates/law/", "/sablonlar/"],
+    ["/templates/clinic/", "/sablonlar/"],
+    ["/tr/sablonlar/hukuk/", "/sablonlar/"],
+    ["/tr/sablonlar/restoran/", "/sablonlar/"],
+    ["/tr/sablonlar/fitness/", "/sablonlar/"],
+    ["/tr/sablonlar/studyo/", "/sablonlar/"],
+    ["/tr/sablonlar/salon-holo/", "/sablonlar/"],
+    ["/ornekler/", "/sablonlar/"],
+    ["/ornekler/d-imza/", "/sablonlar/"],
+    ["/ornekler/c-portfoy/", "/sablonlar/"],
+    ["/ornekler/a-sinematik/", "/sablonlar/"],
+    ["/ornekler/b-urun/", "/sablonlar/"],
+    ["/terms/", "/kullanim-sartlari/"],
+    ["/tr/sartlar/", "/kullanim-sartlari/"],
+    ["/privacy/", "/gizlilik/"],
+    ["/tr/gizlilik/", "/gizlilik/"],
+    ["/tr/hakkinda/", "/hakkimizda/"],
+    ["/tr/iletisim/", "/#iletisim"],
+    ["/basvuru/", "/#iletisim"],
+    ["/form.php", "/#iletisim"],
+    ["/tr/", "/"],
+    ["/frame_", "/"],
+  ]);
+  for (const [from, to] of expected) {
+    const line = redirects.split("\n").find((row) => row.trim().startsWith(`${from} `));
+    assert.ok(line, `${from} must have a redirect rule`);
+    assert.equal(line.trim().split(/\s+/).slice(0, 3).join(" "), `${from} ${to} 301`, `${from} must 301 to ${to}`);
+  }
+});
+
+test("the sitemap lists the about page and never a redirect-only URL", async () => {
   if (!built) return;
   const sitemap = await read("dist/sitemap.xml");
-  assert.doesNotMatch(sitemap, /hakkimizda|\/about\/?<|iletisim/, "redirect-only URLs stay out of the sitemap");
+  assert.match(sitemap, /<loc>https:\/\/ai-ulu\.com\/hakkimizda\/<\/loc>/, "the about page is indexable");
+  assert.doesNotMatch(sitemap, /\/about\/?<|iletisim/, "redirect-only URLs stay out of the sitemap");
 });

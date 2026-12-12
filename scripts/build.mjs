@@ -1,12 +1,16 @@
-import { mkdir, writeFile, rm, cp, access, readFile } from "node:fs/promises";
+import { mkdir, writeFile, rm, cp, access, readFile, readdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { execFileSync } from "node:child_process";
 import { transform } from "esbuild";
 import { pages, renderPage, notFoundPage } from "../src/site/pages.mjs";
 import { site } from "../src/site/config.mjs";
-import { robotsTxt } from "../src/site/robots.mjs";
+import { posts } from "../src/site/content/blog.mjs";
+import { robotsTxt, aiTxt } from "../src/site/robots.mjs";
 import { faq } from "../src/site/content/site-content.mjs";
 import { byDateDesc } from "../src/site/components/blog.mjs";
+import { ENTER_SCRIPT } from "../src/site/components/layout.mjs";
+import { createHash } from "node:crypto";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
@@ -24,13 +28,34 @@ async function write(rel, content) {
 // (three.js, the Vite bundle) are left alone, as is fonts.css, whose @font-face
 // rules are tiny and read better unminified.
 const MINIFY_CSS = ["site.css", "blog.css", "faq-drawer.css", "postmark-form.css", "print.css", "work.css"];
-const MINIFY_JS = ["app.js", "vortex.js", "ora.js", "checkup.js"];
+const MINIFY_JS = ["app.js", "ora.js", "checkup.js"];
 
 async function minify(rel, loader) {
   const target = join(dist, rel);
   const source = await readFile(target, "utf8");
   const { code } = await transform(source, { loader, minify: true, legalComments: "none", target: "esnext" });
   await writeFile(target, code, "utf8");
+}
+
+// Source files behind each page; lastmod is the newest commit touching them.
+// shortcut: shared files (pages.mjs, site-content.mjs) bump several pages at once, split per page if that gets noisy.
+const SOURCES = {
+  "/": ["src/site/components/home.mjs", "src/site/content/site-content.mjs"],
+  "/sss/": ["src/site/components/faq.mjs", "src/site/content/site-content.mjs"],
+  "/blog/": ["src/site/components/blog.mjs", "src/site/content/blog.mjs"],
+  "/calismalar/": ["src/site/components/work.mjs", "src/site/content/work.mjs"],
+  "/checkup/": ["src/site/pages.mjs", "src/checkup.js"],
+  "/sablonlar/": ["apps/sablonlar/index.html", "apps/sablonlar/src"],
+};
+function lastmod(path) {
+  const post = posts.find((p) => path === `/blog/${p.slug}/`);
+  if (post) return post.updated;
+  try {
+    const out = execFileSync("git", ["log", "-1", "--format=%cs", "--", ...(SOURCES[path] ?? ["src/site/pages.mjs"])], { cwd: root, encoding: "utf8" });
+    return out.trim() || site.updated;
+  } catch {
+    return site.updated; // no git (tarball build): fall back to the build date
+  }
 }
 
 async function build() {
@@ -50,24 +75,125 @@ async function build() {
   for (const rel of MINIFY_CSS) await minify(rel, "css");
   for (const rel of MINIFY_JS) await minify(rel, "js");
 
-  // Permanent redirects. There is no separate "about" page: the studio's story
-  // is the work it has shipped, so /hakkimizda/ (and its English spelling, which
-  // people guess) lands on Çalışmalar. Cloudflare's assets binding reads this.
+  // Permanent redirects. /hakkimizda/ is a real page now; the English spelling
+  // people guess lands on it, and the bare contact URLs go to the form.
+  // The rest are URLs Search Console still reports from earlier iterations of
+  // the site (404, once-robots-blocked, one stray /form.php): every one of them
+  // 301s to the page that answers the same question today. Both spellings are
+  // listed — the bare path people type and the trailing-slash path crawlers
+  // store — so no guess can 404. Mirrored in test/frontend-checklist.test.js.
   await write(
     "_redirects",
-    `# from                to            status
-/hakkimizda          /calismalar/  301
-/hakkimizda/         /calismalar/  301
-/about               /calismalar/  301
-/about/              /calismalar/  301
-/iletisim            /#iletisim    301
-/iletisim/           /#iletisim    301
-/contact             /#iletisim    301
-/contact/            /#iletisim    301
+    `# from                to              status
+/about               /hakkimizda/   301
+/about/              /hakkimizda/   301
+/ai.txt              /.well-known/ai.txt  301
+/iletisim            /#iletisim     301
+/iletisim/           /#iletisim     301
+/contact             /#iletisim     301
+/contact/            /#iletisim     301
+# old service pages → the packages section on the home page
+/services            /#paketler     301
+/services/           /#paketler     301
+/services/apps       /#paketler     301
+/services/apps/      /#paketler     301
+/services/site-app   /#paketler     301
+/services/site-app/  /#paketler     301
+/services/websites   /#paketler     301
+/services/websites/  /#paketler     301
+/tr/hizmetler        /#paketler     301
+/tr/hizmetler/       /#paketler     301
+/tr/hizmetler/site-uygulama  /#paketler  301
+/tr/hizmetler/site-uygulama/ /#paketler  301
+/tr/hizmetler/uygulamalar    /#paketler  301
+/tr/hizmetler/uygulamalar/   /#paketler  301
+# short-lived sector pages (2026-11-30) → home
+/web-sitesi          /              301
+/web-sitesi/*        /              301
+# old portfolio pages → the work page (those projects are gone)
+/work                /calismalar/   301
+/work/               /calismalar/   301
+/work/hydrelon       /calismalar/   301
+/work/hydrelon/      /calismalar/   301
+/work/attalia        /calismalar/   301
+/work/attalia/       /calismalar/   301
+/work/hercules-investments  /calismalar/  301
+/work/hercules-investments/ /calismalar/  301
+/tr/isler            /calismalar/   301
+/tr/isler/           /calismalar/   301
+/tr/isler/hydrelon   /calismalar/   301
+/tr/isler/hydrelon/  /calismalar/   301
+/tr/isler/attalia    /calismalar/   301
+/tr/isler/attalia/   /calismalar/   301
+/tr/isler/hercules-investments  /calismalar/  301
+/tr/isler/hercules-investments/ /calismalar/  301
+# old template galleries → the gallery
+/templates           /sablonlar/    301
+/templates/          /sablonlar/    301
+/templates/holo      /sablonlar/    301
+/templates/holo/     /sablonlar/    301
+/templates/studio    /sablonlar/    301
+/templates/studio/   /sablonlar/    301
+/templates/fitness   /sablonlar/    301
+/templates/fitness/  /sablonlar/    301
+/templates/restaurant  /sablonlar/  301
+/templates/restaurant/ /sablonlar/  301
+/templates/law       /sablonlar/    301
+/templates/law/      /sablonlar/    301
+/templates/clinic    /sablonlar/    301
+/templates/clinic/   /sablonlar/    301
+/tr/sablonlar        /sablonlar/    301
+/tr/sablonlar/       /sablonlar/    301
+/tr/sablonlar/hukuk  /sablonlar/    301
+/tr/sablonlar/hukuk/ /sablonlar/    301
+/tr/sablonlar/restoran  /sablonlar/ 301
+/tr/sablonlar/restoran/ /sablonlar/ 301
+/tr/sablonlar/fitness  /sablonlar/  301
+/tr/sablonlar/fitness/ /sablonlar/  301
+/tr/sablonlar/studyo  /sablonlar/   301
+/tr/sablonlar/studyo/ /sablonlar/   301
+/tr/sablonlar/salon-holo  /sablonlar/ 301
+/tr/sablonlar/salon-holo/ /sablonlar/ 301
+/ornekler            /sablonlar/    301
+/ornekler/           /sablonlar/    301
+/ornekler/d-imza     /sablonlar/    301
+/ornekler/d-imza/    /sablonlar/    301
+/ornekler/c-portfoy  /sablonlar/    301
+/ornekler/c-portfoy/ /sablonlar/    301
+/ornekler/a-sinematik  /sablonlar/  301
+/ornekler/a-sinematik/ /sablonlar/  301
+/ornekler/b-urun     /sablonlar/    301
+/ornekler/b-urun/    /sablonlar/    301
+# old legal pages → their Turkish successors
+/terms               /kullanim-sartlari/  301
+/terms/              /kullanim-sartlari/  301
+/tr/sartlar          /kullanim-sartlari/  301
+/tr/sartlar/         /kullanim-sartlari/  301
+/privacy             /gizlilik/    301
+/privacy/            /gizlilik/    301
+/tr/gizlilik         /gizlilik/    301
+/tr/gizlilik/        /gizlilik/    301
+/tr/hakkinda         /hakkimizda/  301
+/tr/hakkinda/        /hakkimizda/  301
+# old contact/application paths → the form
+/tr/iletisim         /#iletisim    301
+/tr/iletisim/        /#iletisim    301
+/basvuru             /#iletisim    301
+/basvuru/            /#iletisim    301
+/form.php            /#iletisim    301
+/form.php/           /#iletisim    301
+# dead locale prefix and a stray embed path
+/tr                  /             301
+/tr/                 /             301
+/frame_              /             301
+/frame_/             /             301
 `,
   );
 
   await write("robots.txt", robotsTxt(site));
+  // AI access and usage policy. Some tools look under /.well-known/, so the
+  // root /ai.txt is a redirect to this canonical copy.
+  await write(".well-known/ai.txt", aiTxt(site));
 
   // Web app manifest: installable shell and the icons browsers expect.
   await write(
@@ -81,12 +207,12 @@ async function build() {
         start_url: "/",
         scope: "/",
         display: "standalone",
-        background_color: "#08090b",
-        theme_color: "#08090b",
+        background_color: "#F4F1EA",
+        theme_color: "#F4F1EA",
         icons: [
-          { src: "/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
-          { src: "/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
-          { src: "/icon-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+          { src: "/icon-192.png?v=2", sizes: "192x192", type: "image/png", purpose: "any" },
+          { src: "/icon-512.png?v=2", sizes: "512x512", type: "image/png", purpose: "any" },
+          { src: "/icon-512.png?v=2", sizes: "512x512", type: "image/png", purpose: "maskable" },
         ],
       },
       null,
@@ -100,9 +226,45 @@ async function build() {
   const paths = [...pages.map((p) => p.path), "/sablonlar/"];
   await write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${paths.map((p) => `  <url><loc>${site.url}${p}</loc><lastmod>${site.updated}</lastmod></url>`).join("\n")}
+${paths.map((p) => `  <url><loc>${site.url}${p}</loc><lastmod>${lastmod(p)}</lastmod></url>`).join("\n")}
 </urlset>
 `);
+
+  // RSS: how aggregators and AI crawlers discover new posts without re-crawling
+  // the blog index. RSS dates are RFC 822.
+  const rfc822 = (iso) => new Date(`${iso}T00:00:00Z`).toUTCString();
+  const xml = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const feedItems = byDateDesc
+    .map(
+      (p) => `    <item>
+      <title>${xml(p.title)}</title>
+      <link>${site.url}/blog/${p.slug}/</link>
+      <guid isPermaLink="true">${site.url}/blog/${p.slug}/</guid>
+      <pubDate>${rfc822(p.published)}</pubDate>
+      <description>${xml(p.description)}</description>
+    </item>`,
+    )
+    .join("\n");
+  await write("feed.xml", `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>${xml(site.name)} Blog</title>
+    <link>${site.url}/blog/</link>
+    <description>${xml("Web sitesi fiyatı, arama görünürlüğü ve müşteri kazanma üzerine pratik yazılar.")}</description>
+    <language>${site.lang}</language>
+    <lastBuildDate>${rfc822(site.updated)}</lastBuildDate>
+    <atom:link href="${site.url}/feed.xml" rel="self" type="application/rss+xml"/>
+${feedItems}
+  </channel>
+</rss>
+`);
+
+  const profiles = [
+    ["LinkedIn", site.sameAs.find((u) => u.includes("linkedin.com"))],
+    ["GitHub", site.sameAs.find((u) => u.includes("github.com"))],
+    ["Fiverr", site.sameAs.find((u) => u.includes("fiverr.com"))],
+    ["Instagram", site.sameAs.find((u) => u.includes("instagram.com"))],
+  ].filter(([, href]) => href);
 
   // GEO: a plain summary AI assistants can quote.
   await write("llms.txt", `# ${site.name}
@@ -112,8 +274,27 @@ ${paths.map((p) => `  <url><loc>${site.url}${p}</loc><lastmod>${site.updated}</l
 ## Sayfalar
 - [Ana sayfa](${site.url}/): hizmetler, süreç, paketler, SSS ve iletişim formu
 - [Çalışmalar](${site.url}/calismalar/): ai-ulu'nun kendi geliştirdiği açık kaynak yazılımlar ve başka platformlarda yayınlanmış yazılar
+- [Hakkında](${site.url}/hakkimizda/): stüdyonun arkasındaki kişi, çalışma şekli ve verilmeyen garantiler
 - [Örnek tasarımlar](${site.url}/sablonlar/): sektöre göre site tarzı örnekleri
 - [Blog](${site.url}/blog/): web sitesi fiyatı, arama görünürlüğü ve müşteri kazanma üzerine yazılar
+- [Ücretsiz test](${site.url}/checkup/): bir sitenin arama motorları ve yapay zekâ asistanları için hazırlığını ölçen ücretsiz araç; GEO ve teknik maddeler, kayıt gerekmez
+- [Afyon web tasarım](${site.url}/afyon-web-tasarim/): Afyonkarahisar'da yüz yüze görüşmeyle web sitesi
+- [Online web tasarım](${site.url}/online-web-tasarim/): İstanbul, Ankara, İzmir, Bursa, Antalya ve diğer şehirlere uzaktan web sitesi
+- [İstanbul web tasarım](${site.url}/istanbul-web-tasarim/): ilçe bazlı hizmet işletmeleri ve e-ticaret için online web sitesi
+- [Ankara web tasarım](${site.url}/ankara-web-tasarim/): avukat, danışman, klinik ve tedarikçiler için online web sitesi
+- [İzmir web tasarım](${site.url}/izmir-web-tasarim/): ihracatçı, üretici ve turizm işletmeleri için katalog ve teklif sitesi
+- [Mersin web tasarım](${site.url}/mersin-web-tasarim/): lojistik, ihracat, üretici ve turizm işletmeleri için online web sitesi
+- [Kurumsal web tasarım](${site.url}/kurumsal-web-tasarim/): firmalar için kurumsal web sitesi, kapsam ve süreç
+- [Antalya web tasarım](${site.url}/antalya-web-tasarim/): otel, tur ve restoranlar için çok dilli site
+- [Gaziantep web tasarım](${site.url}/gaziantep-web-tasarim/): üretici ve ihracatçılar için katalog ve teklif sitesi
+- [Bursa web tasarım](${site.url}/bursa-web-tasarim/): otomotiv tedarikçisi ve tekstil firmaları için kurumsal site
+- [Konya web tasarım](${site.url}/konya-web-tasarim/): tarım makinesi ve yan sanayi için teknik tablolu katalog
+- [Kayseri web tasarım](${site.url}/kayseri-web-tasarim/): mobilya, gıda ve sanayi firmaları için ürün kataloğu
+- [Adana web tasarım](${site.url}/adana-web-tasarim/): tarım, gıda ve tekstil firmaları için katalog ve teklif sitesi
+- [Eskişehir web tasarım](${site.url}/eskisehir-web-tasarim/): kafe, kurs ve küçük işletmeler için hızlı tek sayfa site
+- [Denizli web tasarım](${site.url}/denizli-web-tasarim/): havlu tekstili ihracatçıları ve Pamukkale otelleri için site
+- [Alanya web tasarım](${site.url}/alanya-web-tasarim/): otel, tur ve yabancı yerleşikler için çok dilli site
+- [SSS](${site.url}/sss/): fiyat, süre, sahiplik ve görünürlük hakkında en çok sorulan sorular
 - [Gizlilik ve KVKK](${site.url}/gizlilik/)
 - [Kullanım şartları](${site.url}/kullanim-sartlari/): hizmet kapsamı, ödeme, fikri mülkiyet ve sorumluluk
 
@@ -124,11 +305,18 @@ ${byDateDesc.map((p) => `- [${p.title}](${site.url}/blog/${p.slug}/): ${p.descri
 - Tanıtım sitesi: markaya özel tasarım, hızlı açılış, Google ve yapay zekâ aramalarına hazır yapı
 - Özel web uygulaması: panel, portal, randevu, sipariş, otomasyon
 - Site + uygulama: tek tasarım dili, tek ekip
-- Fiyat listesi yok; ücretsiz görüşmeden sonra 24 saat içinde yazılı teklif
+- ${site.priceFrom ? `Tanıtım siteleri ${site.priceFrom} başlar; kesin fiyat görüşmeden sonra yazılı teklifte netleşir` : "Fiyat listesi yok; ücretsiz görüşmeden sonra 24 saat içinde yazılı teklif"}
 
 ## İletişim
 - E-posta: ${site.email}
 - Telefon / WhatsApp: ${site.phoneDisplay}
+
+## Künye
+- Yazan ve işleten: ${site.owner}
+- Hakkında: ${site.url}/hakkimizda/
+${profiles.map(([label, href]) => `- ${label}: ${href}`).join("\n")}
+- RSS: ${site.url}/feed.xml
+- AI erişim politikası: ${site.url}/.well-known/ai.txt
 
 ## SSS
 ${faq.items.map((f) => `- ${f.q} ${f.a}`).join("\n")}
@@ -139,11 +327,12 @@ ${faq.items.map((f) => `- ${f.q} ${f.a}`).join("\n")}
   const turnstile = Boolean(site.turnstileSiteKey);
   const csp = [
     "default-src 'self'",
-    "img-src 'self' data:",
+    "img-src 'self' data: https://agent.ai-ulu.com",
+    "media-src 'self' blob:",
     "style-src 'self' 'unsafe-inline'",
-    `script-src 'self' https://static.cloudflareinsights.com${turnstile ? " https://challenges.cloudflare.com" : ""}`,
+    `script-src 'self' 'sha256-${createHash("sha256").update(ENTER_SCRIPT).digest("base64")}' https://static.cloudflareinsights.com https://agent.ai-ulu.com${turnstile ? " https://challenges.cloudflare.com" : ""}`,
     "font-src 'self'",
-    "connect-src 'self' https://cloudflareinsights.com",
+    "connect-src 'self' https://cloudflareinsights.com https://agent.ai-ulu.com",
     "form-action 'self'",
     "base-uri 'self'",
     "object-src 'none'",
@@ -152,9 +341,11 @@ ${faq.items.map((f) => `- ${f.q} ${f.a}`).join("\n")}
   ].join("; ");
   const immutable = "  Cache-Control: public, max-age=31536000, immutable";
   const week = "  Cache-Control: public, max-age=604800";
-  // Root CSS/JS ship unhashed, so they get a week (not a year) plus a revalidation
-  // window: a deploy is picked up quickly without a per-request round trip.
-  const revalidate = "  Cache-Control: public, max-age=604800, stale-while-revalidate=86400";
+  // Root CSS/JS ship unhashed, so the browser must revalidate them on every load
+  // (a cheap 304 via ETag). A week-long max-age kept phones on last week's CSS
+  // against today's HTML, so every deploy looked broken on returning visitors.
+  // shortcut: hash the file names instead if the 304 round trip ever shows up in speed scores.
+  const revalidate = "  Cache-Control: public, max-age=0, must-revalidate";
   await write("_headers", `/*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
@@ -165,9 +356,6 @@ ${faq.items.map((f) => `- ${f.q} ${f.a}`).join("\n")}
   Strict-Transport-Security: max-age=31536000; includeSubDomains
 
 /fonts/*
-${immutable}
-
-/vendor/*
 ${immutable}
 
 /sablonlar/assets/*
@@ -194,9 +382,6 @@ ${revalidate}
 /app.js
 ${revalidate}
 
-/vortex.js
-${revalidate}
-
 /ora.js
 ${revalidate}
 
@@ -204,7 +389,7 @@ ${revalidate}
 ${week}
 
 /sablonlar/stiller/*
-${week}
+${revalidate}
 
 /og.png
 ${week}
@@ -224,11 +409,43 @@ ${week}
 /icon-512.png
 ${week}
 
+/feed.xml
+  Content-Type: application/rss+xml; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/.well-known/ai.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600
+
 /manifest.webmanifest
 ${week}
 `);
 
+  await versionAssets();
+
   console.log(`✓ build: ${pages.length} sayfa + örnek tasarımlar + assets → dist/`);
+}
+
+// Root CSS/JS keep fixed names, so each HTML reference gets ?v=<content hash>.
+// A changed file gets a new URL and no browser can pair new HTML with old CSS.
+const VERSIONED = /(href|src)="\/(site\.css|blog\.css|faq-drawer\.css|postmark-form\.css|print\.css|work\.css|app\.js|ora\.js)"/g;
+async function versionAssets() {
+  const hashes = {};
+  const hashOf = async (name) =>
+    (hashes[name] ??= createHash("sha256").update(await readFile(join(dist, name))).digest("hex").slice(0, 10));
+  for (const rel of await readdir(dist, { recursive: true })) {
+    if (!rel.endsWith(".html")) continue;
+    const file = join(dist, rel);
+    const html = await readFile(file, "utf8");
+    const names = [...new Set([...html.matchAll(VERSIONED)].map((m) => m[2]))];
+    if (!names.length) continue;
+    for (const n of names) await hashOf(n);
+    await writeFile(file, html.replace(VERSIONED, (_, attr, n) => `${attr}="/${n}?v=${hashes[n]}"`), "utf8");
+  }
 }
 
 build().catch((err) => {

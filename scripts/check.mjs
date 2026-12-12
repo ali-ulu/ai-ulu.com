@@ -16,12 +16,13 @@ const required = [
   "blog.css",
   "site.css",
   "work.css",
-  "vortex.js",
   "ora.js",
   "app.js",
   "fonts/fonts.css",
-  "vendor/three/three.module.min.js",
-  "img/gulus.webp",
+  "img/film.mp4",
+  "img/film.webp",
+  "img/film-start.webp",
+  "img/logo-lara-glass.svg",
   "og.png",
   "favicon.svg",
   "favicon.ico",
@@ -33,6 +34,8 @@ const required = [
   "robots.txt",
   "sitemap.xml",
   "llms.txt",
+  "feed.xml",
+  ".well-known/ai.txt",
   "_headers",
   "_redirects",
   `${site.indexNowKey}.txt`,
@@ -60,10 +63,13 @@ async function* files(dir) {
 }
 const external = /(?:src|href)=["'](https?:)?\/\/(?!ai-ulu\.com)[^"']+["']|url\((["']?)(https?:)?\/\/[^)]+\)/g;
 const allowedLink = /href=["']https:\/\/wa\.me\//;
+const allowedBeacon = /src=["']https:\/\/static\.cloudflareinsights\.com\/beacon\.min\.js["']/;
+// Lara chat widget; CSP allows agent.ai-ulu.com in script-src (scripts/build.mjs).
+const allowedWidget = /src=["']https:\/\/agent\.ai-ulu\.com\/widget\.js["']/;
 for await (const file of files(dist)) {
   const text = await readFile(file, "utf8");
   for (const match of text.match(external) ?? []) {
-    if (allowedLink.test(match)) continue;
+    if (allowedLink.test(match) || allowedBeacon.test(match) || allowedWidget.test(match)) continue;
     const isAsset = !match.startsWith("href=") || /\.(css|js|woff2?|png|jpe?g|webp|svg)["']/.test(match);
     if (isAsset) fail(`dış kaynak (CSP bunu engeller): ${match} → ${file.slice(dist.length + 1)}`);
   }

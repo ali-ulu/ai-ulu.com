@@ -1,41 +1,39 @@
 /* ai-ulu design system: one stylesheet for every page (fonts live in /fonts/fonts.css). */
 :root{
-  /* The design is dark-only, so tell the browser: form controls, scrollbars and
-     the canvas render dark from the first paint instead of flashing white. */
-  color-scheme:dark;
-  --ink:#08090b; --ink2:#0e1013; --line:rgba(236,231,222,.12);
-  --bone:#ece7de; --dim:#8f949c; --soft:#c3c0b9; --amber:#e0a458; --danger:#ff8a80; --ok:#9ad1a4;
-  --serif:"Bodoni Moda",Didot,Georgia,serif;
-  --sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  /* Light brand (ai-ulu brand kit). Names are historical: --ink is the page ground
+     (paper), --bone the text (ink black). --amber is the text-safe deep amber
+     (5.1:1 on paper); --amber-fill the brand amber for fills and the mark. */
+  color-scheme:light;
+  --ink:#F4F1EA; --ink2:#FFF; --line:rgba(17,17,17,.12);
+  --bone:#111; --dim:#6F6A60; --soft:#4A4843; --amber:#9A5518; --amber-fill:#C9782B; --danger:#B3261E; --ok:#2F7D4A;
+  --serif:"Hanken Grotesk","Hanken fallback",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --sans:"Hanken Grotesk","Hanken fallback",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"JetBrains Mono",ui-monospace,monospace;
   --pad:clamp(1rem,4vw,3.5rem);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--ink);color:var(--bone);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
 body{overflow-x:hidden;background:transparent}
-/* The WebGL vortex canvas sits on top of this. When JS is off, or WebGL is
-   missing, that canvas is empty, so this fixed layer keeps a layered backdrop
-   instead of a flat fill. It sits one level below the canvas (z-index -2 vs -1). */
-body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:
-  radial-gradient(60% 42% at 50% 6%,rgba(224,164,88,.10),transparent 62%),
-  radial-gradient(90% 60% at 50% 0%,rgba(236,231,222,.06),transparent 58%),
-  radial-gradient(120% 90% at 50% 100%,rgba(6,7,9,.9),transparent 60%)}
-/* Fixed vortex field behind every page; the vignette keeps text readable. */
-#vortex{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:-1;pointer-events:none}
-.vignette{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(130% 100% at 50% 38%,transparent 34%,rgba(4,5,7,.5) 72%,rgba(4,5,7,.86) 100%)}
+.vignette{display:none}
 a{color:inherit}
 img{max-width:100%}
 :focus-visible{outline:2px solid var(--amber);outline-offset:3px}
-em{font-style:normal;font-family:var(--serif);color:var(--amber)}
-.skip-link{position:absolute;left:-999px;top:0;z-index:60;background:var(--bone);color:var(--ink);padding:.7rem 1rem}
-.skip-link:focus{left:1rem;top:1rem}
+em{font-style:normal;color:var(--amber)}
+.skip-link{position:fixed;left:1rem;top:1rem;z-index:60;background:var(--bone);color:var(--ink);padding:.7rem 1rem;border-radius:10px;clip-path:inset(50%);opacity:0}
+.skip-link:focus{clip-path:none;opacity:1}
 .visually-hidden{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
-.eyebrow{font:500 .7rem/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--dim)}
-.btn{display:inline-flex;align-items:center;gap:1rem;min-height:44px;padding:1rem 1.4rem;border:0;border-radius:999px;background:var(--bone);color:var(--ink);text-decoration:none;font:600 .82rem/1 var(--sans);letter-spacing:.02em;cursor:pointer;transition:transform .3s,background .3s,box-shadow .3s}
-.btn:hover{background:#fff;transform:translateY(-1px)}
+.eyebrow{font:500 1rem/1.4 var(--sans);color:var(--soft)}
+.btn{display:inline-flex;align-items:center;gap:.9rem;min-height:52px;padding:0 1.5rem;border:0;border-radius:999px;background:var(--bone);color:var(--ink);text-decoration:none;font:600 1rem/1 var(--sans);cursor:pointer;transition:transform .18s ease-out,background-color .18s ease-out}
+.btn:hover{background:#2b2a28}
+.btn:active{transform:translateY(1px)}
+.btn .dot{width:8px;height:8px;border-radius:50%;background:var(--amber);transition:transform .18s ease-out}
+.btn:hover .dot{transform:translateX(4px)}
+.link{color:var(--bone);text-decoration:underline;text-underline-offset:4px;font-weight:500;transition:text-decoration-color .16s ease-out}
+.link:hover{text-decoration-color:var(--amber)}
+.nowrap{white-space:nowrap}
 .btn:disabled{opacity:.6;cursor:progress}
-.btn.ghost{background:transparent;color:var(--bone);box-shadow:inset 0 0 0 1px var(--line)}
-.btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--bone)}
+.btn.ghost{background:transparent;color:var(--bone);text-decoration:underline;text-underline-offset:4px;padding-inline:.4rem}
+.btn.ghost:hover{background:transparent;text-decoration-color:var(--amber)}
 
 /* preloader: hides itself after 8 s even if the 3D script never runs */
 #pre{position:fixed;inset:0;z-index:50;background:var(--ink);display:grid;place-items:center;transition:opacity .9s .2s,visibility 0s 1.1s;animation:pre-out .6s 8s forwards}
@@ -44,48 +42,37 @@ em{font-style:normal;font-family:var(--serif);color:var(--amber)}
 #pre .mark{font:400 2.4rem/1 var(--serif)}
 #pre .bar{height:1px;background:var(--line);margin:1.6rem 0 .8rem;overflow:hidden}
 #pre .bar i{display:block;height:100%;width:0;background:var(--bone);transition:width .25s}
-#pre .pct{font:500 .7rem/1 var(--mono);color:var(--dim);letter-spacing:.2em}
+#pre .pct{font:500 1rem/1 var(--sans);color:var(--soft)}
 @keyframes pre-out{to{opacity:0;visibility:hidden}}
 
-/* Liquid Glass navbar: a floating pill with backdrop blur and layered
-   highlights. Falls back to a solid pill where backdrop-filter is unsupported. */
-.site-header{view-transition-name:site-header;position:fixed;inset:0 0 auto;z-index:20;padding:calc(.7rem + env(safe-area-inset-top,0px)) var(--pad)}
-.nav-glass{position:relative;display:flex;align-items:center;gap:1.2rem;width:100%;max-width:76rem;margin:0 auto;height:58px;padding:.35rem .4rem .35rem 1.15rem;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 42%,rgba(255,255,255,0));border:1px solid rgba(255,255,255,.18);box-shadow:0 8px 32px -8px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.06);-webkit-backdrop-filter:blur(24px) saturate(190%);backdrop-filter:blur(24px) saturate(190%);transition:background .35s,box-shadow .35s,border-color .35s}
-.nav-glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,0) 38%,rgba(255,255,255,0) 62%,rgba(255,255,255,.10))}
-.nav-glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.12),inset 0 8px 24px -12px rgba(255,255,255,.5)}
-.site-header.is-stuck .nav-glass{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 46%,rgba(255,255,255,.01));border-color:rgba(255,255,255,.22);box-shadow:0 14px 44px -10px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(255,255,255,.08)}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .nav-glass{background:rgba(14,16,20,.86)}
-}
-.logo{position:relative;z-index:1;display:inline-flex;align-items:center;font:600 1.45rem/1 var(--sans);letter-spacing:-.04em;text-decoration:none;white-space:nowrap;transition:opacity .2s,transform .3s}
+/* Navbar: an opaque bar that stays in place while scrolling.
+   No glass, no gradient. */
+.site-header{position:sticky;top:0;z-index:20;background:var(--ink);padding:calc(.4rem + env(safe-area-inset-top,0px)) var(--pad) .4rem}
+.nav-glass{position:relative;display:flex;align-items:center;gap:1.2rem;width:100%;max-width:90rem;margin:0 auto;height:64px}
+.logo{position:relative;z-index:1;display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding-inline:.25rem;font:600 1.45rem/1 var(--sans);letter-spacing:-.04em;text-decoration:none;white-space:nowrap;transition:opacity .2s,transform .3s}
 .logo:hover{opacity:.85;transform:translateY(-1px)}
-.logo-word{color:var(--bone)}
-.nav-glass nav{position:relative;z-index:1;display:flex;gap:1.8rem;margin-left:auto;font-size:.85rem;color:var(--dim)}
-.nav-glass nav a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 calc(50% + .75em)/0 1px no-repeat;transition:color .2s,background-size .3s}
-.nav-glass nav a:hover{color:var(--bone);background-size:100% 1px}
-.nav-cta{position:relative;z-index:1;padding:.7rem 1.1rem}
+.logo-lara{height:2.7rem;width:auto;flex:none}
+.nav-glass nav{position:relative;z-index:1;display:flex;gap:clamp(.7rem,1.5vw,1.8rem);margin-left:auto;min-width:0;font-size:1rem;color:var(--soft)}
+.nav-glass nav a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;text-decoration:none;text-underline-offset:6px;transition:color .16s ease-out}
+.nav-glass nav a:hover{color:var(--bone);text-decoration:underline;text-decoration-color:var(--amber)}
+.nav-cta{position:relative;z-index:1;min-height:44px;padding:0 1.1rem}
 
-/* home: scroll-scrubbed 3D film */
-#film{height:820vh;position:relative}
+/* home: scroll-scrubbed film */
+#film{height:420vh;position:relative}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
-.ch{position:absolute;z-index:3;left:var(--pad);bottom:clamp(2rem,9vh,6rem);max-width:34rem;opacity:0;visibility:hidden;pointer-events:none;will-change:opacity,transform}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.ch{position:absolute;z-index:3;left:var(--pad);bottom:clamp(2rem,9vh,6rem);max-width:30rem;padding:1.6rem 1.8rem;border-radius:18px;background:var(--ink);opacity:0;visibility:hidden;pointer-events:none;will-change:opacity,transform}
 .ch.on{pointer-events:auto}
-.ch h1,.ch h2,.ch p,.ch .eyebrow{text-shadow:0 2px 28px rgba(8,9,11,.85),0 0 2px rgba(8,9,11,.6)}
 .ch.right{left:auto;right:var(--pad);text-align:right}
-.ch h1,.ch h2{font:400 clamp(2.6rem,6.4vw,6rem)/.95 var(--serif);letter-spacing:-.015em;margin:1rem 0 1.2rem;text-wrap:balance}
-.ch h2{font-size:clamp(2.2rem,4.6vw,4.2rem)}
-.ch p{color:var(--soft);font-size:clamp(1rem,1.25vw,1.12rem);max-width:30rem}
+/* A soft dark pool behind each film chapter, so the heading stays readable where it crosses the storefront. */
+.ch h2{font:400 clamp(1.9rem,1rem + 2.8vw,3.25rem)/1 var(--serif);letter-spacing:-.015em;margin:0 0 1rem;text-wrap:balance}
+.ch p{color:var(--soft);font-size:1.125rem;max-width:28rem}
 .ch.right p{margin-left:auto}
 .ch .cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.8rem}
 .ch.right .cta{justify-content:flex-end}
 /* the hero is visible before any script runs, so it can be the LCP element */
-#c0{bottom:auto;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;max-width:56rem;width:calc(100% - 2*var(--pad));opacity:1;visibility:visible;pointer-events:auto}
-#c0 p{margin:0 auto}
-#c0 .cta{justify-content:center}
-.tag{position:absolute;left:0;top:0;z-index:3;font:500 .78rem/1.3 var(--sans);letter-spacing:.01em;color:var(--bone);opacity:0;white-space:nowrap;pointer-events:none;will-change:transform,opacity}
-.tag b{display:block;font:400 1.35rem/1 var(--serif);letter-spacing:0;margin-bottom:.3rem;color:var(--amber)}
-.tag::before{content:"";position:absolute;left:-1.6rem;top:.55rem;width:1.1rem;height:1px;background:var(--amber)}
+.tag{position:absolute;left:0;top:0;z-index:3;padding:.7rem .9rem;border-radius:10px;background:var(--ink);font:500 1rem/1.3 var(--sans);color:var(--bone);opacity:0;white-space:nowrap;pointer-events:none;will-change:transform,opacity}
+.tag b{display:block;font:600 1rem/1.2 var(--sans);margin-bottom:.15rem;color:var(--amber)}
 .hint{position:absolute;z-index:3;left:var(--pad);bottom:1.6rem;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--dim)}
 .prog{position:absolute;z-index:3;right:var(--pad);top:50%;transform:translateY(-50%);display:grid;gap:.9rem}
 .prog i{width:1.6rem;height:1px;background:var(--line);transition:background .3s,width .3s}
@@ -93,75 +80,86 @@ em{font-style:normal;font-family:var(--serif);color:var(--amber)}
 /* no WebGL / script failed / small screen: chapters become a plain readable column.
    The same flattening is applied by a media query below so a phone gets it before
    the first paint (a class added later would shift the layout — CLS). Keep the two
-   blocks in sync; test/vortex-background.test.js checks both. */
+   blocks in sync; test/performance.test.js checks the phone block. */
 .no-3d #film{height:auto}
-.no-3d .stage{position:static;height:auto;padding:8rem 0 4rem;background:none}
+.no-3d .stage{position:static;height:auto;padding:2rem 0;background:none}
 .no-3d #gl,.no-3d .tag,.no-3d .prog,.no-3d .hint{display:none}
-.no-3d .ch,.no-3d #c0{position:static;transform:none;opacity:1;visibility:visible;pointer-events:auto;margin:0 var(--pad) 5rem;text-align:left;max-width:40rem;width:auto}
-.no-3d .ch.right .cta,.no-3d #c0 .cta{justify-content:flex-start}
-.no-3d .ch.right p,.no-3d #c0 p{margin:0}
+.no-3d .ch{position:static;transform:none;opacity:1;visibility:visible;pointer-events:auto;margin:0 var(--pad) 3rem;text-align:left;max-width:40rem;width:auto;padding:0;background:none}
+.no-3d .ch.right p{margin:0}
+/* Where the film does not run (phone, reduced motion, low memory) the film's closing frame keeps the visual. */
+.poster{display:none}
+.no-3d .poster{display:block;width:min(46rem,calc(100% - 2 * var(--pad)));height:auto;margin:0 auto 4rem;border-radius:18px}
 @media (max-width:767px){
-  /* Phones skip the 3D film (see ora.js/vortex.js), so show the column at once:
+  /* Phones skip the film (see ora.js), so show the column at once:
      no loader overlay, no post-paint layout shift. */
   #pre{display:none}
   #film{height:auto}
-  .stage{position:static;height:auto;padding:8rem 0 4rem;background:none}
+  .stage{position:static;height:auto;padding:2rem 0;background:none}
   #gl,.tag,.prog,.hint{display:none}
-  .ch,#c0{position:static;transform:none;opacity:1;visibility:visible;pointer-events:auto;margin:0 var(--pad) 5rem;text-align:left;max-width:40rem;width:auto}
-  .ch.right .cta,#c0 .cta{justify-content:flex-start}
-  .ch.right p,#c0 p{margin:0}
+  .ch{position:static;transform:none;opacity:1;visibility:visible;pointer-events:auto;margin:0 var(--pad) 3rem;text-align:left;max-width:40rem;width:auto;padding:0;background:none}
+  .ch.right p{margin:0}
+  .poster{display:block;width:calc(100% - 2 * var(--pad));height:auto;margin:0 auto 4rem;border-radius:18px}
 }
 
 /* content sections */
-section.s{padding:clamp(5rem,12vw,10rem) var(--pad);border-top:1px solid var(--line)}
-.s h1,.s h2{font:400 clamp(2.2rem,5vw,4.4rem)/1 var(--serif);letter-spacing:-.01em;max-width:18ch;margin:1rem 0 1.4rem;text-wrap:balance;text-shadow:0 2px 30px rgba(6,7,9,.85)}
-.s .lead{color:var(--soft);max-width:36rem;font-size:1.08rem;text-shadow:0 1px 18px rgba(6,7,9,.8)}
-/* Service cards: Framer "ServiceCards"-style glass tiles. Detached squares
+section.s{padding:clamp(6rem,16vh,11rem) var(--pad) clamp(4rem,10vh,7rem);max-width:90rem;margin:0 auto}
+.s h1,.s h2{font:400 clamp(1.75rem,1rem + 3vw,3.25rem)/1.04 var(--serif);letter-spacing:-.01em;max-width:22ch;margin:0 0 1.4rem;text-wrap:balance}
+.s .lead{color:var(--soft);max-width:36rem;font-size:1.125rem}
+/* Service cards: Framer "ServiceCards"-style tiles (no backdrop blur: it cut desktop scroll to ~14 fps over the moving canvas). Detached squares
    (not a hairline grid) with a top light edge, faint grain, and a hover glow
    that lights the card from above. */
-.grid{display:grid;gap:1.1rem;margin-top:3.5rem}
+.grid,.cards{display:grid;gap:.5rem;margin-top:2.5rem;list-style:none;padding:0}
 .g4{grid-template-columns:repeat(4,1fr)}
 .g3{grid-template-columns:repeat(3,1fr)}
-.cell{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:.65rem;padding:1.9rem 1.7rem;border-radius:18px;border:1px solid var(--line);background:linear-gradient(163deg,rgba(255,255,255,.06),rgba(255,255,255,0) 44%),rgba(14,16,20,.55);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 26px 60px -42px rgba(0,0,0,.95);overflow:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),border-color .45s,box-shadow .45s}
-.cell::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .45s;background:radial-gradient(130% 90% at 50% 0%,rgba(255,255,255,.15),rgba(255,255,255,0) 62%)}
-.cell::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.15;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:140px}
-.cell:hover{transform:translateY(-4px);border-color:rgba(236,231,222,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 36px 72px -42px rgba(0,0,0,1)}
-.cell:hover::before{opacity:1}
-.cell .n{align-self:flex-start;font:500 .68rem/1 var(--mono);color:var(--amber);letter-spacing:.14em;padding:.34rem .6rem;border:1px solid rgba(224,164,88,.3);border-radius:999px}
-.cell h3{font:400 1.7rem/1.06 var(--serif);text-wrap:balance}
-.cell p{color:var(--dim);font-size:.95rem}
-.cell ul{list-style:none;margin:.35rem 0 0;display:grid;gap:.5rem;font-size:.95rem;color:var(--soft)}
-.cell ul li::before{content:"—  ";color:var(--amber)}
-.cell.hi{border-color:rgba(224,164,88,.42);background:linear-gradient(163deg,rgba(224,164,88,.15),rgba(255,255,255,0) 46%),rgba(22,25,30,.6)}
-.cell.hi::before{opacity:.55;background:radial-gradient(130% 90% at 50% 0%,rgba(224,164,88,.28),rgba(255,255,255,0) 62%)}
-.cell.hi:hover::before{opacity:1}
-.cell .btn{margin-top:auto;align-self:flex-start;padding:.8rem 1.1rem}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .cell{background:linear-gradient(163deg,rgba(255,255,255,.06),rgba(255,255,255,0) 44%),rgba(14,16,20,.9)}
+/* Services read as one lead statement plus three supporting cards, not four equal
+   tiles. The lead card spans two columns and two rows and drops its own glass tint
+   for a hairline rule; the fourth card closes the second row across both remaining
+   columns. Every cell of the 4x2 area is used, so no row trails off half empty. */
+.g-lead{grid-template-columns:repeat(4,1fr)}
+.g-lead .cell--lead{grid-column:span 2;grid-row:span 2;justify-content:center;background:none;border:0;border-left:1px solid rgba(201,120,43,.45);border-radius:0;padding-left:1.6rem;box-shadow:none}
+.g-lead .cell--lead::after{display:none}
+.g-lead .cell--lead h3{font-size:clamp(1.7rem,2.6vw,2.35rem)}
+.g-lead .cell--lead p{font-size:1rem;max-width:34ch;color:var(--soft)}
+.g-lead .cell:last-child{grid-column:span 2}
+@media (max-width:1100px){
+  .g-lead{grid-template-columns:repeat(2,1fr)}
+  .g-lead .cell--lead{grid-row:auto}
+  .g-lead .cell:last-child{grid-column:span 2}
 }
+@media (max-width:860px){
+  .g-lead{grid-template-columns:1fr}
+  .g-lead .cell--lead,.g-lead .cell:last-child{grid-column:span 1}
+}
+.cell,.card{position:relative;display:flex;flex-direction:column;gap:.6rem;padding:1.8rem;border-radius:18px;background:var(--ink2);transition:background-color .2s ease-out}
+.cell .n,.card .flag{align-self:flex-start;font:600 1rem/1.3 var(--sans);color:var(--amber);margin:0}
+.cell h3,.card h3{font:600 clamp(1.25rem,1.1rem + .5vw,1.5rem)/1.2 var(--sans);text-wrap:balance}
+.cell p,.card p{color:var(--soft);font-size:1rem}
+.cell ul,.card ul{list-style:disc;margin:.35rem 0 0 1.1rem;display:grid;gap:.45rem;font-size:1rem;color:var(--soft)}
+.cell ul li::marker,.card ul li::marker{color:var(--amber)}
+.cell .btn{margin-top:auto;align-self:flex-start}
 /* The FAQ section (#sss) is styled by /faq-drawer.css, loaded only on the home page. */
 
 /* The contact form (#iletisim) is styled by /postmark-form.css, loaded only on
    the home page. Only the shared status/note/honeypot bits live here. */
 .field--hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.form__note{font-size:.85rem;color:var(--dim)}
-.form__note a{color:var(--soft)}
+.form__note{font-size:.9375rem;color:var(--soft)}
+.form__note a{color:var(--soft);display:inline-flex;align-items:center;min-height:44px}
 .form__status{min-height:1.5em;font-size:.95rem}
 .form__status[data-state="ok"]{color:var(--ok)}
 .form__status[data-state="error"]{color:var(--danger)}
 
 /* Breadcrumb trail: sits above the page body inside <main>. */
-.crumbs{margin:0 auto;max-width:76rem;padding:7.5rem var(--pad) 0}
-.crumbs ol{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;font:500 .72rem/1 var(--sans);letter-spacing:.02em;color:var(--dim)}
+.crumbs{margin:0 auto;max-width:90rem;padding:2.5rem var(--pad) 0}
+.crumbs ol{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;font:500 .9375rem/1.3 var(--sans);color:var(--soft)}
 .crumbs li{display:flex;align-items:center;gap:.5rem}
 .crumbs li+li::before{content:"/";color:var(--line)}
-.crumbs a{text-decoration:none;color:var(--dim)}
+.crumbs a{display:inline-flex;align-items:center;min-height:24px;text-decoration:none;color:var(--soft);transition:color .16s ease-out}
 .crumbs a:hover{color:var(--bone)}
 .crumbs [aria-current="page"]{color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:22ch}
 /* The trail clears the fixed header; the section that follows then needs no top
    padding of its own. */
-.crumbs+.s{padding-top:2.5rem;border-top:0}
-@media (max-width:860px){.crumbs{padding-top:5.5rem}.crumbs [aria-current="page"]{max-width:14ch}}
+.crumbs+.s{padding-top:2rem}
+@media (max-width:860px){.crumbs{padding-top:1.5rem}.crumbs [aria-current="page"]{max-width:14ch}}
 
 /* 404 page */
 .nf{display:grid;place-items:center;min-height:70svh;text-align:center}
@@ -172,13 +170,26 @@ section.s{padding:clamp(5rem,12vw,10rem) var(--pad);border-top:1px solid var(--l
 
 /* long-form pages (privacy) */
 .prose{max-width:46rem}
-.prose h2{font:400 1.6rem/1.2 var(--serif);margin:2.4rem 0 .6rem;max-width:none;text-shadow:0 2px 22px rgba(6,7,9,.8)}
-.prose p{color:var(--soft);margin-top:.6rem;text-shadow:0 1px 14px rgba(6,7,9,.7)}
+.prose h2{font:400 1.6rem/1.2 var(--serif);margin:2.4rem 0 .6rem;max-width:none}
+.prose p{color:var(--soft);margin-top:.6rem}
+/* Lists keep their markers inside the text column (the reset zeroes list padding). */
+.prose :is(ul,ol){margin:.8rem 0 0;padding-left:1.4rem;display:grid;gap:.45rem;color:var(--soft)}
+.prose li::marker{color:var(--amber)}
+/* A client quote needs a visible edge and its own block, or it reads as a
+   paragraph that lost its heading (the /yorumlar/ page). */
+.prose blockquote{margin:1.4rem 0 0;padding:.15rem 0 .15rem 1.1rem;border-left:2px solid var(--line);color:var(--soft)}
+.prose blockquote p{margin:0 0 .4rem}
+.prose blockquote p:last-child{margin:0;font-size:.92rem}
+.prose blockquote cite{font-style:normal;font-weight:600;color:var(--bone)}
+.prose blockquote time{color:var(--dim)}
+.rev-cta{margin-top:1.8rem}
 
-.site-footer{padding:2rem var(--pad) calc(2rem + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;color:var(--dim);font-size:.85rem;border-top:1px solid var(--line)}
+.site-footer{padding:clamp(4rem,10vh,7rem) var(--pad) calc(2rem + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;flex-wrap:wrap;gap:1.4rem;color:var(--soft);font-size:1rem;max-width:90rem;margin:0 auto}
 .site-footer nav{display:flex;flex-wrap:wrap;gap:1.4rem}
 .site-footer a{text-decoration:none}
-.site-footer a:not(.social-btn):hover{color:var(--bone)}
+.site-footer nav a{display:inline-flex;align-items:center;min-height:24px}
+.site-footer a:not(.social-btn){position:relative;transition:color .25s}
+.site-footer a:not(.social-btn):hover{color:var(--bone);text-decoration:underline;text-decoration-color:var(--amber);text-underline-offset:4px}
 .footer-end{display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap}
 .site-footer .footer-social{gap:.9rem}
 .footer-social svg{display:block}
@@ -186,17 +197,17 @@ section.s{padding:clamp(5rem,12vw,10rem) var(--pad);border-top:1px solid var(--l
 /* Profile button built as a physical key: a glossy raised face over an
    extruded dark edge, so it reads as 3D on the flat dark ground. Hover lifts
    it; press sinks it into the edge. Colours come from the site palette. */
-.social-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:14px;color:var(--ink);background:linear-gradient(180deg,#f7f3eb,var(--bone) 62%,#ddd6c8);box-shadow:0 4px 0 rgba(146,136,120,.6),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 3px rgba(120,110,95,.4),0 9px 20px rgba(0,0,0,.45);transition:transform .18s ease,box-shadow .18s ease}
-.social-btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 rgba(146,136,120,.6),inset 0 1px 0 rgba(255,255,255,1),inset 0 -2px 3px rgba(120,110,95,.4),0 13px 24px rgba(0,0,0,.5)}
-.social-btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(146,136,120,.6),inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 2px rgba(120,110,95,.4),0 4px 10px rgba(0,0,0,.4)}
+.social-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;color:var(--ink);background:var(--bone);transition:transform .18s ease-out}
+.social-btn:hover{background:#2b2a28}
+.social-btn:active{transform:translateY(1px)}
 
 /* Sticky call/WhatsApp bar. Below 860px the nav hides its links, so the two
    actions a phone visitor wants most sit within thumb reach; the footer gains
    the matching bottom padding below. */
 .callbar{display:none}
-.callbar-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.95rem 1rem;text-decoration:none;font-weight:600;font-size:.95rem;color:var(--ink)}
+.callbar-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:0 1rem;text-decoration:none;font-weight:600;font-size:1rem;color:var(--ink)}
 .callbar-btn.tel{background:var(--bone)}
-.callbar-btn.wa{background:var(--amber)}
+.callbar-btn.wa{background:var(--bone)}
 .callbar-btn:active{opacity:.85}
 
 
@@ -206,22 +217,27 @@ section.s{padding:clamp(5rem,12vw,10rem) var(--pad);border-top:1px solid var(--l
   .site-header nav a:not(.keep){display:none}
   .nav-glass nav{gap:1rem;margin-left:auto}
   .nav-cta{padding:.6rem .85rem}
-  .g4,.g3,.contact-grid{grid-template-columns:1fr}
+  .site-footer nav a{min-height:44px}
+  .g3,.contact-grid{grid-template-columns:1fr}
+  .g4{grid-template-columns:repeat(2,1fr)}
   .ch,.ch.right{left:var(--pad);right:var(--pad);text-align:left;bottom:2.2rem}
   .ch.right p{margin-left:0}
   .ch.right .cta{justify-content:flex-start}
-  .prog,.tag{display:none}
-  .callbar{display:flex;gap:.6rem;position:fixed;left:.7rem;right:.7rem;bottom:calc(.7rem + env(safe-area-inset-bottom,0px));z-index:30}
-  .callbar-btn{border-radius:999px;box-shadow:0 8px 30px rgba(0,0,0,.45)}
-  .site-footer{padding-bottom:calc(5.4rem + env(safe-area-inset-bottom,0px))}
+  .tag{display:none}
 
 }
 /* The callbar already carries WhatsApp on phones, so the header keeps the logo and the three kept links. */
-@media (max-width:560px){.nav-cta{display:none}.nav-glass{padding-right:1rem}.nav-glass nav{gap:.9rem;font-size:.82rem}}
-@media (max-width:360px){.nav-glass nav{gap:.6rem;font-size:.76rem}}
-/* Cross-document page transition: the header stays put, the page body cross-fades. */
-@view-transition{navigation:auto}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:0s!important}@view-transition{navigation:none}}
+@media (max-width:560px){
+  .nav-cta{display:none}
+  .nav-glass{padding-right:.5rem;gap:.4rem}
+  /* One row that scrolls sideways instead of being clipped when the phone uses a
+     larger default text size (Android font scaling). */
+  .nav-glass nav{gap:.9rem;font-size:.82rem;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .nav-glass nav::-webkit-scrollbar{display:none}
+  .nav-glass nav a{flex:none}
+}
+@media (max-width:360px){.nav-glass nav{gap:.6rem;font-size:.76rem}.callbar-btn{font-size:.9rem;padding:0 .5rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:0s!important}}
 
 /* /checkup/ */
 .ck-wrap{max-width:46rem}
@@ -247,6 +263,10 @@ section.s{padding:clamp(5rem,12vw,10rem) var(--pad);border-top:1px solid var(--l
 .ck-copy{padding:0;border:0;background:none;color:var(--soft);font:inherit;font-size:.85rem;text-decoration:underline;cursor:pointer;min-height:24px}
 .ck-cats{display:grid;gap:.6rem;margin:0 0 1rem;padding:0;list-style:none}
 .ck-cats li{display:grid;grid-template-columns:minmax(8rem,12rem) 1fr 3rem;align-items:center;gap:.8rem;font-size:.92rem}
+.ck-geo{margin:2.4rem 0;padding-top:1.6rem;border-top:1px solid var(--line)}
+.ck-geo .ck-h{margin-top:0}
+.ck-geo-score{margin:1rem 0 1.2rem}
+.ck-geo-score .ck-grade{width:4.4rem;height:4.4rem;font-size:2.3rem}
 .ck-bar{height:.45rem;border-radius:999px;background:var(--line);overflow:hidden}
 .ck-bar::after{content:"";display:block;height:100%;width:var(--p);background:var(--amber)}
 .ck-pts{text-align:right;color:var(--soft)}
@@ -255,4 +275,115 @@ section.s{padding:clamp(5rem,12vw,10rem) var(--pad);border-top:1px solid var(--l
 .ck-cta{margin-top:2rem}
 .ck-more,.ck-kvkk{color:var(--soft);font-size:.9rem}
 .ck-lead{display:grid;gap:.7rem;margin-top:2rem;max-width:30rem}
-#c0 p.hero-test{margin-top:1.6rem;font-size:.9rem;max-width:none}
+.ck-consent{display:block;position:relative;padding-left:1.8rem;line-height:1.45}
+.ck-consent input[type="checkbox"]{position:absolute;left:0;top:.25rem;width:1.15rem;height:1.15rem;min-height:0;margin:0;padding:0;border-radius:4px;accent-color:var(--amber)}
+.ck-cta-alt{margin:1rem 0 0;color:var(--soft)}
+.ck-cta-alt a{color:var(--bone)}
+
+/* Phone call bar: only where the 3D film is off, with room left for it. It
+   appears after the visitor scrolls past the first screen (body.callbar-on, set
+   by app.js) so it never sits on top of the hero copy or the first section. */
+@media (max-width:767px){
+  /* Opaque pill: the page must not show through between the two buttons, or a
+     heading passing underneath reads as a layout collision. */
+  .callbar{display:none;gap:.5rem;position:fixed;left:.7rem;right:.7rem;bottom:calc(.7rem + env(safe-area-inset-bottom,0px));z-index:30;padding:.5rem;border-radius:999px;background:var(--ink);box-shadow:0 18px 40px -18px rgba(17,17,17,.3),0 0 0 1px var(--line)}
+  body.callbar-on .callbar{display:flex}
+  /* Lara chat widget (agent.ai-ulu.com/widget.js) sits above the callbar, not on it. */
+  body.callbar-on #ailu-btn{bottom:calc(5.6rem + env(safe-area-inset-bottom,0px))}
+  body.callbar-on #ailu-panel{bottom:calc(9.6rem + env(safe-area-inset-bottom,0px));height:min(70vh,calc(100vh - 12rem))}
+  .callbar-btn{border-radius:999px}
+  body{padding-bottom:calc(5.5rem + env(safe-area-inset-bottom,0px))}
+  .g4{grid-template-columns:1fr}
+}
+
+/* Home hero: one rounded stage panel that fills the first screen. */
+.hero{padding:0 var(--pad)}
+/* Desktop with the film: the hero fills the sticky stage, over the clip's opening frame. */
+@media (min-width:768px){
+  html:not(.no-3d) #film .hero{position:relative;z-index:4;height:calc(100% - 80px);padding-top:clamp(1rem,3vh,2rem);padding-bottom:clamp(1rem,3vh,2rem)}
+  html:not(.no-3d) #film .hero-panel{min-height:0;height:100%;background:transparent}
+  /* the paragraph meets the moving code: a paper card keeps it readable, like the chapters */
+  html:not(.no-3d) #film .hero-foot{justify-self:start;padding:1.4rem 1.6rem;border-radius:18px;background:var(--ink)}
+}
+.hero-panel{position:relative;display:grid;grid-template-columns:1fr auto;grid-template-rows:1fr auto;gap:2rem;max-width:90rem;margin:0 auto;min-height:calc(100svh - 85px);padding:clamp(2rem,6vh,4.5rem) clamp(1.5rem,4vw,4rem) clamp(2rem,5vh,3.5rem);border-radius:28px;background:var(--ink2);overflow:hidden}
+.hero h1{grid-column:1;align-self:start;font:400 clamp(2.4rem,1rem + 6vw,5.5rem)/.98 var(--serif);letter-spacing:-.02em;max-width:12ch}
+.hero h1 em{display:block}
+.hero-list{grid-column:2;align-self:start;list-style:none;text-align:left;font-size:1.125rem;line-height:1.8;color:var(--bone);padding-top:1rem}
+.hero-foot{grid-column:1 / -1;align-self:end;max-width:34rem}
+.hero-foot p{font-size:1.25rem;color:var(--bone)}
+.pk-areas{margin-top:.6rem;font-size:.9375rem;color:var(--soft)}
+.hero .cta{display:flex;flex-wrap:wrap;align-items:center;gap:1.4rem;margin-top:1.6rem}
+@media (max-width:767px){
+  .hero-panel{grid-template-columns:1fr;grid-template-rows:auto auto 1fr;gap:1.15rem;min-height:calc(100svh - 72px);padding-bottom:calc(5.5rem + env(safe-area-inset-bottom,0px))}
+  .hero-list{grid-column:1;text-align:left;padding-top:0;font-size:1rem}
+  .hero-foot{grid-column:1}
+  .hero-foot p{font-size:1.0625rem}
+}
+html.m-enter [data-enter]{animation:hero-in .6s cubic-bezier(.16,1,.3,1) both}
+@keyframes hero-in{from{opacity:0;transform:translateY(12px)}}
+.hero-panel > *{animation:hero-rise .7s cubic-bezier(.16,1,.3,1) both}
+.hero-panel > :nth-child(2){animation-delay:.16s}
+.hero-panel > :nth-child(3){animation-delay:.08s}
+@keyframes hero-rise{from{opacity:0;transform:translateY(16px)}}
+
+/* Split sections: heading left, content right. */
+.split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:2rem 3rem;align-items:start}
+.points{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.points h3{font:600 1.25rem/1.25 var(--sans);margin-bottom:.5rem}
+.points p{color:var(--soft)}
+@media (max-width:1023px){.split{grid-template-columns:1fr}.points{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:767px){.points{grid-template-columns:1fr}}
+
+
+/* Packages: centered head, three cards, one action band. */
+.pk-head{text-align:center;display:grid;justify-items:center}
+.pk-head .lead{margin:0 auto}
+.pk-band{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem;margin-top:2.5rem;padding:1.6rem 1.8rem;border-radius:18px;background:var(--ink2)}
+.pk-band p{font-size:1.125rem}
+
+
+/* Closing: centered panel, then the postcard form. */
+.close-panel{display:grid;justify-items:center;text-align:center;gap:1.2rem;padding:clamp(3rem,10vh,6rem) clamp(1.5rem,4vw,4rem);border-radius:28px;background:var(--ink2)}
+.close-panel h2{margin:0;max-width:16ch}
+.close-panel .lead{margin:0 auto}
+.close-alt{color:var(--soft)}
+#iletisim .pm{margin-top:2.5rem}
+
+/* Scroll reveals: content is visible by default; only blocks still below the
+   fold are prepared (class .pre, added by app.js) and revealed once. */
+[data-reveal]{transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1)}
+[data-reveal="rise"].pre{opacity:0;transform:translateY(20px)}
+[data-reveal="media"].pre{opacity:0;transform:scale(.98)}
+[data-reveal="list"] > *{transition:opacity .5s cubic-bezier(.16,1,.3,1),transform .5s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i,0) * 70ms)}
+[data-reveal="list"].pre > *{opacity:0;transform:translateY(12px)}
+@media (prefers-reduced-motion:reduce){.hero-panel > *{animation:none}[data-reveal].pre,[data-reveal].pre > *{opacity:1;transform:none}}
+
+/* Phone rhythm: a short screen needs less air between sections, and the last
+   block must clear the fixed call bar. Kept at the end so it wins over the
+   desktop rules above. */
+@media (max-width:767px){
+  section.s{padding:clamp(3rem,7vh,4.5rem) var(--pad) clamp(2.25rem,5vh,3rem)}
+  .site-footer{padding:2.75rem var(--pad) calc(3.5rem + env(safe-area-inset-bottom,0px))}
+  html{scroll-padding-bottom:calc(5rem + env(safe-area-inset-bottom,0px))}
+  /* Keep the hero copy above the fold even when the bar is showing. */
+  /* Size the hero to its copy on phones: a full-screen panel left a dead gap under the list. */
+  .hero-panel{min-height:0;grid-template-rows:auto;padding-bottom:2.25rem}
+}
+
+/* Phone declutter: the page ran ~11 screens. Tighter section rhythm, no duplicate
+   lists or nested screenshots, so the offer and contact arrive sooner. */
+@media (max-width:767px){
+  section.s{padding-top:3.5rem;padding-bottom:2.5rem}
+  /* The same four points open #nasil as cards two screens later. */
+  .hero-list{display:none}
+  /* Phones skip the film (data and memory); the hero inside it stays as a plain panel,
+     followed by the film's closing frame. */
+  /* The film chapters repeat the #nasil cards. */
+  .ch{display:none}
+  /* Header scrolls away: the call bar already keeps call and WhatsApp in reach,
+     so only one bar covers the screen while reading. */
+  .site-header{position:static}
+  .callbar{padding:.3rem;bottom:calc(.5rem + env(safe-area-inset-bottom,0px))}
+  .callbar-btn{min-height:44px}
+  body{padding-bottom:calc(4.25rem + env(safe-area-inset-bottom,0px))}
+}

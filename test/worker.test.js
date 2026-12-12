@@ -64,6 +64,18 @@ function makeDb() {
           }
           return null;
         },
+        async all() {
+          if (sql.includes("FROM leads") && sql.includes("checkup")) {
+            const [since, limit] = this._args;
+            return {
+              results: leads
+                .filter((l) => l.project_type === "checkup" && l.created_at > since)
+                .sort((a, b) => a.created_at.localeCompare(b.created_at))
+                .slice(0, limit),
+            };
+          }
+          return { results: [] };
+        },
       };
       return stmt;
     },
@@ -145,6 +157,20 @@ test("rejects non-POST", async () => {
   const env = makeEnv();
   const res = await worker.fetch(new Request("https://ai-ulu.com/api/lead", { method: "GET" }), env);
   assert.equal(res.status, 405);
+});
+
+test("www host 301-redirects to apex keeping path and query", async () => {
+  const env = makeEnv();
+  const res = await worker.fetch(new Request("https://www.ai-ulu.com/blog/x/?a=1&b=2"), env);
+  assert.equal(res.status, 301);
+  assert.equal(res.headers.get("location"), "https://ai-ulu.com/blog/x/?a=1&b=2");
+});
+
+test("apex page request is passed to ASSETS", async () => {
+  const env = { ...makeEnv(), ASSETS: { fetch: async () => new Response("page", { status: 200 }) } };
+  const res = await worker.fetch(new Request("https://ai-ulu.com/hakkimizda/"), env);
+  assert.equal(res.status, 200);
+  assert.equal(await res.text(), "page");
 });
 
 test("unknown route returns 404", async () => {
@@ -306,6 +332,24 @@ test("hit records an anonymous row with day, path, referrer host and country", a
   assert.equal(row.country, "TR");
   assert.equal(row.views, 1);
   assert.match(row.day, /^\d{4}-\d{2}-\d{2}$/);
+});
+
+test("hit records the navigation referrer when the beacon refers to the current page", async () => {
+  const env = makeEnv();
+  const res = await worker.fetch(hit(
+    { path: "/afyon-web-tasarim/", referrerHost: "www.google.com" },
+    { origin: "https://ai-ulu.com", referer: "https://ai-ulu.com/afyon-web-tasarim/" },
+  ), env);
+  assert.equal(res.status, 200);
+  assert.equal(env.DB.hits[0].referrer_host, "www.google.com");
+});
+
+test("hit ignores internal hosts and refuses full URLs, paths and credentials as hostnames", async () => {
+  const env = makeEnv();
+  for (const referrerHost of ["ai-ulu.com", "www.ai-ulu.com", "ai-ulu.com.", "https://example.com/", "example.com/path", "user@example.com"]) {
+    await worker.fetch(hit({ path: "/", referrerHost }, { referer: "https://ai-ulu.com/" }), env);
+  }
+  assert.deepEqual(env.DB.hits.map(({ referrer_host, views }) => [referrer_host, views]), [["", 6]]);
 });
 
 test("hits to the same path on the same day increment one row", async () => {
@@ -592,7 +636,6 @@ test("an error-rate-limit database failure still logs the report", async () => {
   }
 });
 
-
 test("checkup reports an unresolvable host as a typo, not a broken site", async () => {
   const realFetch = globalThis.fetch;
   globalThis.fetch = async () => new Response("", { status: 530 });
@@ -603,4 +646,120 @@ test("checkup reports an unresolvable host as a typo, not a broken site", async 
   } finally {
     globalThis.fetch = realFetch;
   }
+});
+
+test("checkup returns the GEO score alongside the site score", async () => {
+  const realFetch = globalThis.fetch;
+  const page = `<html><head><title>Example Klinik | Diş Tedavisi</title>
+<meta name="description" content="Example Klinik'te implant, ortodonti ve estetik diş tedavileri. Randevu alın, gülüşünüzü birlikte planlayalım.">
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="canonical" href="https://example.com/">
+<script type="application/ld+json">{"@type":"Organization","name":"Example Klinik","url":"https://example.com/","logo":"https://example.com/logo.png"}</script>
+</head><body><h1>Example Klinik</h1><p>${"Example Klinik implant ve ortodonti hizmeti sunar. ".repeat(40)}</p></body></html>`;
+  globalThis.fetch = async (req) => {
+    const u = new URL(req.url);
+    if (u.protocol === "http:") return new Response("", { status: 301, headers: { location: "https://example.com/" } });
+    if (u.pathname === "/") return new Response(page, { status: 200 });
+    if (u.pathname === "/robots.txt") return new Response("User-agent: *\nAllow: /\nSitemap: https://example.com/sitemap.xml", { status: 200 });
+    if (u.pathname === "/llms.txt") return new Response(`# Example Klinik\n\n${"Example Klinik implant ve ortodonti hizmeti sunar. ".repeat(4)}`, { status: 200 });
+    if (u.pathname === "/.well-known/ai.txt") return new Response("User-agent: *\nAllow: /\n", { status: 200 });
+    if (u.pathname === "/feed.xml") return new Response("<rss><channel><title>Example</title></channel></rss>", { status: 200 });
+    if (u.pathname === "/sitemap.xml") return new Response("<urlset><url><loc>https://example.com/</loc></url></urlset>", { status: 200 });
+    return new Response("", { status: 404 });
+  };
+  try {
+    const res = await worker.fetch(new Request("https://ai-ulu.com/api/checkup?site=example.com"), makeEnv());
+    assert.equal(res.status, 200);
+    const data = await res.json();
+    assert.equal(typeof data.score, "number");
+    assert.equal(typeof data.geo.score, "number");
+    assert.equal(data.geo.categories.length, 5);
+    assert.ok(data.geo.checks.some((c) => c.id === "organization" && c.status === "pass"));
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test("checkup report request without consent is rejected and stores nothing", async () => {
+  const env = makeEnv();
+  const res = await worker.fetch(
+    post({ name: "Dr. Ayşe", reach: "ayse@klinik.com", type: "checkup", msg: "[checkup] site=ornek.com" }),
+    env
+  );
+  assert.equal(res.status, 422);
+  assert.equal(env.DB.leads.length, 0);
+  assert.equal(env.EMAIL.sent.length, 0);
+});
+
+test("checkup report request with consent is stored and flagged in the subject", async () => {
+  const env = makeEnv();
+  const res = await worker.fetch(
+    post({
+      name: "Dr. Ayşe",
+      reach: "ayse@klinik.com",
+      type: "checkup",
+      consent: true,
+      msg: "[checkup] site=ornek.com site_score=72 geo=58",
+    }),
+    env
+  );
+  assert.equal(res.status, 200);
+  assert.equal(env.DB.leads.length, 1);
+  assert.equal(env.DB.leads[0].project_type, "checkup");
+  assert.match(env.DB.leads[0].msg, /\[checkup\] site=ornek\.com site_score=72 geo=58/);
+  assert.equal(env.EMAIL.sent[0].subject, "Checkup raporu istendi: Dr. Ayşe");
+});
+
+test("a non-checkup lead still needs no consent checkbox", async () => {
+  const env = makeEnv();
+  const res = await worker.fetch(post({ name: "Ayşe", reach: "ayse@example.com", type: "business" }), env);
+  assert.equal(res.status, 200);
+});
+
+function queueRequest(headers = {}) {
+  return new Request("https://ai-ulu.com/api/rapor-kuyrugu", { headers });
+}
+
+test("report queue stays closed until the token is configured", async () => {
+  const env = makeEnv();
+  const res = await worker.fetch(queueRequest({ authorization: "Bearer herhangi" }), env);
+  assert.equal(res.status, 404);
+});
+
+test("report queue rejects a missing or wrong token", async () => {
+  const env = makeEnv({ REPORT_QUEUE_TOKEN: "s3cret-token" });
+  assert.equal((await worker.fetch(queueRequest(), env)).status, 401);
+  assert.equal((await worker.fetch(queueRequest({ authorization: "Bearer yanlis" }), env)).status, 401);
+});
+
+test("report queue returns only checkup leads and parses the tag", async () => {
+  const env = makeEnv({ REPORT_QUEUE_TOKEN: "s3cret-token" });
+  await worker.fetch(post({ name: "Dr. Ayşe", reach: "ayse@klinik.com", type: "checkup", consent: true,
+    msg: "[checkup] site=ornek.com site_score=72 geo=58\nCheckup: ornek.com — 72/100 (C)" }), env);
+  await worker.fetch(post({ name: "Mehmet", reach: "mehmet@example.com", type: "business" }), env);
+
+  const res = await worker.fetch(queueRequest({ authorization: "Bearer s3cret-token" }), env);
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.equal(body.leads.length, 1);
+  assert.equal(body.leads[0].site, "ornek.com");
+  assert.equal(body.leads[0].site_score, 72);
+  assert.equal(body.leads[0].geo, 58);
+  assert.equal(body.leads[0].name, "Dr. Ayşe");
+  assert.equal(body.leads[0].reach, "ayse@klinik.com");
+});
+
+test("report queue skips checkup rows written before the tag existed", async () => {
+  const env = makeEnv({ REPORT_QUEUE_TOKEN: "s3cret-token" });
+  await worker.fetch(post({ name: "Eski Kayıt", reach: "eski@example.com", type: "checkup", consent: true,
+    msg: "Checkup: eski.com — 60/100 (D)" }), env);
+  const body = await (await worker.fetch(queueRequest({ authorization: "Bearer s3cret-token" }), env)).json();
+  assert.equal(body.leads.length, 0);
+});
+
+test("report queue rejects non-GET", async () => {
+  const env = makeEnv({ REPORT_QUEUE_TOKEN: "s3cret-token" });
+  const res = await worker.fetch(new Request("https://ai-ulu.com/api/rapor-kuyrugu", {
+    method: "POST", headers: { authorization: "Bearer s3cret-token" },
+  }), env);
+  assert.equal(res.status, 405);
 });
