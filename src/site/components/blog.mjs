@@ -33,11 +33,39 @@ function block(b) {
   return `<p>${inline(b.p)}</p>`;
 }
 
+const serviceByPost = {
+  "yerel-seo-nedir": ["/seo-hizmeti/", "SEO hizmeti"],
+  "haritada-gorunmuyor": ["/seo-hizmeti/", "yerel SEO hizmeti"],
+  "google-isletme-profili-nedir": ["/seo-hizmeti/", "SEO hizmeti"],
+  "google-isletme-profili-dogrulama": ["/seo-hizmeti/", "SEO hizmeti"],
+  "yapay-zeka-aramalarinda-gorunmek": ["/geo-hizmeti/", "GEO / AEO hizmeti"],
+  "chatgpt-business-hub-nedir": ["/geo-hizmeti/", "GEO / AEO hizmeti"],
+  "chatgpt-business-hub-kurulumu": ["/geo-hizmeti/", "GEO / AEO hizmeti"],
+  "chatgpt-business-hub-ucretli-mi": ["/geo-hizmeti/", "GEO / AEO hizmeti"],
+  "chatgpt-isletmemi-gostermiyor": ["/geo-hizmeti/", "GEO / AEO hizmeti"],
+  "chatgpt-business-hub-persona-dogrulama": ["/geo-hizmeti/", "GEO / AEO hizmeti"],
+  "chatgpt-business-hub-domain-dogrulama": ["/geo-hizmeti/", "GEO / AEO hizmeti"],
+  "google-arama-profili": ["/geo-hizmeti/", "GEO / AEO hizmeti"],
+  "e-ticaret-sitesi-kurmak": ["/e-ticaret-sitesi/", "e-ticaret sitesi hizmeti"],
+  "web-sitem-var-musteri-gelmiyor": ["/web-sitesi-bakim/", "site ölçümü ve teknik bakım"],
+  "web-sitesi-efekt-promptlari": ["/web-sitesi-bakim/", "web sitesi bakımı"],
+  "web-sitesi-fiyatlari-2026": ["/hizmetler/", "tüm hizmetler"],
+  "web-sitesi-fiyatini-ne-belirler": ["/hizmetler/", "tüm hizmetler"],
+  "freelance-mi-ajans-mi": ["/hizmetler/", "tüm hizmetler"],
+  "web-tasarim-ajansi-nedir": ["/hizmetler/", "tüm hizmetler"],
+  "web-sitesi-yaptirmak-istiyorum": ["/hizmetler/", "tüm hizmetler"],
+  "web-sitesi-sozlesmesinde-olmasi-gerekenler": ["/hizmetler/", "tüm hizmetler"],
+  "instagram-varken-web-sitesi-gerekli-mi": ["/hizmetler/", "tüm hizmetler"],
+  "yapay-zeka-ile-web-sitesi-yapmak": ["/hizmetler/", "tüm hizmetler"],
+};
+
 // "2026-11-11" → "11 Kasım 2026" lives in lib/date.mjs so the footer can use it.
 
 export function postBody(slug) {
   const post = findPost(slug);
   const cta = post.cta;
+  const service = serviceByPost[slug];
+  const serviceLink = service ? `<p class="bl-service-link">Bu konuyu sitenizde uygulamak istiyorsanız: <a href="${service[0]}">${service[1]}</a>.</p>` : "";
   const related = (post.related || []).map(findPost).filter((p) => p && p.slug !== slug);
   const relatedNav = related.length
     ? `<nav class="bl-related" aria-labelledby="bl-related-title">
@@ -66,6 +94,7 @@ export function postBody(slug) {
       </header>
       <article class="prose bl-post">
         ${post.body.map(block).join("\n        ")}
+        ${serviceLink}
         <p class="bl-cta"><a class="btn" href="${waLink(cta.message)}" rel="noopener">${escapeHtml(cta.text)}</a></p>
       </article>${relatedNav ? `\n      ${relatedNav}` : ""}
       <nav class="bl-back" aria-label="Blog">
