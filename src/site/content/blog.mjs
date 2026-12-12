@@ -10,10 +10,13 @@ export const posts = [
     "description": "2026 ajans fiyat rehberlerinden gerçek aralıklar: tek sayfa, kurumsal, e-ticaret ve özel yazılım. Aynı işe neden 8.000 de 180.000 de deniyor?",
     "targetQuery": "web sitesi fiyatları 2026, web sitesi kaç paraya yapılır, web sitesi kurma maliyeti",
     "published": "2026-11-11",
-    "updated": "2026-11-23",
+    "updated": "2026-12-12",
     "body": [
       {
         "p": "Önce dürüst olayım: bu rakamlar bizim fiyatlarımız değil. 2026'da yayımlanan ajans ve yazılım rehberlerinden derlendi. Tek teklif alınca rakamın nereye oturduğunu görebilin diye topladım."
+      },
+      {
+        "p": "Bu aralıkları kendi projenize uyarlarken standart mağaza ihtiyacı için [e-ticaret sitesi hizmetinin kapsamına](/e-ticaret-sitesi/), özel panel ve entegrasyon gerekiyorsa [özel web yazılımı hizmetine](/ozel-web-yazilimi/) bakabilirsiniz."
       },
       {
         "p": "Kısa cevap: \"web sitesi\" tek bir ürün değil. Aynı işe 8.000 lira da deniyor, 180.000 lira da. Aradaki fark keyfi değil; kapsam ve işi kimin yaptığı belirliyor."
@@ -219,13 +222,16 @@ export const posts = [
     "description": "Aynı site için neden biri 10 bin, diğeri 100 bin lira diyor? Fiyatı belirleyen 7 kalem ve teklifleri karşılaştırmanın doğru yolu.",
     "targetQuery": "web sitesi fiyatını ne belirler, web sitesi teklifi nasıl okunur, birden fazla teklif karşılaştırma",
     "published": "2026-11-11",
-    "updated": "2026-11-23",
+    "updated": "2026-12-12",
     "body": [
       {
         "p": "Üç yerden teklif aldınız. Biri çok ucuz, biri on katı. Hangisi doğru? Büyük ihtimalle üçü de farklı bir şeyin fiyatını verdi."
       },
       {
         "p": "\"Web sitesi\" tek bir ürün değil; fiyatı aşağıdaki yedi kalem belirler. Rakam aralıklarını merak ediyorsanız [web sitesi fiyatları 2026](/blog/web-sitesi-fiyatlari-2026/) yazısına bakın; burada rakam değil, teklifin içini nasıl okuyacağınızı anlatıyorum."
+      },
+      {
+        "p": "İhtiyacınız standart bir tanıtım sitesinden fazlasıysa; panel, portal veya entegrasyon içeren [özel web yazılımı hizmetinin kapsamını](/ozel-web-yazilimi/) ayrıca inceleyin."
       },
       {
         "p": "Her soruda iki şey var: ne sormalı ve karşı taraftan nasıl bir cevap gelirse rahat edersiniz. Cevap belirsizse bu, firmanın kötü olduğu anlamına gelmez; yalnızca kapsamın henüz yazılmadığını gösterir. Yazılmayan kapsam ise ileride ek ücrete dönüşür."
@@ -494,10 +500,13 @@ export const posts = [
     "description": "Müşterileriniz artık ChatGPT ve Gemini'ye de soruyor. Sitenizin yapay zekâ yanıtlarında yer alabilmesi için yapılması gereken 6 teknik adım.",
     "targetQuery": "web sitesi google'da nasıl üst sıralara çıkar, yapay zeka aramalarında görünmek, llms.txt nedir, claudebot nedir, claude-searchbot",
     "published": "2026-11-11",
-    "updated": "2026-12-10",
+    "updated": "2026-12-12",
     "body": [
       {
         "p": "İnsanlar artık \"en iyi X hangisi\" sorusunu Google'ın yanı sıra ChatGPT, Gemini ve Perplexity gibi asistanlara da soruyor. Bu asistanlar cevabı büyük ölçüde web sayfalarını okuyarak kurar. Siteniz okunmuyor ya da bilgileri tutarsızsa cevapta yer almanız zorlaşır. Aşağıdaki altı adımı kendiniz kontrol edebilirsiniz; çoğu bir akşamlık iş."
+      },
+      {
+        "p": "Bu teknik kontrollerin uygulamalı değerlendirmesi için [GEO / AEO hizmetinin kapsamına](/geo-hizmeti/) bakabilirsiniz. Hiçbir çalışma belirli bir yapay zekâ yanıtında görünmeyi garanti etmez."
       },
       {
         "h": "Önce ölçün: asistanlar sizi nasıl anlatıyor?"
@@ -694,10 +703,13 @@ export const posts = [
     "description": "Siteye ziyaretçi geliyor ama telefon çalmıyor mu? Ziyaretçiyi müşteriye çevirmeyen sitelerde en sık görülen 5 hata ve düzeltmeleri.",
     "targetQuery": "web sitesi neden müşteri getirmiyor",
     "published": "2026-11-11",
-    "updated": "2026-11-23",
+    "updated": "2026-12-12",
     "body": [
       {
         "p": "Site yaptırdınız, para verdiniz, bekliyorsunuz. Telefon çalmıyor. Sorun çoğu zaman tasarımın güzelliği değil; aşağıdaki beş şeyden biridir. İlk beşini kendi telefonunuzdan on dakikada, Google ile ilgili son ikisini bir akşamda kontrol edebilirsiniz."
+      },
+      {
+        "p": "Sorun teknik görünürlük, tarama veya indeksleme tarafındaysa [SEO hizmetinin kapsamını](/seo-hizmeti/) inceleyin; çalışma ölçümle başlar, düzeltmeler önceliklendirilir."
       },
       {
         "h": "1. Telefonda geç açılıyor"
@@ -1931,7 +1943,7 @@ export const posts = [
     "description": "Yerel SEO, müşterilerinizi yakın aramalarda bulmanızı sağlar. Alaka, mesafe ve belirginlik faktörleri ile profilde ve sitede yapılacaklar listesi.",
     "targetQuery": "yerel seo nedir, yakınımda arama, google haritalarda üst sıralara çıkma",
     "published": "2026-11-30",
-    "updated": "2026-11-30",
+    "updated": "2026-12-12",
     "related": [
       "google-isletme-profili-nedir",
       "haritada-gorunmuyor",
@@ -1940,6 +1952,9 @@ export const posts = [
     "body": [
       {
         "p": "Yerel SEO, işletmenizin bulunduğunuz bölgede yapılan aramalarda çıkmanız için yaptığınız iştir. Müşteri \"yakınımda fırın\", \"Bornova diş kliniği\" ya da haritada \"kahveci\" diye arar. Çıkan sonuçlar bu çalışmanın ürünü. Fark şu: arama coğrafi. Aynı sorgu başka semtte başka sonuç verir."
+      },
+      {
+        "p": "Sitenizin taranma, indekslenme ve sayfa içi sorunları için [SEO hizmetinin kapsamını](/seo-hizmeti/) inceleyebilirsiniz."
       },
       {
         "h": "Yerel sonuçlar nasıl belirlenir?"
@@ -2063,10 +2078,13 @@ export const posts = [
     "description": "Web sitesi yaptırmak isteyen işletme sahibi için adım adım yol: sitenin işi, hazırlıklar, kime yaptırılır, sorulacak sorular, süre ve yayın sonrası.",
     "targetQuery": "web sitesi yaptırmak istiyorum, site yaptırmak istiyorum, internet sitesi yaptırmak",
     "published": "2026-12-01",
-    "updated": "2026-12-01",
+    "updated": "2026-12-12",
     "body": [
       {
         "p": "Site yaptırmaya karar verdiniz ama nereden başlayacağınızı bilmiyorsunuz. En yaygın durum bu. Önce yapmanız gerekenleri sırayla yazdım."
+      },
+      {
+        "p": "Satış ve ürün kataloğu çevrimiçi olacaksa [e-ticaret sitesi hizmetini](/e-ticaret-sitesi/); özel panel, rol veya onay akışı gerekiyorsa [özel web yazılımını](/ozel-web-yazilimi/) değerlendirin."
       },
       {
         "p": "Kısa özet: önce sitenin tek işini belirleyin, sonra malzemeleri toplayın, ardından kime yaptıracağınıza karar verip yazılı teklif isteyin. Yayından sonra da iş bitmiyor."
@@ -2262,10 +2280,13 @@ export const posts = [
     "description": "Web sitesi için freelancer mı ajans mı? 2026 fiyat aralıkları, hız, riskler ve karar listesi. Kime hangisi uyar, neye bakmalı: dürüst karşılaştırma.",
     "targetQuery": "freelance web tasarım fiyatları, freelance web tasarımcı mı ajans mı, web sitesi yapan firmalar",
     "published": "2026-12-01",
-    "updated": "2026-12-01",
+    "updated": "2026-12-12",
     "body": [
       {
         "p": "Web sitesi yaptırmak isteyen biri genelde iki seçenek görür: tek kişilik freelancer ya da ajans. İkisi de iş çıkarır. Fark, işin nasıl ilerlediğinde ve bir şey ters gittiğinde ne olduğunda."
+      },
+      {
+        "p": "İhtiyaç hazır sistemlerin ötesinde panel, portal veya entegrasyon gerektiriyorsa [özel web yazılımı hizmetinin kapsamını](/ozel-web-yazilimi/) ayrıca inceleyin."
       },
       {
         "note": "Bu yazıyı yazan da tek kişilik bir stüdyo. Bunu göz önünde tutun. Ajansları kötülemek ya da freelancer'ı övmek amacım değil; aşağıdaki karşılaştırmayı iki tarafın da zayıf noktalarını yazarak kurdum."
@@ -2420,10 +2441,13 @@ export const posts = [
     "description": "E-ticaret sitesi kurmak için gerekli evraklar, maliyet kalemleri ve doğru sıra. Şahıs şirketi, ETBİS, sanal POS ve pazaryeri kararı tek yazıda.",
     "targetQuery": "e ticaret sitesi kurmak için gerekli evraklar, e ticaret sitesi kurmak maliyeti, e ticaret sitesi fiyatları",
     "published": "2026-12-01",
-    "updated": "2026-12-01",
+    "updated": "2026-12-12",
     "body": [
       {
         "p": "İnternetten satış yapmaya karar verdiniz. İlk sorular genelde aynı: hangi evraklar lazım, ne kadar tutar, Trendyol mu kendi site mi? Üçünü sırayla cevaplayalım."
+      },
+      {
+        "p": "Mağazanın teknik kurulumu, ürün kataloğu, ödeme ve sipariş akışı için [e-ticaret sitesi hizmetinin kapsamına](/e-ticaret-sitesi/) bakabilirsiniz."
       },
       {
         "p": "Rakamları resmî sayfalardan ve firmaların kendi fiyat sayfalarından aldım. Doğrulayamadığım yeri yazıda \"(doğrulanmadı)\" diye işaretledim."

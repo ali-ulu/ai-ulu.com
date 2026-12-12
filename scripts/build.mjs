@@ -45,6 +45,12 @@ const SOURCES = {
   "/blog/": ["src/site/components/blog.mjs", "src/site/content/blog.mjs"],
   "/calismalar/": ["src/site/components/work.mjs", "src/site/content/work.mjs"],
   "/checkup/": ["src/site/pages.mjs", "src/checkup.js"],
+  "/hizmetler/": ["src/site/content/services.mjs"],
+  "/seo-hizmeti/": ["src/site/content/services.mjs"],
+  "/geo-hizmeti/": ["src/site/content/services.mjs"],
+  "/e-ticaret-sitesi/": ["src/site/content/services.mjs"],
+  "/ozel-web-yazilimi/": ["src/site/content/services.mjs"],
+  "/web-sitesi-bakim/": ["src/site/content/services.mjs"],
   "/sablonlar/": ["apps/sablonlar/index.html", "apps/sablonlar/src"],
 };
 function lastmod(path) {
@@ -93,16 +99,16 @@ async function build() {
 /contact             /#iletisim     301
 /contact/            /#iletisim     301
 # old service pages → the packages section on the home page
-/services            /#paketler     301
-/services/           /#paketler     301
+/services            /hizmetler/   301
+/services/           /hizmetler/   301
 /services/apps       /#paketler     301
 /services/apps/      /#paketler     301
 /services/site-app   /#paketler     301
 /services/site-app/  /#paketler     301
 /services/websites   /#paketler     301
 /services/websites/  /#paketler     301
-/tr/hizmetler        /#paketler     301
-/tr/hizmetler/       /#paketler     301
+/tr/hizmetler        /hizmetler/   301
+/tr/hizmetler/       /hizmetler/   301
 /tr/hizmetler/site-uygulama  /#paketler  301
 /tr/hizmetler/site-uygulama/ /#paketler  301
 /tr/hizmetler/uygulamalar    /#paketler  301
@@ -272,7 +278,7 @@ ${feedItems}
 > ${site.description}
 
 ## Sayfalar
-- [Ana sayfa](${site.url}/): hizmetler, süreç, paketler, SSS ve iletişim formu
+- [Ana sayfa](${site.url}/): hizmetler, süreç, paketler, SSS ve iletişim formu\n- [Hizmetler](${site.url}/hizmetler/): SEO, GEO/AEO, e-ticaret, özel web yazılımı ve site bakımı\n- [SEO hizmeti](${site.url}/seo-hizmeti/): teknik SEO, indeksleme ve dönüşüm iyileştirmesi\n- [GEO / AEO hizmeti](${site.url}/geo-hizmeti/): yapay zekâ tarayıcı erişimi ve kaynak okunabilirliği\n- [E-ticaret sitesi](${site.url}/e-ticaret-sitesi/): ürün kataloğu, sepet, ödeme ve sipariş akışı\n- [Özel web yazılımı](${site.url}/ozel-web-yazilimi/): panel, portal, roller ve iş akışları\n- [Web sitesi bakımı](${site.url}/web-sitesi-bakim/): erişim, form, yedek ve teknik kontroller
 - [Çalışmalar](${site.url}/calismalar/): ai-ulu'nun kendi geliştirdiği açık kaynak yazılımlar ve başka platformlarda yayınlanmış yazılar
 - [Hakkında](${site.url}/hakkimizda/): stüdyonun arkasındaki kişi, çalışma şekli ve verilmeyen garantiler
 - [Örnek tasarımlar](${site.url}/sablonlar/): sektöre göre site tarzı örnekleri
