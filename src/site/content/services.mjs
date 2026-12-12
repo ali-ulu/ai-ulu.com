@@ -106,8 +106,25 @@ const services = [
       ["Entegrasyon", "İhtiyaca göre ödeme, e-posta, CRM veya harici API bağlantıları."],
       ["Kayıt ve raporlama", "İşlem geçmişi, filtreler, dışa aktarım ve yönetim raporları."],
     ],
+    useCases: [
+      ["Müşteri veya bayi portalı", "Müşterinin siparişini, başvurusunu, belgelerini ya da talep durumunu kendi hesabından takip ettiği; ekip tarafında ayrı yönetim ekranı bulunan sistem."],
+      ["Randevu ve başvuru yönetimi", "Hizmet türü, uygunluk, personel ve onay kurallarına göre talep alan; müşteriye ve ekibe durum bildirimi gönderen web uygulaması."],
+      ["Teklif ve iş takibi", "Talebin kayda alındığı, sorumlu kişiye atandığı, teklif ve onay aşamalarının izlendiği; işlem geçmişinin tutulduğu iç operasyon paneli."],
+    ],
+    decisionGuide: [
+      ["Özel yazılım mantıklı olabilir", "Birden fazla kullanıcı rolü, işletmeye özgü kurallar, onay adımları veya mevcut sistemlerle veri alışverişi gerekiyorsa."],
+      ["Hazır araç daha doğru olabilir", "İhtiyaç yalnızca standart iletişim formu, basit takvim, temel CRM veya yaygın e-ticaret akışıysa. Önce mevcut araçları değerlendiririz."],
+    ],
+    delivery: [
+      ["İş akışı ve kapsam", "Kullanıcı rolleri, ekranlar, durumlar, yetkiler, entegrasyonlar ve kapsam dışı işler yazılı hale getirilir."],
+      ["Ekran taslağı ve veri modeli", "Geliştirmeden önce temel ekranlar, veri alanları ve kayıt ilişkileri netleştirilir."],
+      ["Geliştirme ve doğrulama", "Form doğrulama, sunucu tarafı yetki kontrolleri, hata senaryoları ve kararlaştırılan kabul testleri uygulanır."],
+      ["Devir ve işletim", "Teklifte kararlaştırılan kaynak kodu, erişimler, kurulum bilgileri ve kullanım notları teslim edilir."],
+    ],
     faq: [
       ["Her iş için özel yazılım gerekir mi?", "Hayır. Standart bir süreç varsa hazır araç daha hızlı ve ekonomik olabilir. Özel geliştirme, iş kuralları hazır ürünlerle karşılanmadığında değerlendirilir."],
+      ["Hazır yazılım ile özel web uygulaması arasındaki fark nedir?", "Hazır yazılım genel ihtiyaçlara göre tasarlanır ve genellikle abonelikle kullanılır. Özel uygulama işletmenizin iş akışına göre geliştirilir; bunun karşılığında analiz, geliştirme ve bakım sorumluluğu artar."],
+      ["Proje başlamadan önce neler netleşir?", "Kullanıcı rolleri, temel ekranlar, iş akışları, entegrasyonlar, teslim ölçütleri, takvim ve ücret yazılı kapsamda belirlenir."],
       ["Kaynak kodu teslim edilir mi?", "Kod ve erişim devri, proje kapsamı ve teklif içinde açıkça belirtilir. Teslim koşulları işe başlamadan yazılı netleştirilir."],
       ["Mobil uygulama da geliştiriyor musunuz?", "Bu hizmet mobil uyumlu web uygulamalarına odaklanır. Native mobil uygulama ayrı bir kapsamdır."],
     ],
@@ -159,14 +176,24 @@ const faqLd = (items) => ({
   })),
 });
 
-const renderBody = (service) => () => `<section class="s">
+const renderBody = (service) => () => {
+  const inquiry = service.slug === "ozel-web-yazilimi"
+    ? "Merhaba, özel web yazılımı için teklif almak istiyorum. İş sürecim: [hangi işi yönetmek istiyorsunuz?]. Kullanıcı rolleri: [kimler kullanacak?]. Mevcut araçlar: [varsa]. İhtiyaç duyduğum ekranlar veya entegrasyonlar: [kısaca]."
+    : `Merhaba, ${service.name.toLocaleLowerCase("tr-TR")} hakkında bilgi ve teklif almak istiyorum.`;
+  return `<section class="s">
   <span class="eyebrow">Lara · Hizmet</span>
   <h1>${service.h1}</h1>
   <p class="lead">${service.lead}</p>
-  <p><a class="btn" href="${waLink(`Merhaba, ${service.name.toLocaleLowerCase("tr-TR")} hakkında bilgi ve teklif almak istiyorum.`)}" rel="noopener">Kapsamı konuşalım <span class="dot" aria-hidden="true"></span></a> <a class="btn ghost" href="/checkup/">Ücretsiz site checkup</a></p>
+  <p><a class="btn" href="${waLink(inquiry)}" rel="noopener">${service.slug === "ozel-web-yazilimi" ? "Özel yazılım için teklif isteyin" : "Kapsamı konuşalım"} <span class="dot" aria-hidden="true"></span></a> <a class="btn ghost" href="/checkup/">Ücretsiz site checkup</a></p>
   <div class="prose">
     <p>${service.intro}</p>
-    <h2>Hizmet kapsamı</h2>
+    ${service.useCases?.length ? `<h2>Hangi işler için özel web yazılımı gerekir?</h2>
+    <ul>${service.useCases.map(([name, detail]) => `<li><strong>${escapeHtml(name)}:</strong> ${escapeHtml(detail)}</li>`).join("\n")}</ul>
+    <h2>Özel yazılım mı, hazır araç mı?</h2>
+    <ul>${service.decisionGuide.map(([name, detail]) => `<li><strong>${escapeHtml(name)}:</strong> ${escapeHtml(detail)}</li>`).join("\n")}</ul>
+    <h2>Proje sonunda ne teslim edilir?</h2>
+    <ul>${service.delivery.map(([name, detail]) => `<li><strong>${escapeHtml(name)}:</strong> ${escapeHtml(detail)}</li>`).join("\n")}</ul>
+    <p>Bu yaklaşımın teknik örneklerini müşteri referansı olarak değil, kendi geliştirdiğim ürünler olarak <a href="/calismalar/">Çalışmalar</a> sayfasında inceleyebilirsiniz.</p>` : ""}<h2>Hizmet kapsamı</h2>
     <ul>${service.scope.map(([name, detail, href]) => `<li>${href ? `<a href="${href}"><strong>${escapeHtml(name)}</strong></a>` : `<strong>${escapeHtml(name)}</strong>`}: ${escapeHtml(detail)}</li>`).join("\n")}</ul>
     <h2>Çalışma şekli</h2>
     <ol>
@@ -182,6 +209,7 @@ const renderBody = (service) => () => `<section class="s">
 ${service.related?.length ? `<nav aria-label="İlgili hizmetler"><h2>İlgili sayfalar</h2><ul>${service.related.map(([label, href]) => `<li><a href="${href}">${escapeHtml(label)}</a></li>`).join("\n")}</ul></nav>` : service.slug === "hizmetler" ? "" : `<nav aria-label="Hizmet sayfaları"><h2>Hizmet sayfaları</h2><ul>${services.filter((s) => s.slug !== "hizmetler").map((s) => `<li><a href="/${s.slug}/">${escapeHtml(s.name)}</a></li>`).join("\n")}</ul></nav>`}
   </div>
 </section>`;
+};
 
 export const servicePages = services.map((service) => ({
   path: `/${service.slug}/`,
