@@ -122,6 +122,7 @@ export const budgets = [
 ];
 
 export const footerLinks = [
+  { href: "/hizmetler/", label: "Hizmetler" },
   { href: "/hakkimizda/", label: "Hakkında" },
   { href: "/calismalar/", label: "Çalışmalar" },
   { href: "/sablonlar/", label: "Örnek tasarımlar" },
