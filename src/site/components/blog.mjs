@@ -49,7 +49,7 @@ const serviceByPost = {
   "web-sitesi-yaptirmak-istiyorum": ["/kurumsal-web-tasarim/", "kurumsal web tasarım"],
   "freelance-mi-ajans-mi": ["/kurumsal-web-tasarim/", "kurumsal web tasarım"],
   "web-tasarim-ajansi-nedir": ["/kurumsal-web-tasarim/", "kurumsal web tasarım"],
-  "e-ticaret-sitesi-kurmak": ["/e-ticaret-sitesi/", "e-ticaret sitesi hizmeti"],
+  "e-ticaret-sitesi-kurmak": ["/e-ticaret-sitesi/", "e-ticaret sitesi kapsamı ve teklifi"],
 };
 
 export function postBody(slug) {
