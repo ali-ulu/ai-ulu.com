@@ -153,3 +153,21 @@ test("the sitemap lists the about page and never a redirect-only URL", async () 
   assert.match(sitemap, /<loc>https:\/\/ai-ulu\.com\/hakkimizda\/<\/loc>/, "the about page is indexable");
   assert.doesNotMatch(sitemap, /\/about\/?<|iletisim/, "redirect-only URLs stay out of the sitemap");
 });
+
+test("legacy service hubs redirect to the new service hub", async () => {
+  if (!built) return;
+  const redirects = await read("dist/_redirects");
+  for (const from of ["/services", "/services/", "/tr/hizmetler", "/tr/hizmetler/"]) {
+    const line = redirects.split("\n").find((row) => row.trim().startsWith(`${from} `));
+    assert.ok(line, `${from} must have a redirect rule`);
+    assert.equal(line.trim().split(/\s+/).slice(0, 3).join(" "), `${from} /hizmetler/ 301`);
+  }
+});
+
+test("all new service pages are included in the sitemap", async () => {
+  if (!built) return;
+  const sitemap = await read("dist/sitemap.xml");
+  for (const path of ["/hizmetler/", "/seo-hizmeti/", "/geo-hizmeti/", "/e-ticaret-sitesi/", "/ozel-web-yazilimi/", "/web-sitesi-bakim/"]) {
+    assert.ok(sitemap.includes(`<loc>https://ai-ulu.com${path}</loc>`), `${path} missing from sitemap`);
+  }
+});
