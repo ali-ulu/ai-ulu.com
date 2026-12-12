@@ -3098,7 +3098,6 @@ export const posts = [
   "targetQuery": "web tasarım ajansı nedir, web tasarım ajansı ne iş yapar, web tasarım firması nasıl seçilir",
   "published": "2026-12-10",
   "updated": "2026-12-10",
-  "related": ["freelance-mi-ajans-mi", "web-sitesi-yaptirmak-istiyorum", "web-sitesi-fiyatlari-2026"],
   "body": [
     {
       "p": "Kısa cevap: web tasarım ajansı, bir web sitesinin tasarımını, kodunu ve yayına alınmasını birlikte yürüten ekiptir. Ama bu tanım işin yarısı. Asıl fark, o ekibin hangi işleri üstlendiği ve hangi işleri üstlenmediğinde ortaya çıkıyor."
