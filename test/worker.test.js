@@ -8,11 +8,13 @@ function makeDb() {
   const leads = [];
   const rates = new Map();
   const hits = [];
-  const deleted = { leads: 0, rates: 0, hits: 0 };
+  const botHits = [];
+  const deleted = { leads: 0, rates: 0, hits: 0, botHits: 0 };
   const db = {
     leads,
     rates,
     hits,
+    botHits,
     deleted,
     prepare(sql) {
       const stmt = {
@@ -28,6 +30,12 @@ function makeDb() {
             const existing = hits.find((h) => h.day === day && h.path === path && h.referrer_host === referrer_host && h.country === country);
             if (existing) existing.views += 1;
             else hits.push({ day, path, referrer_host, country, views: 1 });
+          }
+          if (sql.includes("INSERT INTO bot_hits")) {
+            const [day, bot, path] = this._args;
+            const existing = botHits.find((h) => h.day === day && h.bot === bot && h.path === path);
+            if (existing) existing.views += 1;
+            else botHits.push({ day, bot, path, views: 1 });
           }
           if (sql.includes("DELETE FROM leads")) {
             const [cutoff] = this._args;
@@ -45,6 +53,12 @@ function makeDb() {
             const [cutoff] = this._args;
             for (let i = hits.length - 1; i >= 0; i--) {
               if (hits[i].day < cutoff) { hits.splice(i, 1); deleted.hits++; }
+            }
+          }
+          if (sql.includes("DELETE FROM bot_hits")) {
+            const [cutoff] = this._args;
+            for (let i = botHits.length - 1; i >= 0; i--) {
+              if (botHits[i].day < cutoff) { botHits.splice(i, 1); deleted.botHits++; }
             }
           }
           return { success: true };
@@ -65,6 +79,34 @@ function makeDb() {
           return null;
         },
         async all() {
+          if (sql.includes("FROM bot_hits")) {
+            const [since] = this._args;
+            const rows = botHits.filter((h) => h.day >= since);
+            if (sql.includes("GROUP BY bot, path")) {
+              const map = new Map();
+              for (const r of rows) {
+                const key = `${r.bot}\u0000${r.path}`;
+                const cur = map.get(key);
+                if (cur) cur.views += r.views;
+                else map.set(key, { bot: r.bot, path: r.path, views: r.views });
+              }
+              return { results: [...map.values()].sort((a, b) => b.views - a.views).slice(0, 20) };
+            }
+            const map = new Map();
+            for (const r of rows) {
+              const cur = map.get(r.bot);
+              if (cur) {
+                cur.views += r.views;
+                cur.days.add(r.day);
+                if (r.day > cur.last_seen) cur.last_seen = r.day;
+              } else map.set(r.bot, { bot: r.bot, views: r.views, days: new Set([r.day]), last_seen: r.day });
+            }
+            return {
+              results: [...map.values()]
+                .map((b) => ({ bot: b.bot, views: b.views, days: b.days.size, last_seen: b.last_seen }))
+                .sort((a, b) => b.views - a.views),
+            };
+          }
           if (sql.includes("FROM leads") && sql.includes("checkup")) {
             const [since, limit] = this._args;
             return {
@@ -762,4 +804,115 @@ test("report queue rejects non-GET", async () => {
     method: "POST", headers: { authorization: "Bearer s3cret-token" },
   }), env);
   assert.equal(res.status, 405);
+});
+
+// --- AI crawler log -------------------------------------------------------
+// The page-view beacon only fires in a browser, so the Worker records the
+// crawler's own request. These tests cover what is stored, what is ignored and
+// who may read it back.
+
+const GPTBOT = "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GPTBot/1.2; +https://openai.com/gptbot)";
+const CLAUDE_SEARCH = "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; Claude-SearchBot/1.0; +claudebot@anthropic.com";
+const BROWSER = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36";
+
+function pageGet(path, ua) {
+  return new Request(`https://ai-ulu.com${path}`, { headers: { "user-agent": ua } });
+}
+
+function makeCtx() {
+  return { pending: [], waitUntil(p) { this.pending.push(p); } };
+}
+
+async function settle(ctx) {
+  await Promise.all(ctx.pending);
+}
+
+function botEnv(extra = {}) {
+  return { ...makeEnv(extra), ASSETS: { fetch: async () => new Response("page", { status: 200 }) } };
+}
+
+test("a crawler page request is recorded, a browser request is not", async () => {
+  const env = botEnv();
+  const ctx = makeCtx();
+  await worker.fetch(pageGet("/blog/yerel-seo-nedir/", GPTBOT), env, ctx);
+  await settle(ctx);
+  await worker.fetch(pageGet("/blog/yerel-seo-nedir/", BROWSER), env, ctx);
+  await settle(ctx);
+  assert.equal(env.DB.botHits.length, 1);
+  assert.equal(env.DB.botHits[0].bot, "GPTBot");
+  assert.equal(env.DB.botHits[0].path, "/blog/yerel-seo-nedir/");
+});
+
+test("a second fetch of the same page on the same day increments one row", async () => {
+  const env = botEnv();
+  for (let i = 0; i < 3; i++) {
+    const ctx = makeCtx();
+    await worker.fetch(pageGet("/", GPTBOT), env, ctx);
+    await settle(ctx);
+  }
+  assert.equal(env.DB.botHits.length, 1);
+  assert.equal(env.DB.botHits[0].views, 3);
+});
+
+test("search and training crawlers are kept apart", async () => {
+  const env = botEnv();
+  const ctx = makeCtx();
+  await worker.fetch(pageGet("/", GPTBOT), env, ctx);
+  await worker.fetch(pageGet("/", CLAUDE_SEARCH), env, ctx);
+  await settle(ctx);
+  assert.deepEqual(env.DB.botHits.map((h) => h.bot).sort(), ["Claude-SearchBot", "GPTBot"]);
+});
+
+test("assets, api calls and non-GET requests are not logged as bot hits", async () => {
+  const env = botEnv();
+  const ctx = makeCtx();
+  await worker.fetch(pageGet("/site.css", GPTBOT), env, ctx);
+  await worker.fetch(pageGet("/sablonlar/stiller/interiia.webp", GPTBOT), env, ctx);
+  await worker.fetch(new Request("https://ai-ulu.com/api/hit", { method: "POST", body: "{}" }), env, ctx);
+  await settle(ctx);
+  assert.equal(env.DB.botHits.length, 0);
+});
+
+test("bot log stays closed until a token is configured", async () => {
+  const env = botEnv();
+  const res = await worker.fetch(new Request("https://ai-ulu.com/api/bot-hits"), env);
+  assert.equal(res.status, 404);
+});
+
+test("bot log rejects a wrong token and returns the summary for the right one", async () => {
+  const env = botEnv({ REPORT_QUEUE_TOKEN: "s3cret-token" });
+  const ctx = makeCtx();
+  await worker.fetch(pageGet("/", GPTBOT), env, ctx);
+  await settle(ctx);
+
+  const denied = await worker.fetch(new Request("https://ai-ulu.com/api/bot-hits", {
+    headers: { authorization: "Bearer yanlis" },
+  }), env);
+  assert.equal(denied.status, 401);
+
+  const res = await worker.fetch(new Request("https://ai-ulu.com/api/bot-hits?days=7", {
+    headers: { authorization: "Bearer s3cret-token" },
+  }), env);
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.equal(body.bots.length, 1);
+  assert.equal(body.bots[0].bot, "GPTBot");
+  assert.equal(body.bots[0].views, 1);
+  assert.equal(body.pages[0].path, "/");
+});
+
+test("bot log rejects non-GET", async () => {
+  const env = botEnv({ REPORT_QUEUE_TOKEN: "s3cret-token" });
+  const res = await worker.fetch(new Request("https://ai-ulu.com/api/bot-hits", {
+    method: "POST", headers: { authorization: "Bearer s3cret-token" },
+  }), env);
+  assert.equal(res.status, 405);
+});
+
+test("retention cleanup also prunes old bot hits", async () => {
+  const env = botEnv();
+  env.DB.botHits.push({ day: "2000-01-01", bot: "GPTBot", path: "/", views: 5 });
+  await worker.scheduled({}, env);
+  assert.equal(env.DB.deleted.botHits, 1);
+  assert.equal(env.DB.botHits.length, 0);
 });
