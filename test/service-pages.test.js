@@ -43,9 +43,13 @@ test("service pages link to the free checkup and the service hub", () => {
   }
 });
 
-test("the service hub links to all five commercial service pages", () => {
+test("the service hub links to all five commercial service pages in the service list", () => {
   const html = renderPage(pages.find((item) => item.path === "/hizmetler/"));
-  for (const path of expected.slice(1)) assert.ok(html.includes(`href="${path}"`), path);
+  const start = html.indexOf("<h2>Hizmet kapsamı</h2>");
+  const end = html.indexOf("<h2>Çalışma şekli</h2>");
+  const serviceList = html.slice(start, end);
+  for (const path of expected.slice(1)) assert.ok(serviceList.includes(`href="${path}"`), path);
+  assert.doesNotMatch(html, /aria-label="Hizmet sayfaları"/, "do not repeat the same service links below the hub list");
 });
 
 test("service pages do not publish unapproved fixed package prices or rankings guarantees", () => {
