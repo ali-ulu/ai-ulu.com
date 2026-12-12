@@ -133,7 +133,7 @@ test("corporate web design landing page answers buyer questions and offers a quo
     "Teklif sürecini hızlandırmak için",
     "2026 web sitesi fiyat rehberi",
     "kısa iletişim formu",
-    "5.000 ₺'den başlar",
+    "5.000 ₺&#39;den başlar",
   ]) {
     assert.ok(html.includes(text), `corporate landing should include: ${text}`);
   }
