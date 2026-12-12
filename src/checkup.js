@@ -570,7 +570,7 @@ export function evaluateGeo(d) {
     : gWarn("content", "author", "Görünür yazar", 2, 1, "Sayfada görünür yazar yok.", "Altbilgiye yazar adı ve /hakkimizda/ bağlantısı ekleyin.", "high"));
   checks.push(hasDate || hasUpdated
     ? gPass("content", "date", "Görünür tarih", 2, "Yayın veya güncelleme tarihi görünüyor.", "Tarihleri koruyun.")
-    : gWarn("content", "date", "Görünür tarih", 2, 1, "Sayfada görünür tarih yok.", "Yayın/güncelleme tarihini <time> ile gösterin.", "medium"));
+    : gWarn("content", "date", "Görünür tarih", 2, 1, "Sayfada yayın veya güncelleme tarihi görünmüyor.", "Yazının üstüne veya altına <time datetime=\"YYYY-MM-DD\"> ile yayın/güncelleme tarihini ekleyin.", "medium"));
   checks.push(hasFaq
     ? gPass("content", "faq-content", "SSS / soru-cevap", 2, "SSS veya soru-cevap bölümü var.", "Soruları güncel tutun.")
     : gFail("content", "faq-content", "SSS / soru-cevap", 2, "SSS veya soru-cevap bölümü yok.", "3-5 soruluk bir SSS ekleyin.", "medium"));
@@ -655,7 +655,7 @@ export function evaluateGeo(d) {
     : gFail("brand", "profiles", "Sahip olunan profiller", 2, `Yalnızca ${profiles.length} profil bağlı.`, "En az 2 sahip olunan profil ekleyin.", "medium"));
   checks.push(hasKg
     ? gPass("brand", "kg", "Bilgi grafiği kaydı", 2, "Wikipedia, Wikidata veya Crunchbase bağlantısı var.", "Kaydı güncel tutun.")
-    : gFail("brand", "kg", "Bilgi grafiği kaydı", 2, "Wikipedia, Wikidata veya Crunchbase bağlantısı yok.", "Varsa Wikidata/Crunchbase kaydı oluşturup sameAs'e ekleyin; yoksa uydurmayın.", "low"));
+    : gFail("brand", "kg", "Bilgi grafiği kaydı", 2, "sameAs alanında Wikipedia, Wikidata veya Crunchbase bağlantısı yok.", "Mevcut bir Wikidata veya Crunchbase kaydınız varsa bağlantısını sameAs listesine ekleyin.", "low"));
   checks.push(aboutLinked
     ? gPass("brand", "about", "Hakkında sayfası", 2, "Hakkında sayfası bağlantılı.", "İçeriği güncel tutun.")
     : gFail("brand", "about", "Hakkında sayfası", 2, "Hakkında sayfası bağlantısı yok.", "Kimin yazdığını anlatan bir /hakkimizda/ sayfası ekleyip menüye koyun.", "high"));

@@ -477,3 +477,10 @@ test("a missing first-byte time is unmeasured, not a NaN verdict", () => {
   assert.equal(c.status, "unknown");
   assert.equal(/NaN/.test(c.detail), false, "never show a NaN to the visitor");
 });
+
+test("report fixes are specific and do not blame the reader", () => {
+  const r = evaluateGeo(site());
+  const text = r.checks.map((c) => `${c.detail} ${c.fix}`).join(" ");
+  assert.doesNotMatch(text, /uydurmayın/i);
+  assert.match(text, /<time datetime="YYYY-MM-DD">/);
+});
