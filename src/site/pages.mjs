@@ -7,6 +7,7 @@ import { site, waLink } from "./config.mjs";
 import { escapeHtml } from "./lib/html.mjs";
 import { trDate } from "./lib/date.mjs";
 import { faq, homeFaq } from "./content/site-content.mjs";
+import { servicePages } from "./content/services.mjs";
 
 // A compact Person reference that keeps every page self-contained. The about
 // page publishes the full Person; this is the same @id with just enough detail
@@ -1248,6 +1249,7 @@ export const pages = [
     body: onlineBody,
   },
   ...landings,
+  ...servicePages,
   {
     path: "/calismalar/",
     file: "calismalar/index.html",
