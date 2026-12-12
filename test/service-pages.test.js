@@ -93,7 +93,7 @@ test("additional local SEO and commercial articles link to the relevant service"
   };
   for (const [slug, href] of Object.entries(links)) {
     const html = postBody(slug);
-    const serviceCta = html.match(/<p class="bl-service-link">[\\s\\S]*?<\\/p>/)?.[0] || "";
+    const serviceCta = html.match(/<p class="bl-service-link">[\s\S]*?<\/p>/)?.[0] || "";
     assert.ok(serviceCta.includes(`href="${href}"`), `${slug} service CTA must link to ${href}`);
   }
 });
