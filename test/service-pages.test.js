@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { pages, renderPage } from "../src/site/pages.mjs";
+import { posts } from "../src/site/content/blog.mjs";
 
 const expected = [
   "/hizmetler/",
@@ -52,5 +53,25 @@ test("service pages do not publish unapproved fixed package prices or rankings g
     const html = renderPage(pages.find((item) => item.path === path));
     assert.doesNotMatch(html, /\d[.]?\d{0,3}\s*(₺|TL)/, path + " must not publish an unapproved price");
     assert.doesNotMatch(html, /ilk sırayı garanti ediyorum|ChatGPT'de görünmeyi garanti ediyorum/i, path + " must not promise rankings");
+  }
+});
+
+
+test("commercial blog posts link contextually to the matching service pages", () => {
+  const links = {
+    "web-sitesi-fiyatlari-2026": ["/e-ticaret-sitesi/", "/ozel-web-yazilimi/"],
+    "web-sitesi-fiyatini-ne-belirler": ["/ozel-web-yazilimi/"],
+    "yapay-zeka-aramalarinda-gorunmek": ["/geo-hizmeti/"],
+    "web-sitem-var-musteri-gelmiyor": ["/seo-hizmeti/"],
+    "yerel-seo-nedir": ["/seo-hizmeti/"],
+    "web-sitesi-yaptirmak-istiyorum": ["/e-ticaret-sitesi/", "/ozel-web-yazilimi/"],
+    "freelance-mi-ajans-mi": ["/ozel-web-yazilimi/"],
+    "e-ticaret-sitesi-kurmak": ["/e-ticaret-sitesi/"],
+  };
+  for (const [slug, paths] of Object.entries(links)) {
+    const post = posts.find((item) => item.slug === slug);
+    assert.ok(post, "missing blog post: " + slug);
+    const body = JSON.stringify(post.body);
+    for (const path of paths) assert.ok(body.includes(path), slug + " must link to " + path);
   }
 });
