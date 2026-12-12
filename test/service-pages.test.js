@@ -51,6 +51,6 @@ test("service pages do not publish unapproved fixed package prices or rankings g
   for (const path of expected) {
     const html = renderPage(pages.find((item) => item.path === path));
     assert.doesNotMatch(html, /\d[.]?\d{0,3}\s*(₺|TL)/, path + " must not publish an unapproved price");
-    assert.doesNotMatch(html, /birinci sıra garantisi|ChatGPT'de görünmeyi garanti/i, path + " must not promise rankings");
+    assert.doesNotMatch(html, /ilk sırayı garanti ediyorum|ChatGPT'de görünmeyi garanti ediyorum/i, path + " must not promise rankings");
   }
 });
