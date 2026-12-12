@@ -158,9 +158,9 @@ test("legacy service hubs redirect to the new service hub", async () => {
   if (!built) return;
   const redirects = await read("dist/_redirects");
   for (const from of ["/services", "/services/", "/tr/hizmetler", "/tr/hizmetler/"]) {
-    const line = redirects.split("\\n").find((row) => row.trim().startsWith(`${from} `));
+    const line = redirects.split("\n").find((row) => row.trim().startsWith(`${from} `));
     assert.ok(line, `${from} must have a redirect rule`);
-    assert.equal(line.trim().split(/\\s+/).slice(0, 3).join(" "), `${from} /hizmetler/ 301`);
+    assert.equal(line.trim().split(/\s+/).slice(0, 3).join(" "), `${from} /hizmetler/ 301`);
   }
 });
 
