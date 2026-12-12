@@ -1960,7 +1960,7 @@ export const posts = [
         "p": "Yerel SEO, işletmenizin bulunduğunuz bölgede yapılan aramalarda çıkmanız için yaptığınız iştir. Müşteri \"yakınımda fırın\", \"Bornova diş kliniği\" ya da haritada \"kahveci\" diye arar. Çıkan sonuçlar bu çalışmanın ürünü. Fark şu: arama coğrafi. Aynı sorgu başka semtte başka sonuç verir."
       },
       {
-        "p": "Sitenizin taranma, indekslenme ve sayfa içi sorunları için [SEO hizmetinin kapsamını](/seo-hizmeti/) inceleyebilirsiniz."
+        "p": "Yerel arama ve harita görünürlüğü kadar sitenizin taranma, indekslenme ve sayfa içi sorunları da önemlidir. Bu alanları birlikte değerlendirmek için [SEO hizmetinin kapsamını](/seo-hizmeti/) inceleyebilirsiniz."
       },
       {
         "h": "Yerel sonuçlar nasıl belirlenir?"
@@ -2073,8 +2073,8 @@ export const posts = [
       }
     ],
     "cta": {
-      "text": "Yerel görünürlüğünüzü birlikte ölçelim →",
-      "message": "Merhaba, yerel aramalarda görünürlüğümü artırmak istiyorum, danışmak istiyorum."
+      "text": "Yerel SEO için teklif isteyin →",
+      "message": "Merhaba, işletmem için yerel SEO desteği almak istiyorum. İşletme Profilim, web sitem ve hizmet bölgelerim için mevcut durumu değerlendirebilir miyiz?"
     }
   },
   {

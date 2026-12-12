@@ -177,3 +177,20 @@ test("e-commerce guide turns buyer research into a qualified quote request", () 
     assert.ok(message.includes(field), `quote message should ask for ${field}`);
   }
 });
+
+
+test("local SEO guide routes qualified demand to the SEO service", () => {
+  const post = posts.find((p) => p.slug === "yerel-seo-nedir");
+  assert.ok(post, "local SEO guide is registered");
+  assert.equal(post.cta.text, "Yerel SEO için teklif isteyin →");
+  const html = postBody(post.slug);
+  assert.match(html, /SEO hizmetinin kapsamını/);
+  assert.match(html, /Yerel SEO için teklif isteyin/);
+  assert.ok(post.cta.message.includes("İşletme Profilim, web sitem ve hizmet bölgelerim"));
+
+  const servicePage = pages.find((p) => p.path === "/seo-hizmeti/");
+  assert.ok(servicePage, "SEO service page is registered");
+  const serviceHtml = renderPage(servicePage);
+  assert.match(serviceHtml, /Yerel SEO/, "SEO scope covers local SEO");
+  assert.match(serviceHtml, /Yerel SEO çalışması neleri kapsar\?/, "SEO page explains local SEO scope");
+});
