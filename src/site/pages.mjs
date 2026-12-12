@@ -887,9 +887,9 @@ mersin.body = landingBody({
 // process block and the price paragraph are the only repeated parts. A city
 // added by copying another page and swapping the name would be a doorway page.
 const alanyaFaq = [
-  { q: "Alanya'da yüz yüze görüşüyor musunuz?", a: "Hayır. Görüşme görüntülü yapılır, teklif yazılı gelir, site yapılırken canlı bağlantıdan izlersiniz. Yüz yüze görüşme yalnızca Afyonkarahisar'da." },
-  { q: "Alanya'daki işletmem için hangi diller gerekir?", a: "Turizm ve emlakta en çok Rusça, Almanca ve İngilizce gerekiyor; İskandinav misafir için İsveççe de istenebilir. Her dil teklifte ayrı kalemdir, çeviriyi siz verirseniz maliyet düşer." },
-  { q: "Antalya sayfanız da var, hangisi bana uygun?", a: "Antalya sayfası il genelindeki otel ve tur işletmeleri içindir. Alanya sayfası ilçedeki işletmelerin kendi aramalarına yönelik: Alanya'da otel, dalış, emlak ya da klinik aratan misafir Alanya'yı yazar." },
+  { q: "Alanya'da yüz yüze görüşüyor musunuz?", a: "Hayır, görüşme ve teslim online yapılır: görüntülü görüşme, yazılı teklif ve canlı bağlantıdan izlenen ara sürüm. Yüz yüze görüşme yalnızca Afyonkarahisar'da." },
+  { q: "Rusça, Almanca ve İngilizce sayfa eklenebilir mi?", a: "Evet. Her dil ayrı sayfa adresiyle kurulur ve teklifte ayrı kalem olarak yazılır. Metnin çevirisini kimin yapacağı da teklifte belirtilir." },
+  { q: "Emlak ilanlarını kendim güncelleyebilir miyim?", a: "İlan sık değişiyorsa yönetim paneli gerekir. Bu, tanıtım sitesinden büyük bir iştir; süresi ve bedeli teklifte ayrıca yazılır." },
 ];
 
 const alanya = {
@@ -900,22 +900,22 @@ const alanya = {
 };
 alanya.body = landingBody({
   eyebrow: "Alanya",
-  h1: "Alanya <em>web tasarım</em>: otel, tur ve yabancı yerleşikler için",
-  lead: "Alanya'daki işletmelere online web sitesi. İlçede müşterinin yarısı yabancı: site, o misafirin kendi dilinde okuyup doğrudan size yazabildiği yer olmalı.",
+  h1: "Alanya <em>web tasarım</em>: emlak, villa ve tur işletmeleri için",
+  lead: "Alanya'daki işletmelere online web sitesi. Müşterinin bir kısmı yurt dışından, kendi dilinde arar; site ilanı, evi ya da turu o dilde gösterip sizi doğrudan WhatsApp'a bağlamalı.",
   wa: "Merhaba, Alanya'daki işletmem için web sitesi yaptırmak istiyorum.",
   faq: alanyaFaq,
   prose: `<h2>Alanya'da sitenin işi ne?</h2>
     <ul>
-      <li><strong>Doğrudan rezervasyon:</strong> otel, pansiyon, dalış okulu ya da tekne turu için talep WhatsApp'a ya da forma düşmeli. Platform komisyonu ödenmeden gelen misafir, sitenin asıl getirisi.</li>
-      <li><strong>Yabancı yerleşikler:</strong> Alanya'da yaşayan Rus, Alman ve İskandinav nüfus hizmeti kendi dilinde arıyor. Kuaför, klinik, emlak ve tamirci için Rusça-Almanca sayfa, telefonla arayan müşteri sayısını doğrudan artırır.</li>
-      <li><strong>Emlak ve klinik:</strong> yurt dışından ev alan ya da diş/saç tedavisi için gelen misafir önce siteye ve yorumlara bakıyor. Fiyat aralığı, süreç ve iletişim tek sayfada net olmalı.</li>
-      <li><strong>Sezon dışı hazırlık:</strong> siteyi kışın kurup sezon açılmadan Google'da ve haritada yerleşmesini sağlamak. Haritada çıkmama nedenleri <a href="/blog/haritada-gorunmuyor/">bu yazıda</a>.</li>
+      <li><strong>Emlak ofisleri:</strong> yabancı alıcı ilanı uzaktan inceler. Her ilanda mahalle (Mahmutlar, Oba, Kestel gibi), metrekare, oda sayısı, denize uzaklık ve fotoğraf aynı sırayla durmalı; soru sorma düğmesi ilanın adını mesaja hazır yazmalı.</li>
+      <li><strong>Kiralık villa ve apart:</strong> müsaitlik sorusu, kişi sayısı ve tarih tek mesajda gelmeli. Konutu 100 gün veya daha kısa süreyle turistlere kiralıyorsanız 7464 sayılı Kanun izin belgesi ister; belge bilgisini sayfada göstermek güven verir.</li>
+      <li><strong>Tur, tekne ve transfer:</strong> güzergâh, kalkış saati, fiyata dahil olanlar ve buluşma noktası telefonda okunacak kadar kısa yazılmalı. Misafir çoğu zaman Alanya'dayken, aynı gün karar verir.</li>
+      <li><strong>Yerleşik yabancılara hizmet:</strong> klinik, güzellik, tadilat ve danışmanlık işletmelerinde konuşulan diller açıkça yazılmalı; adres ve telefon <a href="/blog/google-isletme-profili-nedir/">Google İşletme Profili</a> ile aynı olmalı. Haritada çıkmama nedenleri <a href="/blog/haritada-gorunmuyor/">bu yazıda</a>.</li>
     </ul>
-    <h2>Antalya sayfasından farkı</h2>
-    <p>Alanya Antalya'nın ilçesi ama ayrı bir arama pazarı: misafir "Alanya otel" ya da "Alanya emlak" yazıyor. İl geneli için <a href="/antalya-web-tasarim/">Antalya web tasarım</a> sayfasına, diğer şehirler için <a href="/online-web-tasarim/">online web tasarım</a> sayfasına bakabilirsiniz.</p>
+    <h2>İlan sitesi ve sosyal medya yeterli mi?</h2>
+    <p>Portal ilanı ve Instagram müşteri getirir ama sayfanın düzeni, dili ve iletişim yolu sizin elinizde değildir. Kendi sitenizde alan adı sizindir; ayrıntılı karşılaştırma <a href="/blog/instagram-varken-web-sitesi-gerekli-mi/">bu yazıda</a>. Otel, pansiyon ve restoranlar için kapsam <a href="/antalya-web-tasarim/">Antalya web tasarım</a> sayfasında.</p>
     ${processHtml}
     <h2>Fiyat</h2>
-    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; her ek dil ve rezervasyon modülü teklifte ayrı yazılır. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>.</p>`,
+    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; ek diller, ilan paneli ve rezervasyon modülü teklifte ayrı yazılır. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>, piyasa aralıkları <a href="/blog/web-sitesi-fiyatlari-2026/">2026 fiyat rehberinde</a>.</p>`,
 });
 
 const kayseriFaq = [
