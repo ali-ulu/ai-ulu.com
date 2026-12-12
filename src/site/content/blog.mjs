@@ -217,7 +217,7 @@ export const posts = [
     "title": "Web sitesi fiyatını ne belirler? Teklif almadan önce sormanız gereken 7 soru",
     "metaTitle": "Web sitesi fiyatını ne belirler? 7 soru",
     "description": "Aynı site için neden biri 10 bin, diğeri 100 bin lira diyor? Fiyatı belirleyen 7 kalem ve teklifleri karşılaştırmanın doğru yolu.",
-    "targetQuery": "web sitesi fiyatları 2026, web sitesi yaptırmak ne kadar, web sitesi kurma maliyeti",
+    "targetQuery": "web sitesi fiyatını ne belirler, web sitesi teklifi nasıl okunur, birden fazla teklif karşılaştırma",
     "published": "2026-11-11",
     "updated": "2026-11-23",
     "body": [
@@ -2838,10 +2838,10 @@ export const posts = [
   "updated": "2026-12-09",
   "body": [
     {
-      "p": "Instagram'daki \"Şablon kokmayan 10 site efekti\" videosunda gördüğün efektlerin hepsini kendi sitende kurabilirsin. Aşağıdaki her promptu Claude, ChatGPT ya da Cursor'a yapıştır; tek HTML dosyasında çalışan bir örnek verir, sonra kendi görsellerin ve renklerinle değiştirirsin."
+      "p": "Instagram'daki \"Şablon kokmayan 10 site efekti\" videosunda gördüğünüz efektlerin hepsini kendi sitenizde kurabilirsiniz. Aşağıdaki her promptu Claude, ChatGPT ya da Cursor'a yapıştırın; tek HTML dosyasında çalışan bir örnek verir, sonra kendi görselleriniz ve renklerinizle değiştirirsiniz."
     },
     {
-      "note": "Promptlar ücretsiz. Kopyalamak için kutudaki metni seçip kopyala."
+      "note": "Promptlar ücretsiz. Kopyalamak için kutudaki metni seçip kopyalayın."
     },
     {
       "h": "1. Sıvı imleç"
