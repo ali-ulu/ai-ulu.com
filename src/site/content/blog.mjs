@@ -5,10 +5,10 @@
 export const posts = [
   {
     "slug": "web-sitesi-fiyatlari-2026",
-    "title": "Web sitesi fiyatları 2026: aralıklar, kim ne istiyor, siz ne ödemelisiniz?",
-    "metaTitle": "Web sitesi fiyatları 2026: kaç paraya yapılır?",
-    "description": "2026 ajans fiyat rehberlerinden gerçek aralıklar: tek sayfa, kurumsal, e-ticaret ve özel yazılım. Aynı işe neden 8.000 de 180.000 de deniyor?",
-    "targetQuery": "web sitesi fiyatları 2026, web sitesi kaç paraya yapılır, web sitesi kurma maliyeti",
+    "title": "Web sitesi tasarımı fiyatları 2026: aralıklar, kapsam ve teklif karşılaştırması",
+    "metaTitle": "Web sitesi tasarımı fiyatları 2026: ne kadar?",
+    "description": "Web sitesi tasarımı fiyatları; tek sayfa, kurumsal, e-ticaret ve özel yazılım kapsamına göre değişir. 2026 aralıkları ve teklif karşılaştırma rehberi.",
+    "targetQuery": "web sitesi tasarımı fiyatları, web site tasarımı fiyatları, web sitesi fiyatları 2026, web sitesi kaç paraya yapılır, web sitesi kurma maliyeti",
     "published": "2026-11-11",
     "updated": "2026-12-12",
     "related": ["web-sitesi-yaptirmak-istiyorum", "web-sitesi-fiyatini-ne-belirler", "freelance-mi-ajans-mi", "web-sitesi-sozlesmesinde-olmasi-gerekenler"],
@@ -21,6 +21,12 @@ export const posts = [
       },
       {
         "p": "Kısa cevap: \"web sitesi\" tek bir ürün değil. Aynı işe 8.000 lira da deniyor, 180.000 lira da. Aradaki fark keyfi değil; kapsam ve işi kimin yaptığı belirliyor."
+      },
+      {
+        "h": "Web sitesi tasarımı fiyatları ne kadar?"
+      },
+      {
+        "p": "Web site tasarımı fiyatları; sayfa sayısı, hazır tema veya özel tasarım tercihi, içerik üretimi ve istenen işlevlere göre değişir. Tek sayfalık tanıtım sitesiyle ürün kataloğu, ödeme ve sipariş yönetimi olan e-ticaret sitesi aynı kapsamda değildir. Aşağıdaki aralıklar farklı proje türlerini karşılaştırmak için başlangıç noktasıdır; kesin teklif değildir."
       },
       {
         "h": "2026 aralıkları"

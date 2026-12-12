@@ -62,6 +62,17 @@ test("meta descriptions fit the search snippet limit", () => {
   }
 });
 
+test("web design pricing guide targets design-price intent and explains comparable scope", () => {
+  const post = posts.find((p) => p.slug === "web-sitesi-fiyatlari-2026");
+  assert.ok(post, "pricing guide is registered");
+  assert.ok(post.metaTitle.includes("Web sitesi tasarımı fiyatları"), "meta title targets the pricing query");
+  assert.ok(post.targetQuery.includes("web site tasarımı fiyatları"), "target queries include the supplied wording");
+  const html = postBody(post.slug);
+  assert.match(html, /Web sitesi tasarımı fiyatları ne kadar\?/);
+  assert.match(html, /Web site tasarımı fiyatları;/);
+  assert.match(html, /e-ticaret sitesi aynı kapsamda değildir/);
+});
+
 test("post bodies are escaped but keep bold and code", () => {
   // The price post contains **bold** and `code` in its text.
   const html = postBody("web-sitesi-sozlesmesinde-olmasi-gerekenler");

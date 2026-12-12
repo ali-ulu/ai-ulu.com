@@ -147,6 +147,11 @@ test("corporate web design landing page answers buyer questions and offers a quo
   const html = renderPage(page);
   for (const text of [
     "Kurumsal web sitesi için teklif isteyin",
+    "Web sitesi yapan firmalar nasıl karşılaştırılır?",
+    "Kapsam:",
+    "Sahiplik:",
+    "Yayın sonrası:",
+    "Gerçek örnek:",
     "Kurumsal web tasarım fiyatı nasıl belirlenir?",
     "Teklif sürecini hızlandırmak için",
     "2026 web sitesi fiyat rehberi",
@@ -156,6 +161,8 @@ test("corporate web design landing page answers buyer questions and offers a quo
     assert.ok(html.includes(text), `corporate landing should include: ${text}`);
   }
   assert.match(html, /href="https:\/\/wa\.me\//, "corporate landing has a WhatsApp quote CTA");
+  assert.ok(page.title.includes("Web sitesi yapan firmalar"), "title targets firm-selection intent");
+  assert.ok(page.description.includes("kapsamı, teslimi"), "description previews comparison criteria");
 });
 
 test("custom web software page explains fit, use cases and delivery before requesting a quote", () => {
