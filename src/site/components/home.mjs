@@ -46,11 +46,12 @@ const hero = `<section class="hero" id="c0" data-enter aria-labelledby="hero-tit
       <li>Tek dokunuşla iletişim</li>
     </ul>
     <div class="hero-foot">
-      <p>Sıfırdan tasarlanan, aranınca bulunan, WhatsApp'a bağlı siteler kuruyoruz. Görüşmeden sonra 24 saat içinde yazılı teklif.</p>
+      <p>Sıfırdan tasarlanan, aranınca bulunan, WhatsApp'a bağlı siteler kuruyoruz. Tanıtım sitesi 5.000 ₺'den; en fazla 3 günde yayında. Görüşmeden sonra 24 saat içinde yazılı teklif.</p>
       <div class="cta">
-        <a class="btn" href="${waTalk}" rel="noopener">Ücretsiz görüşme <span class="dot" aria-hidden="true"></span></a>
+        <a class="btn" href="${waTalk}" rel="noopener">Ücretsiz 30 dakikalık görüşme <span class="dot" aria-hidden="true"></span></a>
         <a class="link" href="/checkup/">Siteniz bulunuyor mu? Ücretsiz test</a>
       </div>
+      <p class="hero-brand">Lara, Ali Ulu'nun bağımsız web tasarım stüdyosu.</p>
     </div>
   </div>
 </section>`;
@@ -160,7 +161,7 @@ const packages = `<section class="s" id="paketler" aria-labelledby="paketler-tit
   <div class="grid g3">
     <div class="card"><h3>Tanıtım sitesi</h3><ul><li>Markanıza özel tasarım</li><li>Hızlı açılış</li><li>Google ve yapay zekâ aramalarına hazır</li><li>Yayın ve sonrası destek</li></ul></div>
     <div class="card"><h3>Özel web uygulaması</h3><ul><li>Panel, portal, otomasyon</li><li>İş akışınıza göre kurulur</li><li>Randevu, sipariş, form</li><li>Yayın ve sonrası destek</li></ul></div>
-    <div class="card hi"><p class="flag">En kapsamlı</p><h3>Site + uygulama</h3><ul><li>İkisinde tek tasarım dili</li><li>Tanıtım ve ürün bir arada</li><li>Tek ekip, tek muhatap</li><li>Yayın ve sonrası destek</li></ul></div>
+    <div class="card hi"><p class="flag">En kapsamlı</p><h3>Site + uygulama</h3><ul><li>İkisinde tek tasarım dili</li><li>Tanıtım ve ürün bir arada</li><li>Tek kişi, tek muhatap</li><li>Yayın ve sonrası destek</li></ul></div>
   </div>
   <div class="pk-band">
     <p>Görüşmeden sonra 24 saat içinde yazılı teklif.</p>

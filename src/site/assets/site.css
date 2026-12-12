@@ -310,6 +310,9 @@ section.s{padding:clamp(6rem,16vh,11rem) var(--pad) clamp(4rem,10vh,7rem);max-wi
 .hero-list{grid-column:2;align-self:start;list-style:none;text-align:left;font-size:1.125rem;line-height:1.8;color:var(--bone);padding-top:1rem}
 .hero-foot{grid-column:1 / -1;align-self:end;max-width:34rem}
 .hero-foot p{font-size:1.25rem;color:var(--bone)}
+/* Brands confuse people when the studio, the domain and the owner all appear as
+   separate names. One quiet line in the first screen answers it. */
+.hero-foot .hero-brand{font-size:.9rem;color:var(--dim);margin-top:1rem;letter-spacing:.01em}
 .pk-areas{margin-top:.6rem;font-size:.9375rem;color:var(--soft)}
 .hero .cta{display:flex;flex-wrap:wrap;align-items:center;gap:1.4rem;margin-top:1.6rem}
 @media (max-width:767px){
