@@ -152,7 +152,7 @@ test("custom web software page explains fit, use cases and delivery before reque
     "Özel yazılım mı, hazır araç mı?",
     "Hazır araç daha doğru olabilir",
     "Proje sonunda ne teslim edilir?",
-    "Sunucu tarafı yetki kontrolleri",
+    "sunucu tarafı yetki kontrolleri",
     "Hazır yazılım ile özel web uygulaması arasındaki fark nedir?",
     "Özel yazılım için teklif isteyin",
     "müşteri referansı olarak değil, kendi geliştirdiğim ürünler",
