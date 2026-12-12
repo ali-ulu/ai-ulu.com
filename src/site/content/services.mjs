@@ -34,6 +34,7 @@ const services = [
     scope: [
       ["Tarama ve indeksleme", "robots.txt, sitemap, canonical, noindex, yönlendirmeler ve Search Console verilerinin incelenmesi."],
       ["Sayfa içi SEO", "Başlıklar, meta açıklamaları, H1 hiyerarşisi, içerik niyeti, görsel alt metinleri ve dahili bağlantılar."],
+      ["Yerel SEO", "Google İşletme Profili bilgileri, işletme adı-adres-telefon tutarlılığı, gerçek hizmet bölgeleri, yerel hizmet sayfaları ve LocalBusiness verisinin kontrolü."],
       ["Teknik kalite", "Mobil kullanılabilirlik, performans, HTTPS, durum kodları, kırık bağlantılar ve yapılandırılmış veri."],
       ["Dönüşüm yolu", "Telefon, WhatsApp, form ve teklif akışlarının gerçek kullanıcı açısından kontrolü."],
       ["Ölçüm", "Başlangıç bulguları, yapılan değişiklikler ve tekrar kontrol sonuçlarının raporlanması."],
@@ -42,6 +43,7 @@ const services = [
       ["Google'da ilk sıra garantisi veriyor musunuz?", "Hayır. Arama sıralaması üçüncü taraf sistemlere ve rekabete bağlıdır. Teknik bulguları, yapılan düzeltmeleri ve Search Console performansını raporlarım."],
       ["SEO çalışması ne kadar sürer?", "Teknik inceleme ve düzeltme süresi kapsamla belirlenir. Organik görünürlükteki değişim için sabit bir süre veya sonuç garantisi verilemez."],
       ["Aylık çalışma zorunlu mu?", "Hayır. Tek seferlik teknik çalışma veya devam eden takip ayrı kapsamlar olarak teklif edilir."],
+      ["Yerel SEO çalışması neleri kapsar?", "Google İşletme Profili, işletme bilgilerinin tutarlılığı, gerçek hizmet bölgeleri, yerel sayfa yapısı ve sitenin yerel arama sinyalleri birlikte incelenir. Harita sıralaması veya belirli bir sıra garanti edilmez."],
     ],
     related: [["Ücretsiz site checkup", "/checkup/"], ["Kurumsal web tasarım", "/kurumsal-web-tasarim/"], ["GEO / AEO hizmeti", "/geo-hizmeti/"], ["Yerel SEO rehberi", "/blog/yerel-seo-nedir/"], ["Tüm hizmetler", "/hizmetler/"]],
   },
