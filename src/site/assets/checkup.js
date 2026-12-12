@@ -1,4 +1,4 @@
-// /checkup/: runs the free site test, renders the score, and offers the full report.
+// /checkup/: runs the free site test and offers a full report or a quote.
 // A ?site= link re-runs the test, so a report can be shared.
 const $ = (id) => document.getElementById(id);
 const form = $("ck-form");
@@ -9,10 +9,10 @@ const el = (tag, cls, text) => Object.assign(document.createElement(tag), cls ? 
 const SUMMARY = {
   A: "Siteniz Google'a ve yapay zekâ asistanlarına hazır.",
   B: "İyi durumda; birkaç düzeltmeyle tam puana yaklaşır.",
-  C: "Temeller var, ama önemli eksikler müşteri kaybettiriyor.",
+  C: "Temeller var. Aşağıdaki kontrollerde düzeltilmesi gereken eksikler çıktı.",
   D: "Ciddi eksikler var; ziyaretçi ve yapay zekâ sizi zor buluyor.",
   E: "Siteniz ziyaretçinin ve yapay zekânın önünde engel oluyor.",
-  F: "Siteniz şu haliyle müşteri getirmiyor; önce temel sorunlar çözülmeli.",
+  F: "Birden fazla temel kontrol başarısız. Öncelikli maddeler aşağıda.",
 };
 const GEO_SUMMARY = {
   A: "Yapay zekâ aramaları için teknik temel güçlü.",
@@ -98,11 +98,17 @@ function render(d) {
   $("ck-ok").replaceChildren(...rest.map(checkItem));
   $("ck-pass-sum").textContent = `Geçen ve ölçülemeyen kontroller (${rest.length})`;
   renderGeo(d);
-  const geoNote = d.geo && typeof d.geo.score === "number" ? `, GEO ${d.geo.score}/100` : "";
-  const note = graded
-    ? `Merhaba, ${d.host} için checkup yaptım (${d.score}/100${geoNote}, ${todo.length} düzeltme). Tam raporu alabilir miyim?`
-    : `Merhaba, ${d.host} için otomatik checkup engellendi (bot koruması). Tam raporu elle alabilir miyim?`;
-  $("ck-wa").href = `${$("ck-wa").dataset.base}?text=${encodeURIComponent(note)}`;
+  const findings = [...todo.map((c) => c.label), ...(d.geo?.recommendations ?? []).map((r) => r.title)];
+  const priorities = [...new Set(findings)].slice(0, 3);
+  const quote = [`Merhaba, ${d.host} adresindeki sitem için teklif almak istiyorum.`];
+  if (priorities.length) quote.push("Testte çıkan ve görüşmek istediğim konular", ...priorities.map((label) => `• ${label}`));
+  const quoteLink = $("ck-quote");
+  quoteLink.href = `${quoteLink.dataset.base}?text=${encodeURIComponent(quote.join("\n"))}`;
+
+  const call = $("ck-wa");
+  const score = graded ? ` (test puanı ${d.score}/100)` : "";
+  const callMessage = `Merhaba, ${d.host} için yaptığım site testi${score} hakkında 30 dakikalık bir görüşme yapmak istiyorum.`;
+  call.href = `${call.dataset.base}?text=${encodeURIComponent(callMessage)}`;
   $("ck-out").hidden = false;
 }
 
