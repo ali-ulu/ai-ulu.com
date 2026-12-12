@@ -188,11 +188,11 @@ const renderBody = (service) => () => {
   <div class="prose">
     <p>${service.intro}</p>
     ${service.useCases?.length ? `<h2>Hangi işler için özel web yazılımı gerekir?</h2>
-    <ul>${service.useCases.map(([name, detail]) => `<li><strong>${escapeHtml(name)}:</strong> ${escapeHtml(detail)}</li>`).join("\\n")}</ul>
+    <ul>${service.useCases.map(([name, detail]) => `<li><strong>${escapeHtml(name)}:</strong> ${escapeHtml(detail)}</li>`).join("\n")}</ul>
     <h2>Özel yazılım mı, hazır araç mı?</h2>
-    <ul>${service.decisionGuide.map(([name, detail]) => `<li><strong>${escapeHtml(name)}:</strong> ${escapeHtml(detail)}</li>`).join("\\n")}</ul>
+    <ul>${service.decisionGuide.map(([name, detail]) => `<li><strong>${escapeHtml(name)}:</strong> ${escapeHtml(detail)}</li>`).join("\n")}</ul>
     <h2>Proje sonunda ne teslim edilir?</h2>
-    <ul>${service.delivery.map(([name, detail]) => `<li><strong>${escapeHtml(name)}:</strong> ${escapeHtml(detail)}</li>`).join("\\n")}</ul>
+    <ul>${service.delivery.map(([name, detail]) => `<li><strong>${escapeHtml(name)}:</strong> ${escapeHtml(detail)}</li>`).join("\n")}</ul>
     <p>Bu yaklaşımın teknik örneklerini müşteri referansı olarak değil, kendi geliştirdiğim ürünler olarak <a href="/calismalar/">Çalışmalar</a> sayfasında inceleyebilirsiniz.</p>` : ""}
     <h2>Hizmet kapsamı</h2>
     <ul>${service.scope.map(([name, detail, href]) => `<li>${href ? `<a href="${href}"><strong>${escapeHtml(name)}</strong></a>` : `<strong>${escapeHtml(name)}</strong>`}: ${escapeHtml(detail)}</li>`).join("\n")}</ul>
