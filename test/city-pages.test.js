@@ -108,6 +108,24 @@ test("each city page has a Service schema with its own city", () => {
 });
 
 
+test("Afyon commercial page answers local buyer intent and routes qualified quote requests", () => {
+  const afyon = renderPage(pages.find((p) => p.path === "/afyon-web-tasarim/"));
+  for (const text of [
+    "Afyon web tasarım: işletmenize müşteri kazandıran web sitesi",
+    "Mermer, doğal taş ve üretim",
+    "Gıda, tarım ve hayvancılık",
+    "Termal turizm, otel ve konaklama",
+    "Fiyatı ne belirler?",
+    "Google'da yerel görünürlük",
+    "Afyon web tasarım teklifi alın",
+    "ürün kataloğunun büyüklüğü",
+  ]) {
+    assert.ok(afyon.includes(text), `Afyon page should explain: ${text}`);
+  }
+  assert.match(afyon, /href="https:\/\/wa\.me\//, "Afyon page has a contextual WhatsApp quote CTA");
+  assert.equal((afyon.match(/<h1[\s>]/g) ?? []).length, 1, "Afyon page has exactly one h1");
+});
+
 test("Afyon commercial page connects local search intent to relevant services", () => {
   const afyon = renderPage(pages.find((p) => p.path === "/afyon-web-tasarim/"));
   for (const href of [
