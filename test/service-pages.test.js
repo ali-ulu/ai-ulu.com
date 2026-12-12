@@ -96,3 +96,10 @@ test("additional local SEO and commercial articles link to the relevant service"
     assert.equal((html.match(new RegExp(`href="${href}"`, "g")) || []).length, 1, `${slug} must link to ${href} exactly once`);
   }
 });
+
+
+test("the service hub is reachable from the main navigation and footer", async () => {
+  const { nav, footerLinks } = await import("../src/site/content/site-content.mjs");
+  assert.equal(nav.filter((item) => item.href === "/hizmetler/").length, 1);
+  assert.equal(footerLinks.filter((item) => item.href === "/hizmetler/").length, 1);
+});
