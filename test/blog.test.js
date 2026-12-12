@@ -5,6 +5,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { pages, renderPage } from "../src/site/pages.mjs";
 import { posts } from "../src/site/content/blog.mjs";
+import { servicePages } from "../src/site/content/services.mjs";
 import { site } from "../src/site/config.mjs";
 import { byDateDesc, postBody } from "../src/site/components/blog.mjs";
 import { escapeHtml } from "../src/site/lib/html.mjs";
@@ -176,4 +177,19 @@ test("e-commerce guide turns buyer research into a qualified quote request", () 
   for (const field of ["Ürün sayısı", "B2C/B2B", "Mevcut site", "Ödeme ve kargo", "entegrasyonlar"]) {
     assert.ok(message.includes(field), `quote message should ask for ${field}`);
   }
+});
+
+
+test("local SEO guide routes qualified demand to the SEO service", () => {
+  const post = posts.find((p) => p.slug === "yerel-seo-nedir");
+  assert.ok(post, "local SEO guide is registered");
+  assert.equal(post.cta.text, "Yerel SEO için teklif isteyin →");
+  const html = postBody(post.slug);
+  assert.match(html, /SEO hizmetinin kapsamını/);
+  assert.match(html, /İşletme Profilim, web sitem ve hizmet bölgelerim/);
+
+  const service = servicePages.find((p) => p.slug === "seo-hizmeti");
+  assert.ok(service, "SEO service page is registered");
+  assert.ok(service.scope.some(([label]) => label === "Yerel SEO"), "SEO scope covers local SEO");
+  assert.ok(service.faq.some(([question]) => question === "Yerel SEO çalışması neleri kapsar?"), "SEO page explains local SEO scope");
 });
