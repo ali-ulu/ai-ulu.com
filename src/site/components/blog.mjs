@@ -33,11 +33,21 @@ function block(b) {
   return `<p>${inline(b.p)}</p>`;
 }
 
-// "2026-11-11" → "11 Kasım 2026" lives in lib/date.mjs so the footer can use it.
+// Service links are mapped by article intent; avoid forcing unrelated offers into every post.
+const serviceByPost = {
+  "haritada-gorunmuyor": ["/seo-hizmeti/", "yerel SEO hizmeti"],
+  "google-isletme-profili-nedir": ["/seo-hizmeti/", "SEO hizmeti"],
+  "google-isletme-profili-dogrulama": ["/seo-hizmeti/", "SEO hizmeti"],
+  "web-sitesi-sozlesmesinde-olmasi-gerekenler": ["/hizmetler/", "tüm hizmetler"],
+  "instagram-varken-web-sitesi-gerekli-mi": ["/hizmetler/", "tüm hizmetler"],
+  "web-tasarim-ajansi-nedir": ["/hizmetler/", "tüm hizmetler"],
+};
 
 export function postBody(slug) {
   const post = findPost(slug);
   const cta = post.cta;
+  const service = serviceByPost[slug];
+  const serviceLink = service ? `<p class="bl-service-link">Bu konuyu sitenizde uygulamak istiyorsanız: <a href="${service[0]}">${service[1]}</a>.</p>` : "";
   const related = (post.related || []).map(findPost).filter((p) => p && p.slug !== slug);
   const relatedNav = related.length
     ? `<nav class="bl-related" aria-labelledby="bl-related-title">
@@ -66,6 +76,7 @@ export function postBody(slug) {
       </header>
       <article class="prose bl-post">
         ${post.body.map(block).join("\n        ")}
+        ${serviceLink}
         <p class="bl-cta"><a class="btn" href="${waLink(cta.message)}" rel="noopener">${escapeHtml(cta.text)}</a></p>
       </article>${relatedNav ? `\n      ${relatedNav}` : ""}
       <nav class="bl-back" aria-label="Blog">
