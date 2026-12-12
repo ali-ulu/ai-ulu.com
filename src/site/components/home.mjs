@@ -155,7 +155,7 @@ const packages = `<section class="s" id="paketler" aria-labelledby="paketler-tit
   <div class="pk-head">
     <h2 id="paketler-title">Paketi seçin, <em>net teklif</em> alın.</h2>
     <p class="lead">${site.priceFrom ? `Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; kalan kapsam projeye göre netleşir.` : "Fiyat listesi yok; her proje kendi kapsamıyla fiyatlanır."} Fiyatı neyin belirlediğini <a href="/blog/web-sitesi-fiyatini-ne-belirler/">rehberde</a> anlattık.</p>${site.serviceAreas.length ? `
-    <p class="pk-areas">Hizmet bölgeleri: ${site.serviceAreas.map((a) => (areaPages[a] ? `<a href="${areaPages[a]}">${escapeHtml(a)}</a>` : escapeHtml(a))).join(", ")}. Diğer şehirler için <a href="/online-web-tasarim/">online web tasarım</a>, firmalar için <a href="/kurumsal-web-tasarim/">kurumsal web tasarım</a>.</p>` : ""}
+    <p class="pk-areas">Hizmet türüne göre doğru başlangıcı bulmak için <a href="/hizmetler/">tüm hizmetleri inceleyin</a>. Şehir bazlı çalışma için <a href="/online-web-tasarim/">online web tasarım</a> ve <a href="/afyon-web-tasarim/">Afyon web tasarım</a> sayfalarına bakın.</p>` : ""}
   </div>
   <div class="grid g3">
     <div class="card"><h3>Tanıtım sitesi</h3><ul><li>Markanıza özel tasarım</li><li>Hızlı açılış</li><li>Google ve yapay zekâ aramalarına hazır</li><li>Yayın ve sonrası destek</li></ul></div>
