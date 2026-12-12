@@ -220,12 +220,15 @@ export const posts = [
     "title": "Web sitesi fiyatını ne belirler? Teklif almadan önce sormanız gereken 7 soru",
     "metaTitle": "Web sitesi fiyatını ne belirler? 7 soru",
     "description": "Aynı site için neden biri 10 bin, diğeri 100 bin lira diyor? Fiyatı belirleyen 7 kalem ve teklifleri karşılaştırmanın doğru yolu.",
-    "targetQuery": "web sitesi fiyatları 2026, web sitesi yaptırmak ne kadar, web sitesi kurma maliyeti",
+    "targetQuery": "web sitesi fiyatını ne belirler, web sitesi teklifi nasıl okunur, birden fazla teklif karşılaştırma",
     "published": "2026-11-11",
     "updated": "2026-12-12",
     "body": [
       {
-        "p": "Üç yerden teklif aldınız. Biri çok ucuz, biri on katı. Hangisi doğru? Büyük ihtimalle üçü de farklı bir şeyin fiyatını verdi. \"Web sitesi\" tek bir ürün değil; fiyatı aşağıdaki yedi kalem belirler. Rakam aralıklarını merak ediyorsanız [web sitesi fiyatları 2026](/blog/web-sitesi-fiyatlari-2026/) yazısına bakın; burada rakam değil, teklifin içini nasıl okuyacağınızı anlatıyorum."
+        "p": "Üç yerden teklif aldınız. Biri çok ucuz, biri on katı. Hangisi doğru? Büyük ihtimalle üçü de farklı bir şeyin fiyatını verdi."
+      },
+      {
+        "p": "\"Web sitesi\" tek bir ürün değil; fiyatı aşağıdaki yedi kalem belirler. Rakam aralıklarını merak ediyorsanız [web sitesi fiyatları 2026](/blog/web-sitesi-fiyatlari-2026/) yazısına bakın; burada rakam değil, teklifin içini nasıl okuyacağınızı anlatıyorum."
       },
       {
         "p": "İhtiyacınız standart bir tanıtım sitesinden fazlasıysa; panel, portal veya entegrasyon içeren [özel web yazılımı hizmetinin kapsamını](/ozel-web-yazilimi/) ayrıca inceleyin."
@@ -495,7 +498,7 @@ export const posts = [
     "title": "İşletmeniz ChatGPT'de çıkıyor mu? Yapay zekâ aramalarında görünmek için 6 adım",
     "metaTitle": "Yapay zekâ aramalarında görünmek: 6 adım",
     "description": "Müşterileriniz artık ChatGPT ve Gemini'ye de soruyor. Sitenizin yapay zekâ yanıtlarında yer alabilmesi için yapılması gereken 6 teknik adım.",
-    "targetQuery": "web sitesi google'da nasıl üst sıralara çıkar, yapay zeka aramalarında görünmek, llms.txt nedir",
+    "targetQuery": "web sitesi google'da nasıl üst sıralara çıkar, yapay zeka aramalarında görünmek, llms.txt nedir, claudebot nedir, claude-searchbot",
     "published": "2026-11-11",
     "updated": "2026-12-12",
     "body": [
@@ -531,7 +534,8 @@ export const posts = [
         "ul": [
           "**OAI-SearchBot (OpenAI):** ChatGPT'nin arama özelliğinde sitelerin gösterilmesi için kullanılır. OpenAI, bu robotu engelleyen sitelerin ChatGPT arama cevaplarında gösterilmeyeceğini yazıyor. Değişikliklerin sisteme yansıması yaklaşık 24 saat sürebilir.",
           "**GPTBot (OpenAI):** Modellerin eğitimi için içerik toplar. Engellemek, içeriğinizin eğitimde kullanılmaması yönünde bir tercih; ChatGPT aramasındaki görünürlüğü ayrı robot belirler. Eğitime izin vermemek ile aramada görünmek birbirinden bağımsız seçilebilir.",
-          "**PerplexityBot:** Perplexity, sitenizin arama sonuçlarında gösterilmesi için bu robota izin vermenizi öneriyor ve bu robotun yapay zekâ modellerini eğitmek için kullanılmadığını belirtiyor. Kullanıcı bir soru sorduğunda sayfaya giden Perplexity-User ise robots.txt kurallarını genellikle dikkate almıyor."
+          "**PerplexityBot:** Perplexity, sitenizin arama sonuçlarında gösterilmesi için bu robota izin vermenizi öneriyor ve bu robotun yapay zekâ modellerini eğitmek için kullanılmadığını belirtiyor. Kullanıcı bir soru sorduğunda sayfaya giden Perplexity-User ise robots.txt kurallarını genellikle dikkate almıyor.",
+          "**ClaudeBot ve Claude-SearchBot (Anthropic):** Anthropic de botlarını ikiye ayırıyor. `ClaudeBot` model eğitimi için, `Claude-SearchBot` ise Claude'un arama yanıtları için tarıyor; kullanıcı bir soru sorduğunda sayfaya giden `Claude-User` ayrı bir robot. Anthropic, botlarının robots.txt kurallarına uyduğunu belirtiyor: izin de engel de sizin elinizde."
         ]
       },
       {
@@ -539,6 +543,18 @@ export const posts = [
       },
       {
         "p": "Kontrol: tarayıcıya `siteniz.com/robots.txt` yazın. İçinde bu robotlar için `Disallow: /` satırı görüyorsanız, bunu bilinçli bir kararla koyup koymadığınızı sorun. Bazı barındırma paketleri, güvenlik eklentileri ve CDN'ler (örneğin bot koruma modları) robotları sizin haberiniz olmadan engelleyebilir; Perplexity bu uyarıyı kendi belgesinde Cloudflare için ayrıca yapıyor."
+      },
+      {
+        "h": "Kapıyı açtınız: gerçekten geliyorlar mı?"
+      },
+      {
+        "p": "`robots.txt` izni bir niyet beyanı. Robotun gerçekten geldiğini görmek için sunucu loglarına bakmanız gerekir. Ama log'daki `user-agent` satırı tek başına kanıt değil: bir botun adını taklit etmek bir satırlık iş."
+      },
+      {
+        "p": "Bu yüzden isme değil, IP aralığına bakın. OpenAI, Anthropic, Google ve Perplexity hangi IP bloklarından geldiklerini yayımlıyor. Log'daki IP bu listeyle eşleşmiyorsa istek o bota ait değildir. Cloudflare gibi bir CDN kullanıyorsanız doğrulanmış bot bilgisini panelden okuyabilirsiniz; kendi sunucunuzdaysa aralık listesini bir betikle karşılaştırın."
+      },
+      {
+        "p": "Pratik kontrol: son 30 günde `GPTBot`, `OAI-SearchBot`, `ClaudeBot`, `Claude-SearchBot` ve `PerplexityBot` isimleriyle gelen istekleri sayın. Hiç yoksa sorun izin değil erişimdir: güvenlik duvarı, bot koruma modu ya da sunucu tarafındaki bir kural araya giriyor olabilir."
       },
       {
         "h": "2. İçerik JavaScript olmadan da görünsün"
@@ -575,7 +591,10 @@ export const posts = [
         "h": "5. llms.txt: isteğe bağlı, garanti değil"
       },
       {
-        "p": "`llms.txt`, sitenin kısa bir özetini tek dosyada sunmayı öneren bir fikir. Google, AI özelliklerinde görünmek için böyle bir dosyaya ihtiyaç olmadığını açıkça söylüyor. OpenAI ve Perplexity'nin robot belgelerinde de bu dosyadan söz edilmiyor. Hazırlamak zarar vermez ama emek ayıracaksanız önce 1-4 ve 6. adımlara ayırın."
+        "p": "`llms.txt`, sitenin kısa bir özetini tek dosyada sunmayı öneren bir fikir. Google, AI özelliklerinde görünmek için böyle bir dosyaya ihtiyaç olmadığını açıkça söylüyor. OpenAI ve Perplexity'nin robot belgelerinde de bu dosyadan söz edilmiyor."
+      },
+      {
+        "p": "Ölçüm de aynı yöne bakıyor: Surfer'ın 500.000 yanıtlık analizinde `llms.txt` dosyası olan siteler yalnızca 0,9 yüzde puan daha sık alıntılandı. Yani dosya zarar vermiyor, ama tek başına görünürlük getirmiyor. Hazırlamak düşük maliyetli; emek ayıracaksanız önce 1-4 ve 6. adımlara ayırın."
       },
       {
         "h": "6. Site dışında da tutarlı olun"
@@ -585,6 +604,18 @@ export const posts = [
       },
       {
         "p": "Google İşletme Profili'ni doğrulayın, çalışma saatlerini, hizmetleri ve fotoğrafları güncel tutun. Adımlar [Google İşletme Profili rehberinde](/blog/google-isletme-profili-nedir/). Uygunsa ChatGPT'deki işletme kaydını da kontrol edin; ayrıntılar için [ChatGPT Business Hub nedir](/blog/chatgpt-business-hub-nedir/) yazısına bakın."
+      },
+      {
+        "h": "Sıradaki dalga: ajanlar siteyi nasıl okur?"
+      },
+      {
+        "p": "Arama botları sayfayı okuyup özetliyor. Otonom ajanlar ise siteyi bir kullanıcı gibi dolaşıyor: bağlantılara tıklıyor, form alanlarını görüyor, erişilebilirlik ağacını (ekran okuyucunun gördüğü yapı) yorumluyor. Bu yüzden etiketsiz düğme ve form alanı artık yalnızca erişilebilirlik sorunu değil; ajanın o adımı atlamasına da yol açıyor."
+      },
+      {
+        "p": "Ajanların en çok aradığı bilgi işletme politikaları: iade, kargo, stok, çalışma saatleri, iptal koşulları. Bunlar bir görselin içinde ya da yalnızca açılır menüde duruyorsa ajan bulamaz. Düz metin, tek bir sayfada ve başlıklı olmalı."
+      },
+      {
+        "p": "Bazı işletmeler ajanlara API ya da MCP sunucusu açıyor; ajan stok ve fiyatı canlı sorup işlem başlatabiliyor. Küçük bir işletme için şart değil. Şart olan, sitenin makine tarafından okunabilir kalması: temiz HTML, etiketli form alanları ve metin olarak duran politikalar."
       },
       {
         "h": "ChatGPT'de görünmek ne demek?"
@@ -610,6 +641,7 @@ export const posts = [
         "ul": [
           "Üç asistanda üç soruyu sorun, cevapları kaydedin.",
           "`siteniz.com/robots.txt` içinde OAI-SearchBot ve PerplexityBot engelli mi bakın.",
+          "Son 30 günün sunucu logunda `ClaudeBot` ve `Claude-SearchBot` istekleri var mı, IP aralığıyla doğruladınız mı?",
           "Sayfa kaynağında telefon ve adresiniz düz metin olarak görünüyor mu?",
           "Ana sayfada Organization ya da LocalBusiness işaretlemesi var mı, bilgiler görünenle aynı mı?",
           "Her ana hizmetin kendi sayfası var mı?",
@@ -637,6 +669,10 @@ export const posts = [
           {
             "label": "Perplexity: Robotlar (PerplexityBot, Perplexity-User)",
             "href": "https://docs.perplexity.ai/guides/bots"
+          },
+          {
+            "label": "Anthropic: Web'den veri taraması ve site sahiplerinin seçenekleri (ClaudeBot, Claude-SearchBot, Claude-User)",
+            "href": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
           },
           {
             "label": "Google Search Central: Yaygın Google tarayıcıları (Google-Extended)",
@@ -836,7 +872,13 @@ export const posts = [
         "p": "\"Site sizin\" demek yetmez. Dosyaların size hangi biçimde, ne zaman teslim edileceği sözleşmede yazılı olmalı. Kiralık altyapılarda site taşınamaz; bunu baştan bilin, sonradan öğrenmeyin."
       },
       {
-        "p": "Hukuk tarafında bilmeniz gereken bir kural var: Fikir ve Sanat Eserleri Kanunu'nun 52. maddesine göre mali haklara ilişkin sözleşmelerin yazılı olması ve devredilen hakların ayrı ayrı gösterilmesi şarttır. Bir hukuk bürosunun yorumuna göre işlemin amacı ve konusu dışında kalan hakların devredilmediği kabul edilir. Yani sözleşmede yalnızca \"site teslim edilir\" yazıyorsa, kodu değiştirme ya da başka birine verme hakkınız tartışmaya açılabilir. Şunu yazdırın: kaynak kodun, tasarım dosyalarının ve metin ile görsellerin kullanım ve değiştirme hakkı ödeme tamamlanınca size geçer. Üçüncü taraf eklenti ve yazı tipi lisansları ayrıca listelensin; onlar yapanın değil, lisans sahibinin malıdır."
+        "p": "Hukuk tarafında bilmeniz gereken bir kural var: Fikir ve Sanat Eserleri Kanunu'nun 52. maddesine göre mali haklara ilişkin sözleşmelerin yazılı olması ve devredilen hakların ayrı ayrı gösterilmesi şarttır. Bir hukuk bürosunun yorumuna göre işlemin amacı ve konusu dışında kalan hakların devredilmediği kabul edilir."
+      },
+      {
+        "p": "Yani sözleşmede yalnızca \"site teslim edilir\" yazıyorsa, kodu değiştirme ya da başka birine verme hakkınız tartışmaya açılabilir. Şunu yazdırın: kaynak kodun, tasarım dosyalarının ve metin ile görsellerin kullanım ve değiştirme hakkı ödeme tamamlanınca size geçer."
+      },
+      {
+        "p": "Üçüncü taraf eklenti ve yazı tipi lisansları ayrıca listelensin; onlar yapanın değil, lisans sahibinin malıdır."
       },
       {
         "h": "3. Tüm giriş bilgileri sizde olmalı"
@@ -880,7 +922,13 @@ export const posts = [
         "h": "Kişisel veri: kim sorumlu?"
       },
       {
-        "p": "Sitenizde iletişim formu, rezervasyon ya da üyelik varsa kişisel veri topluyorsunuz demektir. Kişisel Verileri Koruma Kurumu'nun yayınına göre veri sorumlusu, verilerin hangi amaçla ve nasıl işleneceğini belirleyen taraftır; veri işleyen ise onun yetkisiyle ve adına veriyi işleyendir. İşletme olarak sorumlu genellikle sizsiniz. Siteyi kuran ya da barındıran taraf sizin adınıza veri işliyorsa veri işleyen olabilir. Bu ayrım her olayda aynı çıkmaz, o yüzden sözleşmeye şunlar yazılsın: formdan gelen verilerin nerede tutulduğu, kimin erişebildiği ve ilişki bittiğinde silinmesi ya da size teslimi. Aydınlatma metni gibi yükümlülükler için güncel bilgiyi kvkk.gov.tr'den kontrol edin; kesin cevap için avukata sorun."
+        "p": "Sitenizde iletişim formu, rezervasyon ya da üyelik varsa kişisel veri topluyorsunuz demektir. Kişisel Verileri Koruma Kurumu'nun yayınına göre veri sorumlusu, verilerin hangi amaçla ve nasıl işleneceğini belirleyen taraftır; veri işleyen ise onun yetkisiyle ve adına veriyi işleyendir."
+      },
+      {
+        "p": "İşletme olarak sorumlu genellikle sizsiniz. Siteyi kuran ya da barındıran taraf sizin adınıza veri işliyorsa veri işleyen olabilir. Bu ayrım her olayda aynı çıkmaz, o yüzden sözleşmeye şunlar yazılsın: formdan gelen verilerin nerede tutulduğu, kimin erişebildiği ve ilişki bittiğinde silinmesi ya da size teslimi."
+      },
+      {
+        "p": "Aydınlatma metni gibi yükümlülükler için güncel bilgiyi kvkk.gov.tr'den kontrol edin; kesin cevap için avukata sorun."
       },
       {
         "h": "İlişki biterse ne olur?"
@@ -1153,7 +1201,10 @@ export const posts = [
         "p": "Profil talebi her işletmeye açık değil. OpenAI'ye göre uygunluk işletmenin türüne ve bulunduğu yere bağlı. Web sitesi olan çevrimiçi hizmet ve e-ticaret işletmeleri profil talep edebiliyor; uygunlarsa Business Agent yayımlayabiliyor. Yerel mağaza ve restoranlar ise şu anda yalnızca mevcut ABD listelemelerini talep edebiliyor."
       },
       {
-        "p": "İlk soru şu: işletmeniz çevrimiçi hizmet/ticaret mi, fiziksel mağaza mı? Web sitesi olan çevrimiçi hizmet ve e-ticaret işletmeleri için Türkiye'de 29 Kasım 2026 itibarıyla yeni profil ekleme seçeneği görünüyor; başvuru ekranı açılıyor. Yerel mağaza ve restoranlar için hâlâ yalnızca mevcut ABD listelemeleri geçerli. Bu bir hata değil, kapsam sınırı. Ayrıntı için [Business Hub nedir?](/blog/chatgpt-business-hub-nedir/) yazısına bakın."
+        "p": "İlk soru şu: işletmeniz çevrimiçi hizmet/ticaret mi, fiziksel mağaza mı? Web sitesi olan çevrimiçi hizmet ve e-ticaret işletmeleri için Türkiye'de 29 Kasım 2026 itibarıyla yeni profil ekleme seçeneği görünüyor; başvuru ekranı açılıyor."
+      },
+      {
+        "p": "Yerel mağaza ve restoranlar için hâlâ yalnızca mevcut ABD listelemeleri geçerli. Bu bir hata değil, kapsam sınırı. Ayrıntı için [Business Hub nedir?](/blog/chatgpt-business-hub-nedir/) yazısına bakın."
       },
       {
         "h": "1. Business Hub'ı açın ve işletmeyi arayın"
@@ -1200,7 +1251,20 @@ export const posts = [
         "p": "Bilgi güncellemek, içgörüleri görmek, ürün feed'i bağlamak veya Business Agent kurmak için Persona üzerinden kimlik doğrulaması gerekir. Devlet tarafından verilmiş kimlik, işletme kayıt bilgileri ve sizi temsil etme yetkinizi gösteren belge istenebilir."
       },
       {
-        "note": "**Belge aşamasına hazırlıklı gidin.** En sık takılınan yer burası. Önceden hazır bulundurun: kimlik belgeniz, işletme kayıt belgeniz (vergi levhası / sicil kaydı) ve sizi temsil etmeye yetkili olduğunuzu gösteren belge. \"Yasal işletme adı\" alanına belgelerinizdeki kayıtlı adı birebir yazın; ticari adı (\"şirket adı\" gibi) ayrı alana girin. Kayıtlı adres ve vergi numarası da belgelerinizle aynı olmalı. Red gelirse panik yok. OpenAI desteğine profil bağlantısı, hata metni, saat ve saat dilimiyle yazın."
+        "note": "**Belge aşamasına hazırlıklı gidin.** En sık takılınan yer burası. Önceden hazır bulundurun:"
+      },
+      {
+        "ul": [
+          "Kimlik belgeniz.",
+          "İşletme kayıt belgeniz (vergi levhası / sicil kaydı).",
+          "Sizi temsil etmeye yetkili olduğunuzu gösteren belge."
+        ]
+      },
+      {
+        "p": "\"Yasal işletme adı\" alanına belgelerinizdeki kayıtlı adı birebir yazın; ticari adı (\"şirket adı\" gibi) ayrı alana girin. Kayıtlı adres ve vergi numarası da belgelerinizle aynı olmalı."
+      },
+      {
+        "p": "Red gelirse panik yok. OpenAI desteğine profil bağlantısı, hata metni, saat ve saat dilimiyle yazın."
       },
       {
         "p": "Mavi doğrulama işareti, sahiplik talebi onaylandığında değil, Persona doğrulaması da onaylandığında görünür. Yeni profil oluşturduysanız Persona onayı profili otomatik yayımlar; ayrı bir yayımlama adımı yoktur. Formu göndermeden önce bilgilerin doğru olduğundan emin olun."
@@ -1506,7 +1570,13 @@ export const posts = [
         "h": "2. İşletmenizi doğrulayın"
       },
       {
-        "p": "Doğrulama, Google'a işletmeyi temsil etme yetkinizin bildirilmesidir. Profili düzenlemek için zorunludur. Önemli ayrıntı: doğrulama yöntemlerini Google otomatik belirler, değiştiremezsiniz. Telefon ya da SMS, e-posta, canlı görüntülü görüşme ve video kaydı gibi seçenekler işletmenizin türüne göre sunulur. Google, uygunsa videolu doğrulamayı öneriyor. Adımlar ve sık takılan noktalar ayrı yazıda: [İşletme Profili doğrulama sorunları](/blog/google-isletme-profili-dogrulama/)."
+        "p": "Doğrulama, Google'a işletmeyi temsil etme yetkinizin bildirilmesidir. Profili düzenlemek için zorunludur. Önemli ayrıntı: doğrulama yöntemlerini Google otomatik belirler, değiştiremezsiniz."
+      },
+      {
+        "p": "Telefon ya da SMS, e-posta, canlı görüntülü görüşme ve video kaydı gibi seçenekler işletmenizin türüne göre sunulur. Google, uygunsa videolu doğrulamayı öneriyor."
+      },
+      {
+        "p": "Adımlar ve sık takılan noktalar ayrı yazıda: [İşletme Profili doğrulama sorunları](/blog/google-isletme-profili-dogrulama/)."
       },
       {
         "h": "3. Kategoriyi doğru seçin"
@@ -1633,7 +1703,10 @@ export const posts = [
         "h": "Kısa cevap"
       },
       {
-        "p": "Doğrulama, işletmeyi temsil etme yetkinizin Google'a bildirilmesidir. Profil yönetimi için zorunludur. Yöntemleri Google otomatik belirler; seçen siz değilsiniz. Kod gelmiyorsa aranacak numarayı ve erişilebilirliğini kontrol edin. Video isteniyorsa canlı kaydetme kurallarına bakın. Profil askıya alındıysa itiraz aracına ve kabul edilen kanıt türlerine bakın."
+        "p": "Doğrulama, işletmeyi temsil etme yetkinizin Google'a bildirilmesidir. Profil yönetimi için zorunludur. Yöntemleri Google otomatik belirler; seçen siz değilsiniz."
+      },
+      {
+        "p": "Kod gelmiyorsa aranacak numarayı ve erişilebilirliğini kontrol edin. Video isteniyorsa canlı kaydetme kurallarına bakın. Profil askıya alındıysa itiraz aracına ve kabul edilen kanıt türlerine bakın."
       },
       {
         "h": "Doğrulama yöntemleri ve kod neden gelmez"
@@ -1750,7 +1823,10 @@ export const posts = [
         "h": "Önce ölçün: gerçekten çıkmıyor mu?"
       },
       {
-        "p": "Google Arama'da tam işletme adınızı ve şehrinizi yazın. Harita kutusu ve işletme kaydı çıkıyor mu? Çıkmıyorsa şu kontrolleri yapın: farklı bir cihazdan arayın, konumunuzu kapatıp tekrar deneyin, giriş yapmadığınız bir sekmeden bakın. Google, `site:` sorgularının eksik sonuç verebileceğini ve kesin cevabın Search Console'dan alındığını söylüyor. Kayıt çıkıyorsa sorun görünürlük değil, sıralama olabilir. O zaman [yerel SEO yazısı](/blog/yerel-seo-nedir/) devreye girer."
+        "p": "Google Arama'da tam işletme adınızı ve şehrinizi yazın. Harita kutusu ve işletme kaydı çıkıyor mu? Çıkmıyorsa şu kontrolleri yapın: farklı bir cihazdan arayın, konumunuzu kapatıp tekrar deneyin, giriş yapmadığınız bir sekmeden bakın."
+      },
+      {
+        "p": "Google, `site:` sorgularının eksik sonuç verebileceğini ve kesin cevabın Search Console'dan alındığını söylüyor. Kayıt çıkıyorsa sorun görünürlük değil, sıralama olabilir. O zaman [yerel SEO yazısı](/blog/yerel-seo-nedir/) devreye girer."
       },
       {
         "h": "Konum çıkmıyor derken neyi kastediyorsunuz?"
@@ -1900,7 +1976,17 @@ export const posts = [
         "h": "Profil tarafı: İşletme Profili'ni tamamlayın"
       },
       {
-        "p": "Yerel aramaların büyük kısmı işletme profilinden beslenir. Doğrulama tamamlanmış olmalı. Ana kategori doğru olmalı. Adres ya da hizmet bölgesi gerçekçi olmalı. Çalışma saatleri özel günlerle birlikte girilmeli. Birkaç gerçek fotoğraf koyulmalı. Yorumlara zamanında yanıt verilmeli. Google'ın sıralama ipuçları sayfasındaki beklentilerin tamamı bunlar."
+        "p": "Yerel aramaların büyük kısmı işletme profilinden beslenir. Google'ın sıralama ipuçları sayfasındaki beklentilerin tamamı şu kısa listede:"
+      },
+      {
+        "ul": [
+          "Doğrulama tamamlanmış olmalı.",
+          "Ana kategori doğru olmalı.",
+          "Adres ya da hizmet bölgesi gerçekçi olmalı.",
+          "Çalışma saatleri özel günlerle birlikte girilmeli.",
+          "Birkaç gerçek fotoğraf koyulmalı.",
+          "Yorumlara zamanında yanıt verilmeli."
+        ]
       },
       {
         "h": "Site tarafı: tutarlılık ve yapı"
@@ -2776,10 +2862,10 @@ export const posts = [
   "updated": "2026-12-09",
   "body": [
     {
-      "p": "Instagram'daki \"Şablon kokmayan 10 site efekti\" videosunda gördüğün efektlerin hepsini kendi sitende kurabilirsin. Aşağıdaki her promptu Claude, ChatGPT ya da Cursor'a yapıştır; tek HTML dosyasında çalışan bir örnek verir, sonra kendi görsellerin ve renklerinle değiştirirsin."
+      "p": "Instagram'daki \"Şablon kokmayan 10 site efekti\" videosunda gördüğünüz efektlerin hepsini kendi sitenizde kurabilirsiniz. Aşağıdaki her promptu Claude, ChatGPT ya da Cursor'a yapıştırın; tek HTML dosyasında çalışan bir örnek verir, sonra kendi görselleriniz ve renklerinizle değiştirirsiniz."
     },
     {
-      "note": "Promptlar ücretsiz. Kopyalamak için kutudaki metni seçip kopyala."
+      "note": "Promptlar ücretsiz. Kopyalamak için kutudaki metni seçip kopyalayın."
     },
     {
       "h": "1. Sıvı imleç"
