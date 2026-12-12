@@ -1,0 +1,196 @@
+import { site, waLink } from "./config.mjs";
+import { escapeHtml } from "./lib/html.mjs";
+
+const services = [
+  {
+    slug: "hizmetler",
+    title: "Web, SEO ve yazılım hizmetleri",
+    description: "Lara'nın web tasarım, SEO, GEO, e-ticaret, özel web yazılımı ve bakım hizmetleri. Kapsamı inceleyin, doğru hizmeti seçin.",
+    name: "Tüm hizmetler",
+    h1: "İşletmeniz için <em>doğru dijital hizmet</em>",
+    lead: "Yeni bir web sitesine mi ihtiyacınız var, mevcut siteniz müşteri mi getirmiyor, yoksa iş akışınızı yazılıma mı taşımak istiyorsunuz? Önce ihtiyacı belirleyelim; sonra kapsamı ve maliyeti yazılı netleştirelim.",
+    intro: "Beş ayrı hizmet alanı sunuyorum. Her biri farklı bir sorunu çözer; ihtiyacınız olmayan işi paket diye satmıyorum.",
+    scope: [
+      ["SEO hizmeti", "Google aramasında teknik ve içerik kaynaklı görünürlük sorunlarını tespit etme ve düzeltme.", "/seo-hizmeti/"],
+      ["GEO / AEO", "Yapay zekâ asistanlarının sitenize erişimini, içeriği anlamasını ve kaynakları doğru ilişkilendirmesini iyileştirme.", "/geo-hizmeti/"],
+      ["E-ticaret sitesi", "Ürün kataloğu, sepet, ödeme ve sipariş akışını tek bir mağazada kurma.", "/e-ticaret-sitesi/"],
+      ["Özel web yazılımı", "Hazır araçların karşılamadığı panel, portal, rol, onay ve entegrasyon akışlarını geliştirme.", "/ozel-web-yazilimi/"],
+      ["Web sitesi bakımı", "Yayındaki sitenin erişimini, formlarını, yedeklerini ve teknik durumunu düzenli kontrol etme.", "/web-sitesi-bakim/"],
+    ],
+    faq: [
+      ["Hangi hizmetten başlamalıyım?", "Siteniz yoksa kurumsal web tasarım; siteniz varsa önce ücretsiz checkup. Rapor ve görüşme, ihtiyacın SEO, GEO veya bakım olup olmadığını netleştirir."],
+      ["Birden fazla hizmeti birlikte alabilir miyim?", "Evet. Birbirine bağlı işler tek kapsamda planlanabilir; ortak işler iki kez fiyatlandırılmaz."],
+      ["Fiyatlar neden sayfada sabit değil?", "İşin kapsamı, mevcut altyapı, sayfa ve entegrasyon sayısı değişir. Görüşmeden sonra kalemleri ve teslim ölçütlerini içeren yazılı teklif hazırlanır."],
+    ],
+  },
+  {
+    slug: "seo-hizmeti",
+    title: "SEO hizmeti: teknik ölçüm ve iyileştirme",
+    description: "Teknik SEO, indekslenme, site mimarisi ve dönüşüm sorunlarını ölçün. Önceliklendirilmiş düzeltme ve tekrar ölçüm.",
+    name: "SEO hizmeti",
+    h1: "SEO hizmeti: <em>ölç, düzelt, yeniden ölç</em>",
+    lead: "SEO yalnızca anahtar kelime eklemek değildir. Arama motorunun sayfayı bulması, anlaması ve doğru sorguyla eşleştirmesi; ziyaretçinin de kolayca iletişime geçmesi gerekir.",
+    intro: "Önce mevcut durumu incelerim. Teknik engelleri, indeksleme sinyallerini, sayfa niyetini ve dönüşüm yolunu birbirinden ayırırım. Sonra etkisine göre sıralanmış bir iş listesi çıkarırım.",
+    scope: [
+      ["Tarama ve indeksleme", "robots.txt, sitemap, canonical, noindex, yönlendirmeler ve Search Console verilerinin incelenmesi."],
+      ["Sayfa içi SEO", "Başlıklar, meta açıklamaları, H1 hiyerarşisi, içerik niyeti, görsel alt metinleri ve dahili bağlantılar."],
+      ["Teknik kalite", "Mobil kullanılabilirlik, performans, HTTPS, durum kodları, kırık bağlantılar ve yapılandırılmış veri."],
+      ["Dönüşüm yolu", "Telefon, WhatsApp, form ve teklif akışlarının gerçek kullanıcı açısından kontrolü."],
+      ["Ölçüm", "Başlangıç bulguları, yapılan değişiklikler ve tekrar kontrol sonuçlarının raporlanması."],
+    ],
+    faq: [
+      ["Google'da ilk sıra garantisi veriyor musunuz?", "Hayır. Arama sıralaması üçüncü taraf sistemlere ve rekabete bağlıdır. Teknik bulguları, yapılan düzeltmeleri ve Search Console performansını raporlarım."],
+      ["SEO çalışması ne kadar sürer?", "Teknik inceleme ve düzeltme süresi kapsamla belirlenir. Organik görünürlükteki değişim için sabit bir süre veya sonuç garantisi verilemez."],
+      ["Aylık çalışma zorunlu mu?", "Hayır. Tek seferlik teknik çalışma veya devam eden takip ayrı kapsamlar olarak teklif edilir."],
+    ],
+    related: [["Ücretsiz site checkup", "/checkup/"], ["Kurumsal web tasarım", "/kurumsal-web-tasarim/"], ["GEO / AEO hizmeti", "/geo-hizmeti/"], ["Yerel SEO rehberi", "/blog/yerel-seo-nedir/"]],
+  },
+  {
+    slug: "geo-hizmeti",
+    title: "GEO ve AEO hizmeti: yapay zekâ aramalarına hazırlık",
+    description: "GEO/AEO incelemesi: yapay zekâ tarayıcı erişimi, kaynak kalitesi, içerik yapısı ve varlık bilgilerinin tutarlılığı.",
+    name: "GEO / AEO hizmeti",
+    h1: "GEO / AEO: <em>yapay zekâ aramalarında anlaşılır olun</em>",
+    lead: "ChatGPT, Gemini, Perplexity ve diğer asistanların sitenizi okuyabilmesi önemlidir; ancak hiçbir teknik ayar belirli bir yanıtta önerilmeyi garanti etmez.",
+    intro: "GEO çalışmasını görünürlük vaadi olarak değil, erişim ve kaynak kalitesi incelemesi olarak ele alırım. Önce bot erişimini ve sayfa içeriğini kontrol eder, sonra yanlış veya eksik sinyalleri düzeltirim.",
+    scope: [
+      ["Bot erişimi", "robots.txt, sunucu yanıtları ve güvenlik katmanlarının meşru tarayıcı erişimine etkisi."],
+      ["Kaynak olarak okunabilirlik", "Önemli bilgilerin HTML içinde sunulması, sayfa başlıkları, bölüm yapısı ve içerik netliği."],
+      ["Varlık tutarlılığı", "Marka, hizmet, kişi ve iletişim bilgilerinin sayfalar arasında tutarlı olması."],
+      ["Yapılandırılmış veri", "Görünür içerikle eşleşen Organization, Service ve uygun sayfa şemalarının doğrulanması."],
+      ["İçerik ve kaynak bağlantıları", "Özgün uzmanlık, kanıt, tarih ve ilgili sayfalar arasındaki bağlantıların iyileştirilmesi."],
+    ],
+    faq: [
+      ["ChatGPT'de görünmeyi garanti ediyor musunuz?", "Hayır. Üretken yapay zekâ sistemlerinin kaynak seçimini kontrol etmek mümkün değildir. Erişim, okunabilirlik ve doğrulanabilir içerik üzerinde çalışılır."],
+      ["llms.txt tek başına yeterli mi?", "Hayır. Bu dosya yardımcı bir içerik özeti olabilir; tek başına Google sıralaması veya yapay zekâ yanıtlarında görünürlük sağlamaz."],
+      ["GEO ile SEO aynı mı?", "Teknik temellerin bir bölümü ortaktır. SEO klasik arama görünürlüğünü; GEO/AEO ise üretken sistemlerin kaynakları bulup anlamasını da kapsayan daha geniş bir hazırlığı ele alır."],
+    ],
+    related: [["Ücretsiz GEO checkup", "/checkup/"], ["SEO hizmeti", "/seo-hizmeti/"], ["Çalışmalar", "/calismalar/"], ["Yapay zekâ görünürlüğü yazıları", "/blog/"]],
+  },
+  {
+    slug: "e-ticaret-sitesi",
+    title: "E-ticaret sitesi kurulumu ve geliştirme",
+    description: "İşletmeniz için ürün kataloğu, sepet, ödeme, kargo ve sipariş yönetimi içeren e-ticaret sitesi.",
+    name: "E-ticaret sitesi",
+    h1: "E-ticaret sitesi: <em>üründen siparişe çalışan mağaza</em>",
+    lead: "E-ticaret sitesi yalnızca ürün fotoğraflarından oluşmaz. Ürün bilgisi, sepet, ödeme, kargo, sipariş bildirimi ve iade süreci birlikte tasarlanmalıdır.",
+    intro: "İlk adım ürün ve operasyon modelini anlamaktır: kaç ürün var, varyantlar nasıl yönetiliyor, hangi ödeme ve kargo sağlayıcıları kullanılacak? Hazır platformun yeterli olduğu yerde özel yazılım önermem.",
+    scope: [
+      ["Ürün kataloğu", "Kategori, ürün, varyant, stok ve ürün görsellerinin yönetimi."],
+      ["Sepet ve ödeme", "Sepet, ödeme sağlayıcısı entegrasyonu ve başarılı/başarısız işlem senaryoları."],
+      ["Sipariş operasyonu", "Sipariş durumu, bildirim, kargo bilgisi ve temel yönetim ekranları."],
+      ["Güven ve yasal içerik", "İşletmenin faaliyet modeline uygun bilgilendirme ve politika sayfalarının teknik yerleşimi; hukuki danışmanlık değildir."],
+      ["Ölçüm ve görünürlük", "Ürün sayfası metaverisi, indekslenebilir kategori yapısı ve temel analitik bağlantıları."],
+    ],
+    faq: [
+      ["Hazır e-ticaret altyapısı mı özel yazılım mı?", "Standart satış akışında hazır altyapı genellikle daha ekonomik olur. Özel kurallar ve entegrasyonlar gerektiriyorsa özel geliştirme değerlendirilir."],
+      ["Ödeme kuruluşu hesabını kim açar?", "Hesap işletme adına açılır. Başvuru ve teknik entegrasyon kapsamı, seçilen sağlayıcıya göre belirlenir."],
+      ["Ürünleri ben ekleyebilir miyim?", "Yönetim paneli bulunan kurulumlarda ürün ve stok yönetimi işletme tarafından yapılabilir. Eğitim ve veri aktarımı kapsamı teklifte belirtilir."],
+    ],
+    related: [["Özel web yazılımı", "/ozel-web-yazilimi/"], ["SEO hizmeti", "/seo-hizmeti/"], ["E-ticaret kurulum rehberi", "/blog/e-ticaret-sitesi-kurmak/"], ["Kurumsal web tasarım", "/kurumsal-web-tasarim/"]],
+  },
+  {
+    slug: "ozel-web-yazilimi",
+    title: "Özel web yazılımı: panel, portal ve otomasyon",
+    description: "İş akışınıza göre özel web uygulaması: kullanıcı rolleri, yönetim paneli, onay süreçleri ve entegrasyonlar.",
+    name: "Özel web yazılımı",
+    h1: "Özel web yazılımı: <em>iş akışınıza göre kurulan sistem</em>",
+    lead: "Hazır araçların karşılamadığı bir iş kuralı, rol veya entegrasyon varsa özel web uygulaması anlamlı olabilir. Önce gerçekten özel yazılım gerekip gerekmediğini belirleriz.",
+    intro: "Ekran sayısından önce iş akışını çıkarırım: kim hangi veriyi görür, hangi işlemi yapabilir, hangi koşulda onay gerekir ve hata durumunda ne olur? Bu kurallar teklifin ve test planının parçası olur.",
+    scope: [
+      ["Panel ve portal", "Müşteri, çalışan, tedarikçi veya yönetici için farklı ekranlar."],
+      ["Rol ve yetki", "İşlemlerin sunucu tarafında rol ve izinlerle sınırlandırılması."],
+      ["Onay akışları", "Başvuru, belge, inceleme, onay/ret ve durum takibi."],
+      ["Entegrasyon", "İhtiyaca göre ödeme, e-posta, CRM veya harici API bağlantıları."],
+      ["Kayıt ve raporlama", "İşlem geçmişi, filtreler, dışa aktarım ve yönetim raporları."],
+    ],
+    faq: [
+      ["Her iş için özel yazılım gerekir mi?", "Hayır. Standart bir süreç varsa hazır araç daha hızlı ve ekonomik olabilir. Özel geliştirme, iş kuralları hazır ürünlerle karşılanmadığında değerlendirilir."],
+      ["Kaynak kodu teslim edilir mi?", "Kod ve erişim devri, proje kapsamı ve teklif içinde açıkça belirtilir. Teslim koşulları işe başlamadan yazılı netleştirilir."],
+      ["Mobil uygulama da geliştiriyor musunuz?", "Bu hizmet mobil uyumlu web uygulamalarına odaklanır. Native mobil uygulama ayrı bir kapsamdır."],
+    ],
+    related: [["E-ticaret sitesi", "/e-ticaret-sitesi/"], ["Kurumsal web tasarım", "/kurumsal-web-tasarim/"], ["Çalışmalar", "/calismalar/"], ["Tüm hizmetler", "/hizmetler/"]],
+  },
+  {
+    slug: "web-sitesi-bakim",
+    title: "Web sitesi bakımı ve teknik destek",
+    description: "Web sitesi bakımında erişim, form, bağlantı, yedek ve teknik kontroller. Kapsamı belirli, isteğe bağlı destek.",
+    name: "Web sitesi bakımı",
+    h1: "Web sitesi bakımı: <em>çalışır, erişilebilir ve güncel kalsın</em>",
+    lead: "Yayındaki bir sitenin ana sayfasının açılması yeterli değildir. Form, telefon bağlantısı, yönlendirmeler, sertifika ve yedeklerin de kontrol edilmesi gerekir.",
+    intro: "Bakım başlamadan önce mevcut altyapıyı ve erişimleri incelerim. Nelerin düzenli kontrol edileceğini, müdahale sınırlarını ve kapsam dışı işleri yazılı belirleriz.",
+    scope: [
+      ["Erişim ve işlev kontrolleri", "Sayfaların açılması, temel bağlantılar, formlar ve iletişim yollarının kontrolü."],
+      ["Yedek ve geri dönüş", "Yedekleme düzeninin incelenmesi ve mümkün olduğunda geri yükleme testinin planlanması."],
+      ["Alan adı ve sertifika", "Yenileme tarihleri, HTTPS ve yönlendirme kontrolleri."],
+      ["Teknik güncellemeler", "Altyapıya uygun güncelleme ve bilinen hataların giderilmesi."],
+      ["Aylık durum özeti", "Kontrol edilenler, bulunan sorunlar ve yapılan işlemlerin kısa raporu."],
+    ],
+    faq: [
+      ["Bakım zorunlu mu?", "Hayır. Bakım ayrı ve isteğe bağlı bir hizmettir. Kapsam ve iptal koşulları yazılı teklifte belirtilir."],
+      ["Başka bir yerde yapılmış siteye bakım verebilir misiniz?", "Önce kod, hosting ve yönetim erişimleri incelenir. Güvenli erişim sağlanamıyorsa işe başlanmaz."],
+      ["Yeni özellikler bakıma dahil mi?", "Yeni modül, büyük tasarım değişikliği veya kapsamlı içerik üretimi bakımın dışında tutulur ve ayrıca teklif edilir."],
+    ],
+    related: [["SEO hizmeti", "/seo-hizmeti/"], ["GEO / AEO hizmeti", "/geo-hizmeti/"], ["Özel web yazılımı", "/ozel-web-yazilimi/"], ["Tüm hizmetler", "/hizmetler/"]],
+  },
+];
+
+const serviceLd = (service) => ({
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": `${site.url}/${service.slug}/#service`,
+  name: service.name,
+  serviceType: service.name,
+  description: service.description,
+  url: `${site.url}/${service.slug}/`,
+  provider: { "@id": `${site.url}/#organization` },
+  areaServed: { "@type": "Country", name: "Türkiye" },
+});
+
+const faqLd = (items) => ({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: items.map(([q, a]) => ({
+    "@type": "Question",
+    name: q,
+    acceptedAnswer: { "@type": "Answer", text: a },
+  })),
+});
+
+const renderBody = (service) => () => `<section class="s">
+  <span class="eyebrow">Lara · Hizmet</span>
+  <h1>${service.h1}</h1>
+  <p class="lead">${service.lead}</p>
+  <p><a class="btn" href="${waLink(`Merhaba, ${service.name.toLocaleLowerCase("tr-TR")} hakkında bilgi ve teklif almak istiyorum.`)}" rel="noopener">Kapsamı konuşalım <span class="dot" aria-hidden="true"></span></a> <a class="btn ghost" href="/checkup/">Ücretsiz site checkup</a></p>
+  <div class="prose">
+    <p>${service.intro}</p>
+    <h2>Hizmet kapsamı</h2>
+    <ul>${service.scope.map(([name, detail]) => `<li><strong>${escapeHtml(name)}:</strong> ${escapeHtml(detail)}</li>`).join("\n")}</ul>
+    <h2>Çalışma şekli</h2>
+    <ol>
+      <li><strong>İhtiyaç:</strong> hedef, mevcut altyapı ve öncelikler belirlenir.</li>
+      <li><strong>Kapsam:</strong> yapılacak işler, hariç tutulanlar, teslim ölçütleri ve ücret yazılı teklifte netleşir.</li>
+      <li><strong>Uygulama:</strong> üzerinde anlaşılan işler geliştirilir; uygun aşamalarda kontrol için paylaşılır.</li>
+      <li><strong>Kontrol ve devir:</strong> kabul ölçütleri kontrol edilir, kararlaştırılan erişim ve dosyalar teslim edilir.</li>
+    </ol>
+    <h2>Fiyatlandırma</h2>
+    <p>Bu hizmet için sabit bir fiyatı her projeye uygulamak doğru olmaz. Mevcut sistem, iş kapsamı, entegrasyon ve içerik ihtiyacı incelendikten sonra kalem kalem yazılı teklif verilir. Teklifte bulunmayan işler kapsam dışıdır.</p>
+    <h2>Sık sorulanlar</h2>
+    ${service.faq.map(([q, a]) => `<h3>${escapeHtml(q)}</h3><p>${escapeHtml(a)}</p>`).join("\n")}
+    ${service.related?.length ? `<nav aria-label="İlgili hizmetler"><h2>İlgili sayfalar</h2><ul>${service.related.map(([label, href]) => `<li><a href="${href}">${escapeHtml(label)}</a></li>`).join("\n")}</ul></nav>` : `<nav aria-label="Hizmet sayfaları"><h2>Hizmet sayfaları</h2><ul>${services.filter((s) => s.slug !== "hizmetler").map((s) => `<li><a href="/${s.slug}/">${escapeHtml(s.name)}</a></li>`).join("\n")}</ul></nav>`}
+  </div>
+</section>`;
+
+export const servicePages = services.map((service) => ({
+  path: `/${service.slug}/`,
+  file: `${service.slug}/index.html`,
+  title: service.title,
+  description: service.description,
+  jsonLd: [serviceLd(service), faqLd(service.faq)],
+  crumbs: [
+    { href: "/", label: "Ana sayfa" },
+    ...(service.slug === "hizmetler" ? [] : [{ href: "/hizmetler/", label: "Hizmetler" }]),
+    { href: `/${service.slug}/`, label: service.name },
+  ],
+  body: renderBody(service),
+}));
