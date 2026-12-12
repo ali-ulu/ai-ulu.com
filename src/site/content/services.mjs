@@ -1,5 +1,5 @@
-import { site, waLink } from "./config.mjs";
-import { escapeHtml } from "./lib/html.mjs";
+import { site, waLink } from "../config.mjs";
+import { escapeHtml } from "../lib/html.mjs";
 
 const services = [
   {
