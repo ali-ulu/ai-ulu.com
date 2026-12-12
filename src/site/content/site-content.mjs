@@ -2,11 +2,13 @@
 
 export const nav = [
   { href: "/#nasil", label: "Nasıl çalışır" },
+  { href: "/hizmetler/", label: "Hizmetler", keep: true },
   { href: "/calismalar/", label: "Çalışmalar", keep: true },
   { href: "/sablonlar/", label: "Örnek tasarımlar", keep: true },
   { href: "/#paketler", label: "Paketler" },
   { href: "/blog/", label: "Blog", keep: true },
   { href: "/hakkimizda/", label: "Hakkında" },
+  { href: "/hizmetler/", label: "Hizmetler" },
   { href: "/checkup/", label: "Ücretsiz test" },
   { href: "/sss/", label: "SSS" },
 ];
