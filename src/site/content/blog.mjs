@@ -2615,6 +2615,12 @@ export const posts = [
         "p": "Aynı iş için hazır altyapı yetiyor mu, yoksa özel yazılım mı gerekiyor; bunu kapsam netleşince birlikte konuşabiliriz. Site sahipliği tarafını [web sitesi yaptırmak istiyorum](/blog/web-sitesi-yaptirmak-istiyorum/) yazısında anlattım."
       },
       {
+        "h": "E-ticaret sitesi için teklif alın"
+      },
+      {
+        "p": "Yazılı teklif için ürün sayınızı ve varyantları, B2C/B2B satış modelinizi, mevcut site veya platformunuzu, ödeme-kargo tercihlerinizi ve gerekli entegrasyonları paylaşın. İlk görüşme ücretsizdir; kapsam, takvim ve teslim kalemleri teklif içinde netleşir. Teknik kapsamı [e-ticaret sitesi hizmet sayfasında](/e-ticaret-sitesi/) inceleyebilirsiniz."
+      },
+      {
         "h": "Kaynaklar"
       },
       {
@@ -2682,8 +2688,8 @@ export const posts = [
       "web-sitesi-sozlesmesinde-olmasi-gerekenler"
     ],
     "cta": {
-      "text": "E-ticaret sitenizin kapsamını konuşalım →",
-      "message": "Merhaba, e-ticaret sitesi kurmak istiyorum. Kapsamı konuşabilir miyiz?"
+      "text": "E-ticaret sitesi için teklif isteyin →",
+      "message": "Merhaba, e-ticaret sitesi için yazılı teklif almak istiyorum. Ürün sayısı ve varyantlar: ... Satış modeli (B2C/B2B): ... Mevcut site veya altyapı: ... Ödeme ve kargo tercihi: ... Gerekli entegrasyonlar: ..."
     }
   }
 ,
