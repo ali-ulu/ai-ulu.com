@@ -500,6 +500,8 @@ ${checkupExplain()}`;
 const afyonFaq = [
   { q: "Afyon'da web sitesi kaç para?", a: "Tanıtım siteleri 5.000 ₺'den başlar. Kesin fiyat, kapsamı konuştuktan sonra 24 saat içinde yazılı teklifte netleşir." },
   { q: "Ne kadar sürede hazır olur?", a: "Tanıtım sitesi en fazla 3 günde yayında. Büyük siteler ve uygulamalar daha uzun sürer; takvim teklifte yazılıdır." },
+  { q: "Afyon'daki üretim ve ticaret firmaları için katalog sitesi yapıyor musunuz?", a: "Evet. Mermer, gıda ve üretim firmaları için ürünleri kategoriyle sunan, teknik bilgileri gösteren ve teklif talebi toplayan katalog siteleri hazırlanabilir. Kapsam ürün sayısı ve ihtiyaçlara göre belirlenir." },
+  { q: "Mevcut web sitemi yenileyebilir misiniz?", a: "Evet. Önce mevcut sitenin içerik, mobil kullanım, teknik durum ve iletişim akışını incelerim. İşe yarayan sayfaları koruyup gerekli değişiklikleri kapsam ve teklif içinde netleştiririz." },
   { q: "Afyon dışındaki işletmelerle çalışıyor musunuz?", a: "Evet. Diğer şehirlerde görüşme ve teslim online yapılır; süreç ve fiyat aynıdır." },
 ];
 
@@ -537,6 +539,15 @@ const afyonBody = () => `<section class="s">
     </ol>
     <h2>Fiyat</h2>
     <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>, piyasa aralıkları <a href="/blog/web-sitesi-fiyatlari-2026/">2026 fiyat rehberinde</a>.</p>
+    <h2>Web sitesi ve Google görünürlüğü</h2>
+    <p>Bir web sitesinin yayında olması, Google'da otomatik olarak üst sıralarda çıkacağı anlamına gelmez. Sayfa yapısı, teknik SEO, işletme bilgilerinin tutarlılığı ve yerel arama sinyalleri birlikte değerlendirilmelidir. Teknik inceleme için <a href="/seo-hizmeti/">SEO hizmeti</a> sayfasına, temel adımlar için <a href="/blog/yerel-seo-nedir/">yerel SEO rehberine</a> bakabilirsiniz.</p>
+    <h2>İhtiyacınıza göre doğru başlangıç</h2>
+    <ul>
+      <li><strong>Yeni kurumsal site:</strong> <a href="/kurumsal-web-tasarim/">kurumsal web tasarım</a> kapsamını inceleyin.</li>
+      <li><strong>Ürün kataloğu ve online satış:</strong> <a href="/e-ticaret-sitesi/">e-ticaret sitesi</a> hizmetine bakın.</li>
+      <li><strong>Mevcut sitenin sorunu:</strong> <a href="/checkup/">ücretsiz site checkup</a> ile başlayın; kapsamlı teknik çalışma için <a href="/seo-hizmeti/">SEO hizmetini</a> değerlendirin.</li>
+    </ul>
+    <p>Diğer çalışma alanlarını <a href="/hizmetler/">hizmetler sayfasında</a> görebilirsiniz.</p>
     <h2>Sık sorulanlar</h2>
     ${afyonFaq.map((f) => `<p><strong>${escapeHtml(f.q)}</strong> ${escapeHtml(f.a)}</p>`).join("\n    ")}
   </div>
@@ -624,11 +635,11 @@ const landingLd = ({ slug, name, area }) => ({
   offers: { "@type": "AggregateOffer", lowPrice: site.priceFromAmount, priceCurrency: "TRY", availability: "https://schema.org/InStock" },
 });
 
-const landingBody = ({ eyebrow, h1, lead, wa, prose, faq }) => () => `<section class="s">
+const landingBody = ({ eyebrow, h1, lead, wa, prose, faq, ctaLabel = "WhatsApp'tan yazın" }) => () => `<section class="s">
   <span class="eyebrow">${eyebrow}</span>
   <h1>${h1}</h1>
   <p class="lead">${lead}</p>
-  <p><a class="btn" href="${waLink(wa)}" rel="noopener">WhatsApp'tan yazın <span class="dot" aria-hidden="true"></span></a> <a class="btn ghost" href="/checkup/">Mevcut sitenizi ücretsiz test edin</a></p>
+  <p><a class="btn" href="${waLink(wa)}" rel="noopener">${escapeHtml(ctaLabel)} <span class="dot" aria-hidden="true"></span></a> <a class="btn ghost" href="/checkup/">Mevcut sitenizi ücretsiz test edin</a></p>
   <div class="prose">
     ${prose}
     <h2>Sık sorulanlar</h2>
@@ -646,9 +657,12 @@ const processHtml = `<h2>Nasıl çalışıyoruz?</h2>
 
 const kurumsalFaq = [
   { q: "Kurumsal web sitesi kaç sayfa olur?", a: "Çoğu işletme için 5-8 sayfa yeter: ana sayfa, hakkımızda, hizmetler, referanslar, iletişim ve gerekirse blog. Sayfa adları teklifte tek tek yazılır." },
-  { q: "Kurumsal web tasarım fiyatı ne kadar?", a: "Lara'da tanıtım siteleri 5.000 ₺'den başlar; sayfa sayısı, metin yazımı ve özel modüller fiyatı yükseltir. Piyasadaki aralıklar fiyat rehberinde kaynaklarıyla yer alıyor." },
+  { q: "Kurumsal web tasarım fiyatı ne kadar?", a: "Tanıtım siteleri 5.000 ₺'den başlar. Sayfa sayısı, özgün metin ve görsel ihtiyacı, dil seçenekleri, ürün kataloğu ve özel entegrasyonlar fiyatı belirler. Piyasa aralıkları fiyat rehberinde kaynaklarıyla yer alıyor." },
+  { q: "Teklif almak için neler gerekli?", a: "İşletmenizin faaliyet alanı, istediğiniz sayfalar, varsa örnek aldığınız siteler ve mevcut alan adınız başlangıç için yeterli. İlk görüşme ücretsiz; kapsam, takvim ve ücret yazılı teklifte kalem kalem belirtilir." },
+  { q: "Site yayına girdikten sonra kod ve alan adı kimin olur?", a: "Teslim koşulları teklifte yazılır. Proje kapsamında üretilen kod ve alan adı müşteriye teslim edilir; üçüncü taraf abonelikleri ve lisanslar ayrıca belirtilir." },
+  { q: "SEO çalışması fiyata dahil mi?", a: "Teknik başlangıç ayarları, sayfa başlıkları ve indekslenebilir yapı kurulum kapsamındadır. Sürekli içerik üretimi, rakip takibi ve kapsamlı SEO çalışması ayrı hizmettir." },
   { q: "Kurumsal e-posta da kuruluyor mu?", a: "Alan adınıza bağlı ad@firmaniz.com adresleri kurulabilir. E-posta hizmeti çoğu zaman ayrı bir abonelik ister; bu maliyet teklifte ayrıca yazılır." },
-  { q: "Hazır şablon mu kullanılıyor?", a: "Hayır, tasarım işletmenize göre çizilir ve kod size teslim edilir. Hazır tema isteyenler için örnek tasarımlar sayfası da var." },
+  { q: "Hazır şablon mu kullanılıyor?", a: "Tasarım işletmenizin ihtiyaçlarına göre hazırlanır. Hazır tema veya özel tasarım tercihi, bütçe ve ihtiyaçla birlikte değerlendirilir." },
 ];
 
 const kurumsal = {
@@ -660,19 +674,31 @@ const kurumsal = {
 kurumsal.body = landingBody({
   eyebrow: "Kurumsal web tasarım",
   h1: "Kurumsal <em>web sitesi</em> tasarımı",
-  lead: "Firmanızın ne yaptığını, kime hizmet verdiğini ve nasıl ulaşılacağını ilk ekranda anlatan, telefonda hızlı açılan kurumsal site. Tasarım, kod ve metin aynı elden.",
-  wa: "Merhaba, firmam için kurumsal web sitesi yaptırmak istiyorum.",
+  lead: "Yeni müşteri sizi araştırdığında firmanızın ne yaptığını, hangi işleri üstlendiğini ve nasıl teklif alınacağını net biçimde görsün. Mobilde hızlı açılan, hizmet ve ürünlerinizi doğru anlatan kurumsal web sitesi.",
+  wa: "Merhaba, firmam için kurumsal web sitesi teklifi almak istiyorum. Faaliyet alanım: ... İhtiyacım olan sayfalar: ... Mevcut sitem/alan adım: ...",
+  ctaLabel: "Kurumsal web sitesi için teklif isteyin",
   faq: kurumsalFaq,
-  prose: `<h2>Kurumsal sitede neler olur?</h2>
+  prose: `<h2>Kurumsal web sitesi kimler için?</h2>
+    <p>Hizmet firmaları, danışmanlar, klinikler, üreticiler, ihracatçılar ve B2B tedarikçiler için site; yalnızca kartvizit değil, satın alma öncesi güven ve teklif toplama noktasıdır. Ziyaretçi faaliyet alanınızı, kapasitenizi, hizmet bölgenizi ve doğru iletişim kişisini kolayca bulmalıdır.</p>
+    <h2>Kurumsal web sitesi neleri içermeli?</h2>
     <ul>
-      <li><strong>Net bir ana sayfa:</strong> hizmet adı, hizmet bölgesi ve tek bir iletişim düğmesi ilk ekranda.</li>
-      <li><strong>Hizmet sayfaları:</strong> her hizmet kendi sayfasında; Google ve yapay zekâ asistanları sizi bu sayfalardan bulur.</li>
-      <li><strong>Güven sayfaları:</strong> hakkımızda, referanslar, belgeler. Teklif isteyen firma önce bunlara bakar.</li>
-      <li><strong>İletişim:</strong> form, WhatsApp ve harita. Form gelen talepleri e-postanıza düşürür.</li>
-      <li><strong>Teknik temel:</strong> HTTPS, hız, mobil uyum, yapılandırılmış veri (schema) ve KVKK metni baştan dahil.</li>
+      <li><strong>Açık bir ana sayfa:</strong> ne yaptığınız, kime hizmet verdiğiniz ve teklif için atılacak ilk adım.</li>
+      <li><strong>Hizmet ve ürün sayfaları:</strong> her hizmetin kapsamı; üreticiyseniz kategori, ürün bilgisi, teknik özellik ve katalog.</li>
+      <li><strong>Güven bilgileri:</strong> firma geçmişi, ekip, belgeler, üretim kapasitesi ve gerçek referanslar.</li>
+      <li><strong>Teklif yolu:</strong> kısa iletişim formu, WhatsApp ve telefon bağlantısı; talebin doğru adrese ulaşması.</li>
+      <li><strong>Teknik temel:</strong> mobil uyum, HTTPS, hızlı sayfa, temel SEO alanları, indekslenebilir içerik ve yapılandırılmış veri.</li>
+    </ul>
+    <h2>Kurumsal web tasarım fiyatı nasıl belirlenir?</h2>
+    <p>Tanıtım siteleri 5.000 ₺'den başlar. Net teklif; sayfa sayısı, metin ve görsel üretimi, dil seçenekleri, ürün kataloğu, form alanları ve özel entegrasyonlara göre hazırlanır. Alan adı, hosting, e-posta ve lisans gibi yenilenen üçüncü taraf ücretleri teklifte ayrı gösterilir. <a href="/blog/web-sitesi-fiyatlari-2026/">2026 web sitesi fiyat rehberi</a> piyasa aralıklarını; <a href="/blog/web-sitesi-fiyatini-ne-belirler/">fiyatı belirleyen kalemler</a> ise kapsam farklarını açıklar.</p>
+    <h2>Teklif sürecini hızlandırmak için</h2>
+    <ul>
+      <li>Firmanızın faaliyet alanını ve hedef müşterisini yazın.</li>
+      <li>İstediğiniz sayfaları veya göstermek istediğiniz ürün/hizmetleri listeleyin.</li>
+      <li>Varsa mevcut sitenizi ve beğendiğiniz iki örneği paylaşın.</li>
+      <li>Çok dilli içerik, katalog, teklif formu veya özel entegrasyon ihtiyacınızı belirtin.</li>
     </ul>
     <h2>Hazır tema mı, özel tasarım mı?</h2>
-    <p>Hazır tema hızlı ve ucuzdur ama aynı görünümü başka firmalar da kullanır. Özel tasarım firmanıza göre çizilir. Farkları ve gerçek fiyat aralıkları <a href="/blog/web-sitesi-fiyatlari-2026/">2026 fiyat rehberinde</a>, sözleşmede neye bakılacağı <a href="/blog/web-sitesi-sozlesmesinde-olmasi-gerekenler/">bu yazıda</a>.</p>
+    <p>Hazır altyapı, standart ihtiyaçlarda daha ekonomik olabilir. Özel tasarım ise marka kimliği, içerik ve kullanıcı akışını işletmenize göre şekillendirir. Kararı yalnızca görsele göre değil; güncelleme kolaylığı, hız, sahiplik ve toplam maliyete göre verin. Sözleşmede neye bakılacağı <a href="/blog/web-sitesi-sozlesmesinde-olmasi-gerekenler/">bu yazıda</a>.</p>
     ${processHtml}`,
 });
 

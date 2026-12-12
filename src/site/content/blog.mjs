@@ -11,6 +11,7 @@ export const posts = [
     "targetQuery": "web sitesi fiyatları 2026, web sitesi kaç paraya yapılır, web sitesi kurma maliyeti",
     "published": "2026-11-11",
     "updated": "2026-12-12",
+    "related": ["web-sitesi-yaptirmak-istiyorum", "web-sitesi-fiyatini-ne-belirler", "freelance-mi-ajans-mi", "web-sitesi-sozlesmesinde-olmasi-gerekenler"],
     "body": [
       {
         "p": "Önce dürüst olayım: bu rakamlar bizim fiyatlarımız değil. 2026'da yayımlanan ajans ve yazılım rehberlerinden derlendi. Tek teklif alınca rakamın nereye oturduğunu görebilin diye topladım."
@@ -152,6 +153,7 @@ export const posts = [
     "targetQuery": "yapay zeka ile web sitesi yapılır mı, chatgpt ile web sitesi yapmak, yapay zeka web sitesi oluşturucu",
     "published": "2026-11-11",
     "updated": "2026-11-11",
+    "related": ["web-sitesi-yaptirmak-istiyorum", "web-sitesi-fiyatlari-2026", "freelance-mi-ajans-mi"],
     "body": [
       {
         "p": "Bu soruyu artık herkes soruyor: \"ChatGPT'ye yaptırsam olmaz mı?\" Dürüst cevap: çoğuna olur. Amaç araçları kötülemek değil, hangi durumda hangisinin yettiğini göstermek. Karar sizin."
@@ -223,6 +225,7 @@ export const posts = [
     "targetQuery": "web sitesi fiyatını ne belirler, web sitesi teklifi nasıl okunur, birden fazla teklif karşılaştırma",
     "published": "2026-11-11",
     "updated": "2026-12-12",
+    "related": ["web-sitesi-fiyatlari-2026", "web-sitesi-yaptirmak-istiyorum", "web-sitesi-sozlesmesinde-olmasi-gerekenler", "freelance-mi-ajans-mi"],
     "body": [
       {
         "p": "Üç yerden teklif aldınız. Biri çok ucuz, biri on katı. Hangisi doğru? Büyük ihtimalle üçü de farklı bir şeyin fiyatını verdi."
@@ -355,6 +358,7 @@ export const posts = [
     "targetQuery": "instagram mı web sitesi mi",
     "published": "2026-11-11",
     "updated": "2026-11-23",
+    "related": ["web-sitesi-yaptirmak-istiyorum", "web-sitem-var-musteri-gelmiyor", "web-sitesi-fiyatlari-2026"],
     "body": [
       {
         "p": "Dürüst cevap: her işletmenin siteye ihtiyacı yok. Sizi sadece tavsiyeyle buluyorlarsa ve takviminiz doluysa Instagram yeter. Ama aşağıdaki dört durumdan biri size uyuyorsa, sitesizlik her hafta müşteri kaybettiriyor demektir."
@@ -704,6 +708,7 @@ export const posts = [
     "targetQuery": "web sitesi neden müşteri getirmiyor",
     "published": "2026-11-11",
     "updated": "2026-12-12",
+    "related": ["yerel-seo-nedir", "yapay-zeka-aramalarinda-gorunmek", "web-sitesi-yaptirmak-istiyorum"],
     "body": [
       {
         "p": "Site yaptırdınız, para verdiniz, bekliyorsunuz. Telefon çalmıyor. Sorun çoğu zaman tasarımın güzelliği değil; aşağıdaki beş şeyden biridir. İlk beşini kendi telefonunuzdan on dakikada, Google ile ilgili son ikisini bir akşamda kontrol edebilirsiniz."
@@ -852,6 +857,7 @@ export const posts = [
     "targetQuery": "web tasarım sözleşmesinde nelere dikkat edilmeli",
     "published": "2026-11-11",
     "updated": "2026-11-23",
+    "related": ["web-sitesi-yaptirmak-istiyorum", "web-sitesi-fiyatlari-2026", "freelance-mi-ajans-mi"],
     "body": [
       {
         "p": "Web sitesi işlerinde en pahalı sorunlar site yapılırken değil, bir yıl sonra çıkar: ajansla yollar ayrılır ve sitenin aslında size ait olmadığını öğrenirsiniz. Aşağıdaki altı madde yazılı değilse imzalamadan önce yazdırın. Bu hukuki tavsiye değildir; büyük projelerde sözleşmeyi bir avukata gösterin."
@@ -2609,6 +2615,12 @@ export const posts = [
         "p": "Aynı iş için hazır altyapı yetiyor mu, yoksa özel yazılım mı gerekiyor; bunu kapsam netleşince birlikte konuşabiliriz. Site sahipliği tarafını [web sitesi yaptırmak istiyorum](/blog/web-sitesi-yaptirmak-istiyorum/) yazısında anlattım."
       },
       {
+        "h": "E-ticaret sitesi için teklif alın"
+      },
+      {
+        "p": "Yazılı teklif için ürün sayınızı ve varyantları, B2C/B2B satış modelinizi, mevcut site veya platformunuzu, ödeme-kargo tercihlerinizi ve gerekli entegrasyonları paylaşın. İlk görüşme ücretsizdir; kapsam, takvim ve teslim kalemleri teklif içinde netleşir. Teknik kapsamı [e-ticaret sitesi hizmet sayfasında](/e-ticaret-sitesi/) inceleyebilirsiniz."
+      },
+      {
         "h": "Kaynaklar"
       },
       {
@@ -2676,8 +2688,8 @@ export const posts = [
       "web-sitesi-sozlesmesinde-olmasi-gerekenler"
     ],
     "cta": {
-      "text": "E-ticaret sitenizin kapsamını konuşalım →",
-      "message": "Merhaba, e-ticaret sitesi kurmak istiyorum. Kapsamı konuşabilir miyiz?"
+      "text": "E-ticaret sitesi için teklif isteyin →",
+      "message": "Merhaba, e-ticaret sitesi için yazılı teklif almak istiyorum. Ürün sayısı ve varyantlar: ... Satış modeli (B2C/B2B): ... Mevcut site veya altyapı: ... Ödeme ve kargo tercihi: ... Gerekli entegrasyonlar: ..."
     }
   }
 ,

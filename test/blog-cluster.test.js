@@ -22,7 +22,7 @@ test("related posts render as an internal-link nav on the article page", () => {
     assert.ok(pillar.includes(`href="/blog/${slug}/"`), `pillar should link to ${slug}`);
   }
   // Posts without a cluster stay clean: no empty nav, no stray whitespace line.
-  const plain = postBody("web-sitesi-fiyatlari-2026");
+  const plain = postBody("web-sitesi-efekt-promptlari");
   assert.ok(!plain.includes("bl-related"), "no related nav without related posts");
   assert.doesNotMatch(plain, /[ \t]+\n/, "no trailing whitespace in the article chrome");
 });
@@ -96,5 +96,45 @@ test("the Google İşletme Profili cluster's SERP titles fit", () => {
   for (const slug of GBP_CLUSTER) {
     const title = (findPost(slug).metaTitle || findPost(slug).title);
     assert.ok([...title].length + " · ai-ulu".length <= 60, `${slug} metaTitle too long: ${title}`);
+  }
+});
+
+
+// The commercial web-design cluster moves informational searches toward the
+// matching service page instead of sending every reader to a generic directory.
+const WEB_DESIGN_CLUSTER = [
+  "web-sitesi-yaptirmak-istiyorum",
+  "web-sitesi-fiyatlari-2026",
+  "web-sitesi-fiyatini-ne-belirler",
+  "freelance-mi-ajans-mi",
+  "web-sitesi-sozlesmesinde-olmasi-gerekenler",
+];
+
+test("commercial web-design posts cross-link as a buyer-intent cluster", () => {
+  for (const slug of WEB_DESIGN_CLUSTER) {
+    const post = findPost(slug);
+    assert.ok(post, `missing commercial post ${slug}`);
+    assert.ok(post.related?.length, `${slug} needs related buyer-intent posts`);
+    const html = postBody(slug);
+    assert.match(html, /class="bl-related"/, `${slug} renders related links`);
+  }
+  const price = postBody("web-sitesi-fiyatlari-2026");
+  assert.ok(price.includes('href="/blog/web-sitesi-yaptirmak-istiyorum/"'));
+  const buyerGuide = postBody("web-sitesi-yaptirmak-istiyorum");
+  assert.ok(buyerGuide.includes('href="/blog/web-sitesi-fiyatlari-2026/"'));
+});
+
+test("commercial articles link to the matching service, not a generic directory", () => {
+  const expected = {
+    "web-sitesi-yaptirmak-istiyorum": "/kurumsal-web-tasarim/",
+    "web-sitesi-fiyatlari-2026": "/kurumsal-web-tasarim/",
+    "web-sitesi-fiyatini-ne-belirler": "/kurumsal-web-tasarim/",
+    "web-sitem-var-musteri-gelmiyor": "/seo-hizmeti/",
+    "yapay-zeka-aramalarinda-gorunmek": "/geo-hizmeti/",
+    "e-ticaret-sitesi-kurmak": "/e-ticaret-sitesi/",
+  };
+  for (const [slug, href] of Object.entries(expected)) {
+    const html = postBody(slug);
+    assert.ok(html.includes(`class="bl-service-link"`) && html.includes(`href="${href}"`), `${slug} should point to ${href}`);
   }
 });

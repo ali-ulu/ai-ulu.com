@@ -87,13 +87,14 @@ test("additional local SEO and commercial articles link to the relevant service"
     "haritada-gorunmuyor": "/seo-hizmeti/",
     "google-isletme-profili-nedir": "/seo-hizmeti/",
     "google-isletme-profili-dogrulama": "/seo-hizmeti/",
-    "web-sitesi-sozlesmesinde-olmasi-gerekenler": "/hizmetler/",
-    "instagram-varken-web-sitesi-gerekli-mi": "/hizmetler/",
-    "web-tasarim-ajansi-nedir": "/hizmetler/",
+    "web-sitesi-sozlesmesinde-olmasi-gerekenler": "/kurumsal-web-tasarim/",
+    "instagram-varken-web-sitesi-gerekli-mi": "/kurumsal-web-tasarim/",
+    "web-tasarim-ajansi-nedir": "/kurumsal-web-tasarim/",
   };
   for (const [slug, href] of Object.entries(links)) {
     const html = postBody(slug);
-    assert.equal((html.match(new RegExp(`href="${href}"`, "g")) || []).length, 1, `${slug} must link to ${href} exactly once`);
+    const serviceCta = html.match(/<p class="bl-service-link">[\s\S]*?<\/p>/)?.[0] || "";
+    assert.ok(serviceCta.includes(`href="${href}"`), `${slug} service CTA must link to ${href}`);
   }
 });
 

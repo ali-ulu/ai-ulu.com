@@ -106,3 +106,36 @@ test("each city page has a Service schema with its own city", () => {
     assert.ok(flat.includes(`"@id":"https://ai-ulu.com/${slug}-web-tasarim/#service"`), `${slug} service @id`);
   }
 });
+
+
+test("Afyon commercial page connects local search intent to relevant services", () => {
+  const afyon = renderPage(pages.find((p) => p.path === "/afyon-web-tasarim/"));
+  for (const href of [
+    'href="/checkup/"',
+    'href="/kurumsal-web-tasarim/"',
+    'href="/e-ticaret-sitesi/"',
+    'href="/seo-hizmeti/"',
+    'href="/blog/yerel-seo-nedir/"',
+    'href="/hizmetler/"',
+  ]) {
+    assert.ok(afyon.includes(href), `Afyon page should link to ${href}`);
+  }
+});
+
+
+test("corporate web design landing page answers buyer questions and offers a quote path", () => {
+  const page = pages.find((p) => p.path === "/kurumsal-web-tasarim/");
+  assert.ok(page, "corporate web design landing page exists");
+  const html = renderPage(page);
+  for (const text of [
+    "Kurumsal web sitesi için teklif isteyin",
+    "Kurumsal web tasarım fiyatı nasıl belirlenir?",
+    "Teklif sürecini hızlandırmak için",
+    "2026 web sitesi fiyat rehberi",
+    "kısa iletişim formu",
+    "5.000 ₺&#39;den başlar",
+  ]) {
+    assert.ok(html.includes(text), `corporate landing should include: ${text}`);
+  }
+  assert.match(html, /href="https:\/\/wa\.me\//, "corporate landing has a WhatsApp quote CTA");
+});

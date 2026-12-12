@@ -162,3 +162,18 @@ test("ChatGPT Business Hub article uses current eligibility details and links to
     assert.ok(faq.items.some((item) => item.q === question), `FAQ should include: ${question}`);
   }
 });
+
+
+test("e-commerce guide turns buyer research into a qualified quote request", () => {
+  const html = postBody("e-ticaret-sitesi-kurmak");
+  assert.ok(html.includes("E-ticaret sitesi için teklif alın"));
+  assert.ok(html.includes('href="/e-ticaret-sitesi/"'));
+  assert.ok(html.includes("İlk görüşme ücretsizdir"));
+  assert.ok(html.includes("E-ticaret sitesi için teklif isteyin"));
+  const cta = html.match(/href="(https:\/\/wa\.me\/[^"]+)"/);
+  assert.ok(cta, "e-commerce guide has a WhatsApp quote CTA");
+  const message = decodeURIComponent(cta[1]);
+  for (const field of ["Ürün sayısı", "B2C/B2B", "Mevcut site", "Ödeme ve kargo", "entegrasyonlar"]) {
+    assert.ok(message.includes(field), `quote message should ask for ${field}`);
+  }
+});
