@@ -1276,8 +1276,7 @@ export const pages = [
         ],
     body: () => `<section class="s">
       <header class="bl-head"><p class="eyebrow">Hizmet</p><h1>${service.h1}</h1></header>
-      <article class="prose">${service.body}</article>
-      ${service.slug === "hizmetler" ? "" : `<section class="s"><div class="prose"><h2>Sık sorulanlar</h2>${service.faq.map(([q, a]) => `<h3>${escapeHtml(q)}</h3><p>${escapeHtml(a)}</p>`).join("\n")}</div></section>`}
+      <article class="prose">${service.body}</article>${service.slug === "hizmetler" ? "" : `<section class="s"><div class="prose"><h2>Sık sorulanlar</h2>${service.faq.map(([q, a]) => `<h3>${escapeHtml(q)}</h3><p>${escapeHtml(a)}</p>`).join("\n")}</div></section>`}
     </section>`,
   })),
   ...landings,
