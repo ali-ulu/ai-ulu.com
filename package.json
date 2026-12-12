@@ -13,6 +13,7 @@
     "deploy": "npm run build && wrangler deploy",
     "preview": "npm run build && wrangler dev",
     "test": "node --test test/*.test.js",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-lines=90 --test-coverage-branches=70 --test-coverage-functions=90 test/*.test.js",
     "test:e2e": "npm run build && playwright test",
     "lint": "oxlint && stylelint \"src/site/assets/*.css\"",
     "check": "node scripts/check.mjs",
