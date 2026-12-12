@@ -8,7 +8,6 @@ export const nav = [
   { href: "/#paketler", label: "Paketler" },
   { href: "/blog/", label: "Blog", keep: true },
   { href: "/hakkimizda/", label: "Hakkında" },
-  { href: "/hizmetler/", label: "Hizmetler" },
   { href: "/checkup/", label: "Ücretsiz test" },
   { href: "/sss/", label: "SSS" },
 ];
