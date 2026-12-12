@@ -1267,15 +1267,17 @@ export const pages = [
       },
       faqLd(service.faq.map(([q, a]) => ({ q, a }))),
     ],
-    crumbs: [
-      { href: "/", label: "Ana sayfa" },
-      { href: "/hizmetler/", label: "Hizmetler" },
-      { href: `/${service.slug}/`, label: service.name },
-    ],
+    crumbs: service.slug === "hizmetler"
+      ? [{ href: "/", label: "Ana sayfa" }, { href: "/hizmetler/", label: "Hizmetler" }]
+      : [
+          { href: "/", label: "Ana sayfa" },
+          { href: "/hizmetler/", label: "Hizmetler" },
+          { href: `/${service.slug}/`, label: service.name },
+        ],
     body: () => `<section class="s">
       <header class="bl-head"><p class="eyebrow">Hizmet</p><h1>${service.h1}</h1></header>
       <article class="prose">${service.body}</article>
-      <section class="s"><div class="prose"><h2>Sık sorulanlar</h2>${service.faq.map(([q, a]) => `<h3>${escapeHtml(q)}</h3><p>${escapeHtml(a)}</p>`).join("\n")}</div></section>
+      ${service.slug === "hizmetler" ? "" : `<section class="s"><div class="prose"><h2>Sık sorulanlar</h2>${service.faq.map(([q, a]) => `<h3>${escapeHtml(q)}</h3><p>${escapeHtml(a)}</p>`).join("\n")}</div></section>`}
     </section>`,
   })),
   ...landings,
