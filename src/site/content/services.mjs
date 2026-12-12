@@ -43,7 +43,7 @@ const services = [
       ["SEO çalışması ne kadar sürer?", "Teknik inceleme ve düzeltme süresi kapsamla belirlenir. Organik görünürlükteki değişim için sabit bir süre veya sonuç garantisi verilemez."],
       ["Aylık çalışma zorunlu mu?", "Hayır. Tek seferlik teknik çalışma veya devam eden takip ayrı kapsamlar olarak teklif edilir."],
     ],
-    related: [["Ücretsiz site checkup", "/checkup/"], ["Kurumsal web tasarım", "/kurumsal-web-tasarim/"], ["GEO / AEO hizmeti", "/geo-hizmeti/"], ["Yerel SEO rehberi", "/blog/yerel-seo-nedir/"]],
+    related: [["Ücretsiz site checkup", "/checkup/"], ["Kurumsal web tasarım", "/kurumsal-web-tasarim/"], ["GEO / AEO hizmeti", "/geo-hizmeti/"], ["Yerel SEO rehberi", "/blog/yerel-seo-nedir/"], ["Tüm hizmetler", "/hizmetler/"]],
   },
   {
     slug: "geo-hizmeti",
@@ -65,7 +65,7 @@ const services = [
       ["llms.txt tek başına yeterli mi?", "Hayır. Bu dosya yardımcı bir içerik özeti olabilir; tek başına Google sıralaması veya yapay zekâ yanıtlarında görünürlük sağlamaz."],
       ["GEO ile SEO aynı mı?", "Teknik temellerin bir bölümü ortaktır. SEO klasik arama görünürlüğünü; GEO/AEO ise üretken sistemlerin kaynakları bulup anlamasını da kapsayan daha geniş bir hazırlığı ele alır."],
     ],
-    related: [["Ücretsiz GEO checkup", "/checkup/"], ["SEO hizmeti", "/seo-hizmeti/"], ["Çalışmalar", "/calismalar/"], ["Yapay zekâ görünürlüğü yazıları", "/blog/"]],
+    related: [["Ücretsiz GEO checkup", "/checkup/"], ["SEO hizmeti", "/seo-hizmeti/"], ["Çalışmalar", "/calismalar/"], ["Yapay zekâ görünürlüğü yazıları", "/blog/"], ["Tüm hizmetler", "/hizmetler/"]],
   },
   {
     slug: "e-ticaret-sitesi",
@@ -87,7 +87,7 @@ const services = [
       ["Ödeme kuruluşu hesabını kim açar?", "Hesap işletme adına açılır. Başvuru ve teknik entegrasyon kapsamı, seçilen sağlayıcıya göre belirlenir."],
       ["Ürünleri ben ekleyebilir miyim?", "Yönetim paneli bulunan kurulumlarda ürün ve stok yönetimi işletme tarafından yapılabilir. Eğitim ve veri aktarımı kapsamı teklifte belirtilir."],
     ],
-    related: [["Özel web yazılımı", "/ozel-web-yazilimi/"], ["SEO hizmeti", "/seo-hizmeti/"], ["E-ticaret kurulum rehberi", "/blog/e-ticaret-sitesi-kurmak/"], ["Kurumsal web tasarım", "/kurumsal-web-tasarim/"]],
+    related: [["Özel web yazılımı", "/ozel-web-yazilimi/"], ["SEO hizmeti", "/seo-hizmeti/"], ["E-ticaret kurulum rehberi", "/blog/e-ticaret-sitesi-kurmak/"], ["Kurumsal web tasarım", "/kurumsal-web-tasarim/"], ["Tüm hizmetler", "/hizmetler/"]],
   },
   {
     slug: "ozel-web-yazilimi",
