@@ -38,9 +38,18 @@ const serviceByPost = {
   "haritada-gorunmuyor": ["/seo-hizmeti/", "yerel SEO hizmeti"],
   "google-isletme-profili-nedir": ["/seo-hizmeti/", "SEO hizmeti"],
   "google-isletme-profili-dogrulama": ["/seo-hizmeti/", "SEO hizmeti"],
-  "web-sitesi-sozlesmesinde-olmasi-gerekenler": ["/hizmetler/", "tüm hizmetler"],
-  "instagram-varken-web-sitesi-gerekli-mi": ["/hizmetler/", "tüm hizmetler"],
-  "web-tasarim-ajansi-nedir": ["/hizmetler/", "tüm hizmetler"],
+  "yerel-seo-nedir": ["/seo-hizmeti/", "yerel SEO çalışması"],
+  "web-sitem-var-musteri-gelmiyor": ["/seo-hizmeti/", "SEO hizmeti"],
+  "yapay-zeka-aramalarinda-gorunmek": ["/geo-hizmeti/", "GEO / AEO hizmeti"],
+  "web-sitesi-fiyatlari-2026": ["/kurumsal-web-tasarim/", "kurumsal web tasarım"],
+  "web-sitesi-fiyatini-ne-belirler": ["/kurumsal-web-tasarim/", "kurumsal web tasarım"],
+  "yapay-zeka-ile-web-sitesi-yapmak": ["/kurumsal-web-tasarim/", "kurumsal web tasarım"],
+  "instagram-varken-web-sitesi-gerekli-mi": ["/kurumsal-web-tasarim/", "kurumsal web tasarım"],
+  "web-sitesi-sozlesmesinde-olmasi-gerekenler": ["/kurumsal-web-tasarim/", "kurumsal web tasarım"],
+  "web-sitesi-yaptirmak-istiyorum": ["/kurumsal-web-tasarim/", "kurumsal web tasarım"],
+  "freelance-mi-ajans-mi": ["/kurumsal-web-tasarim/", "kurumsal web tasarım"],
+  "web-tasarim-ajansi-nedir": ["/kurumsal-web-tasarim/", "kurumsal web tasarım"],
+  "e-ticaret-sitesi-kurmak": ["/e-ticaret-sitesi/", "e-ticaret sitesi hizmeti"],
 };
 
 export function postBody(slug) {
