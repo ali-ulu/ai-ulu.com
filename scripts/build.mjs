@@ -46,11 +46,11 @@ const SOURCES = {
   "/calismalar/": ["src/site/components/work.mjs", "src/site/content/work.mjs"],
   "/checkup/": ["src/site/pages.mjs", "src/checkup.js"],
   "/hizmetler/": ["src/site/content/services.mjs", "src/site/pages.mjs"],
-  "/seo-hizmeti/": ["src/site/content/services.mjs"],
-  "/geo-hizmeti/": ["src/site/content/services.mjs"],
-  "/e-ticaret-sitesi/": ["src/site/content/services.mjs"],
-  "/ozel-web-yazilimi/": ["src/site/content/services.mjs"],
-  "/web-sitesi-bakim/": ["src/site/content/services.mjs"],
+  "/seo-hizmeti/": ["src/site/content/services.mjs", "src/site/pages.mjs"],
+  "/geo-hizmeti/": ["src/site/content/services.mjs", "src/site/pages.mjs"],
+  "/e-ticaret-sitesi/": ["src/site/content/services.mjs", "src/site/pages.mjs"],
+  "/ozel-web-yazilimi/": ["src/site/content/services.mjs", "src/site/pages.mjs"],
+  "/web-sitesi-bakim/": ["src/site/content/services.mjs", "src/site/pages.mjs"],
   "/sablonlar/": ["apps/sablonlar/index.html", "apps/sablonlar/src"],
 };
 function lastmod(path) {
