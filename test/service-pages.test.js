@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { pages, renderPage } from "../src/site/pages.mjs";
 import { posts } from "../src/site/content/blog.mjs";
+import { postBody } from "../src/site/components/blog.mjs";
 
 const expected = [
   "/hizmetler/",
@@ -77,5 +78,21 @@ test("commercial blog posts link contextually to the matching service pages", ()
     assert.ok(post, "missing blog post: " + slug);
     const body = JSON.stringify(post.body);
     for (const path of paths) assert.ok(body.includes(path), slug + " must link to " + path);
+  }
+});
+
+
+test("additional local SEO and commercial articles link to the relevant service", () => {
+  const links = {
+    "haritada-gorunmuyor": "/seo-hizmeti/",
+    "google-isletme-profili-nedir": "/seo-hizmeti/",
+    "google-isletme-profili-dogrulama": "/seo-hizmeti/",
+    "web-sitesi-sozlesmesinde-olmasi-gerekenler": "/hizmetler/",
+    "instagram-varken-web-sitesi-gerekli-mi": "/hizmetler/",
+    "web-tasarim-ajansi-nedir": "/hizmetler/",
+  };
+  for (const [slug, href] of Object.entries(links)) {
+    const html = postBody(slug);
+    assert.equal((html.match(new RegExp(`href="${href}"`, "g")) || []).length, 1, `${slug} must link to ${href} exactly once`);
   }
 });
