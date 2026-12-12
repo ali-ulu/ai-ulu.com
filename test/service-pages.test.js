@@ -29,6 +29,8 @@ test("service pages have canonical route metadata, service schema and visible FA
     const html = page.body();
     assert.match(html, /<h1[ >]/, `/${slug}/ needs one visible H1`);
     assert.match(html, /Sık sorulanlar|Sık sorulan|sık sorulan/i, `/${slug}/ needs visible FAQ content`);
+    const faq = page.jsonLd.find((node) => node["@type"] === "FAQPage");
+    assert.equal([...html.matchAll(/<h3[ >]/g)].length, faq.mainEntity.length, `/${slug}/ FAQ schema must match visible questions`);
     assert.doesNotMatch(html, /\d[\d.]*\s*(?:₺|TL)/, `/${slug}/ must not publish unapproved service prices`);
     for (const [, href] of html.matchAll(/href="(\/[^"#?]*)(?:#[^"]*)?"/g)) {
       assert.ok(routes.has(href) || href === "/", `/${slug}/ links to missing internal route ${href}`);
@@ -36,7 +38,7 @@ test("service pages have canonical route metadata, service schema and visible FA
   }
 });
 
-test("the service hub is reachable from the main navigation and footer", async () => {
+test("legacy service hub URLs redirect to the new directory", async () => {\n  const { readFile } = await import("node:fs/promises");\n  const build = await readFile(new URL("../scripts/build.mjs", import.meta.url), "utf8");\n  assert.match(build, /^\\/services\\s+\\/hizmetler\\/\\s+301$/m);\n  assert.match(build, /^\\/services\\/\\s+\\/hizmetler\\/\\s+301$/m);\n  assert.match(build, /^\\/tr\\/hizmetler\\s+\\/hizmetler\\/\\s+301$/m);\n  assert.match(build, /^\\/tr\\/hizmetler\\/\\s+\\/hizmetler\\/\\s+301$/m);\n});\n\ntest("the service hub is reachable from the main navigation and footer", async () => {
   const { nav, footerLinks } = await import("../src/site/content/site-content.mjs");
   assert.ok(nav.some((item) => item.href === "/hizmetler/"));
   assert.ok(footerLinks.some((item) => item.href === "/hizmetler/"));
