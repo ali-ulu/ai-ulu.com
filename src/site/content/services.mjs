@@ -177,7 +177,7 @@ const renderBody = (service) => () => `<section class="s">
     <p>Bu hizmet için sabit bir fiyatı her projeye uygulamak doğru olmaz. Mevcut sistem, iş kapsamı, entegrasyon ve içerik ihtiyacı incelendikten sonra kalem kalem yazılı teklif verilir. Teklifte bulunmayan işler kapsam dışıdır.</p>
     <h2>Sık sorulanlar</h2>
     ${service.faq.map(([q, a]) => `<h3>${escapeHtml(q)}</h3><p>${escapeHtml(a)}</p>`).join("\n")}
-    ${service.related?.length ? `<nav aria-label="İlgili hizmetler"><h2>İlgili sayfalar</h2><ul>${service.related.map(([label, href]) => `<li><a href="${href}">${escapeHtml(label)}</a></li>`).join("\n")}</ul></nav>` : service.slug === "hizmetler" ? "" : `<nav aria-label="Hizmet sayfaları"><h2>Hizmet sayfaları</h2><ul>${services.filter((s) => s.slug !== "hizmetler").map((s) => `<li><a href="/${s.slug}/">${escapeHtml(s.name)}</a></li>`).join("\n")}</ul></nav>`}
+${service.related?.length ? `<nav aria-label="İlgili hizmetler"><h2>İlgili sayfalar</h2><ul>${service.related.map(([label, href]) => `<li><a href="${href}">${escapeHtml(label)}</a></li>`).join("\n")}</ul></nav>` : service.slug === "hizmetler" ? "" : `<nav aria-label="Hizmet sayfaları"><h2>Hizmet sayfaları</h2><ul>${services.filter((s) => s.slug !== "hizmetler").map((s) => `<li><a href="/${s.slug}/">${escapeHtml(s.name)}</a></li>`).join("\n")}</ul></nav>`}
   </div>
 </section>`;
 
