@@ -75,8 +75,7 @@ export function postBody(slug) {
         <p class="bl-meta"><span class="bl-author">Yazan: <a href="/hakkimizda/" rel="author">${escapeHtml(site.owner)}</a></span> · <time datetime="${post.published}">${trDate(post.published)}</time>${updated}</p>
       </header>
       <article class="prose bl-post">
-        ${post.body.map(block).join("\n        ")}
-        ${serviceLink}
+        ${post.body.map(block).join("\n        ")}${serviceLink ? `\n        ${serviceLink}` : ""}
         <p class="bl-cta"><a class="btn" href="${waLink(cta.message)}" rel="noopener">${escapeHtml(cta.text)}</a></p>
       </article>${relatedNav ? `\n      ${relatedNav}` : ""}
       <nav class="bl-back" aria-label="Blog">
