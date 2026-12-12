@@ -122,8 +122,8 @@ test("Afyon commercial page answers local buyer intent and routes qualified quot
   ]) {
     assert.ok(afyon.includes(text), `Afyon page should explain: ${text}`);
   }
-  assert.match(afyon, /href="https:\\/\\/wa\\.me\\//, "Afyon page has a contextual WhatsApp quote CTA");
-  assert.equal((afyon.match(/<h1[\\s>]/g) ?? []).length, 1, "Afyon page has exactly one h1");
+  assert.match(afyon, /href="https:\/\/wa\.me\//, "Afyon page has a contextual WhatsApp quote CTA");
+  assert.equal((afyon.match(/<h1[\s>]/g) ?? []).length, 1, "Afyon page has exactly one h1");
 });
 
 test("Afyon commercial page connects local search intent to relevant services", () => {
