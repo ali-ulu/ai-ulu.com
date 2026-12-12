@@ -498,11 +498,14 @@ ${checkupExplain()}`;
 // The one city where meetings can be face to face. Everywhere else is online,
 // so only Afyon gets a local page; a page per city would be a doorway page.
 const afyonFaq = [
-  { q: "Afyon'da web sitesi kaç para?", a: "Tanıtım siteleri 5.000 ₺'den başlar. Kesin fiyat, kapsamı konuştuktan sonra 24 saat içinde yazılı teklifte netleşir." },
-  { q: "Ne kadar sürede hazır olur?", a: "Tanıtım sitesi en fazla 3 günde yayında. Büyük siteler ve uygulamalar daha uzun sürer; takvim teklifte yazılıdır." },
-  { q: "Afyon'daki üretim ve ticaret firmaları için katalog sitesi yapıyor musunuz?", a: "Evet. Mermer, gıda ve üretim firmaları için ürünleri kategoriyle sunan, teknik bilgileri gösteren ve teklif talebi toplayan katalog siteleri hazırlanabilir. Kapsam ürün sayısı ve ihtiyaçlara göre belirlenir." },
-  { q: "Mevcut web sitemi yenileyebilir misiniz?", a: "Evet. Önce mevcut sitenin içerik, mobil kullanım, teknik durum ve iletişim akışını incelerim. İşe yarayan sayfaları koruyup gerekli değişiklikleri kapsam ve teklif içinde netleştiririz." },
-  { q: "Afyon dışındaki işletmelerle çalışıyor musunuz?", a: "Evet. Diğer şehirlerde görüşme ve teslim online yapılır; süreç ve fiyat aynıdır." },
+  { q: "Afyon'da web sitesi kaç para?", a: "Tanıtım sitesi fiyatları 5.000 ₺'den başlar. Sayfa sayısı, içerik ve fotoğraf ihtiyacı, ürün kataloğu, dil seçenekleri ve özel işlevler toplam fiyatı belirler. Kapsam netleşince yazılı teklif sunulur." },
+  { q: "Afyon'daki işletmem için nasıl bir site gerekir?", a: "Amaç müşterinin sizi aramasıysa hizmet ve iletişim sayfaları; ürünleri karşılaştırıp teklif alması gerekiyorsa katalog ve teklif formu; doğrudan sipariş vermesi gerekiyorsa e-ticaret altyapısı gerekir. Önce satış sürecini netleştirir, sonra doğru kapsamı seçeriz." },
+  { q: "Mermer, gıda ve üretim firmalarına katalog sitesi yapıyor musunuz?", a: "Evet. Ürünleri kategori, ölçü, teknik özellik ve fotoğraflarla sunan; alıcının ürün veya proje için teklif isteyebildiği katalog siteleri hazırlanabilir. Ürün sayısı, varyantlar ve dil ihtiyacı teklife dahil edilir." },
+  { q: "Otel, termal tesis ve turizm işletmeleri için ne yapılabilir?", a: "Oda ve hizmetleri tanıtan, konum ve iletişim bilgilerini görünür kılan; rezervasyon veya WhatsApp talebini kolaylaştıran siteler yapılabilir. Online ödeme ya da kanal yönetimi gerekiyorsa ayrıca kapsamlandırılır." },
+  { q: "Google'da Afyon aramalarında üst sıralara çıkar mısınız?", a: "Belirli bir sıra garanti edilmez. Teknik SEO, sayfa içeriği, Google İşletme Profili bilgilerinin tutarlılığı ve işletmenin gerçek yerel görünürlüğü birlikte ele alınır. Yapılan işler ve ölçüm yöntemi teklifte netleştirilir." },
+  { q: "Mevcut web sitemi yenileyebilir misiniz?", a: "Evet. Önce mevcut sayfaları, mobil kullanımı, açılış hızını, Google görünürlüğünü ve iletişim akışını incelerim. İşe yarayan içerik ve URL'leri koruyarak yenileme kapsamını belirleriz." },
+  { q: "Site ve alan adı kimin adına olur?", a: "Alan adı ve gerekli hesaplar sizin adınıza açılır. Ödeme tamamlandığında üzerinde anlaşılan tasarım, kod ve içerik teslim edilir. Sürekli bakım veya üçüncü taraf abonelikleri varsa teklif içinde ayrıca belirtilir." },
+  { q: "Afyon dışındaki ilçelerden veya şehirlerden çalışabilir miyiz?", a: "Evet. Afyonkarahisar merkez ve ilçelerindeki işletmelerle telefon veya görüntülü görüşmeyle çalışabiliriz. Diğer şehirlerde de süreç online yürür." },
 ];
 
 const afyonServiceLd = () => ({
@@ -518,38 +521,51 @@ const afyonServiceLd = () => ({
 });
 
 const afyonBody = () => `<section class="s">
-  <span class="eyebrow">Afyonkarahisar</span>
-  <h1>Afyonkarahisar <em>web tasarım</em>: Afyon'da web sitesi</h1>
-  <p class="lead">Lara Afyonkarahisar'da. Afyon web tasarım işini baştan sona ben yapıyorum: tasarım, kod ve metin aynı elden çıkar.</p>
-  <p><a class="btn" href="${waLink("Merhaba, Afyon'daki işletmem için web sitesi yaptırmak istiyorum.")}" rel="noopener">WhatsApp'tan yazın <span class="dot" aria-hidden="true"></span></a> <a class="btn ghost" href="/checkup/">Mevcut sitenizi ücretsiz test edin</a></p>
+  <span class="eyebrow">Afyonkarahisar · Web tasarım</span>
+  <h1>Afyon web tasarım: işletmenize müşteri kazandıran web sitesi</h1>
+  <p class="lead">Afyonkarahisar'daki işletmeniz için yalnızca internette görünen değil; hizmetinizi anlatan, güven oluşturan ve ziyaretçiyi arama, WhatsApp veya teklif talebine yönlendiren web sitesi hazırlıyorum. Tasarım, kod ve içerik tek elden ilerler.</p>
+  <p><a class="btn" href="${waLink("Merhaba, Afyonkarahisar'daki işletmem için web sitesi teklifi almak istiyorum. İşletmemin faaliyet alanı: ____. İhtiyacım: ____. Mevcut web sitem: ____.")}" rel="noopener">Web sitesi için teklif isteyin <span class="dot" aria-hidden="true"></span></a> <a class="btn ghost" href="/checkup/">Mevcut sitenizi ücretsiz test edin</a></p>
   <div class="prose">
-    <h2>Afyon web tasarımı: ne yapıyorum?</h2>
+    <h2>Afyon'daki işletmeler için hangi web sitesi?</h2>
+    <p>Her işletmenin müşterisi aynı şeyi aramaz. Bu nedenle tasarıma başlamadan önce müşterinin sizi nasıl bulduğunu, hangi bilgiyi görmek istediğini ve nasıl iletişime geçtiğini belirleriz.</p>
     <ul>
-      <li><strong>Tanıtım sitesi:</strong> ne iş yaptığınızı, nerede olduğunuzu ve nasıl ulaşılacağını ilk ekranda söyleyen, telefonda hızlı açılan site.</li>
-      <li><strong>Katalog ve teklif sitesi:</strong> ürün listesi ve "fiyat isteyin" formu. Afyon'un mermer, gıda ve üretim firmaları için uygun.</li>
-      <li><strong>Randevu ve sipariş:</strong> WhatsApp'a düşen hazır mesaj ya da takvimli randevu.</li>
-      <li><strong>Google İşletme Profili:</strong> haritadaki kaydınızın siteyle aynı bilgiyi göstermesi. Ayrıntılar <a href="/blog/google-isletme-profili-nedir/">bu yazıda</a>.</li>
+      <li><strong>Mermer, doğal taş ve üretim:</strong> ürün ve uygulama fotoğrafları, ebat veya teknik özellikler, üretim kapasitesi ve alıcıların proje bazlı teklif isteyebileceği katalog yapısı.</li>
+      <li><strong>Gıda, tarım ve hayvancılık:</strong> ürün grupları, üretim ve kalite bilgileri, dağıtım bölgeleri, bayi veya toptan alıcı iletişim formu.</li>
+      <li><strong>Termal turizm, otel ve konaklama:</strong> oda ve tesis bilgileri, konum, hizmetler, fotoğraflar ve rezervasyon talebine giden açık bir yol.</li>
+      <li><strong>Mağaza ve yerel hizmet işletmeleri:</strong> hizmet listesi, çalışma saatleri, konum, sık sorulan sorular ve tek dokunuşla arama veya WhatsApp.</li>
+      <li><strong>Profesyonel hizmetler:</strong> uzmanlık alanları, çalışma süreci, güven veren açıklamalar ve nitelikli başvuru formu.</li>
     </ul>
-    <h2>Nasıl çalışıyoruz?</h2>
+    <h2>Site ziyaretçisini nasıl talebe dönüştürür?</h2>
+    <p>Sayfa yalnızca işletmenizi anlatmakla kalmamalı. Ziyaretçi ilk ekranda ne sunduğunuzu anlamalı; ürün veya hizmet ayrıntılarına ulaşmalı; fiyat, randevu ya da teklif için ne yapacağını görmeli.</p>
+    <ul>
+      <li>Her hizmet veya ürün grubu için anlaşılır başlık ve açıklama.</li>
+      <li>Telefon ekranında kolay kullanılan arama, WhatsApp ve teklif bağlantıları.</li>
+      <li>İşletmenin gerçek adres, telefon, çalışma saati ve hizmet alanıyla tutarlı iletişim bilgileri.</li>
+      <li>Formlarda yalnızca teklif hazırlamak için gereken sorular; örneğin ürün grubu, adet, ölçü veya talep edilen hizmet.</li>
+    </ul>
+    <h2>Fiyatı ne belirler?</h2>
+    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar. Toplam fiyatı sayfa sayısı, metin ve fotoğraf hazırlığı, ürün kataloğunun büyüklüğü, çoklu dil, rezervasyon veya teklif akışı ve dış sistem entegrasyonları belirler. Piyasa aralıklarını <a href="/blog/web-sitesi-fiyatlari-2026/">2026 web sitesi fiyat rehberinde</a>, kapsamı etkileyen kalemleri <a href="/blog/web-sitesi-fiyatini-ne-belirler/">web sitesi fiyatını ne belirler?</a> yazısında anlattım.</p>
+    <h2>Google'da yerel görünürlük</h2>
+    <p>Afyon'da web tasarım aramalarında görünmek yalnızca sayfada şehir adının geçmesine bağlı değildir. Sayfanın gerçek hizmeti açıklaması, teknik olarak taranabilir olması, işletme iletişim bilgilerinin tutarlı olması ve Google İşletme Profili'nin doğru yönetilmesi gerekir. Yerel SEO çalışmasının kapsamını <a href="/seo-hizmeti/">SEO hizmeti</a> sayfasında, temel adımları <a href="/blog/yerel-seo-nedir/">yerel SEO rehberinde</a> bulabilirsiniz. Hiçbir çalışma belirli bir sıralama garantisi vermez.</p>
+    <h2>Çalışma süreci ve teslim</h2>
     <ol>
-      <li><strong>Görüşme:</strong> ücretsiz.</li>
-      <li><strong>Yazılı teklif:</strong> 24 saat içinde. Teklifte yazmayan iş kapsam dışıdır.</li>
-      <li><strong>Süre:</strong> tanıtım sitesi en fazla 3 günde yayında.</li>
-      <li><strong>Yayın:</strong> alan adı ve dosyalar sizin adınıza. Sonraki değişiklikler aynı kişiyle.</li>
+      <li><strong>İhtiyaç görüşmesi:</strong> işletmenizi, hedef müşteriyi ve sitenin hangi talebi toplamasını istediğinizi konuşuruz.</li>
+      <li><strong>Yazılı teklif:</strong> sayfalar, işlevler, teslim takvimi ve ücret netleşir. Teklifte olmayan işler kapsam dışıdır.</li>
+      <li><strong>Tasarım ve geliştirme:</strong> mobil kullanım, içerik ve iletişim akışı birlikte hazırlanır; ara sürümü görürsünüz.</li>
+      <li><strong>Test ve yayın:</strong> formlar, bağlantılar ve farklı ekranlar kontrol edilir. Alan adı ve hesaplar sizin adınıza olur.</li>
     </ol>
-    <h2>Fiyat</h2>
-    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>, piyasa aralıkları <a href="/blog/web-sitesi-fiyatlari-2026/">2026 fiyat rehberinde</a>.</p>
-    <h2>Web sitesi ve Google görünürlüğü</h2>
-    <p>Bir web sitesinin yayında olması, Google'da otomatik olarak üst sıralarda çıkacağı anlamına gelmez. Sayfa yapısı, teknik SEO, işletme bilgilerinin tutarlılığı ve yerel arama sinyalleri birlikte değerlendirilmelidir. Teknik inceleme için <a href="/seo-hizmeti/">SEO hizmeti</a> sayfasına, temel adımlar için <a href="/blog/yerel-seo-nedir/">yerel SEO rehberine</a> bakabilirsiniz.</p>
-    <h2>İhtiyacınıza göre doğru başlangıç</h2>
+    <h2>İhtiyacınıza göre doğru hizmet</h2>
     <ul>
-      <li><strong>Yeni kurumsal site:</strong> <a href="/kurumsal-web-tasarim/">kurumsal web tasarım</a> kapsamını inceleyin.</li>
-      <li><strong>Ürün kataloğu ve online satış:</strong> <a href="/e-ticaret-sitesi/">e-ticaret sitesi</a> hizmetine bakın.</li>
-      <li><strong>Mevcut sitenin sorunu:</strong> <a href="/checkup/">ücretsiz site checkup</a> ile başlayın; kapsamlı teknik çalışma için <a href="/seo-hizmeti/">SEO hizmetini</a> değerlendirin.</li>
+      <li><strong>Kurumsal tanıtım ve hizmet sayfaları:</strong> <a href="/kurumsal-web-tasarim/">kurumsal web tasarım</a>.</li>
+      <li><strong>Ürünleri internetten satmak:</strong> <a href="/e-ticaret-sitesi/">e-ticaret sitesi</a>.</li>
+      <li><strong>Google ve yerel arama görünürlüğü:</strong> <a href="/seo-hizmeti/">SEO hizmeti</a>.</li>
+      <li><strong>Mevcut sitenin teknik durumunu görmek:</strong> <a href="/checkup/">ücretsiz site checkup</a>.</li>
     </ul>
-    <p>Diğer çalışma alanlarını <a href="/hizmetler/">hizmetler sayfasında</a> görebilirsiniz.</p>
+    <h2>Afyon web tasarım teklifi alın</h2>
+    <p>İlk görüşme için işletmenizin faaliyet alanını, mevcut web sitenizi (varsa) ve müşterilerinizin sizden hangi ürün veya hizmet için teklif almasını istediğinizi paylaşmanız yeterli. İhtiyacı netleştirip kapsamı yazılı olarak sunarım.</p>
+    <p><a class="btn" href="${waLink("Merhaba, Afyonkarahisar'daki işletmem için web sitesi teklifi almak istiyorum. Faaliyet alanım: ____. İstediğim site/özellikler: ____. Ürün veya hizmetlerim: ____. Mevcut sitem: ____.")}" rel="noopener">Afyon web tasarım için teklif isteyin <span class="dot" aria-hidden="true"></span></a></p>
     <h2>Sık sorulanlar</h2>
-    ${afyonFaq.map((f) => `<p><strong>${escapeHtml(f.q)}</strong> ${escapeHtml(f.a)}</p>`).join("\n    ")}
+    ${afyonFaq.map((f) => `<p><strong>${escapeHtml(f.q)}</strong> ${escapeHtml(f.a)}</p>`).join("\\n    ")}
   </div>
 </section>`;
 
