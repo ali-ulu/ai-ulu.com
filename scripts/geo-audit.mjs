@@ -1097,14 +1097,14 @@ export function evaluate({ home, site, httpRes, ua }) {
         ? warn("content", "author", "Görünür yazar", 2, 1, `${authorPages}/${contentPages.length} içerik sayfasında yazar var.`, "Her yazıya görünür yazar adı ve Person bağlantısı ekleyin.", "high")
         : fail("content", "author", "Görünür yazar", 2, "İçerik sayfalarında yazar adı yok.", "Her yazıya görünür yazar adı ve Person bağlantısı ekleyin.", "high"));
   checks.push(!contentPages.length
-    ? pass("content", "date", "Görünür tarih", 2, "İçerik sayfası bulunmadığı için uygulanmıyor.", "Blog eklediğinizde yayın/güncelleme tarihi gösterin.")
+    ? pass("content", "date", "Görünür tarih", 2, "İçerik sayfası bulunmadığı için uygulanmıyor.", "Blog eklediğinizde <time> ile yayın/güncelleme tarihi gösterin.")
     : futureDatePages > 0
       ? fail("content", "date", "Görünür tarih", 2, `${futureDatePages} sayfada gelecekte bir tarih var.`, "Tarihleri gerçek yayın veya güncelleme tarihine çekin.", "high")
       : datePages === contentPages.length
         ? pass("content", "date", "Görünür tarih", 2, "Tüm içerik sayfalarında geçerli tarih var.", "Tarihleri koruyun.")
         : datePages > 0
-          ? warn("content", "date", "Görünür tarih", 2, 1, `${datePages}/${contentPages.length} içerik sayfasında tarih var.`, "Her yazıya görünür yayın ve güncelleme tarihi ekleyin.", "medium")
-          : fail("content", "date", "Görünür tarih", 2, "İçerik sayfalarında tarih yok.", "Her yazıya görünür yayın ve güncelleme tarihi ekleyin.", "medium"));
+          ? warn("content", "date", "Görünür tarih", 2, 1, `${datePages}/${contentPages.length} içerik sayfasında tarih var.`, "Her yazıya <time> ile görünür yayın ve güncelleme tarihi ekleyin.", "medium")
+          : fail("content", "date", "Görünür tarih", 2, "İçerik sayfalarında yayın veya güncelleme tarihi görünmüyor.", "Her yazıya <time> ile görünür yayın ve güncelleme tarihi ekleyin.", "medium"));
   checks.push(faqContentPages > 0
     ? pass("content", "faq-content", "SSS / soru-cevap", 1, `${faqContentPages} sayfada SSS veya soru başlığı var.`, "Soruları güncel tutun.")
     : fail("content", "faq-content", "SSS / soru-cevap", 1, "SSS veya soru-cevap bölümü yok.", "Her hizmet sayfasına 3-5 soruluk SSS ekleyin.", "medium"));
@@ -1239,7 +1239,7 @@ export function evaluate({ home, site, httpRes, ua }) {
     ? pass("brand", "kg", "Bilgi grafiği kaydı", 2, `${pillars.join(", ")} bağlı (${pillars.length}/4 sütun).`, "Kaydı güncel tutun.")
     : pillars.length === 1
       ? warn("brand", "kg", "Bilgi grafiği kaydı", 2, 1, `Yalnızca ${pillars[0]} bağlı.`, "En az 2 bilgi grafiği sütunu (Wikipedia, Wikidata, LinkedIn, Crunchbase) ekleyin.", "low")
-      : fail("brand", "kg", "Bilgi grafiği kaydı", 2, "Bilgi grafiği bağlantısı yok.", "Varsa Wikidata/Crunchbase kaydı oluşturup sameAs'e ekleyin; yoksa uydurmayın.", "low"));
+      : fail("brand", "kg", "Bilgi grafiği kaydı", 2, "sameAs alanında Wikipedia, Wikidata veya Crunchbase bağlantısı yok.", "Mevcut bir Wikidata veya Crunchbase kaydınız varsa bağlantısını sameAs listesine ekleyin.", "low"));
   const aboutPage = pages.some((p) => p.isAbout) || aboutLinked(homePage);
   checks.push(aboutPage
     ? pass("brand", "about", "Hakkında sayfası", 2, "Hakkında sayfası var ve bağlantılı.", "İçeriği güncel tutun.")
