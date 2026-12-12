@@ -7,6 +7,7 @@ import { site, waLink } from "./config.mjs";
 import { escapeHtml } from "./lib/html.mjs";
 import { trDate } from "./lib/date.mjs";
 import { faq, homeFaq } from "./content/site-content.mjs";
+import { servicePages } from "./content/services.mjs";
 
 // A compact Person reference that keeps every page self-contained. The about
 // page publishes the full Person; this is the same @id with just enough detail
@@ -1247,6 +1248,35 @@ export const pages = [
     crumbs: [{ href: "/", label: "Ana sayfa" }, { href: "/online-web-tasarim/", label: "Online web tasarım" }],
     body: onlineBody,
   },
+  ...servicePages.map((service) => ({
+    path: `/${service.slug}/`,
+    file: `${service.slug}/index.html`,
+    title: service.title,
+    description: service.description,
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": `${site.url}/${service.slug}/#service`,
+        name: service.name,
+        serviceType: service.serviceType,
+        description: service.description,
+        url: `${site.url}/${service.slug}/`,
+        provider: { "@id": `${site.url}/#organization` },
+        areaServed: { "@type": "Country", name: "Türkiye" },
+      },
+      faqLd(service.faq.map(([q, a]) => ({ q, a }))),
+    ],
+    crumbs: [
+      { href: "/", label: "Ana sayfa" },
+      { href: "/hizmetler/", label: "Hizmetler" },
+      { href: `/${service.slug}/`, label: service.name },
+    ],
+    body: () => `<section class="s">
+      <header class="bl-head"><p class="eyebrow">Hizmet</p><h1>${service.h1}</h1></header>
+      <article class="prose">${service.body}</article>
+    </section>`,
+  })),
   ...landings,
   {
     path: "/calismalar/",
