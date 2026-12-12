@@ -154,6 +154,7 @@ const areaPages = {
 const packages = `<section class="s" id="paketler" aria-labelledby="paketler-title">
   <div class="pk-head">
     <h2 id="paketler-title">Paketi seçin, <em>net teklif</em> alın.</h2>
+    <p class="lead"><a href="/hizmetler/">Tüm hizmetleri inceleyin</a> — SEO, GEO, e-ticaret, özel yazılım ve bakım.</p>
     <p class="lead">${site.priceFrom ? `Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; kalan kapsam projeye göre netleşir.` : "Fiyat listesi yok; her proje kendi kapsamıyla fiyatlanır."} Fiyatı neyin belirlediğini <a href="/blog/web-sitesi-fiyatini-ne-belirler/">rehberde</a> anlattık.</p>${site.serviceAreas.length ? `
     <p class="pk-areas">Hizmet bölgeleri: ${site.serviceAreas.map((a) => (areaPages[a] ? `<a href="${areaPages[a]}">${escapeHtml(a)}</a>` : escapeHtml(a))).join(", ")}. Diğer şehirler için <a href="/online-web-tasarim/">online web tasarım</a>, firmalar için <a href="/kurumsal-web-tasarim/">kurumsal web tasarım</a>.</p>` : ""}
   </div>
