@@ -160,5 +160,5 @@ test("custom web software page explains fit, use cases and delivery before reque
     assert.ok(html.includes(text), `custom software page should include: ${text}`);
   }
   assert.ok(html.includes('href="/calismalar/"'), "page links to the owner's actual product work");
-  assert.equal((html.match(/<h1[\\s>]/g) ?? []).length, 1, "page has exactly one h1");
+  assert.equal((html.match(/<h1[\s>]/g) ?? []).length, 1, "page has exactly one h1");
 });
