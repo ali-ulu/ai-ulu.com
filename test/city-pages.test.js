@@ -121,3 +121,21 @@ test("Afyon commercial page connects local search intent to relevant services", 
     assert.ok(afyon.includes(href), `Afyon page should link to ${href}`);
   }
 });
+
+
+test("corporate web design landing page answers buyer questions and offers a quote path", () => {
+  const page = pages.find((p) => p.path === "/kurumsal-web-tasarim/");
+  assert.ok(page, "corporate web design landing page exists");
+  const html = renderPage(page);
+  for (const text of [
+    "Kurumsal web sitesi için teklif isteyin",
+    "Kurumsal web tasarım fiyatı nasıl belirlenir?",
+    "Teklif sürecini hızlandırmak için",
+    "2026 web sitesi fiyat rehberi",
+    "kısa iletişim formu",
+    "5.000 ₺'den başlar",
+  ]) {
+    assert.ok(html.includes(text), `corporate landing should include: ${text}`);
+  }
+  assert.match(html, /href="https:\/\/wa\.me\//, "corporate landing has a WhatsApp quote CTA");
+});
