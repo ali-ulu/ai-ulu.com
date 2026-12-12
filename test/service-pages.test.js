@@ -38,7 +38,16 @@ test("service pages have canonical route metadata, service schema and visible FA
   }
 });
 
-test("legacy service hub URLs redirect to the new directory", async () => {\n  const { readFile } = await import("node:fs/promises");\n  const build = await readFile(new URL("../scripts/build.mjs", import.meta.url), "utf8");\n  assert.match(build, /^\\/services\\s+\\/hizmetler\\/\\s+301$/m);\n  assert.match(build, /^\\/services\\/\\s+\\/hizmetler\\/\\s+301$/m);\n  assert.match(build, /^\\/tr\\/hizmetler\\s+\\/hizmetler\\/\\s+301$/m);\n  assert.match(build, /^\\/tr\\/hizmetler\\/\\s+\\/hizmetler\\/\\s+301$/m);\n});\n\ntest("the service hub is reachable from the main navigation and footer", async () => {
+test("legacy service hub URLs redirect to the new directory", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const build = await readFile(new URL("../scripts/build.mjs", import.meta.url), "utf8");
+  assert.match(build, /^\/services\s+\/hizmetler\/\s+301$/m);
+  assert.match(build, /^\/services\/\s+\/hizmetler\/\s+301$/m);
+  assert.match(build, /^\/tr\/hizmetler\s+\/hizmetler\/\s+301$/m);
+  assert.match(build, /^\/tr\/hizmetler\/\s+\/hizmetler\/\s+301$/m);
+});
+
+test("the service hub is reachable from the main navigation and footer", async () => {
   const { nav, footerLinks } = await import("../src/site/content/site-content.mjs");
   assert.ok(nav.some((item) => item.href === "/hizmetler/"));
   assert.ok(footerLinks.some((item) => item.href === "/hizmetler/"));
