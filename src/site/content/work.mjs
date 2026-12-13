@@ -16,9 +16,9 @@ export const products = [
     name: "HUQAN",
     tagline: "AI ajanlarının riskli komutunu çalışmadan önce durdurur",
     summary:
-      "Bir ajanın geri dönüşü zor işlemleri çalıştırmadan önce politika kontrolünden geçirir. Her karar, yerelde doğrulanabilen bir Trust Receipt olarak kaydedilir.",
+      "Bir ajanın force-push, terraform apply ya da kubectl delete gibi geri dönüşü zor komutları çalıştırmasını engeller; git status gibi zararsız olanları geçirir. Her karar, kararı veren kapı tarafından üretilen ve yerelde doğrulanabilen bir Trust Receipt olarak kaydedilir.",
     detail:
-      "Tamamen kendi makinenizde çalışır: model yok, bulut yok, API anahtarı yok. Onay yetkisi ayrı bir işletim sistemi servisinde tutulur.",
+      "Tamamen kendi makinenizde çalışır: model yok, bulut yok, API anahtarı yok. Onay yetkisi bir işletim sistemi servisinde tutulduğu için ajan kendi işlemini kendisi onaylayamaz.",
     businessFit:
       "İşletmenizde kullanıcı rolleri, kritik işlem onayı ve sonradan incelenebilir işlem kayıtları gerekiyorsa bu projede geliştirdiğim kontrol ve yetkilendirme yaklaşımı doğrudan ilgili.",
     serviceHref: "/ozel-web-yazilimi/",
@@ -35,9 +35,9 @@ export const products = [
     name: "LEVH",
     tagline: "Yapay zekâ araçları için kalıcı, yerelde çalışan hafıza",
     summary:
-      "Yapay zekâ araçlarına makinede duran, aranabilir bir hafıza verir; proje bilgileri ve kararlar oturumlar arasında erişilebilir kalır.",
+      "Claude, Cursor, VS Code gibi araçlar her oturumda sıfırdan başlar. LEVH bunlara makinenizde duran, aranabilir bir hafıza verir; kararlarınızı ve projelerinizi oturumlar arasında hatırlar.",
     detail:
-      "Kayıtlar SQLite üzerinde yerelde tutulur. Her bilginin zamanla eskimesi ve kullanılmayan kayıtların geri planda kalması tasarımın parçasıdır.",
+      "Çoğu hafıza aracı her şeyi saklar ve her şeyi geri getirir. LEVH bilerek unutur: her kaydın kendi eskime eğrisi vardır, kullanılmayanlar solar, güvendikleriniz kendiliğinden güçlenir. Her şey yerelde SQLite üzerinde çalışır; hesap, bulut, harici servis yok.",
     businessFit:
       "Ekiplerin proje notlarını, kurum içi bilgiyi ve geçmiş kararları tek yerde araması gereken bilgi yönetimi veya kurum içi araç projeleri için benzer veri ve arama altyapısı kurabilirim.",
     serviceHref: "/ozel-web-yazilimi/",
@@ -54,9 +54,9 @@ export const products = [
     name: "LeadScout",
     tagline: "Yerel işletmeleri bulup web varlığını denetleyen satış sistemi",
     summary:
-      "Yerel işletmeleri açık harita verilerinden bulur, web sitelerini ve iletişim bilgilerini kontrol eder, site denetimiyle satış araştırmasını tek akışta birleştirir.",
+      "OpenStreetMap ve Overture verisinden yerel işletmeleri bulur, web siteleri olup olmadığını çapraz kontrol eder, iletişim bilgilerini toplar ve site denetimi yapar. Sonuç: hangi işletmenin gerçekten ihtiyacı olduğunu gösteren sıralı bir satış listesi.",
     detail:
-      "Lighthouse ile performans ve erişilebilirlik ölçer; SEO ve yapay zekâ görünürlüğü için gerekçesi görülebilen bir hazırlık değerlendirmesi üretir. Veriyi yerelde işler.",
+      "Lighthouse ile performans ve erişilebilirlik ölçer; SEO, AEO ve yapay zekâ görünürlüğü için gerekçesi görülebilir 0-100 hazırlık puanı üretir. Baştan sona yerelde çalışır, veriyi buluta taşımaz.",
     businessFit:
       "Tekrarlanan araştırma, müşteri adayı takibi, web sitesi kontrolü ve raporlama işlerini tek akışta toplamak isteyen işletmeler için veri toplama ve otomasyon deneyimimi gösterir.",
     serviceHref: "/seo-hizmeti/",
