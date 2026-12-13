@@ -76,7 +76,7 @@ test("each product connects its real capabilities to a relevant client service",
     assert.ok(product.serviceLabel);
   }
   const html = renderPage(pages.find((p) => p.path === "/calismalar/"));
-  for (const phrase of ["Bu deneyim hangi işlerde işe yarar?", "kontrol ve yetkilendirme", "bilgi yönetimi", "satış araştırmasını"]) {
+  for (const phrase of ["Bu deneyim hangi işlerde işe yarar?", "kontrol ve yetkilendirme", "bilgi yönetimi", "müşteri adayı takibi"]) {
     assert.ok(html.includes(phrase), `work page should explain: ${phrase}`);
   }
   for (const href of ["/ozel-web-yazilimi/", "/seo-hizmeti/", "/kurumsal-web-tasarim/", "/e-ticaret-sitesi/"]) {
