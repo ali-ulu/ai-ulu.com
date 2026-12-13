@@ -2,8 +2,6 @@ import { site, waLink } from "../config.mjs";
 import { products, articles } from "../content/work.mjs";
 import { escapeHtml } from "../lib/html.mjs";
 
-// The kind of link decides the small label, so a visitor knows where a click
-// leads before taking it.
 const LINK_LABEL = { live: "Canlı", repo: "GitHub" };
 
 function productCard(p) {
@@ -21,6 +19,11 @@ function productCard(p) {
     </div>
     <p class="wk-summary">${escapeHtml(p.summary)}</p>
     <p class="wk-detail">${escapeHtml(p.detail)}</p>
+    <div class="wk-transfer">
+      <h3>Bu deneyim hangi işlerde işe yarar?</h3>
+      <p>${escapeHtml(p.businessFit)}</p>
+      <a href="${p.serviceHref}">${escapeHtml(p.serviceLabel)} hakkında bilgi alın →</a>
+    </div>
     <ul class="wk-stack">${stack}</ul>
     <div class="wk-links">${links}</div>
   </li>`;
@@ -35,36 +38,43 @@ function articleRow(a) {
   </li>`;
 }
 
-// The intro has to stay true as the studio fills up: with no reviews yet it says
-// so, and once site.reviews has entries it points at them instead. Computed per
-// render so the sentence follows the config rather than the import order.
 export const workBody = () => {
   const lead = site.reviews.length
-    ? `${site.reviews.length} müşteri yorumu <a href="/yorumlar/">yorumlar sayfasında</a>. Aşağıda ayrıca kendi yazdığım, kaynak kodu açık ürünler var: bir siteyi ya da uygulamayı baştan sona kurup yayında tutabiliyorsam, sizinki için de aynı işi yaparım.`
-    : "Ajans yeni; müşteri referansı henüz yok. O yüzden şunu göstereyim: çalışan, kaynak kodu açık, kendi ürünlerim. Bir siteyi ya da uygulamayı baştan sona kurup yayında tutabiliyorsam, sizinki için de aynı işi yaparım.";
+    ? `${site.reviews.length} müşteri yorumu <a href="/yorumlar/">yorumlar sayfasında</a>. Aşağıda ayrıca kendi geliştirdiğim yazılımlar var.`
+    : "Bunlar müşteri işi veya referans değil; kendi geliştirdiğim, çalışan yazılımlar. Müşteri projelerinde de aynı geliştirme disiplinini web sitesi, özel yazılım ve otomasyon işlerine taşıyorum.";
   return `<section class="s wk">
   <div class="wk-wrap">
     <header class="wk-intro">
       <p class="eyebrow">Çalışmalar</p>
-      <h1>Kendi yazdığım <em>yazılımlar</em></h1>
+      <h1>Fikirden çalışan <em>yazılıma</em></h1>
       <p class="lead">${lead}</p>
     </header>
 
+    <section class="wk-proof" aria-label="Çalışma yaklaşımı">
+      <p><strong>Nasıl çalışıyorum?</strong> İhtiyacı ve kullanıcı akışını netleştirir, çalışan ürünü geliştirir, test eder ve teslim ederim. Kapsam, takvim ve teslim kalemleri teklif içinde yazılı olur.</p>
+      <a href="/kurumsal-web-tasarim/">Kurumsal web sitesi</a>
+      <a href="/ozel-web-yazilimi/">Özel web yazılımı</a>
+      <a href="/e-ticaret-sitesi/">E-ticaret sitesi</a>
+    </section>
+
+    <h2 class="wk-section-title">Kendi geliştirdiğim ürünler</h2>
     <ul class="wk-list">
       ${products.map(productCard).join("\n      ")}
     </ul>
 
     <section class="wk-articles" aria-labelledby="wk-articles-title">
       <h2 id="wk-articles-title">Yayınlanmış <em>yazılarım</em></h2>
-      <p class="lead">Yapay zekâ güvenliği ve ajan sistemleri üzerine, başka platformlarda yayınlanmış yazılar. Türkçe değil İngilizce; orijinalleri kendi adreslerinde kalır.</p>
+      <p class="lead">Yapay zekâ güvenliği ve ajan sistemleri üzerine, başka platformlarda yayınlanmış İngilizce yazılar. Orijinalleri kendi adreslerinde kalır.</p>
       <ul class="wk-article-list">
         ${articles.map(articleRow).join("\n        ")}
       </ul>
     </section>
 
-    <p class="wk-cta">
-      <a class="btn" href="${waLink("Merhaba, web sitem için yazıyorum.")}" rel="noopener">Sizin için de konuşalım</a>
-    </p>
+    <section class="wk-cta">
+      <h2>Projenizi konuşalım</h2>
+      <p>İhtiyacınızı, mevcut araçlarınızı ve hedeflediğiniz sonucu paylaşın. Uygun çözümün web sitesi mi, özel yazılım mı, yoksa mevcut aracın iyileştirilmesi mi olduğunu birlikte netleştirelim.</p>
+      <a class="btn" href="${waLink("Merhaba, web sitem veya yazılım projem için görüşmek istiyorum.")}" rel="noopener">Projemi anlatayım →</a>
+    </section>
 
     <nav class="bl-back" aria-label="Sayfalar">
       <a href="/">← Ana sayfa</a>
@@ -75,9 +85,6 @@ export const workBody = () => {
 </section>`;
 };
 
-// JSON-LD: the products are the owner's own software, so they are listed as
-// SoftwareApplication, each pointing at its source. Articles keep their original
-// URL as the canonical target — we link to them, we do not host them.
 export function workLd() {
   return [
     {
