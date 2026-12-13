@@ -40,8 +40,8 @@ function articleRow(a) {
 
 export const workBody = () => {
   const lead = site.reviews.length
-    ? `${site.reviews.length} müşteri yorumu <a href="/yorumlar/">yorumlar sayfasında</a>. Aşağıda ayrıca kendi geliştirdiğim yazılımlar var.`
-    : "Bunlar müşteri işi veya referans değil; kendi geliştirdiğim, çalışan yazılımlar. Müşteri projelerinde de aynı geliştirme disiplinini web sitesi, özel yazılım ve otomasyon işlerine taşıyorum.";
+    ? `${site.reviews.length} müşteri yorumu <a href="/yorumlar/">yorumlar sayfasında</a>. Aşağıda ayrıca kendi geliştirdiğim, müşteri işi veya referans olmayan yazılımlar var.`
+    : "Ajans yeni; müşteri referansı henüz yok. O yüzden şunu göstereyim: çalışan, kaynak kodu açık, kendi ürünlerim. Bu ürünlerde geliştirdiğim yaklaşımı müşteri projelerinde web sitesi, özel yazılım ve otomasyon işlerine taşıyorum.";
   return `<section class="s wk">
   <div class="wk-wrap">
     <header class="wk-intro">
