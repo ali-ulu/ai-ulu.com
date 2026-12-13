@@ -30,14 +30,13 @@ test("every article links to its original platform, not a local copy", async () 
   const html = await read("dist/calismalar/index.html");
   for (const a of articles) {
     assert.ok(html.includes(`href="${a.href}"`), `missing article link: ${a.href}`);
-    // Republishing would compete with the original, so there must be no local post.
     assert.ok(!html.includes(`href="/blog/${a.href.split("/").pop()}"`), "articles must not be copied into the blog");
   }
 });
 
 test("the calismalar JSON-LD names each product as software", async () => {
   const html = await read("dist/calismalar/index.html");
-  const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const ld = JSON.parse(html.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/)[1]);
   const flat = JSON.stringify(ld);
   assert.ok(flat.includes('"@type":"SoftwareApplication"'), "products should be SoftwareApplication");
   assert.ok(flat.includes('"@type":"ItemList"'), "articles should be an ItemList");
@@ -51,10 +50,32 @@ test("the calismalar page is reachable from the nav and footer", () => {
 
 test("external links carry rel=noopener and open safely", async () => {
   const html = await read("dist/calismalar/index.html");
-  const external = html.match(/<a [^>]*href="https?:\/\/[^"]*"[^>]*>/g) ?? [];
+  const external = html.match(/<a [^>]*href="https?:\\/\\/[^"]*"[^>]*>/g) ?? [];
   const ours = external.filter((a) => !a.includes("wa.me"));
   assert.ok(ours.length >= products.length + articles.length, "expected every product and article link");
   for (const a of ours) {
     assert.ok(a.includes('rel="noopener"'), `external link needs rel=noopener: ${a}`);
+  }
+});
+
+test("the work page explains that its products are the owner's own work, not client references", () => {
+  const html = renderPage(pages.find((p) => p.path === "/calismalar/"));
+  assert.match(html, /müşteri işi veya referans değil/);
+  assert.match(html, /Kendi geliştirdiğim ürünler/);
+});
+
+test("each product connects its real capabilities to a relevant client service", () => {
+  assert.equal(products.length, 3);
+  for (const product of products) {
+    assert.ok(product.businessFit.length > 80, `${product.slug} needs a practical business explanation`);
+    assert.match(product.serviceHref, /^\\/(ozel-web-yazilimi|seo-hizmeti)\\/$/);
+    assert.ok(product.serviceLabel);
+  }
+  const html = renderPage(pages.find((p) => p.path === "/calismalar/"));
+  for (const phrase of ["Bu deneyim hangi işlerde işe yarar?", "kontrol ve yetkilendirme", "bilgi yönetimi", "satış araştırmasını"]) {
+    assert.ok(html.includes(phrase), `work page should explain: ${phrase}`);
+  }
+  for (const href of ["/ozel-web-yazilimi/", "/seo-hizmeti/", "/kurumsal-web-tasarim/", "/e-ticaret-sitesi/"]) {
+    assert.ok(html.includes(`href="${href}"`), `missing service path: ${href}`);
   }
 });
