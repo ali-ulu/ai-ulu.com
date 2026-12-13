@@ -36,7 +36,11 @@ test("every article links to its original platform, not a local copy", async () 
 
 test("the calismalar JSON-LD names each product as software", async () => {
   const html = await read("dist/calismalar/index.html");
-  const ld = JSON.parse(html.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/)[1]);
+  const marker = '<script type="application/ld+json">';
+  const start = html.indexOf(marker);
+  assert.notEqual(start, -1, "JSON-LD script exists");
+  const end = html.indexOf("</script>", start);
+  const ld = JSON.parse(html.slice(start + marker.length, end));
   const flat = JSON.stringify(ld);
   assert.ok(flat.includes('"@type":"SoftwareApplication"'), "products should be SoftwareApplication");
   assert.ok(flat.includes('"@type":"ItemList"'), "articles should be an ItemList");
@@ -50,11 +54,11 @@ test("the calismalar page is reachable from the nav and footer", () => {
 
 test("external links carry rel=noopener and open safely", async () => {
   const html = await read("dist/calismalar/index.html");
-  const external = html.match(/<a [^>]*href="https?:\\/\\/[^"]*"[^>]*>/g) ?? [];
-  const ours = external.filter((a) => !a.includes("wa.me"));
+  const external = html.split("<a ").slice(1).map((part) => part.split(">")[0]).filter((tag) => tag.includes('href="http'));
+  const ours = external.filter((tag) => !tag.includes("wa.me"));
   assert.ok(ours.length >= products.length + articles.length, "expected every product and article link");
-  for (const a of ours) {
-    assert.ok(a.includes('rel="noopener"'), `external link needs rel=noopener: ${a}`);
+  for (const tag of ours) {
+    assert.ok(tag.includes('rel="noopener"'), `external link needs rel=noopener: ${tag}`);
   }
 });
 
@@ -68,7 +72,7 @@ test("each product connects its real capabilities to a relevant client service",
   assert.equal(products.length, 3);
   for (const product of products) {
     assert.ok(product.businessFit.length > 80, `${product.slug} needs a practical business explanation`);
-    assert.match(product.serviceHref, /^\\/(ozel-web-yazilimi|seo-hizmeti)\\/$/);
+    assert.ok(["/ozel-web-yazilimi/", "/seo-hizmeti/"].includes(product.serviceHref));
     assert.ok(product.serviceLabel);
   }
   const html = renderPage(pages.find((p) => p.path === "/calismalar/"));
