@@ -545,6 +545,7 @@ const afyonBody = () => `<section class="s">
     </ul>
     <h2>Fiyatı ne belirler?</h2>
     <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar. Toplam fiyatı sayfa sayısı, metin ve fotoğraf hazırlığı, ürün kataloğunun büyüklüğü, çoklu dil, rezervasyon veya teklif akışı ve dış sistem entegrasyonları belirler. Piyasa aralıklarını <a href="/blog/web-sitesi-fiyatlari-2026/">2026 web sitesi fiyat rehberinde</a>, kapsamı etkileyen kalemleri <a href="/blog/web-sitesi-fiyatini-ne-belirler/">web sitesi fiyatını ne belirler?</a> yazısında anlattım.</p>
+    <p>İlk kez web sitesi yaptırıyorsanız, hazırlık ve teklifleri karşılaştırma adımlarını <a href="/blog/web-sitesi-yaptirmak-istiyorum/">web sitesi yaptırma rehberinde</a> anlattım.</p>
     <h2>Google'da yerel görünürlük</h2>
     <p>Afyon'da web tasarım aramalarında görünmek yalnızca sayfada şehir adının geçmesine bağlı değildir. Sayfanın gerçek hizmeti açıklaması, teknik olarak taranabilir olması, işletme iletişim bilgilerinin tutarlı olması ve Google İşletme Profili'nin doğru yönetilmesi gerekir. Yerel SEO çalışmasının kapsamını <a href="/seo-hizmeti/">SEO hizmeti</a> sayfasında, temel adımları <a href="/blog/yerel-seo-nedir/">yerel SEO rehberinde</a> bulabilirsiniz. Hiçbir çalışma belirli bir sıralama garantisi vermez.</p>
     <h2>Çalışma süreci ve teslim</h2>
@@ -716,6 +717,7 @@ kurumsal.body = landingBody({
     <p>AI-ULU'nun <a href="/calismalar/">çalışmalar sayfasındaki</a> HUQAN, LEVH ve LeadScout müşteri referansı değil, kendi geliştirdiğim ürünlerdir. Bir web sitesi teklifi değerlendirirken bu ayrımı ve örnek işlerin gerçek kapsamını sorun.</p>
     <h2>Kurumsal web tasarım fiyatı nasıl belirlenir?</h2>
     <p>Tanıtım siteleri 5.000 ₺'den başlar. Net teklif; sayfa sayısı, metin ve görsel üretimi, dil seçenekleri, ürün kataloğu, form alanları ve özel entegrasyonlara göre hazırlanır. Alan adı, hosting, e-posta ve lisans gibi yenilenen üçüncü taraf ücretleri teklifte ayrı gösterilir. <a href="/blog/web-sitesi-fiyatlari-2026/">2026 web sitesi fiyat rehberi</a> piyasa aralıklarını; <a href="/blog/web-sitesi-fiyatini-ne-belirler/">fiyatı belirleyen kalemler</a> ise kapsam farklarını açıklar.</p>
+    <p>İlk kez site yaptıranlar için hazırlık, sağlayıcı seçimi ve teklif kontrolünü <a href="/blog/web-sitesi-yaptirmak-istiyorum/">web sitesi yaptırma rehberinde</a> adım adım anlattım.</p>
     <h2>Teklif sürecini hızlandırmak için</h2>
     <ul>
       <li>Firmanızın faaliyet alanını ve hedef müşterisini yazın.</li>
