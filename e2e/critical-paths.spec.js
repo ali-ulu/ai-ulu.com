@@ -216,7 +216,11 @@ test("@crossbrowser quote wizard completes 6 steps, preserves state on back, and
   expect(capturedLead.answers.mode).toBe("yeni");
   expect(capturedEvents.some((e) => e.event === "wizard_start" && e.meta?.startsWith("service="))).toBe(true);
   expect(capturedEvents.some((e) => e.event === "wizard_step" && e.meta?.startsWith("step="))).toBe(true);
-  expect(capturedEvents.some((e) => e.event === "wizard_complete" && e.meta?.startsWith("service="))).toBe(true);
+  // Analytics uses fetch(..., keepalive); wait for the async route to be captured
+  // after the success UI is visible instead of racing the request dispatch.
+  await expect.poll(
+    () => capturedEvents.some((e) => e.event === "wizard_complete" && e.meta?.startsWith("service=")),
+  ).toBe(true);
 });
 
 test("quote wizard pre-fills checkup handoff banner and service", async ({ page }) => {
