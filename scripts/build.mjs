@@ -6,6 +6,7 @@ import { transform } from "esbuild";
 import { pages, renderPage, notFoundPage } from "../src/site/pages.mjs";
 import { site } from "../src/site/config.mjs";
 import { posts } from "../src/site/content/blog.mjs";
+import { blogCategories } from "../src/site/content/blog-categories.mjs";
 import { robotsTxt, aiTxt } from "../src/site/robots.mjs";
 import { aiSummary, aiFaq, aiService } from "../src/site/ai-discovery.mjs";
 import { faq } from "../src/site/content/site-content.mjs";
@@ -321,6 +322,9 @@ ${feedItems}
 - [SSS](${site.url}/sss/): fiyat, süre, sahiplik ve görünürlük hakkında en çok sorulan sorular
 - [Gizlilik ve KVKK](${site.url}/gizlilik/)
 - [Kullanım şartları](${site.url}/kullanim-sartlari/): hizmet kapsamı, ödeme, fikri mülkiyet ve sorumluluk
+
+## Blog kategorileri
+${blogCategories.map((c) => `- [${c.title}](${site.url}/blog/${c.slug}/): ${c.description}`).join("\n")}
 
 ## Blog yazıları
 ${byDateDesc.map((p) => `- [${p.title}](${site.url}/blog/${p.slug}/): ${p.description}`).join("\n")}

@@ -1,5 +1,6 @@
 import { site, waLink } from "../config.mjs";
 import { posts } from "../content/blog.mjs";
+import { blogCategories, categoryForPost } from "../content/blog-categories.mjs";
 import { escapeHtml } from "../lib/html.mjs";
 import { trDate } from "../lib/date.mjs";
 
@@ -99,6 +100,7 @@ function cardMedia(post) {
 
 export function postBody(slug) {
   const post = findPost(slug);
+  const category = categoryForPost(slug);
   const cta = post.cta;
   const service = serviceByPost[slug];
   const serviceLink = service ? `<p class="bl-service-link">Bu konuyu sitenizde uygulamak istiyorsanız: <a href="${service[0]}">${service[1]}</a>.</p>` : "";
@@ -127,7 +129,7 @@ export function postBody(slug) {
         <p class="eyebrow">Blog</p>
         <h1>${escapeHtml(post.title)}</h1>
         <p class="lead">${escapeHtml(post.description)}</p>
-        <p class="bl-meta"><span class="bl-author">Yazan: <a href="/hakkimizda/" rel="author">${escapeHtml(site.owner)}</a></span> · <time datetime="${post.published}">${trDate(post.published)}</time>${updated}</p>
+        <p class="bl-meta"><span class="bl-author">Yazan: <a href="/hakkimizda/" rel="author">${escapeHtml(site.owner)}</a></span> · <time datetime="${post.published}">${trDate(post.published)}</time>${updated}${category ? ` · <a href="/blog/${category.slug}/">${escapeHtml(category.title)}</a>` : ""}</p>
       </header>
       ${cover}
       <article class="prose bl-post">
@@ -166,6 +168,35 @@ export const blogIndexBody = () => `<section class="s bl">
     </nav>
   </div>
 </section>`;
+
+export function blogCategoryBody(slug) {
+  const category = blogCategories.find((c) => c.slug === slug);
+  const items = byDateDesc.filter((p) => category.posts.includes(p.slug));
+  return `<section class="s bl">
+  <div class="bl-wrap">
+    <header class="bl-head">
+      <p class="eyebrow">Blog · ${escapeHtml(category.title)}</p>
+      <h1>${escapeHtml(category.h1)}</h1>
+      <p class="lead">${escapeHtml(category.intro)}</p>
+    </header>
+    <ul class="bl-list">
+      ${items.map((p) => `<li>
+        <a class="bl-card" href="/blog/${p.slug}/">
+          ${cardMedia(p)}
+          <span class="bl-card-eyebrow">${escapeHtml(p.targetQuery.split(",")[0].trim())}</span>
+          <h2>${escapeHtml(p.title)}</h2>
+          <p>${escapeHtml(p.description)}</p>
+          <time datetime="${p.published}">${trDate(p.published)}</time>
+        </a>
+      </li>`).join("\n      ")}
+    </ul>
+    <nav class="bl-back" aria-label="Blog kategorileri">
+      <a href="/blog/">← Tüm yazılar</a>
+      ${blogCategories.filter((c) => c.slug !== slug).map((c) => `<a href="/blog/${c.slug}/">${escapeHtml(c.title)}</a>`).join("\n      ")}
+    </nav>
+  </div>
+</section>`;
+}
 
 // A short, honest teaser that links to the posts from the home page.
 export const blogTeaser = () => `<section class="s" id="blog" aria-labelledby="blog-title">

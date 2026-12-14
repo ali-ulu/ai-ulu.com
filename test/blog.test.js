@@ -6,6 +6,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { pages, renderPage } from "../src/site/pages.mjs";
 import { posts } from "../src/site/content/blog.mjs";
+import { blogCategories } from "../src/site/content/blog-categories.mjs";
 import { site } from "../src/site/config.mjs";
 import { byDateDesc, postBody } from "../src/site/components/blog.mjs";
 import { escapeHtml } from "../src/site/lib/html.mjs";
@@ -21,6 +22,20 @@ test("every post has a unique slug and a blog page", () => {
     const page = pages.find((pg) => pg.path === `/blog/${p.slug}/`);
     assert.ok(page, `missing page for ${p.slug}`);
     assert.equal(page.file, `blog/${p.slug}/index.html`, `${p.slug} file path`);
+  }
+});
+
+test("every post belongs to a category page that lists it", () => {
+  const covered = new Set(blogCategories.flatMap((category) => category.posts));
+  for (const p of posts) assert.ok(covered.has(p.slug), `${p.slug} is in no blog category`);
+  for (const category of blogCategories) {
+    const page = pages.find((pg) => pg.path === `/blog/${category.slug}/`);
+    assert.ok(page, `missing category page ${category.slug}`);
+    const html = renderPage(page);
+    assert.match(html, /"@type":"CollectionPage"/, `${category.slug} needs CollectionPage JSON-LD`);
+    for (const slug of category.posts) {
+      assert.ok(html.includes(`href="/blog/${slug}/"`), `${category.slug} should link to ${slug}`);
+    }
   }
 });
 

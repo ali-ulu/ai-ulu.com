@@ -1,13 +1,14 @@
 import { page } from "./components/layout.mjs";
 import { homeBody, noJsStyles } from "./components/home.mjs";
 import { faqSection } from "./components/faq.mjs";
-import { blogIndexBody, byDateDesc, postBody } from "./components/blog.mjs";
+import { blogCategoryBody, blogIndexBody, byDateDesc, postBody } from "./components/blog.mjs";
 import { workBody, workLd } from "./components/work.mjs";
 import { site, waLink } from "./config.mjs";
 import { escapeHtml } from "./lib/html.mjs";
 import { trDate } from "./lib/date.mjs";
 import { faq, homeFaq, bigCities, moreCities } from "./content/site-content.mjs";
 import { servicePages } from "./content/services.mjs";
+import { blogCategories } from "./content/blog-categories.mjs";
 import { quoteWizardBody, quoteWizardLd } from "./components/quote-wizard.mjs";
 
 // A compact Person reference that keeps every page self-contained. The about
@@ -197,7 +198,7 @@ export function plainText(value = "") {
     .trim();
 }
 
-function webPageLd(path, { title, description, h1Text }) {
+function webPageLd(path, { title, description, h1Text, datePublished, dateModified }) {
   const url = `${site.url}${path}`;
   return {
     "@context": "https://schema.org",
@@ -210,8 +211,8 @@ function webPageLd(path, { title, description, h1Text }) {
     isPartOf: { "@id": `${site.url}/#website` },
     author: { "@id": `${site.url}/hakkimizda/#ali-ulu` },
     publisher: { "@id": `${site.url}/#organization` },
-    datePublished: site.updated,
-    dateModified: site.updated,
+    datePublished: datePublished || site.updated,
+    dateModified: dateModified || datePublished || site.updated,
   };
 }
 
@@ -300,6 +301,51 @@ function blogLd() {
       url: `${site.url}/blog/${p.slug}/`,
       datePublished: p.published,
     })),
+  };
+}
+
+// The visible FAQ sections in some posts are written as bold question + answer
+// paragraphs. Promote exactly those pairs to FAQPage schema; do not invent a
+// question that a reader cannot see.
+function postFaqItems(post) {
+  const start = post.body.findIndex((b) => b.h && /sık sorulan/i.test(b.h));
+  if (start === -1) return [];
+  const items = [];
+  for (const block of post.body.slice(start + 1)) {
+    if (block.h || block.h3) break;
+    if (!block.p) continue;
+    const match = block.p.match(/^\*\*(.+?)\*\*\s+(.+)$/);
+    if (match) items.push({ q: match[1].trim(), a: match[2].trim() });
+  }
+  return items;
+}
+
+function blogPostJsonLd(post) {
+  const items = postFaqItems(post);
+  return [blogPostingLd(post), ...(items.length ? [faqLd(items)] : [])];
+}
+
+function blogCategoryLd(category) {
+  const items = byDateDesc.filter((p) => category.posts.includes(p.slug));
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${site.url}/blog/${category.slug}/#webpage`,
+    name: category.h1,
+    description: category.description,
+    url: `${site.url}/blog/${category.slug}/`,
+    inLanguage: site.lang,
+    isPartOf: { "@id": `${site.url}/blog/#blog` },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: items.length,
+      itemListElement: items.map((p, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: p.title,
+        url: `${site.url}/blog/${p.slug}/`,
+      })),
+    },
   };
 }
 
@@ -1169,19 +1215,19 @@ denizli.body = landingBody({
 
 const landings = [
   { ...istanbul, title: "İstanbul web tasarım: ilçe ve e-ticaret odaklı site", description: "İstanbul web tasarım: ilçenizde aranınca bulunan, hızlı açılan ve WhatsApp'tan teklif alan web sitesi. Online süreç, tanıtım siteleri 5.000 ₺'den." },
-  { ...ankara, title: "Ankara web tasarım: avukat, danışman ve klinik siteleri", description: "Ankara web tasarım: avukat, danışman, klinik ve tedarikçiler için güven veren, hızlı web sitesi. Online süreç, tanıtım siteleri 5.000 ₺'den." },
-  { ...izmir, title: "İzmir web tasarım: ihracat, katalog ve turizm siteleri", description: "İzmir web tasarım: ihracatçı, üretici ve turizm işletmeleri için çok dilli katalog ve teklif sitesi. Online süreç, tanıtım siteleri 5.000 ₺'den." },
-  { ...mersin, title: "Mersin web tasarım: lojistik, tarım ve turizm siteleri", description: "Mersin web tasarım: lojistik, ihracat, üretici ve turizm işletmeleri için hızlı, çok dilli web sitesi. Online süreç, tanıtım siteleri 5.000 ₺'den." },
+  { ...ankara, title: "Ankara web tasarım: avukat ve klinik siteleri", description: "Ankara web tasarım: avukat, danışman, klinik ve tedarikçiler için güven veren, hızlı web sitesi. Online süreç, tanıtım siteleri 5.000 ₺'den." },
+  { ...izmir, title: "İzmir web tasarım: ihracat ve turizm siteleri", description: "İzmir web tasarım: ihracatçı, üretici ve turizm işletmeleri için çok dilli katalog ve teklif sitesi. Online süreç, tanıtım siteleri 5.000 ₺'den." },
+  { ...mersin, title: "Mersin web tasarım: lojistik ve turizm siteleri", description: "Mersin web tasarım: lojistik, ihracat, üretici ve turizm işletmeleri için hızlı, çok dilli web sitesi. Online süreç, tanıtım siteleri 5.000 ₺'den." },
   { ...kurumsal, title: "Web sitesi yapan firmalar | Kurumsal web tasarım", description: "Web sitesi yapan firmaları seçerken kapsamı, teslimi, kod ve alan adı sahipliğini karşılaştırın. AI-ULU'dan kurumsal site için yazılı teklif alın." },
   { ...antalya, title: "Antalya web tasarım: otel ve turizm siteleri", description: "Antalya web tasarım: otel, tur ve restoranlar için çok dilli, doğrudan rezervasyon talebi alan web sitesi. Tanıtım siteleri 5.000 ₺'den." },
   { ...gaziantep, title: "Gaziantep web tasarım: katalog ve ihracat siteleri", description: "Gaziantep web tasarım: üretici ve ihracatçılar için İngilizce/Arapça katalog ve teklif sitesi. Tanıtım siteleri 5.000 ₺'den, online süreç." },
-  { ...alanya, title: "Alanya web tasarım: otel, tur ve yabancı yerleşikler için", description: "Alanya web tasarım: otel, dalış ve emlak işletmeleri için Rusça-Almanca sayfalı, doğrudan rezervasyon talebi alan site. 5.000 ₺'den." },
+  { ...alanya, title: "Alanya web tasarım: otel ve tur siteleri", description: "Alanya web tasarım: otel, dalış ve emlak işletmeleri için Rusça-Almanca sayfalı, doğrudan rezervasyon talebi alan site. 5.000 ₺'den." },
   { ...kayseri, title: "Kayseri web tasarım: mobilya ve gıda katalogları", description: "Kayseri web tasarım: mobilya, gıda ve sanayi firmaları için ürün kataloğu ve teklif sitesi. Online süreç, tanıtım siteleri 5.000 ₺'den." },
   { ...bursa, title: "Bursa web tasarım: otomotiv ve tekstil firmaları", description: "Bursa web tasarım: otomotiv tedarikçisi ve tekstil firmaları için belge, kapasite ve ürün gösteren kurumsal site. 5.000 ₺'den." },
   { ...adana, title: "Adana web tasarım: tarım ve gıda ihracatçısı siteleri", description: "Adana web tasarım: tarım, gıda ve tekstil firmaları için ürün grubu ve sevkiyat bilgisi gösteren, teklif alan site. 5.000 ₺'den." },
   { ...konya, title: "Konya web tasarım: tarım makinesi ve katalog siteleri", description: "Konya web tasarım: tarım makinesi ve yan sanayi için teknik tablolu ürün kataloğu, bayi başvuru formu. 5.000 ₺'den başlar." },
   { ...eskisehir, title: "Eskişehir web tasarım: kafe, kurs ve küçük işletmeler", description: "Eskişehir web tasarım: kafe, kurs ve küçük işletmeler için telefonda hızlı açılan, WhatsApp'a bağlı tek sayfa site. 5.000 ₺'den." },
-  { ...denizli, title: "Denizli web tasarım: havlu tekstili ve Pamukkale otelleri", description: "Denizli web tasarım: havlu tekstili ihracatçıları ve Pamukkale otelleri için çok dilli katalog ve rezervasyon sitesi. 5.000 ₺'den." },
+  { ...denizli, title: "Denizli web tasarım: tekstil ve otel siteleri", description: "Denizli web tasarım: havlu tekstili ihracatçıları ve Pamukkale otelleri için çok dilli katalog ve rezervasyon sitesi. 5.000 ₺'den." },
 ].map((l) => ({
   path: `/${l.slug}/`,
   file: `${l.slug}/index.html`,
@@ -1258,7 +1304,7 @@ export const pages = [
     path: "/sss/",
     file: "sss/index.html",
     title: "Sık sorulan sorular",
-    description: "Web sitesi süresi, fiyatı, arama görünürlüğü ve teslim hakkında en çok sorulan sorular ve kısa cevapları.",
+    description: "Web sitesi süresi, fiyatı, arama görünürlüğü ve teslim hakkında en çok sorulan sorular ve kısa cevaplar. Teklif öncesi net yanıtlar.",
     jsonLd: [faqLd()],
     styles: ["/faq-drawer.css"],
     crumbs: [{ href: "/", label: "Ana sayfa" }, { href: "/sss/", label: "SSS" }],
@@ -1268,12 +1314,26 @@ export const pages = [
     path: "/blog/",
     file: "blog/index.html",
     title: "Blog: web sitesi, SEO ve yapay zekâ görünürlüğü",
-    description: "Web sitesi fiyatı, arama görünürlüğü ve müşteri kazanma üzerine pratik yazılar.",
+    description: "Web sitesi fiyatı, arama görünürlüğü, yerel SEO ve yapay zekâ görünürlüğü üzerine pratik yazılar. Uydurma istatistik yok.",
     jsonLd: [blogLd()],
     styles: ["/blog.css"],
     crumbs: [{ href: "/", label: "Ana sayfa" }, { href: "/blog/", label: "Blog" }],
     body: blogIndexBody,
   },
+  ...blogCategories.map((category) => ({
+    path: `/blog/${category.slug}/`,
+    file: `blog/${category.slug}/index.html`,
+    title: category.title,
+    description: category.description,
+    jsonLd: [blogCategoryLd(category)],
+    styles: ["/blog.css"],
+    crumbs: [
+      { href: "/", label: "Ana sayfa" },
+      { href: "/blog/", label: "Blog" },
+      { href: `/blog/${category.slug}/`, label: category.title },
+    ],
+    body: () => blogCategoryBody(category.slug),
+  })),
   ...byDateDesc.map((post) => ({
     path: `/blog/${post.slug}/`,
     file: `blog/${post.slug}/index.html`,
@@ -1281,8 +1341,10 @@ export const pages = [
     // on-page h1 and the BlogPosting schema.
     title: post.metaTitle || post.title,
     description: post.description,
+    datePublished: post.published,
+    dateModified: post.updated,
     image: post.image ? { path: `/img/blog/${post.slug}.jpg`, width: post.image.width, height: post.image.height, alt: post.image.alt } : null,
-    jsonLd: [blogPostingLd(post)],
+    jsonLd: blogPostJsonLd(post),
     styles: ["/blog.css"],
     crumbs: [
       { href: "/", label: "Ana sayfa" },
@@ -1333,7 +1395,7 @@ export const pages = [
     path: "/hakkimizda/",
     file: "hakkimizda/index.html",
     title: "Hakkında: Ali Ulu, web tasarımcı ve geliştirici",
-    description: "Lara'yı kim yürütüyor, nasıl çalışıyor ve neyi garanti etmiyor? Stüdyonun arkasındaki kişi ve çalışma şekli.",
+    description: "Lara'yı kim yürütüyor, nasıl çalışıyor ve neyi garanti etmiyor? Ali Ulu'nun çalışma şekli, verdiği sözler, sınırları ve şeffaf kapsamı.",
     jsonLd: ({ h1Text }) => [aboutPageLd(h1Text), personLd()],
     crumbs: [{ href: "/", label: "Ana sayfa" }, { href: "/hakkimizda/", label: "Hakkında" }],
     body: aboutBody,
@@ -1342,7 +1404,7 @@ export const pages = [
     path: "/checkup/",
     file: "checkup/index.html",
     title: "Ücretsiz site ve GEO checkup",
-    description: "Siteniz açılıyor mu, Google ve ChatGPT onu okuyabiliyor mu? Ücretsiz site checkup'ı ve GEO skoru ile ölçün.",
+    description: "Siteniz açılıyor mu, Google ve ChatGPT onu okuyabiliyor mu? Ücretsiz site checkup'ı ve GEO skoru ile ölçün; kayıt gerekmez.",
     scripts: ["/checkup.js"],
     crumbs: [{ href: "/", label: "Ana sayfa" }, { href: "/checkup/", label: "Checkup" }],
     body: checkupBody,
@@ -1362,7 +1424,7 @@ export const pages = [
     path: "/gizlilik/",
     file: "gizlilik/index.html",
     title: "Gizlilik ve KVKK",
-    description: "Lara (ai-ulu) gizlilik politikası ve kişisel verilerin korunması (KVKK) bilgilendirmesi.",
+    description: "Lara (ai-ulu) gizlilik politikası ve KVKK bilgilendirmesi: hangi veriler işlenir, ne kadar saklanır, çerezler ve haklarınız neler?",
     crumbs: [{ href: "/", label: "Ana sayfa" }, { href: "/gizlilik/", label: "Gizlilik ve KVKK" }],
     body: privacyBody,
   },
@@ -1370,7 +1432,7 @@ export const pages = [
     path: "/kullanim-sartlari/",
     file: "kullanim-sartlari/index.html",
     title: "Kullanım şartları",
-    description: "Lara ile çalışırken geçerli genel koşullar: hizmet kapsamı, ödeme, fikri mülkiyet ve sorumluluk.",
+    description: "Lara ile çalışırken geçerli genel koşullar: hizmet kapsamı, ödeme, fikri mülkiyet, teslim, revizyon, sorumluluk ve fesih.",
     crumbs: [{ href: "/", label: "Ana sayfa" }, { href: "/kullanim-sartlari/", label: "Kullanım şartları" }],
     body: termsBody,
   },
