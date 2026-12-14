@@ -46,21 +46,28 @@ function block(b) {
 
 // Service links are mapped by article intent; avoid forcing unrelated offers into every post.
 const serviceByPost = {
-  "haritada-gorunmuyor": ["/seo-hizmeti/", "yerel SEO hizmeti"],
-  "google-isletme-profili-nedir": ["/seo-hizmeti/", "SEO hizmeti"],
-  "google-isletme-profili-dogrulama": ["/seo-hizmeti/", "SEO hizmeti"],
-  "yerel-seo-nedir": ["/seo-hizmeti/", "yerel SEO çalışması"],
-  "web-sitem-var-musteri-gelmiyor": ["/seo-hizmeti/", "SEO hizmeti"],
-  "yapay-zeka-aramalarinda-gorunmek": ["/geo-hizmeti/", "GEO / AEO hizmeti"],
-  "web-sitesi-fiyatlari-2026": ["/kurumsal-web-tasarim/", "kurumsal web tasarım"],
-  "web-sitesi-fiyatini-ne-belirler": ["/kurumsal-web-tasarim/", "kurumsal web tasarım"],
-  "yapay-zeka-ile-web-sitesi-yapmak": ["/kurumsal-web-tasarim/", "kurumsal web tasarım"],
-  "instagram-varken-web-sitesi-gerekli-mi": ["/kurumsal-web-tasarim/", "kurumsal web tasarım"],
-  "web-sitesi-sozlesmesinde-olmasi-gerekenler": ["/kurumsal-web-tasarim/", "kurumsal web tasarım"],
-  "web-sitesi-yaptirmak-istiyorum": ["/kurumsal-web-tasarim/", "kurumsal web tasarım"],
-  "freelance-mi-ajans-mi": ["/kurumsal-web-tasarim/", "kurumsal web tasarım"],
-  "web-tasarim-ajansi-nedir": ["/kurumsal-web-tasarim/", "kurumsal web tasarım"],
-  "e-ticaret-sitesi-kurmak": ["/e-ticaret-sitesi/", "e-ticaret sitesi kapsamı ve teklifi"],
+  "haritada-gorunmuyor": ["/seo-hizmeti/", "yerel SEO hizmeti", "seo"],
+  "google-isletme-profili-nedir": ["/seo-hizmeti/", "SEO hizmeti", "seo"],
+  "google-isletme-profili-dogrulama": ["/seo-hizmeti/", "SEO hizmeti", "seo"],
+  "google-arama-profili": ["/seo-hizmeti/", "SEO hizmeti", "seo"],
+  "yerel-seo-nedir": ["/seo-hizmeti/", "yerel SEO çalışması", "seo"],
+  "web-sitem-var-musteri-gelmiyor": ["/seo-hizmeti/", "SEO hizmeti", "seo"],
+  "yapay-zeka-aramalarinda-gorunmek": ["/geo-hizmeti/", "GEO / AEO hizmeti", "geo-aeo"],
+  "chatgpt-business-hub-nedir": ["/geo-hizmeti/", "GEO / AEO hizmeti", "geo-aeo"],
+  "chatgpt-business-hub-kurulumu": ["/geo-hizmeti/", "GEO / AEO hizmeti", "geo-aeo"],
+  "chatgpt-business-hub-ucretli-mi": ["/geo-hizmeti/", "GEO / AEO hizmeti", "geo-aeo"],
+  "chatgpt-business-hub-domain-dogrulama": ["/geo-hizmeti/", "GEO / AEO hizmeti", "geo-aeo"],
+  "chatgpt-business-hub-persona-dogrulama": ["/geo-hizmeti/", "GEO / AEO hizmeti", "geo-aeo"],
+  "chatgpt-isletmemi-gostermiyor": ["/geo-hizmeti/", "GEO / AEO hizmeti", "geo-aeo"],
+  "web-sitesi-fiyatlari-2026": ["/kurumsal-web-tasarim/", "kurumsal web tasarım", "kurumsal-web"],
+  "web-sitesi-fiyatini-ne-belirler": ["/kurumsal-web-tasarim/", "kurumsal web tasarım", "kurumsal-web"],
+  "yapay-zeka-ile-web-sitesi-yapmak": ["/kurumsal-web-tasarim/", "kurumsal web tasarım", "web-tasarim"],
+  "instagram-varken-web-sitesi-gerekli-mi": ["/kurumsal-web-tasarim/", "kurumsal web tasarım", "web-tasarim"],
+  "web-sitesi-sozlesmesinde-olmasi-gerekenler": ["/kurumsal-web-tasarim/", "kurumsal web tasarım", "kurumsal-web"],
+  "web-sitesi-yaptirmak-istiyorum": ["/kurumsal-web-tasarim/", "kurumsal web tasarım", "web-tasarim"],
+  "freelance-mi-ajans-mi": ["/kurumsal-web-tasarim/", "kurumsal web tasarım", "kurumsal-web"],
+  "web-tasarim-ajansi-nedir": ["/kurumsal-web-tasarim/", "kurumsal web tasarım", "kurumsal-web"],
+  "e-ticaret-sitesi-kurmak": ["/e-ticaret-sitesi/", "e-ticaret sitesi kapsamı ve teklifi", "e-ticaret"],
 };
 
 // Cover art. <picture> lets the browser take WebP and keeps the JPEG as the
@@ -103,7 +110,9 @@ export function postBody(slug) {
   const category = categoryForPost(slug);
   const cta = post.cta;
   const service = serviceByPost[slug];
-  const serviceLink = service ? `<p class="bl-service-link">Bu konuyu sitenizde uygulamak istiyorsanız: <a href="${service[0]}">${service[1]}</a>.</p>` : "";
+  const serviceLink = service
+    ? `<p class="bl-service-link">Bu konuyu sitenizde uygulamak istiyorsanız: <a href="${service[0]}">${service[1]}</a> veya <a href="/teklif-hesapla/?hizmet=${service[2]}">teklif sihirbazı</a>.</p>`
+    : "";
   const related = (post.related || []).map(findPost).filter((p) => p && p.slug !== slug);
   const relatedNav = related.length
     ? `<nav class="bl-related" aria-labelledby="bl-related-title">
