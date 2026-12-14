@@ -212,6 +212,13 @@
     return [...selected];
   }
 
+  function syncMultiSelectionInputs(container, values) {
+    const selected = new Set(values);
+    for (const input of container.querySelectorAll('input[type="checkbox"]')) {
+      input.checked = selected.has(input.value);
+    }
+  }
+
   function makeChoiceCard({ name, type, value, title, sub, checked, onChange }) {
     const label = el("label", "qw-option");
     const input = document.createElement("input");
@@ -278,6 +285,7 @@
         checked: Array.isArray(state.goal) && state.goal.includes(g.value),
         onChange: (input) => {
           state.goal = toggleMultiSelection(state.goal, input, g, svc.goals);
+          syncMultiSelectionInputs(list, state.goal);
           showError("");
         },
       }));
@@ -317,6 +325,7 @@
           onChange: (input) => {
             if (q.type === "checkbox") {
               state.answers[q.id] = toggleMultiSelection(state.answers[q.id], input, opt, q.options);
+              syncMultiSelectionInputs(list, state.answers[q.id]);
             } else {
               state.answers[q.id] = opt.value;
             }

@@ -184,6 +184,12 @@ test("@crossbrowser quote wizard completes 6 steps, preserves state on back, and
   await expect(page.locator("#qw-step-label")).toHaveText("Adım 2 / 6");
   await page.getByText("Telefondan ve WhatsApp'tan daha fazla müşteri almak").click();
   await page.getByText("İşletmeyi güvenilir ve anlaşılır biçimde tanıtmak").click();
+  await page.getByText("Bilmiyorum, görüşmede netleştirelim").click();
+  await expect(page.locator('input[name="goal"][value="telefon-whatsapp"]')).not.toBeChecked();
+  await expect(page.locator('input[name="goal"][value="kurumsal-vitrin"]')).not.toBeChecked();
+  await page.getByText("Bilmiyorum, görüşmede netleştirelim").click();
+  await page.getByText("Telefondan ve WhatsApp'tan daha fazla müşteri almak").click();
+  await page.getByText("İşletmeyi güvenilir ve anlaşılır biçimde tanıtmak").click();
   await page.locator("#qw-next").click();
 
   await expect(page.locator("#qw-step-label")).toHaveText("Adım 3 / 6");
