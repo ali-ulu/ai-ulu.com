@@ -23,6 +23,11 @@ test("deploy job runs only from main, never on pull requests", async () => {
   assert.match(yml, /if:\s*github\.ref == 'refs\/heads\/main' && github\.event_name != 'pull_request'/);
 });
 
+test("deploy job waits for both build-and-test and e2e", async () => {
+  const yml = await read(".github/workflows/deploy.yml");
+  assert.match(yml, /^\s{2}deploy:\s*\n\s{4}needs:\s*\[build-and-test,\s*e2e\]/m);
+});
+
 test("CI lints and runs end-to-end tests", async () => {
   const yml = await read(".github/workflows/deploy.yml");
   assert.match(yml, /run:\s*npm run lint/, "CI must lint");

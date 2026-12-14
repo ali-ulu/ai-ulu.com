@@ -90,7 +90,7 @@ jobs:
           retention-days: 7
 
   deploy:
-    needs: build-and-test
+    needs: [build-and-test, e2e]
     # Only deploy from main; pull requests just build and test.
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
