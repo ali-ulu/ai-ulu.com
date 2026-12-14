@@ -7,7 +7,7 @@ import { expect, test } from "@playwright/test";
 // same engine in a real browser, which is where those rules exist.
 const axeSrc = readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
 
-const pages = ["/", "/calismalar/", "/sablonlar/", "/blog/", "/sss/", "/checkup/", "/hakkimizda/"];
+const pages = ["/", "/calismalar/", "/sablonlar/", "/blog/", "/sss/", "/checkup/", "/teklif-hesapla/", "/hakkimizda/"];
 
 for (const path of pages) {
   test(`axe finds no violations on ${path}`, async ({ page }) => {

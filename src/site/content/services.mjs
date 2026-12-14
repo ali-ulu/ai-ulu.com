@@ -176,15 +176,26 @@ const faqLd = (items) => ({
   })),
 });
 
+const WIZARD_SLUG = {
+  "seo-hizmeti": "seo",
+  "geo-hizmeti": "geo-aeo",
+  "e-ticaret-sitesi": "e-ticaret",
+  "ozel-web-yazilimi": "ozel-yazilim",
+  "web-sitesi-bakim": "site-yenileme",
+};
+
 const renderBody = (service) => () => {
   const inquiry = service.slug === "ozel-web-yazilimi"
     ? "Merhaba, özel web yazılımı için teklif almak istiyorum. İş sürecim: [hangi işi yönetmek istiyorsunuz?]. Kullanıcı rolleri: [kimler kullanacak?]. Mevcut araçlar: [varsa]. İhtiyaç duyduğum ekranlar veya entegrasyonlar: [kısaca]."
     : `Merhaba, ${service.name.toLocaleLowerCase("tr-TR")} hakkında bilgi ve teklif almak istiyorum.`;
+  const wizardHref = WIZARD_SLUG[service.slug]
+    ? `/teklif-hesapla/?hizmet=${WIZARD_SLUG[service.slug]}`
+    : "/teklif-hesapla/";
   return `<section class="s">
   <span class="eyebrow">Lara · Hizmet</span>
   <h1>${service.h1}</h1>
   <p class="lead">${service.lead}</p>
-  <p><a class="btn" href="${waLink(inquiry)}" rel="noopener">${service.slug === "ozel-web-yazilimi" ? "Özel yazılım için teklif isteyin" : "Kapsamı konuşalım"} <span class="dot" aria-hidden="true"></span></a> <a class="btn ghost" href="/checkup/">Ücretsiz site checkup</a></p>
+  <p><a class="btn" href="${waLink(inquiry)}" rel="noopener">${service.slug === "ozel-web-yazilimi" ? "Özel yazılım için teklif isteyin" : "Kapsamı konuşalım"} <span class="dot" aria-hidden="true"></span></a> <a class="btn ghost" href="${wizardHref}">Adım adım teklif iste</a> <a class="btn ghost" href="/checkup/">Ücretsiz site checkup</a></p>
   <div class="prose">
     <p>${service.intro}</p>
     ${service.useCases?.length ? `<h2>Hangi işler için özel web yazılımı gerekir?</h2>

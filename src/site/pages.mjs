@@ -8,6 +8,7 @@ import { escapeHtml } from "./lib/html.mjs";
 import { trDate } from "./lib/date.mjs";
 import { faq, homeFaq } from "./content/site-content.mjs";
 import { servicePages } from "./content/services.mjs";
+import { quoteWizardBody, quoteWizardLd } from "./components/quote-wizard.mjs";
 
 // A compact Person reference that keeps every page self-contained. The about
 // page publishes the full Person; this is the same @id with just enough detail
@@ -453,6 +454,7 @@ const checkupBody = () => `<section class="s ck">
       </div>
       <p class="ck-row">
         <a class="btn" id="ck-quote" data-base="${site.whatsapp}" href="${waLink("Merhaba, web sitem için teklif almak istiyorum.")}" target="_blank" rel="noopener">WhatsApp’tan teklif iste</a>
+        <a class="btn ghost" id="ck-wizard" href="/teklif-hesapla/">Kapsamı adım adım belirle</a>
         <a class="btn ghost" href="#ck-lead">Ücretsiz raporu iste</a>
       </p>
       <ul id="ck-cats" class="ck-cats"></ul>
@@ -1340,6 +1342,17 @@ export const pages = [
     scripts: ["/checkup.js"],
     crumbs: [{ href: "/", label: "Ana sayfa" }, { href: "/checkup/", label: "Checkup" }],
     body: checkupBody,
+  },
+  {
+    path: "/teklif-hesapla/",
+    file: "teklif-hesapla/index.html",
+    title: "Teklif ve kapsam sihirbazı",
+    description: "Web tasarım, kurumsal site, e-ticaret, SEO, GEO, özel yazılım ve otomasyon ihtiyacınızı 6 adımda netleştirin; 24 saat içinde yazılı teklif alın.",
+    jsonLd: [quoteWizardLd()],
+    styles: ["/quote-wizard.css"],
+    scripts: ["/quote-wizard.js"],
+    crumbs: [{ href: "/", label: "Ana sayfa" }, { href: "/teklif-hesapla/", label: "Teklif hesapla" }],
+    body: quoteWizardBody,
   },
   {
     path: "/gizlilik/",
