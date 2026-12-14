@@ -51,7 +51,7 @@ test("the home page names the service and its provider", () => {
   const service = home.find((o) => o["@type"] === "Service");
   assert.ok(service, "Service JSON-LD");
   assert.equal(service.provider["@id"], `${site.url}/#organization`, "provider points at the Organization");
-  assert.equal(service.areaServed.name, "Türkiye", "service area is explicit");
+  assert.equal(service.areaServed, "TR", "service area is explicit");
   assert.match(service.serviceType, /Web sitesi/, "service type says what is sold");
 });
 

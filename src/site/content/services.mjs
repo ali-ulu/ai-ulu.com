@@ -1,7 +1,7 @@
 import { site, waLink } from "../config.mjs";
 import { escapeHtml } from "../lib/html.mjs";
 
-const services = [
+export const services = [
   {
     slug: "hizmetler",
     title: "Web, SEO ve yazılım hizmetleri",
@@ -39,6 +39,11 @@ const services = [
       ["Dönüşüm yolu", "Telefon, WhatsApp, form ve teklif akışlarının gerçek kullanıcı açısından kontrolü."],
       ["Ölçüm", "Başlangıç bulguları, yapılan değişiklikler ve tekrar kontrol sonuçlarının raporlanması."],
     ],
+    deliverables: [
+      ["Tek seferlik inceleme", "Teknik bulgular, indeksleme ve dönüşüm kontrolü; etkiye göre sıralanmış düzeltme listesi."],
+      ["Düzeltme", "Listeden onaylanan kalemlerin uygulanması ve kontrolü."],
+      ["Devam eden takip", "Aylık izleme: yeni teknik hatalar, Search Console performansı ve içerik güncellemeleri. Ayrı kapsam olarak teklif edilir."],
+    ],
     faq: [
       ["Google'da ilk sıra garantisi veriyor musunuz?", "Hayır. Arama sıralaması üçüncü taraf sistemlere ve rekabete bağlıdır. Teknik bulguları, yapılan düzeltmeleri ve Search Console performansını raporlarım."],
       ["SEO çalışması ne kadar sürer?", "Teknik inceleme ve düzeltme süresi kapsamla belirlenir. Organik görünürlükteki değişim için sabit bir süre veya sonuç garantisi verilemez."],
@@ -62,6 +67,12 @@ const services = [
       ["Yapılandırılmış veri", "Görünür içerikle eşleşen Organization, Service ve uygun sayfa şemalarının doğrulanması."],
       ["İçerik ve kaynak bağlantıları", "Özgün uzmanlık, kanıt, tarih ve ilgili sayfalar arasındaki bağlantıların iyileştirilmesi."],
     ],
+    deliverables: [
+      ["Tek seferlik denetim", "Bot erişimi, sayfa okunabilirliği, şema ve varlık tutarlılığı kontrolü; önceliklendirilmiş bulgu listesi."],
+      ["İçerik ve yapı iyileştirmesi", "Bulgulara göre başlık, bölüm, şema ve iç bağlantı düzeltmeleri."],
+      ["Tekrar ölçüm", "Aynı motor ve soru setiyle sınırlı örneklemde önce/sonra karşılaştırması."],
+    ],
+    limits: "Ölçüm sabit bir motor ve soru setiyle yapılır; örneklem küçüktür. Bir soruda alınan yanıt, başka sorularda veya motorlarda aynı sonucu vermez ve tek yanıt genellenemez.",
     faq: [
       ["ChatGPT'de görünmeyi garanti ediyor musunuz?", "Hayır. Üretken yapay zekâ sistemlerinin kaynak seçimini kontrol etmek mümkün değildir. Erişim, okunabilirlik ve doğrulanabilir içerik üzerinde çalışılır."],
       ["llms.txt tek başına yeterli mi?", "Hayır. Bu dosya yardımcı bir içerik özeti olabilir; tek başına Google sıralaması veya yapay zekâ yanıtlarında görünürlük sağlamaz."],
@@ -163,7 +174,7 @@ const serviceLd = (service) => ({
   description: service.description,
   url: `${site.url}/${service.slug}/`,
   provider: { "@id": `${site.url}/#organization` },
-  areaServed: { "@type": "Country", name: "Türkiye" },
+  areaServed: "TR",
 });
 
 const faqLd = (items) => ({
@@ -180,6 +191,13 @@ const renderBody = (service) => () => {
   const inquiry = service.slug === "ozel-web-yazilimi"
     ? "Merhaba, özel web yazılımı için teklif almak istiyorum. İş sürecim: [hangi işi yönetmek istiyorsunuz?]. Kullanıcı rolleri: [kimler kullanacak?]. Mevcut araçlar: [varsa]. İhtiyaç duyduğum ekranlar veya entegrasyonlar: [kısaca]."
     : `Merhaba, ${service.name.toLocaleLowerCase("tr-TR")} hakkında bilgi ve teklif almak istiyorum.`;
+  const extras = [
+    service.deliverables?.length
+      ? `<h2>Teslimatlar</h2>\n    <ul>${service.deliverables.map(([name, detail]) => `<li><strong>${escapeHtml(name)}:</strong> ${escapeHtml(detail)}</li>`).join("\n")}</ul>`
+      : "",
+    service.limits ? `<h2>Ölçümün sınırları</h2>\n    <p>${escapeHtml(service.limits)}</p>` : "",
+  ].filter(Boolean);
+  const extrasHtml = extras.length ? `\n    ${extras.join("\n    ")}` : "";
   return `<section class="s">
   <span class="eyebrow">Lara · Hizmet</span>
   <h1>${service.h1}</h1>
@@ -201,7 +219,7 @@ const renderBody = (service) => () => {
       <li><strong>Kapsam:</strong> yapılacak işler, hariç tutulanlar, teslim ölçütleri ve ücret yazılı teklifte netleşir.</li>
       <li><strong>Uygulama:</strong> üzerinde anlaşılan işler geliştirilir; uygun aşamalarda kontrol için paylaşılır.</li>
       <li><strong>Kontrol ve devir:</strong> kabul ölçütleri kontrol edilir, kararlaştırılan erişim ve dosyalar teslim edilir.</li>
-    </ol>
+    </ol>${extrasHtml}
     <h2>Fiyatlandırma</h2>
     <p>Bu hizmet için sabit bir fiyatı her projeye uygulamak doğru olmaz. Mevcut sistem, iş kapsamı, entegrasyon ve içerik ihtiyacı incelendikten sonra kalem kalem yazılı teklif verilir. Teklifte bulunmayan işler kapsam dışıdır.</p>
     <h2>Sık sorulanlar</h2>

@@ -6,7 +6,7 @@ import { workBody, workLd } from "./components/work.mjs";
 import { site, waLink } from "./config.mjs";
 import { escapeHtml } from "./lib/html.mjs";
 import { trDate } from "./lib/date.mjs";
-import { faq, homeFaq } from "./content/site-content.mjs";
+import { faq, homeFaq, bigCities, moreCities } from "./content/site-content.mjs";
 import { servicePages } from "./content/services.mjs";
 
 // A compact Person reference that keeps every page self-contained. The about
@@ -115,7 +115,7 @@ function professionalServiceLd() {
     logo: { "@type": "ImageObject", url: `${site.url}/icon-512.png`, width: 512, height: 512 },
     parentOrganization: { "@id": `${site.url}/#organization` },
     founder: personRef(),
-    areaServed: areas.map((name) => ({ "@type": "AdministrativeArea", name })),
+    areaServed: areas,
     knowsLanguage: ["tr"],
     knowsAbout: site.knowsAbout,
     serviceType: "Web sitesi tasarımı ve geliştirme",
@@ -161,7 +161,7 @@ function serviceLd() {
     description: site.description,
     url: `${site.url}/#paketler`,
     provider: { "@id": `${site.url}/#organization` },
-    areaServed: { "@type": "Country", name: "Türkiye" },
+    areaServed: "TR",
     availableChannel: { "@type": "ServiceChannel", serviceUrl: `${site.url}/#iletisim`, availableLanguage: ["tr"] },
     ...(site.priceFromAmount
       ? {
@@ -180,13 +180,29 @@ function serviceLd() {
 
 // Per-page freshness signals so crawlers and AI assistants can see when the
 // page last changed.
-function webPageLd(path, { title, description }) {
+// JSON-LD names have to be the words a reader can see. Page objects carry their
+// H1 as markup ("Kurumsal <em>web sitesi</em> tasarımı"), so schema names are
+// derived from it with the tags and entities removed.
+export function plainText(value = "") {
+  return String(value)
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&nbsp;/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function webPageLd(path, { title, description, h1Text }) {
   const url = `${site.url}${path}`;
   return {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "@id": `${url}#webpage`,
-    name: title ? `${title} · ${site.name}` : site.title,
+    name: h1Text || (title ? `${title} · ${site.name}` : site.title),
     description,
     url,
     inLanguage: site.lang,
@@ -271,7 +287,7 @@ function blogLd() {
     "@context": "https://schema.org",
     "@type": "Blog",
     "@id": `${site.url}/blog/#blog`,
-    name: `${site.name} Blog`,
+    name: "Blog",
     url: `${site.url}/blog/`,
     inLanguage: site.lang,
     author: { "@id": `${site.url}/hakkimizda/#ali-ulu` },
@@ -288,12 +304,12 @@ function blogLd() {
 // The about page is also the author page: the byline on every post and the
 // Person entity in the JSON-LD point here, so a reader (or a crawler) can see
 // who is behind the text.
-function aboutPageLd() {
+function aboutPageLd(name = `Hakkında · ${site.name}`) {
   return {
     "@context": "https://schema.org",
     "@type": "AboutPage",
     "@id": `${site.url}/hakkimizda/#aboutpage`,
-    name: `Hakkında · ${site.name}`,
+    name,
     url: `${site.url}/hakkimizda/`,
     description: `${site.owner} kimdir, ${site.name} nasıl çalışır ve neyi garanti etmez?`,
     inLanguage: site.lang,
@@ -569,30 +585,6 @@ const afyonBody = () => `<section class="s">
   </div>
 </section>`;
 
-// Big cities are served online, so they share ONE page instead of a page each:
-// a per-city clone would be a doorway page. Each city gets its own short section
-// so the page answers "do you work in X?" with something specific to X.
-const bigCities = [
-  { name: "İstanbul", href: "/istanbul-web-tasarim/", focus: "Rekabet en yoğun şehir. Fark yaratan, sitenin hızla açılması ve teklif isteğinin tek dokunuşla WhatsApp'a düşmesi. E-ticaret ve hizmet firmaları için uygun." },
-  { name: "Ankara", href: "/ankara-web-tasarim/", focus: "Hukuk, danışmanlık, sağlık ve eğitim gibi güven satan meslekler ağırlıkta. Bu işlerde site, uzmanlığı ve iletişimi sade biçimde göstermeli." },
-  { name: "İzmir", href: "/izmir-web-tasarim/", focus: "İhracat yapan üreticiler ve turizm işletmeleri çok. Katalog, teklif formu ve gerekirse İngilizce sayfa öne çıkar." },
-  { name: "Mersin", href: "/mersin-web-tasarim/", focus: "Liman, lojistik ve serbest bölge şehri; ilçelerde narenciye ve sera üreticileri. Hizmet türü, belge ve teklif formu net olan site işe yarar." },
-  { name: "Bursa", href: "/bursa-web-tasarim/", focus: "Tekstil, otomotiv yan sanayi ve üretim firmaları. Ürün kataloğu ve kurumsal güven veren tanıtım sitesi işe yarar." },
-  { name: "Gaziantep", href: "/gaziantep-web-tasarim/", focus: "Üretim ve ihracat şehri. Yabancı alıcı için İngilizce ve Arapça katalog, teklif formu ve güven veren firma sayfası." },
-  { name: "Antalya", href: "/antalya-web-tasarim/", focus: "Otel, pansiyon, tur ve restoranlar. Randevu/rezervasyon talebi ve haritada doğru görünmek öncelikli." },
-];
-
-// Cities that have their own page but are not part of the shared hub above. The
-// list keeps those pages one click from the hub instead of only from the home page.
-const moreCities = [
-  { name: "Konya", href: "/konya-web-tasarim/" },
-  { name: "Kayseri", href: "/kayseri-web-tasarim/" },
-  { name: "Adana", href: "/adana-web-tasarim/" },
-  { name: "Eskişehir", href: "/eskisehir-web-tasarim/" },
-  { name: "Denizli", href: "/denizli-web-tasarim/" },
-  { name: "Alanya", href: "/alanya-web-tasarim/" },
-];
-
 const onlineFaq = [
   { q: "Yüz yüze görüşmeden web sitesi yaptırılır mı?", a: "Evet. Görüşme görüntülü ya da telefonla yapılır, teklif yazılı gelir, ara sürümleri canlı bağlantıdan izlersiniz. Süreç ve fiyat Afyon'daki müşterilerle aynıdır." },
   { q: "İstanbul'daki ajanslardan farkı ne?", a: "Tasarım, kod ve metin aynı kişiden çıkar; aradaki proje yöneticisi ve ofis gideri fiyata yansımaz. Tanıtım siteleri 5.000 ₺'den başlar." },
@@ -603,7 +595,7 @@ const onlineServiceLd = () => ({
   "@context": "https://schema.org",
   "@type": "Service",
   "@id": `${site.url}/online-web-tasarim/#service`,
-  name: "Online web tasarım: İstanbul, Ankara, İzmir, Bursa, Antalya",
+  name: "İstanbul, Ankara, İzmir'de online web tasarım",
   serviceType: "Web sitesi tasarımı ve geliştirme",
   url: `${site.url}/online-web-tasarim/`,
   provider: { "@id": `${site.url}/#organization` },
@@ -684,7 +676,7 @@ const kurumsalFaq = [
 const kurumsal = {
   slug: "kurumsal-web-tasarim",
   name: "Kurumsal web tasarım",
-  area: { "@type": "Country", name: "Türkiye" },
+  area: "TR",
   faq: kurumsalFaq,
 };
 kurumsal.body = landingBody({
@@ -1328,7 +1320,7 @@ export const pages = [
     file: "hakkimizda/index.html",
     title: "Hakkında: Ali Ulu, web tasarımcı ve geliştirici",
     description: "Lara'yı kim yürütüyor, nasıl çalışıyor ve neyi garanti etmiyor? Stüdyonun arkasındaki kişi ve çalışma şekli.",
-    jsonLd: [aboutPageLd(), personLd()],
+    jsonLd: ({ h1Text }) => [aboutPageLd(h1Text), personLd()],
     crumbs: [{ href: "/", label: "Ana sayfa" }, { href: "/hakkimizda/", label: "Hakkında" }],
     body: aboutBody,
   },
@@ -1373,8 +1365,11 @@ export const notFoundPage = {
 
 export function renderPage(p) {
   const bc = breadcrumbLd(p.crumbs);
+  const body = p.body();
+  const h1Text = plainText((body.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || "");
+  const extra = typeof p.jsonLd === "function" ? p.jsonLd({ h1Text }) : p.jsonLd || [];
   // Organization ships on every page: the identity block is what search engines
   // and assistants use to recognise the brand before they read the page.
-  const jsonLd = [organizationLd(), webSiteLd(), webPageLd(p.path, p), ...(bc ? [bc] : []), ...(p.jsonLd || [])];
-  return page({ ...p, jsonLd, body: p.body() });
+  const jsonLd = [organizationLd(), webSiteLd(), webPageLd(p.path, { ...p, h1Text }), ...(bc ? [bc] : []), ...extra];
+  return page({ ...p, jsonLd, body });
 }

@@ -21,10 +21,23 @@
 .bl-post{margin-top:2.6rem}
 .bl-post h2{font-size:1.7rem;margin-top:2.6rem}
 .bl-post ul{margin:.9rem 0 0 1.1rem;color:var(--soft);display:grid;gap:.4rem}
+.bl-post h3{font:400 1.2rem/1.3 var(--serif);color:var(--bone);margin:1.8rem 0 .4rem}
+.bl-post ol{margin:.9rem 0 0 1.3rem;color:var(--soft);display:grid;gap:.4rem}
+.bl-post ol li::marker{color:var(--amber);font:500 .85rem/1 var(--mono)}
 .bl-sources a{color:var(--soft);text-decoration-thickness:1px;text-underline-offset:.2em}
 .bl-sources a:hover{color:var(--bone)}
 .bl-post code{font:400 .92em/1 var(--mono);background:rgba(17,17,17,.08);padding:.15em .4em;border-radius:5px;color:var(--bone);overflow-wrap:anywhere}
 .bl-post strong{color:var(--bone);font-weight:600}
+/* Comparison tables: the price and offer posts are read side by side, so the
+   rows belong in a table a reader and a parser can scan line by line. */
+.bl-table-wrap{margin-top:1.2rem;overflow-x:auto}
+.bl-table{width:100%;border-collapse:collapse;font-size:.9rem;color:var(--soft)}
+.bl-table th,.bl-table td{padding:.6rem .7rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.bl-table thead th{font:500 .68rem/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.bl-table tbody th{color:var(--bone);font-weight:600}
+/* A range split after its hyphen reads as two prices, so the numeric column never wraps. */
+.bl-table--num :is(th,td):nth-child(2){white-space:nowrap}
+.bl-table tbody tr:last-child th,.bl-table tbody tr:last-child td{border-bottom:0}
 .bl-note{margin-top:1.6rem;padding:1.1rem 1.3rem;border-left:2px solid var(--amber);background:rgba(17,17,17,.04);border-radius:0 12px 12px 0;color:var(--soft)}
 .bl-cta{margin-top:2.4rem;display:flex;flex-wrap:wrap;gap:.8rem}
 

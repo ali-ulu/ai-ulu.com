@@ -45,6 +45,25 @@ test("each post renders as a BlogPosting with its own meta", () => {
   }
 });
 
+test("the price guide publishes the ranges as a table with recurring costs apart", () => {
+  // Ranges must stay byte-identical to what the post has always published; the
+  // table only moves them, it does not re-price them.
+  const html = postBody("web-sitesi-fiyatlari-2026");
+  assert.match(html, /<table class="bl-table bl-table--num">/);
+  assert.match(html, /<th scope="col">Yenilenen giderler<\/th>/);
+  assert.match(html, /<th scope="row">E-ticaret sitesi<\/th>/);
+  const ranges = ["5.000-40.000\u00a0₺", "8.000-25.000\u00a0₺", "20.000-60.000\u00a0₺", "35.000-250.000\u00a0₺", "40.000-450.000\u00a0₺", "150.000\u00a0₺ ve üzeri"];
+  for (const range of ranges) assert.ok(html.includes(range), `missing published range: ${range}`);
+});
+
+test("the offer guide compares the seven criteria in a table", () => {
+  const html = postBody("web-sitesi-fiyatini-ne-belirler");
+  assert.match(html, /<th scope="col">Teklifte aranan<\/th>/);
+  for (const row of ["Sayfalar", "Metin ve fotoğraf", "Tasarım", "Özellikler", "Revizyon", "Yayın sonrası", "Sahiplik"]) {
+    assert.ok(html.includes(`<th scope="row">${row}</th>`), `missing comparison row: ${row}`);
+  }
+});
+
 test("meta descriptions fit the search snippet limit", () => {
   // Google truncates the snippet near 155 characters. A longer description
   // loses its closing words, which is where the hook lives. Measure the
