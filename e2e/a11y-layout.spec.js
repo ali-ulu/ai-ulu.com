@@ -12,6 +12,11 @@ const pages = ["/", "/calismalar/", "/sablonlar/", "/blog/", "/sss/", "/checkup/
 for (const path of pages) {
   test(`axe finds no violations on ${path}`, async ({ page }) => {
     await page.goto(path, { waitUntil: "load" });
+    // Contrast sampled mid fade-in reads as a violation: let the short entry
+    // animations finish. The 8s preloader fallback is excluded on purpose.
+    await page.evaluate(() => Promise.all(document.getAnimations()
+      .filter((a) => a.effect.getComputedTiming().endTime < 3000)
+      .map((a) => a.finished.catch(() => {}))));
     await page.addScriptTag({ content: axeSrc });
     const violations = await page.evaluate(async () => {
       const result = await window.axe.run(document, { resultTypes: ["violations"] });
