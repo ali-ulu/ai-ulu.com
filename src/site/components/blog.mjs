@@ -62,6 +62,41 @@ const serviceByPost = {
   "e-ticaret-sitesi-kurmak": ["/e-ticaret-sitesi/", "e-ticaret sitesi kapsamı ve teklifi"],
 };
 
+// Cover art. <picture> lets the browser take WebP and keeps the JPEG as the
+// fallback; the width/height pair reserves the box so the text does not jump.
+// A 480 px cover is never stretched past its own pixels.
+function webpSrcset(post) {
+  const base = `/img/blog/${post.slug}`;
+  const { width } = post.image;
+  return width > 480 ? `${base}-480.webp 480w, ${base}.webp ${width}w` : `${base}.webp ${width}w`;
+}
+
+function coverMarkup(post, { eager = false } = {}) {
+  const image = post.image;
+  if (!image) return "";
+  const base = `/img/blog/${post.slug}`;
+  const priority = eager ? ' loading="eager" fetchpriority="high"' : ' loading="lazy"';
+  return `<figure class="bl-cover" style="max-width:${image.width}px">
+        <picture>
+          <source type="image/webp" srcset="${webpSrcset(post)}" sizes="(max-width: 600px) 100vw, ${image.width}px">
+          <img src="${base}.jpg" alt="${escapeHtml(image.alt)}" width="${image.width}" height="${image.height}"${priority} decoding="async">
+        </picture>
+        <figcaption>Temsili görsel</figcaption>
+      </figure>`;
+}
+
+// Index cards get the small variant only: the list is below the fold and a
+// reader scanning titles does not need the full cover.
+function cardMedia(post) {
+  const image = post.image;
+  if (!image) return "";
+  const base = `/img/blog/${post.slug}`;
+  return `<span class="bl-card-media"><picture>
+            <source type="image/webp" srcset="${webpSrcset(post)}" sizes="(max-width: 700px) 100vw, 774px">
+            <img src="${base}.jpg" alt="" width="${image.width}" height="${image.height}" loading="lazy" decoding="async">
+          </picture></span>`;
+}
+
 export function postBody(slug) {
   const post = findPost(slug);
   const cta = post.cta;
@@ -85,6 +120,7 @@ export function postBody(slug) {
   const updated = post.updated && post.updated !== post.published
     ? ` · <span class="bl-updated">Güncellendi: <time datetime="${post.updated}">${trDate(post.updated)}</time></span>`
     : "";
+  const cover = coverMarkup(post, { eager: true });
   return `<section class="s bl">
     <div class="bl-wrap">
       <header class="bl-head">
@@ -93,6 +129,7 @@ export function postBody(slug) {
         <p class="lead">${escapeHtml(post.description)}</p>
         <p class="bl-meta"><span class="bl-author">Yazan: <a href="/hakkimizda/" rel="author">${escapeHtml(site.owner)}</a></span> · <time datetime="${post.published}">${trDate(post.published)}</time>${updated}</p>
       </header>
+      ${cover}
       <article class="prose bl-post">
         ${post.body.map(block).join("\n        ")}${serviceLink ? `\n        ${serviceLink}` : ""}
         <p class="bl-cta"><a class="btn" href="${waLink(cta.message)}" rel="noopener">${escapeHtml(cta.text)}</a></p>
@@ -115,6 +152,7 @@ export const blogIndexBody = () => `<section class="s bl">
     <ul class="bl-list">
       ${byDateDesc.map((p) => `<li>
         <a class="bl-card" href="/blog/${p.slug}/">
+          ${cardMedia(p)}
           <span class="bl-card-eyebrow">${escapeHtml(p.targetQuery.split(",")[0].trim())}</span>
           <h2>${escapeHtml(p.title)}</h2>
           <p>${escapeHtml(p.description)}</p>

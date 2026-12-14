@@ -11,6 +11,7 @@ export const posts = [
     "targetQuery": "web sitesi tasarımı fiyatları, web site tasarımı fiyatları, web sitesi fiyatları 2026, web sitesi kaç paraya yapılır, web sitesi kurma maliyeti",
     "published": "2026-11-11",
     "updated": "2026-12-12",
+    "image": { "alt": "Dizüstü bilgisayar yanında web sitesi fiyat teklifi hazırlayan tasarımcı", "width": 480, "height": 270 },
     "related": ["web-sitesi-yaptirmak-istiyorum", "web-sitesi-fiyatini-ne-belirler", "freelance-mi-ajans-mi", "web-sitesi-sozlesmesinde-olmasi-gerekenler"],
     "body": [
       {
@@ -163,6 +164,7 @@ export const posts = [
     "targetQuery": "yapay zeka ile web sitesi yapılır mı, chatgpt ile web sitesi yapmak, yapay zeka web sitesi oluşturucu",
     "published": "2026-11-11",
     "updated": "2026-12-14",
+    "image": { "alt": "İki ekranda yazılım kodu üzerinde çalışan web geliştiricisi", "width": 480, "height": 270 },
     "related": ["web-sitesi-yaptirmak-istiyorum", "web-sitesi-fiyatlari-2026", "freelance-mi-ajans-mi"],
         "body": [
       {
@@ -418,6 +420,7 @@ export const posts = [
     "targetQuery": "web sitesi fiyatını ne belirler, web sitesi teklifi nasıl okunur, birden fazla teklif karşılaştırma",
     "published": "2026-11-11",
     "updated": "2026-12-12",
+    "image": { "alt": "Hesap makinesi ve web tasarımı planlarıyla proje maliyetlerini hesaplama", "width": 480, "height": 270 },
     "related": ["web-sitesi-fiyatlari-2026", "web-sitesi-yaptirmak-istiyorum", "web-sitesi-sozlesmesinde-olmasi-gerekenler", "freelance-mi-ajans-mi"],
     "body": [
       {
@@ -554,6 +557,7 @@ export const posts = [
     "targetQuery": "instagram mı web sitesi mi",
     "published": "2026-11-11",
     "updated": "2026-11-23",
+    "image": { "alt": "Telefondaki sosyal medya sayfasıyla dizüstü bilgisayardaki restoran sitesini karşılaştıran kişi", "width": 544, "height": 306 },
     "related": ["web-sitesi-yaptirmak-istiyorum", "web-sitem-var-musteri-gelmiyor", "web-sitesi-fiyatlari-2026"],
     "body": [
       {
@@ -701,6 +705,7 @@ export const posts = [
     "targetQuery": "web sitesi google'da nasıl üst sıralara çıkar, yapay zeka aramalarında görünmek, llms.txt nedir, claudebot nedir, claude-searchbot",
     "published": "2026-11-11",
     "updated": "2026-12-12",
+    "image": { "alt": "Dizüstü bilgisayarda çevrimiçi araştırma yapan kişi", "width": 480, "height": 270 },
     "body": [
       {
         "p": "İnsanlar artık \"en iyi X hangisi\" sorusunu Google'ın yanı sıra ChatGPT, Gemini ve Perplexity gibi asistanlara da soruyor. Bu asistanlar cevabı büyük ölçüde web sayfalarını okuyarak kurar. Siteniz okunmuyor ya da bilgileri tutarsızsa cevapta yer almanız zorlaşır. Aşağıdaki altı adımı kendiniz kontrol edebilirsiniz; çoğu bir akşamlık iş."
@@ -904,6 +909,7 @@ export const posts = [
     "targetQuery": "web sitesi neden müşteri getirmiyor",
     "published": "2026-11-11",
     "updated": "2026-12-12",
+    "image": { "alt": "Bilgisayar ekranında web sitesi ziyaretçi grafiklerini inceleyen kişi", "width": 544, "height": 306 },
     "related": ["yerel-seo-nedir", "yapay-zeka-aramalarinda-gorunmek", "web-sitesi-yaptirmak-istiyorum"],
     "body": [
       {
@@ -1053,6 +1059,7 @@ export const posts = [
     "targetQuery": "web tasarım sözleşmesinde nelere dikkat edilmeli",
     "published": "2026-11-11",
     "updated": "2026-11-23",
+    "image": { "alt": "İş görüşmesinde sözleşme imzalayan müşteri", "width": 480, "height": 270 },
     "related": ["web-sitesi-yaptirmak-istiyorum", "web-sitesi-fiyatlari-2026", "freelance-mi-ajans-mi"],
     "body": [
       {
@@ -1197,6 +1204,7 @@ export const posts = [
     "targetQuery": "ChatGPT Business Hub, ChatGPT Business Hub nedir, ChatGPT işletme profili, ChatGPT işletme kaydı, Google İşletme Profili alternatifi",
     "published": "2026-11-12",
     "updated": "2026-11-29",
+    "image": { "alt": "Mağaza tezgâhındaki bilgisayarda işletme işlemlerini yürüten esnaf", "width": 960, "height": 540 },
     "related": [
       "chatgpt-business-hub-kurulumu",
       "chatgpt-business-hub-ucretli-mi",
@@ -1382,6 +1390,7 @@ export const posts = [
     "targetQuery": "ChatGPT Business Hub kurulumu, ChatGPT işletme profili nasıl oluşturulur, ChatGPT business hub kayıt",
     "published": "2026-11-29",
     "updated": "2026-11-29",
+    "image": { "alt": "Not defteri ve dizüstü bilgisayarla işletme profilini hazırlayan girişimci", "width": 960, "height": 540 },
     "related": [
       "chatgpt-business-hub-nedir",
       "chatgpt-business-hub-ucretli-mi",
@@ -1537,6 +1546,7 @@ export const posts = [
     "targetQuery": "ChatGPT Business Hub ücretli mi, ChatGPT Business Hub fiyat, ChatGPT Business ile Business Hub farkı",
     "published": "2026-11-29",
     "updated": "2026-12-08",
+    "image": { "alt": "Hesap makinesiyle iki farklı hizmet teklifini karşılaştıran kişi", "width": 960, "height": 540 },
     "related": [
       "chatgpt-business-hub-nedir",
       "chatgpt-business-hub-kurulumu",
@@ -1661,6 +1671,7 @@ export const posts = [
     "targetQuery": "ChatGPT işletmemi göstermiyor, ChatGPT'de işletme görünmüyor, ChatGPT işletme profili görünmüyor",
     "published": "2026-11-29",
     "updated": "2026-12-14",
+    "image": { "alt": "Arama sonuçlarını inceleyen ve sorunu araştıran işletmeci", "width": 960, "height": 540 },
     "related": [
       "chatgpt-business-hub-nedir",
       "chatgpt-business-hub-kurulumu",
@@ -1850,6 +1861,7 @@ export const posts = [
     "targetQuery": "google işletme profili, google işletme profili nasıl yapılır, google haritalarda işletme",
     "published": "2026-11-30",
     "updated": "2026-12-08",
+    "image": { "alt": "Mağazasında masaüstü bilgisayar kullanan işletme sahibi", "width": 544, "height": 306 },
     "related": [
       "google-isletme-profili-dogrulama",
       "haritada-gorunmuyor",
@@ -2003,6 +2015,7 @@ export const posts = [
     "targetQuery": "google işletme profili doğrulama, işletme profili doğrulanmıyor, google işletme profili askıya alındı",
     "published": "2026-11-30",
     "updated": "2026-12-14",
+    "image": { "alt": "Mağaza cephesini akıllı telefonuyla fotoğraflayan işletmeci", "width": 544, "height": 306 },
     "related": [
       "google-isletme-profili-nedir",
       "haritada-gorunmuyor",
@@ -2264,6 +2277,7 @@ export const posts = [
     "targetQuery": "google haritalarda çıkmıyor, google maps işletme görünmüyor, google aramada işletme çıkmıyor",
     "published": "2026-11-30",
     "updated": "2026-12-08",
+    "image": { "alt": "Şehir sokağında akıllı telefonundan harita navigasyonuna bakan kişi", "width": 544, "height": 306 },
     "related": [
       "google-isletme-profili-nedir",
       "google-isletme-profili-dogrulama",
@@ -2398,6 +2412,7 @@ export const posts = [
     "targetQuery": "yerel seo nedir, yakınımda arama, google haritalarda üst sıralara çıkma",
     "published": "2026-11-30",
     "updated": "2026-12-14",
+    "image": { "alt": "Şehir sokağında yer alan bağımsız yerel mağazalar", "width": 480, "height": 270 },
     "related": [
       "google-isletme-profili-nedir",
       "haritada-gorunmuyor",
@@ -2677,6 +2692,7 @@ export const posts = [
     "targetQuery": "web sitesi yaptırmak istiyorum, site yaptırmak istiyorum, internet sitesi yaptırmak",
     "published": "2026-12-01",
     "updated": "2026-12-12",
+    "image": { "alt": "Dizüstü bilgisayar başında web sitesi ihtiyaçlarını görüşen müşteri ve tasarımcı", "width": 480, "height": 270 },
     "body": [
       {
         "p": "Site yaptırmaya karar verdiniz ama nereden başlayacağınızı bilmiyorsunuz. En yaygın durum bu. Önce yapmanız gerekenleri sırayla yazdım."
@@ -2879,6 +2895,7 @@ export const posts = [
     "targetQuery": "freelance web tasarım fiyatları, freelance web tasarımcı mı ajans mı, web sitesi yapan firmalar",
     "published": "2026-12-01",
     "updated": "2026-12-12",
+    "image": { "alt": "Dizüstü bilgisayar başında proje detaylarını görüşen üç kişilik ekip", "width": 544, "height": 306 },
     "body": [
       {
         "p": "Web sitesi yaptırmak isteyen biri genelde iki seçenek görür: tek kişilik freelancer ya da ajans. İkisi de iş çıkarır. Fark, işin nasıl ilerlediğinde ve bir şey ters gittiğinde ne olduğunda."
@@ -3040,6 +3057,7 @@ export const posts = [
     "targetQuery": "e ticaret sitesi kurmak için gerekli evraklar, e ticaret sitesi kurmak maliyeti, e ticaret sitesi fiyatları",
     "published": "2026-12-01",
     "updated": "2026-12-12",
+    "image": { "alt": "E-ticaret siparişini karton kutuya yerleştirip paketleyen işletme sahibi", "width": 544, "height": 306 },
     "body": [
       {
         "p": "İnternetten satış yapmaya karar verdiniz. İlk sorular genelde aynı: hangi evraklar lazım, ne kadar tutar, Trendyol mu kendi site mi? Üçünü sırayla cevaplayalım."
@@ -3293,6 +3311,7 @@ export const posts = [
   "targetQuery": "chatgpt business hub persona doğrulama, chatgpt business hub kimlik doğrulama belgeleri, chatgpt işletme profili persona",
   "published": "2026-12-06",
   "updated": "2026-12-14",
+  "image": { "alt": "Dizüstü bilgisayar önünde kimlik kartı tutan el", "width": 960, "height": 540 },
   "related": [
     "chatgpt-business-hub-kurulumu",
     "chatgpt-business-hub-nedir",
@@ -3505,6 +3524,7 @@ export const posts = [
   "targetQuery": "chatgpt business hub dns txt kaydı, business hub alan adı doğrulama, openai business hub dns",
   "published": "2026-12-06",
   "updated": "2026-12-14",
+  "image": { "alt": "Dizüstü bilgisayarda alan adı ve DNS yapılandırmasını inceleyen kişi", "width": 960, "height": 540 },
   "related": [
     "chatgpt-business-hub-kurulumu",
     "chatgpt-business-hub-persona-dogrulama",
@@ -3719,6 +3739,7 @@ export const posts = [
   "targetQuery": "web sitesi efektleri, site animasyon promptu, three.js efekt promptu",
   "published": "2026-12-09",
   "updated": "2026-12-09",
+  "image": { "alt": "Masaüstü bilgisayarda web sayfası tasarlayan geliştirici", "width": 544, "height": 306 },
   "body": [
     {
       "p": "Instagram'daki \"Şablon kokmayan 10 site efekti\" videosunda gördüğünüz efektlerin hepsini kendi sitenizde kurabilirsiniz. Aşağıdaki her promptu Claude, ChatGPT ya da Cursor'a yapıştırın; tek HTML dosyasında çalışan bir örnek verir, sonra kendi görselleriniz ve renklerinizle değiştirirsiniz."
@@ -3803,6 +3824,7 @@ export const posts = [
   "targetQuery": "google arama profili, google search profile, google profil 10 bin takipçi, profile.google.com claim",
   "published": "2026-12-09",
   "updated": "2026-12-09",
+  "image": { "alt": "Dizüstü bilgisayarda arama ve harita profilini inceleyen kişi", "width": 544, "height": 306 },
   "related": [
     "google-isletme-profili-nedir",
     "instagram-varken-web-sitesi-gerekli-mi",
@@ -3951,6 +3973,7 @@ export const posts = [
   "targetQuery": "web tasarım ajansı nedir, web tasarım ajansı ne iş yapar, web tasarım firması nasıl seçilir",
   "published": "2026-12-10",
   "updated": "2026-12-10",
+  "image": { "alt": "Tasarım örnekleri üzerinde birlikte çalışan dijital ajans ekibi", "width": 480, "height": 270 },
   "body": [
     {
       "p": "Kısa cevap: web tasarım ajansı, bir web sitesinin tasarımını, kodunu ve yayına alınmasını birlikte yürüten ekiptir. Ama bu tanım işin yarısı. Asıl fark, o ekibin hangi işleri üstlendiği ve hangi işleri üstlenmediğinde ortaya çıkıyor."
