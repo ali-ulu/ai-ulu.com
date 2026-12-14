@@ -52,6 +52,16 @@
       fetch("/api/hit", { method: "POST", headers: { "content-type": "application/json" }, body, keepalive: true }).catch(() => {});
     if (document.readyState === "complete") send();
     else addEventListener("load", send, { once: true });
+
+    // Anonymous aggregate counter for WhatsApp CTA clicks (no personal data).
+    document.addEventListener("click", (e) => {
+      const link = e.target?.closest?.('a[href^="https://wa.me/"]');
+      if (!link) return;
+      const evBody = JSON.stringify({ event: "wa_click", path: location.pathname, meta: "source=link" });
+      if (!navigator.sendBeacon?.("/api/hit", new Blob([evBody], { type: "application/json" }))) {
+        fetch("/api/hit", { method: "POST", headers: { "content-type": "application/json" }, body: evBody, keepalive: true }).catch(() => {});
+      }
+    });
   } catch {
     /* never let analytics break the page */
   }
@@ -177,6 +187,10 @@
       });
       const body = await res.json().catch(() => ({}));
       if (res.ok) {
+        const evBody = JSON.stringify({ event: "lead_submit", path: location.pathname, meta: "source=home" });
+        if (!navigator.sendBeacon?.("/api/hit", new Blob([evBody], { type: "application/json" }))) {
+          fetch("/api/hit", { method: "POST", headers: { "content-type": "application/json" }, body: evBody, keepalive: true }).catch(() => {});
+        }
         sendAway();
       } else {
         setStatus("error", body.error || "Bir sorun oluştu. Lütfen tekrar deneyin veya e-posta gönderin.");

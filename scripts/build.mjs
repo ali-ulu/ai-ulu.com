@@ -1,4 +1,4 @@
-import { mkdir, writeFile, rm, cp, access, readFile, readdir } from "node:fs/promises";
+import { mkdir, writeFile, rm, cp, access, readFile, readdir, stat } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
@@ -28,8 +28,8 @@ async function write(rel, content) {
 // Minify the hand-written CSS and JS in place. Files that ship already minified
 // (three.js, the Vite bundle) are left alone, as is fonts.css, whose @font-face
 // rules are tiny and read better unminified.
-const MINIFY_CSS = ["site.css", "blog.css", "faq-drawer.css", "postmark-form.css", "print.css", "work.css"];
-const MINIFY_JS = ["app.js", "ora.js", "checkup.js"];
+const MINIFY_CSS = ["site.css", "blog.css", "faq-drawer.css", "postmark-form.css", "print.css", "work.css", "quote-wizard.css"];
+const MINIFY_JS = ["app.js", "ora.js", "checkup.js", "quote-wizard.js"];
 
 async function minify(rel, loader) {
   const target = join(dist, rel);
@@ -46,6 +46,7 @@ const SOURCES = {
   "/blog/": ["src/site/components/blog.mjs", "src/site/content/blog.mjs"],
   "/calismalar/": ["src/site/components/work.mjs", "src/site/content/work.mjs"],
   "/checkup/": ["src/site/pages.mjs", "src/checkup.js"],
+  "/teklif-hesapla/": ["src/site/content/quote-wizard.mjs", "src/site/components/quote-wizard.mjs", "src/site/assets/quote-wizard.js"],
   "/hizmetler/": ["src/site/content/services.mjs"],
   "/seo-hizmeti/": ["src/site/content/services.mjs"],
   "/geo-hizmeti/": ["src/site/content/services.mjs"],
@@ -245,6 +246,16 @@ ${paths.map((p) => `  <url><loc>${site.url}${p}</loc><lastmod>${lastmod(p)}</las
   // RSS: how aggregators and AI crawlers discover new posts without re-crawling
   // the blog index. RSS dates are RFC 822.
   const rfc822 = (iso) => new Date(`${iso}T00:00:00Z`).toUTCString();
+  // RSS wants a byte count for an enclosure; read it from the file we just copied.
+  const jpgBytes = {};
+  for (const p of byDateDesc) {
+    if (!p.image) continue;
+    try {
+      jpgBytes[p.slug] = (await stat(join(dist, "img", "blog", `${p.slug}.jpg`))).size;
+    } catch {
+      jpgBytes[p.slug] = 0;
+    }
+  }
   const xml = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const feedItems = byDateDesc
     .map(
@@ -253,7 +264,8 @@ ${paths.map((p) => `  <url><loc>${site.url}${p}</loc><lastmod>${lastmod(p)}</las
       <link>${site.url}/blog/${p.slug}/</link>
       <guid isPermaLink="true">${site.url}/blog/${p.slug}/</guid>
       <pubDate>${rfc822(p.published)}</pubDate>
-      <description>${xml(p.description)}</description>
+      <description>${xml(p.description)}</description>${p.image ? `
+      <enclosure url="${site.url}/img/blog/${p.slug}.jpg" type="image/jpeg" length="${jpgBytes[p.slug] ?? 0}"/>` : ""}
     </item>`,
     )
     .join("\n");

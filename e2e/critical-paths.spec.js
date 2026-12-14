@@ -77,6 +77,14 @@ test("@crossbrowser checkup offers a site-specific quote and a free report", asy
   await expect(report).toHaveAttribute("href", "#ck-lead");
   await expect(page.locator('#ck-lead input[type="email"]')).toBeVisible();
 
+  const wizard = page.getByRole("link", { name: "Kapsamı adım adım belirle" });
+  await expect(wizard).toBeVisible();
+  const wizardHref = new URL(await wizard.getAttribute("href"), "http://localhost:4173");
+  expect(wizardHref.pathname).toBe("/teklif-hesapla/");
+  expect(wizardHref.searchParams.get("site")).toBe("ornek.com");
+  expect(wizardHref.searchParams.get("site_score")).toBe("72");
+  expect(wizardHref.searchParams.get("from")).toBe("checkup");
+
   await address.fill("baska-ornek.com");
   await run.click();
   await expect(quote).toBeVisible();
@@ -117,7 +125,7 @@ test("@crossbrowser breadcrumbs are visible and marked up", async ({ page }) => 
 test("no horizontal overflow at any common viewport", async ({ page }) => {
   for (const [w, h] of [[320, 640], [390, 844], [768, 1024], [1350, 940]]) {
     await page.setViewportSize({ width: w, height: h });
-    for (const path of ["/", "/calismalar/", "/sablonlar/", "/blog/", "/gizlilik/"]) {
+    for (const path of ["/", "/calismalar/", "/sablonlar/", "/blog/", "/gizlilik/", "/teklif-hesapla/"]) {
       await page.goto(path);
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -147,4 +155,74 @@ test("the mobile call bar appears after the first screen, clear of the hero", as
   await page.evaluate(() => window.scrollTo(0, window.innerHeight * 1.5));
   await expect(bar).toBeVisible();
   await expect(bar.locator('a[href^="tel:"]')).toHaveAttribute("href", "tel:+905079581642");
+});
+
+test("@crossbrowser quote wizard completes 6 steps, preserves state on back, and posts structured lead", async ({ page }) => {
+  let capturedLead = null;
+  const capturedEvents = [];
+  await page.route("**/api/lead", async (route) => {
+    capturedLead = route.request().postDataJSON();
+    await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, mail: "sent" }) });
+  });
+  await page.route("**/api/hit", async (route) => {
+    const body = route.request().postDataJSON();
+    if (body?.event) capturedEvents.push(body);
+    await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true }) });
+  });
+
+  await page.goto("/teklif-hesapla/?utm_source=google&utm_medium=organic&utm_campaign=teklif");
+  await expect(page.locator("#qw-step-label")).toHaveText("Adım 1 / 6");
+  // Contact inputs must not be present on step 1.
+  await expect(page.locator("#qw-name")).toHaveCount(0);
+
+  await page.getByText("Web tasarım", { exact: true }).click();
+  await expect(page.locator("#qw-pricing-note")).toContainText("5.000");
+  await page.locator("#qw-next").click();
+
+  await expect(page.locator("#qw-step-label")).toHaveText("Adım 2 / 6");
+  await page.getByText("Telefondan ve WhatsApp'tan daha fazla müşteri almak").click();
+  await page.locator("#qw-next").click();
+
+  await expect(page.locator("#qw-step-label")).toHaveText("Adım 3 / 6");
+  await page.getByText("Yeni web sitesi").click();
+  // Go back and forward to verify selections are preserved.
+  await page.locator("#qw-back").click();
+  await expect(page.locator("#qw-step-label")).toHaveText("Adım 2 / 6");
+  await page.locator("#qw-next").click();
+  await expect(page.locator('input[value="yeni"]')).toBeChecked();
+  await page.locator("#qw-next").click();
+
+  await expect(page.locator("#qw-step-label")).toHaveText("Adım 4 / 6");
+  await page.getByText("1 ay içinde").click();
+  await page.locator("#qw-budget").selectOption("0-25");
+  await page.locator("#qw-next").click();
+
+  await expect(page.locator("#qw-step-label")).toHaveText("Adım 5 / 6");
+  await page.locator("#qw-site-url").fill("ornekfirma.com");
+  await page.locator(".qw-example-btn").first().click();
+  await page.locator("#qw-next").click();
+
+  await expect(page.locator("#qw-step-label")).toHaveText("Adım 6 / 6");
+  await page.fill("#qw-name", "Mehmet Kaya");
+  await page.fill("#qw-reach", "mehmet@ornekfirma.com");
+  await page.locator("#qw-submit").click();
+
+  await expect(page.locator("#qw-done")).toBeVisible();
+  expect(capturedLead).not.toBeNull();
+  expect(capturedLead.service).toBe("web-tasarim");
+  expect(capturedLead.utm_source).toBe("google");
+  expect(capturedLead.utm_medium).toBe("organic");
+  expect(capturedLead.utm_campaign).toBe("teklif");
+  expect(capturedLead.answers.mode).toBe("yeni");
+  expect(capturedEvents.some((e) => e.event === "wizard_start")).toBe(true);
+  expect(capturedEvents.some((e) => e.event === "wizard_complete")).toBe(true);
+});
+
+test("quote wizard pre-fills checkup handoff banner and service", async ({ page }) => {
+  await page.goto("/teklif-hesapla/?hizmet=geo-aeo&site=ornek.com&site_score=78&geo_score=44&findings=JSON-LD%20eksik&from=checkup");
+  await expect(page.locator("#qw-checkup-banner")).toBeVisible();
+  await expect(page.locator("#qw-checkup-banner")).toContainText("ornek.com");
+  await expect(page.locator("#qw-checkup-banner")).toContainText("GEO puanı 44/100");
+  await expect(page.locator('input[name="service"][value="geo-aeo"]')).toBeChecked();
+  await expect(page.locator("#qw-pricing-note")).toContainText("Kapsam görüşmesinden sonra yazılı teklif");
 });

@@ -110,6 +110,20 @@ function render(d) {
   const quoteLink = $("ck-quote");
   quoteLink.href = `${quoteLink.dataset.base}?text=${encodeURIComponent(quote.join("\n"))}`;
 
+  const wizardLink = $("ck-wizard");
+  if (wizardLink) {
+    const geoScore = d.geo && typeof d.geo.score === "number" ? d.geo.score : null;
+    let suggested = "seo";
+    if (!d.reachable || !graded) suggested = "site-yenileme";
+    else if (geoScore !== null && geoScore < 60 && geoScore + 5 < d.score) suggested = "geo-aeo";
+    else if (d.score < 55) suggested = "site-yenileme";
+    const wp = new URLSearchParams({ hizmet: suggested, site: d.host, from: "checkup" });
+    if (graded) wp.set("site_score", String(d.score));
+    if (geoScore !== null) wp.set("geo_score", String(geoScore));
+    if (priorities.length) wp.set("findings", priorities.join("|"));
+    wizardLink.href = `/teklif-hesapla/?${wp.toString()}`;
+  }
+
   const call = $("ck-wa");
   const score = graded ? ` (test puanı ${d.score}/100)` : "";
   const callMessage = `Merhaba, ${d.host} için yaptığım site testi${score} hakkında 30 dakikalık bir görüşme yapmak istiyorum.`;
@@ -152,6 +166,21 @@ $("ck-copy").addEventListener("click", async () => {
     $("ck-copy").textContent = location.href;
   }
 });
+
+const wizardCta = $("ck-wizard");
+if (wizardCta) {
+  wizardCta.addEventListener("click", () => {
+    try {
+      const body = JSON.stringify({ event: "checkup_to_wizard", path: location.pathname, meta: "source=checkup" });
+      const blob = new Blob([body], { type: "application/json" });
+      if (!navigator.sendBeacon?.("/api/hit", blob)) {
+        fetch("/api/hit", { method: "POST", headers: { "content-type": "application/json" }, body, keepalive: true }).catch(() => {});
+      }
+    } catch {
+      /* ignore analytics failure */
+    }
+  });
+}
 
 lead.addEventListener("submit", async (e) => {
   e.preventDefault();
