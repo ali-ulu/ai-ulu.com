@@ -214,8 +214,9 @@ test("@crossbrowser quote wizard completes 6 steps, preserves state on back, and
   expect(capturedLead.utm_medium).toBe("organic");
   expect(capturedLead.utm_campaign).toBe("teklif");
   expect(capturedLead.answers.mode).toBe("yeni");
-  expect(capturedEvents.some((e) => e.event === "wizard_start")).toBe(true);
-  expect(capturedEvents.some((e) => e.event === "wizard_complete")).toBe(true);
+  expect(capturedEvents.some((e) => e.event === "wizard_start" && e.meta?.startsWith("service="))).toBe(true);
+  expect(capturedEvents.some((e) => e.event === "wizard_step" && e.meta?.startsWith("step="))).toBe(true);
+  expect(capturedEvents.some((e) => e.event === "wizard_complete" && e.meta?.startsWith("service="))).toBe(true);
 });
 
 test("quote wizard pre-fills checkup handoff banner and service", async ({ page }) => {
