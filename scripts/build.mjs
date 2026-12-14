@@ -1,4 +1,4 @@
-import { mkdir, writeFile, rm, cp, access, readFile, readdir } from "node:fs/promises";
+import { mkdir, writeFile, rm, cp, access, readFile, readdir, stat } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
@@ -245,6 +245,16 @@ ${paths.map((p) => `  <url><loc>${site.url}${p}</loc><lastmod>${lastmod(p)}</las
   // RSS: how aggregators and AI crawlers discover new posts without re-crawling
   // the blog index. RSS dates are RFC 822.
   const rfc822 = (iso) => new Date(`${iso}T00:00:00Z`).toUTCString();
+  // RSS wants a byte count for an enclosure; read it from the file we just copied.
+  const jpgBytes = {};
+  for (const p of byDateDesc) {
+    if (!p.image) continue;
+    try {
+      jpgBytes[p.slug] = (await stat(join(dist, "img", "blog", `${p.slug}.jpg`))).size;
+    } catch {
+      jpgBytes[p.slug] = 0;
+    }
+  }
   const xml = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const feedItems = byDateDesc
     .map(
@@ -253,7 +263,8 @@ ${paths.map((p) => `  <url><loc>${site.url}${p}</loc><lastmod>${lastmod(p)}</las
       <link>${site.url}/blog/${p.slug}/</link>
       <guid isPermaLink="true">${site.url}/blog/${p.slug}/</guid>
       <pubDate>${rfc822(p.published)}</pubDate>
-      <description>${xml(p.description)}</description>
+      <description>${xml(p.description)}</description>${p.image ? `
+      <enclosure url="${site.url}/img/blog/${p.slug}.jpg" type="image/jpeg" length="${jpgBytes[p.slug] ?? 0}"/>` : ""}
     </item>`,
     )
     .join("\n");

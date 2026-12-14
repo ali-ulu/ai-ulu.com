@@ -6,7 +6,7 @@ import { escapeHtml } from "../lib/html.mjs";
 // this exact string into the CSP script-src, so edit it only here.
 export const ENTER_SCRIPT = 'document.documentElement.classList.add("m-enter")';
 
-function head({ title, description, path, jsonLd, styles = [], noscript = "", canonical = true, noindex = false }) {
+function head({ title, description, path, jsonLd, styles = [], noscript = "", canonical = true, noindex = false, image }) {
   const fullTitle = title ? `${title} · ${site.name}` : site.title;
   const url = `${site.url}${path}`;
   // JSON.stringify leaves "<" alone, so a string containing "</script>" would
@@ -30,17 +30,17 @@ ${canonicalTag}${robotsTag}<meta name="theme-color" content="#F4F1EA">
 <meta property="og:title" content="${escapeHtml(fullTitle)}">
 <meta property="og:description" content="${escapeHtml(description)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${site.url}/og.png">
-<meta property="og:image:alt" content="${escapeHtml(fullTitle)}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="${site.url}${image ? image.path : "/og.png"}">
+<meta property="og:image:alt" content="${escapeHtml(image?.alt ?? fullTitle)}">
+<meta property="og:image:width" content="${image ? image.width : 1200}">
+<meta property="og:image:height" content="${image ? image.height : 630}">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:updated_time" content="${site.updated}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${escapeHtml(fullTitle)}">
 <meta name="twitter:description" content="${escapeHtml(description)}">
-<meta name="twitter:image" content="${site.url}/og.png">
-<meta name="twitter:image:alt" content="${escapeHtml(fullTitle)}">
+<meta name="twitter:image" content="${site.url}${image ? image.path : "/og.png"}">
+<meta name="twitter:image:alt" content="${escapeHtml(image?.alt ?? fullTitle)}">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
@@ -116,7 +116,7 @@ function footer(note) {
 }
 
 // before: markup placed ahead of the header (the home preloader); scripts: extra module scripts.
-export function page({ title, description = site.description, path, body, jsonLd = null, before = "", scripts = [], styles = [], footerNote = "", crumbs = [], trail = null, noscript = "", canonical = true, noindex = false }) {
+export function page({ title, description = site.description, path, body, jsonLd = null, before = "", scripts = [], styles = [], footerNote = "", crumbs = [], trail = null, noscript = "", canonical = true, noindex = false, image = null }) {
   const extra = scripts.map((src) => `<script type="module" src="${src}"></script>`).join("\n");
   const cfAnalytics = site.cfAnalyticsToken
     ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${escapeHtml(site.cfAnalyticsToken)}"}'></script>`
@@ -125,7 +125,7 @@ export function page({ title, description = site.description, path, body, jsonLd
 <html lang="${site.lang}">
 <head>
 <script>${ENTER_SCRIPT}</script>
-${head({ title, description, path, jsonLd, styles, noscript, canonical, noindex })}
+${head({ title, description, path, jsonLd, styles, noscript, canonical, noindex, image })}
 </head>
 <body>
 <a class="skip-link" href="#main">İçeriğe geç</a>

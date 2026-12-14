@@ -17,6 +17,17 @@
 .bl-card p{color:var(--dim);font-size:.95rem}
 .bl-card time{font:500 .68rem/1 var(--mono);letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
 
+/* Cover art. The figure is capped at the file's own width (inline style), so a
+   480 px cover is centred at 480 px instead of being stretched and blurred. */
+.bl-cover{margin:0 auto 2rem}
+.bl-cover img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:rgba(17,17,17,.04)}
+/* The covers are generated illustrations, not photographs of real work: say so. */
+.bl-cover figcaption{margin-top:.5rem;font:500 .66rem/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.bl-card-media{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);margin-bottom:.2rem}
+/* A fixed strip keeps 23 cards scannable: the cover is decorative here, the
+   title is what the reader is looking for. */
+.bl-card-media img{display:block;width:100%;height:220px;object-fit:cover}
+
 /* article body reuses .prose from site.css; add what a long post needs */
 .bl-post{margin-top:2.6rem}
 .bl-post h2{font-size:1.7rem;margin-top:2.6rem}

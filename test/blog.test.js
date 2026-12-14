@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { pages, renderPage } from "../src/site/pages.mjs";
@@ -223,4 +224,64 @@ test("local SEO guide routes qualified demand to the SEO service", () => {
   const serviceHtml = renderPage(servicePage);
   assert.match(serviceHtml, /Yerel SEO/, "SEO scope covers local SEO");
   assert.match(serviceHtml, /Yerel SEO çalışması neleri kapsar\?/, "SEO page explains local SEO scope");
+});
+
+test("every post ships a cover image with real files, alt text and dimensions", () => {
+  for (const p of posts) {
+    assert.ok(p.image, `${p.slug}: missing image metadata`);
+    assert.ok(p.image.alt && p.image.alt.length > 10, `${p.slug}: alt text must describe the picture`);
+    assert.ok(p.image.width > 0 && p.image.height > 0, `${p.slug}: width/height reserve the box`);
+    for (const suffix of [".jpg", ".webp", "-480.webp"]) {
+      assert.ok(
+        existsSync(join(root, "src/site/assets/img/blog", `${p.slug}${suffix}`)),
+        `${p.slug}: missing ${suffix}`,
+      );
+    }
+  }
+});
+
+test("the cover renders above the article with the JPEG fallback and WebP source", () => {
+  const p = posts.find((post) => post.image.width === 960);
+  const html = postBody(p.slug);
+  assert.match(html, /<figure class="bl-cover" style="max-width:\d+px">/, "cover is capped at its own width");
+  assert.ok(html.includes(`src="/img/blog/${p.slug}.jpg"`), "JPEG fallback");
+  assert.ok(html.includes(`/img/blog/${p.slug}-480.webp 480w`), "480 px WebP source");
+  assert.ok(html.includes(`alt="${escapeHtml(p.image.alt)}"`), "alt text reaches the markup");
+  assert.ok(html.includes('loading="eager" fetchpriority="high"'), "the article cover is the LCP image");
+  assert.ok(!html.includes("undefined"), "no placeholder leaks into the markup");
+});
+
+test("index cards lazy-load the small cover and keep an empty alt", () => {
+  const index = pages.find((p) => p.path === "/blog/");
+  const html = renderPage(index);
+  const first = posts.find((p) => html.includes(`href="/blog/${p.slug}/"`));
+  assert.ok(first, "the index lists posts");
+  assert.ok(html.includes('class="bl-card-media"'), "cards carry a thumbnail");
+  assert.ok(html.includes('loading="lazy"'), "thumbnails are lazy");
+  assert.ok(/class="bl-card-media"><picture>\s*<source type="image\/webp"/.test(html), "WebP first");
+  assert.ok(html.includes('alt=""'), "the thumbnail repeats the title, so it is decorative");
+});
+
+test("each post advertises its own cover as og:image and BlogPosting image", () => {
+  for (const p of posts.slice(0, 5)) {
+    const page = pages.find((pg) => pg.path === `/blog/${p.slug}/`);
+    const html = renderPage(page);
+    assert.ok(
+      html.includes(`<meta property="og:image" content="${site.url}/img/blog/${p.slug}.jpg">`),
+      `${p.slug}: og:image`,
+    );
+    assert.ok(html.includes(`<meta property="og:image:alt" content="${escapeHtml(p.image.alt)}">`), `${p.slug}: og:image:alt`);
+    assert.ok(
+      html.includes(`"image":{"@type":"ImageObject","url":"${site.url}/img/blog/${p.slug}.jpg"`),
+      `${p.slug}: BlogPosting image`,
+    );
+  }
+});
+
+test("the feed carries the cover as an enclosure with a real byte count", async () => {
+  if (!existsSync(join(root, "dist/feed.xml"))) return;
+  const feed = await read("dist/feed.xml");
+  const p = posts[0];
+  assert.ok(feed.includes(`<enclosure url="${site.url}/img/blog/${p.slug}.jpg" type="image/jpeg" length="`), "enclosure present");
+  assert.ok(!/<enclosure[^>]*length="0"/.test(feed), "byte counts are read from the files");
 });

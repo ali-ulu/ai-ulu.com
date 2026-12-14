@@ -271,8 +271,9 @@ function blogPostingLd(post) {
     url,
     mainEntityOfPage: { "@id": `${url}#webpage` },
     isPartOf: { "@id": `${site.url}/blog/#blog` },
-    // shortcut: every post shares the site card (1200x630); swap for a per-post image when one exists.
-    image: { "@type": "ImageObject", url: `${site.url}/og.png`, width: 1200, height: 630 },
+    image: post.image
+      ? { "@type": "ImageObject", url: `${site.url}/img/blog/${post.slug}.jpg`, width: post.image.width, height: post.image.height }
+      : { "@type": "ImageObject", url: `${site.url}/og.png`, width: 1200, height: 630 },
     datePublished: post.published,
     dateModified: post.updated,
     inLanguage: site.lang,
@@ -1278,6 +1279,7 @@ export const pages = [
     // on-page h1 and the BlogPosting schema.
     title: post.metaTitle || post.title,
     description: post.description,
+    image: post.image ? { path: `/img/blog/${post.slug}.jpg`, width: post.image.width, height: post.image.height, alt: post.image.alt } : null,
     jsonLd: [blogPostingLd(post)],
     styles: ["/blog.css"],
     crumbs: [
