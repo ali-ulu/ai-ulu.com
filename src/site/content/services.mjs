@@ -26,7 +26,7 @@ export const services = [
   {
     slug: "seo-hizmeti",
     title: "SEO hizmeti: teknik ölçüm ve iyileştirme",
-    description: "Teknik SEO, indekslenme, site mimarisi ve dönüşüm sorunlarını ölçün. Önceliklendirilmiş düzeltme ve tekrar ölçüm.",
+    description: "Teknik SEO, indekslenme, site mimarisi ve dönüşüm sorunlarını ölçün. Önceliklendirilmiş düzeltme, uygulama ve tekrar ölçüm.",
     name: "SEO hizmeti",
     h1: "SEO hizmeti: <em>ölç, düzelt, yeniden ölç</em>",
     lead: "SEO yalnızca anahtar kelime eklemek değildir. Arama motorunun sayfayı bulması, anlaması ve doğru sorguyla eşleştirmesi; ziyaretçinin de kolayca iletişime geçmesi gerekir.",
@@ -55,7 +55,7 @@ export const services = [
   {
     slug: "geo-hizmeti",
     title: "GEO ve AEO hizmeti: yapay zekâ aramalarına hazırlık",
-    description: "GEO/AEO incelemesi: yapay zekâ tarayıcı erişimi, kaynak kalitesi, içerik yapısı ve varlık bilgilerinin tutarlılığı.",
+    description: "GEO/AEO incelemesi: yapay zekâ tarayıcı erişimi, kaynak kalitesi, içerik yapısı ve varlık bilgilerinin tutarlılığı. Ölçüm ve öncelikli düzeltme.",
     name: "GEO / AEO hizmeti",
     h1: "GEO / AEO: <em>yapay zekâ aramalarında anlaşılır olun</em>",
     lead: "ChatGPT, Gemini, Perplexity ve diğer asistanların sitenizi okuyabilmesi önemlidir; ancak hiçbir teknik ayar belirli bir yanıtta önerilmeyi garanti etmez.",
@@ -83,7 +83,7 @@ export const services = [
   {
     slug: "e-ticaret-sitesi",
     title: "E-ticaret sitesi kurulumu ve geliştirme",
-    description: "İşletmeniz için ürün kataloğu, sepet, ödeme, kargo ve sipariş yönetimi içeren e-ticaret sitesi.",
+    description: "İşletmeniz için ürün kataloğu, sepet, ödeme, kargo ve sipariş yönetimi içeren e-ticaret sitesi. Ürün ve operasyon modeline göre kapsam yazılı teklifte.",
     name: "E-ticaret sitesi",
     h1: "E-ticaret sitesi: <em>üründen siparişe çalışan mağaza</em>",
     lead: "E-ticaret sitesi yalnızca ürün fotoğraflarından oluşmaz. Ürün bilgisi, sepet, ödeme, kargo, sipariş bildirimi ve iade süreci birlikte tasarlanmalıdır.",
@@ -105,7 +105,7 @@ export const services = [
   {
     slug: "ozel-web-yazilimi",
     title: "Özel web yazılımı: panel, portal ve otomasyon",
-    description: "İş akışınıza göre özel web uygulaması: kullanıcı rolleri, yönetim paneli, onay süreçleri ve entegrasyonlar.",
+    description: "İş akışınıza göre özel web uygulaması: kullanıcı rolleri, yönetim paneli, onay süreçleri ve entegrasyonlar. Kapsam yazılı teklifte.",
     name: "Özel web yazılımı",
     h1: "Özel web yazılımı: <em>iş akışınıza göre kurulan sistem</em>",
     lead: "Hazır araçların karşılamadığı bir iş kuralı, rol veya entegrasyon varsa özel web uygulaması anlamlı olabilir. Önce gerçekten özel yazılım gerekip gerekmediğini belirleriz.",
@@ -144,7 +144,7 @@ export const services = [
   {
     slug: "web-sitesi-bakim",
     title: "Web sitesi bakımı ve teknik destek",
-    description: "Web sitesi bakımında erişim, form, bağlantı, yedek ve teknik kontroller. Kapsamı belirli, isteğe bağlı destek.",
+    description: "Web sitesi bakımında erişim, form, bağlantı, yedek ve teknik kontroller. Kapsamı belirli, isteğe bağlı destek. Aylık kontrol listesi.",
     name: "Web sitesi bakımı",
     h1: "Web sitesi bakımı: <em>çalışır, erişilebilir ve güncel kalsın</em>",
     lead: "Yayındaki bir sitenin ana sayfasının açılması yeterli değildir. Form, telefon bağlantısı, yönlendirmeler, sertifika ve yedeklerin de kontrol edilmesi gerekir.",
