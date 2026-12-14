@@ -245,11 +245,51 @@ async function handleLead(request, env) {
   const name = sanitize(payload.name, 120);
   const reach = sanitize(payload.reach, 160);
   const type = sanitize(payload.type, 40) || "unsure";
+  const service = sanitize(payload.service, 40);
   const msg = sanitize(payload.msg, 2000);
+  const scopeSummary = sanitize(payload.scope_summary, 1200);
   const budget = sanitize(payload.budget, 40);
   const utmSource = sanitize(payload.utm_source, 120);
+  const utmMedium = sanitize(payload.utm_medium, 120);
   const utmCampaign = sanitize(payload.utm_campaign, 120);
+  const utmTerm = sanitize(payload.utm_term, 120);
+  const utmContent = sanitize(payload.utm_content, 120);
   const consent = payload.consent === true;
+
+  let answersJson = "";
+  if (payload.answers && typeof payload.answers === "object" && !Array.isArray(payload.answers)) {
+    const cleanAnswers = {};
+    for (const [k, v] of Object.entries(payload.answers).slice(0, 20)) {
+      const key = sanitize(k, 40);
+      if (!key) continue;
+      if (Array.isArray(v)) {
+        cleanAnswers[key] = v.slice(0, 10).map((item) => sanitize(item, 80)).filter(Boolean);
+      } else {
+        cleanAnswers[key] = sanitize(v, 253);
+      }
+    }
+    answersJson = JSON.stringify(cleanAnswers).slice(0, 4000);
+  }
+
+  let checkupJson = "";
+  let checkupLine = "";
+  if (payload.checkup && typeof payload.checkup === "object" && !Array.isArray(payload.checkup)) {
+    const url = sanitize(payload.checkup.url, 253);
+    const siteScore = Number.isFinite(Number(payload.checkup.site_score)) ? Number(payload.checkup.site_score) : null;
+    const geoScore = Number.isFinite(Number(payload.checkup.geo_score)) ? Number(payload.checkup.geo_score) : null;
+    const findings = Array.isArray(payload.checkup.findings)
+      ? payload.checkup.findings.slice(0, 6).map((f) => sanitize(f, 120)).filter(Boolean)
+      : [];
+    if (url) {
+      const cleanCheckup = { url, site_score: siteScore, geo_score: geoScore, findings };
+      checkupJson = JSON.stringify(cleanCheckup).slice(0, 2000);
+      const scoreParts = [
+        siteScore !== null ? `Site ${siteScore}/100` : "",
+        geoScore !== null ? `GEO ${geoScore}/100` : "",
+      ].filter(Boolean).join(", ");
+      checkupLine = `${url}${scoreParts ? ` (${scoreParts})` : ""}`;
+    }
+  }
 
   if (name.length < 2) return json({ error: "Lütfen adınızı yazın." }, 422);
   if (!validReach(reach)) return json({ error: "Geçerli bir e-posta veya telefon girin." }, 422);
@@ -283,13 +323,23 @@ async function handleLead(request, env) {
 
   try {
     await env.DB.prepare(
-      `INSERT INTO leads (id, name, reach, project_type, budget, msg, utm_source, utm_campaign, ip, user_agent, page, created_at)
-       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12)`
-    ).bind(id, name, reach, type, budget, msg, utmSource, utmCampaign, ip, ua, page, createdAt).run();
+      `INSERT INTO leads (
+         id, name, reach, project_type, service, budget, msg, scope_summary, answers_json,
+         utm_source, utm_medium, utm_campaign, utm_term, utm_content, checkup_json,
+         ip, user_agent, page, created_at
+       )
+       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, ?19)`
+    ).bind(
+      id, name, reach, type, service, budget, msg, scopeSummary, answersJson,
+      utmSource, utmMedium, utmCampaign, utmTerm, utmContent, checkupJson,
+      ip, ua, page, createdAt,
+    ).run();
   } catch (err) {
     console.error("lead insert failed", err);
     return json({ error: "Kayıt oluşturulamadı. Lütfen e-posta ile ulaşın." }, 500);
   }
+
+  const utmLine = [utmSource, utmMedium, utmCampaign, utmTerm, utmContent].filter(Boolean).join(" / ") || "-";
 
   // Notify by e-mail (best effort — never fail the request over this).
   let mail = "sent";
@@ -303,9 +353,12 @@ async function handleLead(request, env) {
         `Ad: ${name}`,
         `İletişim: ${reach}`,
         `Tür: ${type}`,
+        ...(service ? [`Hizmet: ${service}`] : []),
         `Bütçe: ${budget || "-"}`,
+        ...(scopeSummary ? [`Kapsam: ${scopeSummary}`] : []),
+        ...(checkupLine ? [`Checkup: ${checkupLine}`] : []),
         `Mesaj: ${msg || "-"}`,
-        `Kaynak: ${[utmSource, utmCampaign].filter(Boolean).join(" / ") || "-"}`,
+        `Kaynak: ${utmLine}`,
         `IP: ${ip}`,
         `Sayfa: ${page}`,
         `Zaman: ${createdAt}`,
@@ -330,9 +383,12 @@ async function handleLead(request, env) {
             `Ad: ${name}`,
             `İletişim: ${reach}`,
             `Tür: ${type}`,
+            ...(service ? [`Hizmet: ${service}`] : []),
             `Bütçe: ${budget || "-"}`,
+            ...(scopeSummary ? [`Kapsam: ${scopeSummary}`] : []),
+            ...(checkupLine ? [`Checkup: ${checkupLine}`] : []),
             `Mesaj: ${msg || "-"}`,
-            `Kaynak: ${[utmSource, utmCampaign].filter(Boolean).join(" / ") || "-"}`,
+            `Kaynak: ${utmLine}`,
           ].join("\n"),
           disable_web_page_preview: true,
         }),
@@ -348,6 +404,18 @@ async function handleLead(request, env) {
 // The client sends the page path and the previous page's hostname. The beacon
 // request's Referer points to the current page in browsers, so it is only a
 // fallback for older clients. The worker adds the day and country.
+// Allowed anonymous funnel events accepted by /api/hit. Free-text answers and
+// personal data are never allowed in analytics events.
+const ALLOWED_EVENTS = new Set([
+  "wizard_start",
+  "wizard_step",
+  "wizard_complete",
+  "wa_click",
+  "lead_submit",
+  "checkup_to_wizard",
+]);
+const SAFE_EVENT_META = /^[a-z0-9_=,-]{0,60}$/;
+
 async function handleHit(request, env) {
   if (request.method !== "POST") return json({ error: "Yöntem desteklenmiyor." }, 405);
   if (crossOrigin(request)) return json({ error: "Geçersiz istek." }, 403);
@@ -370,6 +438,25 @@ async function handleHit(request, env) {
 
   const ip = clientIp(request);
   const day = new Date().toISOString().slice(0, 10);
+  const eventName = sanitize(payload.event, 40);
+
+  if (eventName) {
+    if (!ALLOWED_EVENTS.has(eventName)) return json({ ok: true });
+    const rawMeta = sanitize(payload.meta, 60).toLowerCase();
+    const meta = SAFE_EVENT_META.test(rawMeta) ? rawMeta : "";
+    try {
+      if (await hitRateLimited(env, ip)) return json({ ok: true });
+      await env.DB.prepare(
+        `INSERT INTO events (day, event, path, meta, count)
+         VALUES (?1, ?2, ?3, ?4, 1)
+         ON CONFLICT(day, event, path, meta) DO UPDATE SET count = count + 1`
+      ).bind(day, eventName, path, meta).run();
+    } catch (err) {
+      console.error("event insert failed", err);
+    }
+    return json({ ok: true });
+  }
+
   const country = sanitize(request.headers.get("cf-ipcountry"), 8);
   const reportedHost = typeof payload.referrerHost === "string" ? payload.referrerHost.toLowerCase() : "";
   let referrerHost = "";
@@ -610,6 +697,7 @@ export default {
         env.DB.prepare("DELETE FROM rate_limits WHERE window_started_at < ?1").bind(rateCutoff),
         env.DB.prepare("DELETE FROM hits WHERE day < ?1").bind(hitCutoff),
         env.DB.prepare("DELETE FROM bot_hits WHERE day < ?1").bind(hitCutoff),
+        env.DB.prepare("DELETE FROM events WHERE day < ?1").bind(hitCutoff),
       ]);
     } catch (err) {
       console.error("retention cleanup failed", err);

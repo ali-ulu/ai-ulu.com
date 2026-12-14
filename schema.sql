@@ -7,10 +7,17 @@ CREATE TABLE IF NOT EXISTS leads (
   name                TEXT NOT NULL,
   reach               TEXT NOT NULL,
   project_type        TEXT NOT NULL DEFAULT 'unsure',
+  service             TEXT NOT NULL DEFAULT '',
   budget              TEXT NOT NULL DEFAULT '',
   msg                 TEXT NOT NULL DEFAULT '',
+  scope_summary       TEXT NOT NULL DEFAULT '',
+  answers_json        TEXT NOT NULL DEFAULT '',
   utm_source          TEXT NOT NULL DEFAULT '',
+  utm_medium          TEXT NOT NULL DEFAULT '',
   utm_campaign        TEXT NOT NULL DEFAULT '',
+  utm_term            TEXT NOT NULL DEFAULT '',
+  utm_content         TEXT NOT NULL DEFAULT '',
+  checkup_json        TEXT NOT NULL DEFAULT '',
   ip                  TEXT NOT NULL,
   user_agent          TEXT NOT NULL DEFAULT '',
   page                TEXT NOT NULL DEFAULT '',
@@ -69,3 +76,17 @@ CREATE TABLE IF NOT EXISTS bot_hits (
 
 CREATE INDEX IF NOT EXISTS idx_bot_hits_day
   ON bot_hits(day DESC);
+
+-- Anonymous aggregate funnel counters (no cookie, no IP, no user identifier,
+-- no step answers). One row per (day, event, path, meta).
+CREATE TABLE IF NOT EXISTS events (
+  day   TEXT NOT NULL,
+  event TEXT NOT NULL,
+  path  TEXT NOT NULL,
+  meta  TEXT NOT NULL DEFAULT '',
+  count INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (day, event, path, meta)
+);
+
+CREATE INDEX IF NOT EXISTS idx_events_day
+  ON events(day DESC);
