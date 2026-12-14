@@ -165,6 +165,16 @@ test("corporate web design landing page answers buyer questions and offers a quo
   assert.ok(page.description.includes("kapsamı, teslimi"), "description previews comparison criteria");
 });
 
+test("Afyon and corporate service pages link to the buyer-intent guide", () => {
+  const href = 'href="/blog/web-sitesi-yaptirmak-istiyorum/"';
+  const guideLabel = "web sitesi yaptırma rehberi";
+  for (const path of ["/afyon-web-tasarim/", "/kurumsal-web-tasarim/"]) {
+    const html = renderPage(pages.find((p) => p.path === path));
+    assert.ok(html.includes(href), `${path} should link to the buyer-intent guide`);
+    assert.ok(html.includes(guideLabel), `${path} should explain why the guide is relevant`);
+  }
+});
+
 test("custom web software page explains fit, use cases and delivery before requesting a quote", () => {
   const page = pages.find((p) => p.path === "/ozel-web-yazilimi/");
   assert.ok(page, "custom web software service page exists");
