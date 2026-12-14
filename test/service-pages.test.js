@@ -53,6 +53,16 @@ test("the service hub links to all five commercial service pages in the service 
   assert.doesNotMatch(html, /aria-label="Hizmet sayfaları"/, "do not repeat the same service links below the hub list");
 });
 
+test("SEO and GEO pages split one-time and ongoing deliverables", () => {
+  for (const path of ["/seo-hizmeti/", "/geo-hizmeti/"]) {
+    const html = renderPage(pages.find((item) => item.path === path));
+    assert.ok(html.includes("<h2>Teslimatlar</h2>"), path + " needs a deliverables section");
+  }
+  const geo = renderPage(pages.find((item) => item.path === "/geo-hizmeti/"));
+  assert.ok(geo.includes("<h2>Ölçümün sınırları</h2>"), "GEO page must state the measurement limits");
+  assert.ok(geo.includes("tek yanıt genellenemez"), "GEO page must say one answer is not a sample");
+});
+
 test("service pages do not publish unapproved fixed package prices or rankings guarantees", () => {
   for (const path of expected) {
     const html = renderPage(pages.find((item) => item.path === path));

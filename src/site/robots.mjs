@@ -98,6 +98,9 @@ ${groups(AI_CRAWLERS)}
 Sitemap: ${site.url}/sitemap.xml
 LLMs: ${site.url}/llms.txt
 RSS: ${site.url}/feed.xml
+Summary: ${site.url}/ai/summary.json
+Services: ${site.url}/ai/service.json
+FAQ: ${site.url}/ai/faq.json
 Canonical: ${site.url}/
 Contact: mailto:${site.email}
 `;

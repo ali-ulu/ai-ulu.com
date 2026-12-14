@@ -90,7 +90,7 @@ export function workLd() {
     {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
-      name: `Çalışmalar · ${site.name}`,
+      name: "Çalışmalar",
       url: `${site.url}/calismalar/`,
       inLanguage: site.lang,
       isPartOf: { "@id": `${site.url}/#website` },

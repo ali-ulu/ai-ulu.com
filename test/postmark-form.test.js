@@ -113,14 +113,11 @@ test("local SEO signals are emitted only when configured", async () => {
   assert.equal(org.address, undefined, "no placeholder address ships");
   // Emitted only from config, and always the configured value: no placeholder.
   assert.equal(org.priceRange, site.priceRange || undefined, "priceRange mirrors the config");
-  // A service-area business: the served places carry the local signal. With
-  // nothing configured the country is the fallback, and it is structured.
+  // A service-area business: the served places carry the local signal. Plain
+  // text, because every name in the JSON-LD must also be on the page and the
+  // home page does not list the cities.
   const areas = site.serviceAreas.length ? site.serviceAreas : ["TR"];
-  assert.deepEqual(
-    org.areaServed,
-    areas.map((name) => ({ "@type": "AdministrativeArea", name })),
-    "areaServed mirrors the config",
-  );
+  assert.deepEqual(org.areaServed, areas, "areaServed mirrors the config");
   if (site.priceFromAmount) {
     assert.equal(org.offers?.["@type"], "AggregateOffer", "a starting price is a floor");
     assert.equal(org.offers.lowPrice, site.priceFromAmount, "AggregateOffer.lowPrice is the configured number");

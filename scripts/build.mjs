@@ -7,6 +7,7 @@ import { pages, renderPage, notFoundPage } from "../src/site/pages.mjs";
 import { site } from "../src/site/config.mjs";
 import { posts } from "../src/site/content/blog.mjs";
 import { robotsTxt, aiTxt } from "../src/site/robots.mjs";
+import { aiSummary, aiFaq, aiService } from "../src/site/ai-discovery.mjs";
 import { faq } from "../src/site/content/site-content.mjs";
 import { byDateDesc } from "../src/site/components/blog.mjs";
 import { ENTER_SCRIPT } from "../src/site/components/layout.mjs";
@@ -200,6 +201,11 @@ async function build() {
   // AI access and usage policy. Some tools look under /.well-known/, so the
   // root /ai.txt is a redirect to this canonical copy.
   await write(".well-known/ai.txt", aiTxt(site));
+  // Machine-readable mirrors of the pages: same facts, JSON shape. Assistants
+  // that will not parse a page can read these instead.
+  await write("ai/summary.json", JSON.stringify(aiSummary(), null, 2));
+  await write("ai/faq.json", JSON.stringify(aiFaq(), null, 2));
+  await write("ai/service.json", JSON.stringify(aiService(), null, 2));
 
   // Web app manifest: installable shell and the icons browsers expect.
   await write(
@@ -323,6 +329,9 @@ ${byDateDesc.map((p) => `- [${p.title}](${site.url}/blog/${p.slug}/): ${p.descri
 ${profiles.map(([label, href]) => `- ${label}: ${href}`).join("\n")}
 - RSS: ${site.url}/feed.xml
 - AI erişim politikası: ${site.url}/.well-known/ai.txt
+- AI özeti (JSON): ${site.url}/ai/summary.json
+- AI hizmet listesi (JSON): ${site.url}/ai/service.json
+- AI SSS (JSON): ${site.url}/ai/faq.json
 
 ## SSS
 ${faq.items.map((f) => `- ${f.q} ${f.a}`).join("\n")}

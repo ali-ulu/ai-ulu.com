@@ -21,7 +21,17 @@ function inline(text) {
 
 function block(b) {
   if (b.h) return `<h2>${inline(b.h)}</h2>`;
+  if (b.h3) return `<h3>${inline(b.h3)}</h3>`;
   if (b.ul) return `<ul>${b.ul.map((li) => `<li>${inline(li)}</li>`).join("")}</ul>`;
+  if (b.ol) return `<ol>${b.ol.map((li) => `<li>${inline(li)}</li>`).join("")}</ol>`;
+  if (b.table) {
+    const head = (b.table.head || []).map((c) => `<th scope="col">${inline(c)}</th>`).join("");
+    const rows = (b.table.rows || [])
+      .map((row) => `<tr>${row.map((c, i) => (i === 0 ? `<th scope="row">${inline(c)}</th>` : `<td>${inline(c)}</td>`)).join("")}</tr>`)
+      .join("");
+    const numeric = b.table.numeric ? " bl-table--num" : "";
+    return `<div class="bl-table-wrap"><table class="bl-table${numeric}"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
   if (b.links) {
     const items = b.links.map(({ label, href }) => {
       const safeHref = typeof href === "string" && href.startsWith("https://") ? escapeHtml(href) : "";
