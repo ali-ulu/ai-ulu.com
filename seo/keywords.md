@@ -37,6 +37,8 @@ Kaynak: OR = OpenRush (Türkiye, Türkçe), US = Ubersuggest (locId 2792, tr). Z
 | 2026-12-10 | US | bursa web tasarım | 1.000 | SD 25 | /bursa-web-tasarim/ | Sayfa açıldı (bu PR) |
 | 2026-12-10 | US | adana web tasarım | 1.000 | SD 45 | /adana-web-tasarim/ | Sayfa açıldı (bu PR) |
 | 2026-12-10 | — | web tasarım ajansı nedir / ne iş yapar | ölçülmedi | — | /blog/web-tasarim-ajansi-nedir/ | Açıklayıcı yazı açıldı (bu PR); AI cevaplarında tanım isteyen sorulara hedef |
+| 2026-12-14 | GSC (Windsor) | afyon web tasarım / afyon web tasarımı / afyonkarahisar web tasarım / web tasarım afyon | 23 / 9 / 5 / 4 gösterim (28 gün) | sıra 24-36 | /afyon-web-tasarim/ | Başlık/H1 yeni değişti, dokunulmadı |
+| 2026-12-14 | GSC (Windsor) | afyonkarahisar web sitesi fiyatları | 3 gösterim | sıra 12 | /afyon-web-tasarim/ | Fiyat bölümü bu ifadeyle H2 + kısa cevap oldu (bu PR) |
 
 ## Notlar
 
@@ -55,3 +57,5 @@ Kaynak: OR = OpenRush (Türkiye, Türkçe), US = Ubersuggest (locId 2792, tr). Z
 - 2026-12-09 SERP (US, yenilendi, 4 kredi; yalnızca 3 harita paketi + 2 organik döndü, kısmi): alanya web tasarım, organik #1 alanyayazilim.tr blog yazısı (DA 1), #2 armut.com (DA 42), harita paketinde yerel ajanslar. kayseri web tasarım, organik #1 a2adijital.com şehir sayfası (DA 9), #2 sevenajans.com (DA 8), harita paketinde yerel ajanslar. Her iki şehirde organik rakiplerin DA'sı düşük; güçlü domain yalnızca armut.com.
 - 2026-12-09 SERP (US, eski veri 27 Kasım): konya web tasarım organik DA 5-18, yalnızca dijintrum.com DA 57. Aylık Ubersuggest SERP kredisi: 6/10 kaldı.
 - 2026-12-10 İçerik güncellemesi (`/blog/yapay-zeka-aramalarinda-gorunmek/`, #147 sonrası): ClaudeBot/Claude-SearchBot/Claude-User ayrımı, sunucu logu + IP aralığı doğrulaması, ajan tabanlı erişim (erişilebilirlik ağacı, işletme politikaları, API/MCP) ve Surfer'ın 500.000 yanıtlık analizindeki 0,9 puanlık `llms.txt` bulgusu eklendi. Hedef sorgulara `claudebot nedir`, `claude-searchbot` eklendi; aynı gün 7 uzun paragraf bölündü (yerel-seo-nedir listeye çevrildi). Yeni ölçüm gerekmiyor, GSC verisi 1-2 hafta sonra bakılmalı.
+- 2026-12-14: OpenRush kredisi bitti (402, `get_search_performance`); OpenSEO'da Search Console bağlı değil. Sorgu verisi Windsor.ai `searchconsole` (son 28 gün, `date_preset: last_28d`) ile çekildi. Yeni hacim/SERP sorgusu yapılmadı.
+- 2026-12-14 (OpenRush sayfa verisi, 16.11-13.12): 1.060 gösterim, 18 tık, ort. sıra 10,3. Business Hub yazıları gösterimin yarısı (nedir 294 gösterim sıra 9,1 CTR %0,3); meta 6 Aralık'ta yenilendi, etkisi için Aralık sonunda bakılacak.

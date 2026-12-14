@@ -543,8 +543,16 @@ const afyonBody = () => `<section class="s">
       <li>İşletmenin gerçek adres, telefon, çalışma saati ve hizmet alanıyla tutarlı iletişim bilgileri.</li>
       <li>Formlarda yalnızca teklif hazırlamak için gereken sorular; örneğin ürün grubu, adet, ölçü veya talep edilen hizmet.</li>
     </ul>
-    <h2>Fiyatı ne belirler?</h2>
-    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar. Toplam fiyatı sayfa sayısı, metin ve fotoğraf hazırlığı, ürün kataloğunun büyüklüğü, çoklu dil, rezervasyon veya teklif akışı ve dış sistem entegrasyonları belirler. Piyasa aralıklarını <a href="/blog/web-sitesi-fiyatlari-2026/">2026 web sitesi fiyat rehberinde</a>, kapsamı etkileyen kalemleri <a href="/blog/web-sitesi-fiyatini-ne-belirler/">web sitesi fiyatını ne belirler?</a> yazısında anlattım.</p>
+    <h2>Afyonkarahisar web sitesi fiyatları</h2>
+    <p><strong>Kısa cevap:</strong> tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar. Kesin tutar, ihtiyaç görüşmesinden sonra yazılı teklifte yer alır.</p>
+    <h3>Fiyatı ne belirler?</h3>
+    <ul>
+      <li><strong>Sayfa ve içerik:</strong> sayfa sayısı, metin ve fotoğraf hazırlığı.</li>
+      <li><strong>Katalog ve dil:</strong> ürün kataloğunun büyüklüğü ve çoklu dil.</li>
+      <li><strong>İşlevler:</strong> rezervasyon veya teklif akışı ve dış sistem entegrasyonları.</li>
+      <li><strong>Ayrıca ödenebilecekler:</strong> alan adı, e-posta, bakım ve üçüncü taraf abonelikleri; varsa teklifte ayrı kalem olarak belirtilir.</li>
+    </ul>
+    <p>Piyasa aralıklarını <a href="/blog/web-sitesi-fiyatlari-2026/">2026 web sitesi fiyat rehberinde</a>, kapsamı etkileyen kalemleri <a href="/blog/web-sitesi-fiyatini-ne-belirler/">web sitesi fiyatını ne belirler?</a> yazısında anlattım.</p>
     <p>İlk kez web sitesi yaptırıyorsanız, hazırlık ve teklifleri karşılaştırma adımlarını <a href="/blog/web-sitesi-yaptirmak-istiyorum/">web sitesi yaptırma rehberinde</a> anlattım.</p>
     <h2>Google'da yerel görünürlük</h2>
     <p>Afyon'da web tasarım aramalarında görünmek yalnızca sayfada şehir adının geçmesine bağlı değildir. Sayfanın gerçek hizmeti açıklaması, teknik olarak taranabilir olması, işletme iletişim bilgilerinin tutarlı olması ve Google İşletme Profili'nin doğru yönetilmesi gerekir. Yerel SEO çalışmasının kapsamını <a href="/seo-hizmeti/">SEO hizmeti</a> sayfasında, temel adımları <a href="/blog/yerel-seo-nedir/">yerel SEO rehberinde</a> bulabilirsiniz. Hiçbir çalışma belirli bir sıralama garantisi vermez.</p>
