@@ -28,8 +28,8 @@ async function write(rel, content) {
 // Minify the hand-written CSS and JS in place. Files that ship already minified
 // (three.js, the Vite bundle) are left alone, as is fonts.css, whose @font-face
 // rules are tiny and read better unminified.
-const MINIFY_CSS = ["site.css", "blog.css", "faq-drawer.css", "postmark-form.css", "print.css", "work.css"];
-const MINIFY_JS = ["app.js", "ora.js", "checkup.js"];
+const MINIFY_CSS = ["site.css", "blog.css", "faq-drawer.css", "postmark-form.css", "print.css", "work.css", "quote-wizard.css"];
+const MINIFY_JS = ["app.js", "ora.js", "checkup.js", "quote-wizard.js"];
 
 async function minify(rel, loader) {
   const target = join(dist, rel);
@@ -46,6 +46,7 @@ const SOURCES = {
   "/blog/": ["src/site/components/blog.mjs", "src/site/content/blog.mjs"],
   "/calismalar/": ["src/site/components/work.mjs", "src/site/content/work.mjs"],
   "/checkup/": ["src/site/pages.mjs", "src/checkup.js"],
+  "/teklif-hesapla/": ["src/site/content/quote-wizard.mjs", "src/site/components/quote-wizard.mjs", "src/site/assets/quote-wizard.js"],
   "/hizmetler/": ["src/site/content/services.mjs"],
   "/seo-hizmeti/": ["src/site/content/services.mjs"],
   "/geo-hizmeti/": ["src/site/content/services.mjs"],

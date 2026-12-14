@@ -9,12 +9,14 @@ function makeDb() {
   const rates = new Map();
   const hits = [];
   const botHits = [];
-  const deleted = { leads: 0, rates: 0, hits: 0, botHits: 0 };
+  const events = [];
+  const deleted = { leads: 0, rates: 0, hits: 0, botHits: 0, events: 0 };
   const db = {
     leads,
     rates,
     hits,
     botHits,
+    events,
     deleted,
     prepare(sql) {
       const stmt = {
@@ -22,14 +24,28 @@ function makeDb() {
         bind(...args) { this._args = args; return this; },
         async run() {
           if (sql.includes("INSERT INTO leads")) {
-            const [id, name, reach, project_type, budget, msg, utm_source, utm_campaign, ip, user_agent, page, created_at] = this._args;
-            leads.push({ id, name, reach, project_type, budget, msg, utm_source, utm_campaign, ip, user_agent, page, created_at });
+            const [
+              id, name, reach, project_type, service, budget, msg, scope_summary, answers_json,
+              utm_source, utm_medium, utm_campaign, utm_term, utm_content, checkup_json,
+              ip, user_agent, page, created_at,
+            ] = this._args;
+            leads.push({
+              id, name, reach, project_type, service, budget, msg, scope_summary, answers_json,
+              utm_source, utm_medium, utm_campaign, utm_term, utm_content, checkup_json,
+              ip, user_agent, page, created_at,
+            });
           }
           if (sql.includes("INSERT INTO hits")) {
             const [day, path, referrer_host, country] = this._args;
             const existing = hits.find((h) => h.day === day && h.path === path && h.referrer_host === referrer_host && h.country === country);
             if (existing) existing.views += 1;
             else hits.push({ day, path, referrer_host, country, views: 1 });
+          }
+          if (sql.includes("INSERT INTO events")) {
+            const [day, event, path, meta] = this._args;
+            const existing = events.find((e) => e.day === day && e.event === event && e.path === path && e.meta === meta);
+            if (existing) existing.count += 1;
+            else events.push({ day, event, path, meta, count: 1 });
           }
           if (sql.includes("INSERT INTO bot_hits")) {
             const [day, bot, path] = this._args;
@@ -59,6 +75,12 @@ function makeDb() {
             const [cutoff] = this._args;
             for (let i = botHits.length - 1; i >= 0; i--) {
               if (botHits[i].day < cutoff) { botHits.splice(i, 1); deleted.botHits++; }
+            }
+          }
+          if (sql.includes("DELETE FROM events")) {
+            const [cutoff] = this._args;
+            for (let i = events.length - 1; i >= 0; i--) {
+              if (events[i].day < cutoff) { events.splice(i, 1); deleted.events++; }
             }
           }
           return { success: true };
@@ -930,4 +952,80 @@ test("retention cleanup also prunes old bot hits", async () => {
   await worker.scheduled({}, env);
   assert.equal(env.DB.deleted.botHits, 1);
   assert.equal(env.DB.botHits.length, 0);
+});
+
+test("wizard lead stores structured answers, scope summary, full UTM and checkup payload", async () => {
+  const sentTelegram = [];
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async (url, init) => {
+    sentTelegram.push({ url, body: JSON.parse(init.body) });
+    return new Response(JSON.stringify({ ok: true }), { status: 200 });
+  };
+  try {
+    const env = makeEnv({ TELEGRAM_BOT_TOKEN: "tok", TELEGRAM_CHAT_ID: "123" });
+    const res = await worker.fetch(post({
+      name: "Ayşe Demir",
+      reach: "ayse@demir.example",
+      type: "wizard",
+      service: "seo",
+      budget: "25-50",
+      scope_summary: "Hizmet: SEO | Hedef: Yerel görünürlük",
+      msg: "Yerel SEO desteği arıyoruz.",
+      answers: { goal: "yerel-gorunurluk", seo_focus: ["teknik-seo", "yerel-seo"], cadence: "tek-seferlik" },
+      checkup: { url: "demir.example", site_score: 68, geo_score: 52, findings: ["JSON-LD eksik", "H1 yok"] },
+      page: "/teklif-hesapla/",
+      utm_source: "google",
+      utm_medium: "organic",
+      utm_campaign: "seo-2026",
+      utm_term: "afyon-seo",
+      utm_content: "hero",
+    }), env);
+
+    assert.equal(res.status, 200);
+    assert.equal(env.DB.leads.length, 1);
+    const saved = env.DB.leads[0];
+    assert.equal(saved.service, "seo");
+    assert.equal(saved.scope_summary, "Hizmet: SEO | Hedef: Yerel görünürlük");
+    assert.equal(saved.utm_medium, "organic");
+    assert.equal(saved.utm_term, "afyon-seo");
+    assert.equal(saved.utm_content, "hero");
+    assert.deepEqual(JSON.parse(saved.answers_json).seo_focus, ["teknik-seo", "yerel-seo"]);
+    assert.equal(JSON.parse(saved.checkup_json).site_score, 68);
+    assert.match(env.EMAIL.sent[0].text, /Hizmet: seo/);
+    assert.match(env.EMAIL.sent[0].text, /Checkup: demir\.example \(Site 68\/100, GEO 52\/100\)/);
+    assert.equal(sentTelegram.length, 1);
+    assert.match(sentTelegram[0].body.text, /Kapsam: Hizmet: SEO/);
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
+
+test("hit endpoint records allowed anonymous funnel events and strips unsafe meta", async () => {
+  const env = makeEnv();
+  const postHit = (body) => new Request("https://ai-ulu.com/api/hit", {
+    method: "POST",
+    headers: { "content-type": "application/json", "cf-connecting-ip": "9.9.9.9" },
+    body: JSON.stringify(body),
+  });
+
+  await worker.fetch(postHit({ event: "wizard_start", path: "/teklif-hesapla/", meta: "service=web-tasarim" }), env);
+  await worker.fetch(postHit({ event: "wizard_start", path: "/teklif-hesapla/", meta: "service=web-tasarim" }), env);
+  await worker.fetch(postHit({ event: "wizard_step", path: "/teklif-hesapla/", meta: "free text with email@x.com" }), env);
+  await worker.fetch(postHit({ event: "unknown_event", path: "/teklif-hesapla/", meta: "x=1" }), env);
+
+  assert.equal(env.DB.hits.length, 0, "funnel events must not pollute page-view hits");
+  assert.equal(env.DB.events.length, 2);
+  assert.equal(env.DB.events[0].event, "wizard_start");
+  assert.equal(env.DB.events[0].count, 2);
+  assert.equal(env.DB.events[0].meta, "service=web-tasarim");
+  assert.equal(env.DB.events[1].event, "wizard_step");
+  assert.equal(env.DB.events[1].meta, "", "unsafe meta containing free text/email must be stripped");
+});
+
+test("retention cleanup also prunes old funnel events", async () => {
+  const env = makeEnv();
+  env.DB.events.push({ day: "2000-01-01", event: "wizard_start", path: "/teklif-hesapla/", meta: "", count: 3 });
+  await worker.scheduled({}, env);
+  assert.equal(env.DB.deleted.events, 1);
+  assert.equal(env.DB.events.length, 0);
 });
