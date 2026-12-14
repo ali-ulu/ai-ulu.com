@@ -6,6 +6,8 @@ import { test, expect } from "@playwright/test";
 test("@crossbrowser home loads with a working lead form that submits and confirms", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveTitle(/Lara/);
+  await expect(page.getByRole("link", { name: "Teklif sihirbazı" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "6 adımda teklifini oluştur" })).toBeVisible();
 
   const form = page.locator("#lead-form");
   await expect(form).toBeVisible();
@@ -181,6 +183,13 @@ test("@crossbrowser quote wizard completes 6 steps, preserves state on back, and
 
   await expect(page.locator("#qw-step-label")).toHaveText("Adım 2 / 6");
   await page.getByText("Telefondan ve WhatsApp'tan daha fazla müşteri almak").click();
+  await page.getByText("İşletmeyi güvenilir ve anlaşılır biçimde tanıtmak").click();
+  await page.getByText("Bilmiyorum, görüşmede netleştirelim").click();
+  await expect(page.locator('input[name="goal"][value="telefon-whatsapp"]')).not.toBeChecked();
+  await expect(page.locator('input[name="goal"][value="kurumsal-vitrin"]')).not.toBeChecked();
+  await page.getByText("Bilmiyorum, görüşmede netleştirelim").click();
+  await page.getByText("Telefondan ve WhatsApp'tan daha fazla müşteri almak").click();
+  await page.getByText("İşletmeyi güvenilir ve anlaşılır biçimde tanıtmak").click();
   await page.locator("#qw-next").click();
 
   await expect(page.locator("#qw-step-label")).toHaveText("Adım 3 / 6");
@@ -188,6 +197,8 @@ test("@crossbrowser quote wizard completes 6 steps, preserves state on back, and
   // Go back and forward to verify selections are preserved.
   await page.locator("#qw-back").click();
   await expect(page.locator("#qw-step-label")).toHaveText("Adım 2 / 6");
+  await expect(page.locator('input[name="goal"][value="telefon-whatsapp"]')).toBeChecked();
+  await expect(page.locator('input[name="goal"][value="kurumsal-vitrin"]')).toBeChecked();
   await page.locator("#qw-next").click();
   await expect(page.locator('input[value="yeni"]')).toBeChecked();
   await page.locator("#qw-next").click();
@@ -214,6 +225,7 @@ test("@crossbrowser quote wizard completes 6 steps, preserves state on back, and
   expect(capturedLead.utm_medium).toBe("organic");
   expect(capturedLead.utm_campaign).toBe("teklif");
   expect(capturedLead.answers.mode).toBe("yeni");
+  expect(capturedLead.answers.goal).toEqual(["telefon-whatsapp", "kurumsal-vitrin"]);
   expect(capturedEvents.some((e) => e.event === "wizard_start" && e.meta?.startsWith("service="))).toBe(true);
   expect(capturedEvents.some((e) => e.event === "wizard_step" && e.meta?.startsWith("step="))).toBe(true);
   // Analytics uses fetch(..., keepalive); wait for the async route to be captured

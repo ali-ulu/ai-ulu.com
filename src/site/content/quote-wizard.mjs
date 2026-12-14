@@ -685,9 +685,10 @@ export function buildScopeSummary({ serviceId, goal, answers = {}, timeline = ""
   const svc = findWizardService(serviceId);
   const parts = [];
   if (svc) parts.push(`Hizmet: ${svc.label}`);
-  if (goal && svc) {
-    const g = svc.goals.find((item) => item.value === goal);
-    parts.push(`Hedef: ${g ? g.label : goal}`);
+  const goalValues = Array.isArray(goal) ? goal : goal ? [goal] : [];
+  if (goalValues.length && svc) {
+    const labels = goalValues.map((value) => svc.goals.find((item) => item.value === value)?.label || value);
+    parts.push(`${goalValues.length > 1 ? "Hedefler" : "Hedef"}: ${labels.join(", ")}`);
   }
   if (svc) {
     for (const q of svc.questions) {

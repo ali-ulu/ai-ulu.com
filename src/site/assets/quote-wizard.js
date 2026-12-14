@@ -102,7 +102,7 @@
     step: 1,
     started: false,
     service: presetService,
-    goal: "",
+    goal: [],
     answers: {},
     timeline: "",
     budget: "",
@@ -138,9 +138,10 @@
     const svc = findService(state.service);
     const items = [];
     if (svc) items.push(["Hizmet", svc.label]);
-    if (svc && state.goal) {
-      const g = svc.goals.find((x) => x.value === state.goal);
-      items.push(["Hedef", g ? g.label : state.goal]);
+    const goalValues = Array.isArray(state.goal) ? state.goal : state.goal ? [state.goal] : [];
+    if (svc && goalValues.length) {
+      const labels = goalValues.map((value) => svc.goals.find((item) => item.value === value)?.label || value);
+      items.push([goalValues.length > 1 ? "Hedefler" : "Hedef", labels.join(", ")]);
     }
     if (svc) {
       for (const q of svc.questions) {
@@ -190,6 +191,34 @@
     container.replaceChildren(h, ul);
   }
 
+  function isUncertainOption(option) {
+    return /bilmiyorum|kararsız|kararsiz|henüz karar vermedim|emin değilim|net değil|netleştirelim|birlikte belirleyelim|test sonucuna göre belirleyelim/i.test(option?.label || "");
+  }
+
+  function toggleMultiSelection(current, input, selectedOption, options) {
+    const selected = new Set(Array.isArray(current) ? current : []);
+    if (!input.checked) {
+      selected.delete(selectedOption.value);
+    } else if (isUncertainOption(selectedOption)) {
+      selected.clear();
+      selected.add(selectedOption.value);
+    } else {
+      for (const value of selected) {
+        const option = options.find((item) => item.value === value);
+        if (isUncertainOption(option)) selected.delete(value);
+      }
+      selected.add(selectedOption.value);
+    }
+    return [...selected];
+  }
+
+  function syncMultiSelectionInputs(container, values) {
+    const selected = new Set(values);
+    for (const input of container.querySelectorAll('input[type="checkbox"]')) {
+      input.checked = selected.has(input.value);
+    }
+  }
+
   function makeChoiceCard({ name, type, value, title, sub, checked, onChange }) {
     const label = el("label", "qw-option");
     const input = document.createElement("input");
@@ -223,7 +252,7 @@
         onChange: () => {
           if (state.service !== svc.id) {
             state.service = svc.id;
-            state.goal = "";
+            state.goal = [];
             state.answers = {};
           }
           if (!state.started) {
@@ -243,19 +272,20 @@
     const svc = findService(state.service) || services[0];
     const fs = el("fieldset", "qw-fieldset");
     fs.append(
-      el("legend", "qw-legend", `${svc.label}: çözmek istediğiniz temel sonuç nedir?`),
-      el("p", "qw-why", "Neden soruyoruz? Aynı hizmetin kurulumu hedefe göre değişir; emin değilseniz 'Bilmiyorum' seçeneğiyle devam edebilirsiniz."),
+      el("legend", "qw-legend", `${svc.label}: hangi sonuçları elde etmek istiyorsunuz?`),
+      el("p", "qw-why", "Birden fazla hedef seçebilirsiniz. Neden soruyoruz? Aynı hizmetin kurulumu hedeflerinize göre değişir; emin değilseniz 'Bilmiyorum' seçeneğiyle devam edebilirsiniz."),
     );
     const list = el("div", "qw-options");
     for (const g of svc.goals) {
       list.append(makeChoiceCard({
         name: "goal",
-        type: "radio",
+        type: "checkbox",
         value: g.value,
         title: g.label,
-        checked: state.goal === g.value,
-        onChange: () => {
-          state.goal = g.value;
+        checked: Array.isArray(state.goal) && state.goal.includes(g.value),
+        onChange: (input) => {
+          state.goal = toggleMultiSelection(state.goal, input, g, svc.goals);
+          syncMultiSelectionInputs(list, state.goal);
           showError("");
         },
       }));
@@ -277,6 +307,9 @@
         el("legend", "qw-group-title", q.label),
         el("p", "qw-group-why", q.why),
       );
+      if (q.type === "checkbox") {
+        group.append(el("p", "qw-group-why", "Birden fazla seçenek işaretleyebilirsiniz."));
+      }
       const list = el("div", "qw-options");
       const current = state.answers[q.id];
       for (const opt of q.options) {
@@ -291,10 +324,8 @@
           checked: isChecked,
           onChange: (input) => {
             if (q.type === "checkbox") {
-              const prev = Array.isArray(state.answers[q.id]) ? state.answers[q.id] : [];
-              state.answers[q.id] = input.checked
-                ? [...new Set([...prev, opt.value])]
-                : prev.filter((v) => v !== opt.value);
+              state.answers[q.id] = toggleMultiSelection(state.answers[q.id], input, opt, q.options);
+              syncMultiSelectionInputs(list, state.answers[q.id]);
             } else {
               state.answers[q.id] = opt.value;
             }
@@ -497,8 +528,8 @@
       showError("Devam etmek için bir hizmet alanı veya 'Henüz karar vermedim' seçin.");
       return false;
     }
-    if (state.step === 2 && !state.goal) {
-      showError("Lütfen temel hedefinizi veya 'Bilmiyorum' seçeneğini işaretleyin.");
+    if (state.step === 2 && (!Array.isArray(state.goal) || !state.goal.length)) {
+      showError("Lütfen en az bir hedef veya 'Bilmiyorum' seçeneğini işaretleyin.");
       return false;
     }
     if (state.step === 4 && !state.timeline) {

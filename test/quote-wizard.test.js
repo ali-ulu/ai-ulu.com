@@ -87,7 +87,7 @@ test("suggestServiceFromCheckup routes checkup findings to the most relevant ser
 test("buildScopeSummary formats single, multi-select, timeline, budget, URL and checkup details", () => {
   const summary = buildScopeSummary({
     serviceId: "e-ticaret",
-    goal: "yeni-magaza",
+    goal: ["yeni-magaza", "donusum-iyilestirme"],
     answers: {
       product_band: "51-500",
       integrations: ["odeme", "kargo"],
@@ -99,12 +99,16 @@ test("buildScopeSummary formats single, multi-select, timeline, budget, URL and 
     checkup: { url: "ornek.com", site_score: 71, geo_score: 60 },
   });
   assert.match(summary, /Hizmet: E-ticaret/);
+  assert.match(summary, /Hedefler: Sıfırdan online satış mağazası açmak, Sepet, ödeme veya mobil satış akışını düzeltmek/);
   assert.match(summary, /51–500 ürün/);
   assert.match(summary, /Sanal POS \/ Online ödeme, Kargo entegrasyonu/);
   assert.match(summary, /1 ay içinde/);
   assert.match(summary, /25\.000-50\.000/);
   assert.match(summary, /Checkup: ornek\.com \(Site 71\/100, GEO 60\/100\)/);
   assert.ok(WIZARD_SERVICES.length === 9);
+
+  const legacySummary = buildScopeSummary({ serviceId: "e-ticaret", goal: "yeni-magaza" });
+  assert.match(legacySummary, /Hedef: Sıfırdan online satış mağazası açmak/);
 });
 
 

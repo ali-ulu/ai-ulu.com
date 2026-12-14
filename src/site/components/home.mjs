@@ -49,6 +49,7 @@ const hero = `<section class="hero" id="c0" data-enter aria-labelledby="hero-tit
       <p>Sıfırdan tasarlanan, aranınca bulunan, WhatsApp'a bağlı siteler kuruyoruz. Tanıtım sitesi 5.000 ₺'den; en fazla 3 günde yayında. Görüşmeden sonra 24 saat içinde yazılı teklif.</p>
       <div class="cta">
         <a class="btn" href="${waTalk}" rel="noopener">Ücretsiz 30 dakikalık görüşme <span class="dot" aria-hidden="true"></span></a>
+        <a class="btn ghost" href="/teklif-hesapla/">6 adımda teklifini oluştur</a>
         <a class="link" href="/checkup/">Siteniz bulunuyor mu? Ücretsiz test</a>
       </div>
       <p class="hero-brand">Lara, Ali Ulu'nun bağımsız web tasarım stüdyosu.</p>
