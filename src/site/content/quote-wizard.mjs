@@ -567,6 +567,71 @@ export const WIZARD_SERVICES = [
       "Checkup testinde hız ve mobil sorunları çıktı; siteyi baştan temiz kurmak istiyoruz.",
     ],
   },
+  {
+    id: "web-sitesi-bakim",
+    label: "Web sitesi bakımı",
+    short: "Yayındaki sitenin erişim, form, yedek ve teknik kontrolleri",
+    goals: [
+      { value: "duzenli-kontrol", label: "Sitenin, formların ve bağlantıların düzenli kontrol edilmesi" },
+      { value: "yedek-guvenlik", label: "Yedekleme, SSL ve alan adı yenileme takibini güvenceye almak" },
+      { value: "teknik-guncelleme", label: "Altyapı güncellemelerini ve küçük teknik hataları gidermek" },
+      { value: "bilmiyorum", label: "Mevcut altyapıyı inceleyip bakım kapsamını birlikte belirleyelim" },
+    ],
+    questions: [
+      {
+        id: "platform",
+        label: "Mevcut siteniz hangi altyapıda çalışıyor?",
+        why: "Bakım planı ve güncelleme adımları kullanılan altyapıya göre belirlenir.",
+        type: "radio",
+        options: [
+          { value: "wordpress", label: "WordPress / WooCommerce" },
+          { value: "ozel-kod", label: "Özel yazılım / Statik site" },
+          { value: "hazir-platform", label: "Hazır platform (Shopify, Wix vb.)" },
+          { value: "bilmiyorum", label: "Bilmiyorum" },
+        ],
+      },
+      {
+        id: "care_items",
+        label: "Hangi kontroller ve destekler gerekli?",
+        why: "Yalnızca ihtiyacınız olan düzenli kontrolleri kapsama alırız.",
+        type: "checkbox",
+        options: [
+          { value: "erisim-form", label: "Erişim, form ve WhatsApp bağlantısı kontrolü" },
+          { value: "yedekleme", label: "Düzenli yedekleme ve geri dönüş planı" },
+          { value: "ssl-domain", label: "Alan adı, SSL ve yönlendirme takibi" },
+          { value: "guncelleme", label: "Teknik güncellemeler ve hata giderme" },
+          { value: "bilmiyorum", label: "Henüz karar vermedim" },
+        ],
+      },
+      {
+        id: "care_cadence",
+        label: "Nasıl bir bakım düzeni düşünüyorsunuz?",
+        why: "Tek seferlik teknik kontrol ile aylık düzenli bakım ayrı planlanır.",
+        type: "radio",
+        options: [
+          { value: "aylik", label: "Aylık düzenli bakım ve özet rapor" },
+          { value: "tek-seferlik", label: "Tek seferlik teknik kontrol ve temizlik" },
+          { value: "kararsiz", label: "Henüz karar vermedim" },
+        ],
+      },
+      {
+        id: "access_ready",
+        label: "Hosting, alan adı ve yönetim paneli erişimleriniz hazır mı?",
+        why: "Güvenli erişim olmadan bakım sürecine başlanmaz.",
+        type: "radio",
+        options: [
+          { value: "hazir", label: "Evet, tüm erişimler bizde" },
+          { value: "kismen", label: "Kısmen var, kontrol edilmesi gerekiyor" },
+          { value: "bilmiyorum", label: "Emin değilim / Bilmiyorum" },
+        ],
+      },
+    ],
+    examples: [
+      "Yayındaki kurumsal sitemizin formları, SSL sertifikası ve yedekleri için aylık düzenli teknik bakım istiyoruz.",
+      "Başka bir ekibin kurduğu WordPress sitemizin güncellemeleri ve erişim kontrolleri için destek arıyoruz.",
+      "Önce mevcut sitemizin teknik durumunu ve yedek düzenini tek seferlik kontrol ettirmek istiyoruz.",
+    ],
+  },
 ];
 
 export const UNSURE_SERVICE = {

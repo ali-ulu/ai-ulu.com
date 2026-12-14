@@ -181,7 +181,7 @@ const WIZARD_SLUG = {
   "geo-hizmeti": "geo-aeo",
   "e-ticaret-sitesi": "e-ticaret",
   "ozel-web-yazilimi": "ozel-yazilim",
-  "web-sitesi-bakim": "site-yenileme",
+  "web-sitesi-bakim": "web-sitesi-bakim",
 };
 
 const renderBody = (service) => () => {

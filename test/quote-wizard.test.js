@@ -21,6 +21,7 @@ const REQUIRED_SERVICE_IDS = [
   "ozel-yazilim",
   "otomasyon",
   "site-yenileme",
+  "web-sitesi-bakim",
 ];
 
 test("quote wizard route is registered once with valid metadata and embedded config", () => {
@@ -103,5 +104,5 @@ test("buildScopeSummary formats single, multi-select, timeline, budget, URL and 
   assert.match(summary, /1 ay içinde/);
   assert.match(summary, /25\.000-50\.000/);
   assert.match(summary, /Checkup: ornek\.com \(Site 71\/100, GEO 60\/100\)/);
-  assert.ok(WIZARD_SERVICES.length === 8);
+  assert.ok(WIZARD_SERVICES.length === 9);
 });

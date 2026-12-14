@@ -15,7 +15,7 @@ export function quoteWizardLd() {
     "@id": `${site.url}/teklif-hesapla/#quote-wizard`,
     name: `Teklif ve kapsam sihirbazı · ${site.name}`,
     url: `${site.url}/teklif-hesapla/`,
-    description: "İhtiyacınızı 6 kısa adımda netleştirin; görüşme sonrası 24 saat içinde yazılı kapsam ve teklif alın.",
+    description: "İhtiyacınızı 6 kısa adımda netleştirin; kapsamınıza göre yazılı teklif alın.",
     inLanguage: site.lang,
     isPartOf: { "@id": `${site.url}/#website` },
   };
@@ -65,7 +65,7 @@ export function quoteWizardBody() {
       <div id="qw-done" class="qw-done" hidden>
         <p class="eyebrow">Talep alındı</p>
         <h2>Kapsam özetiniz <em>kaydedildi.</em></h2>
-        <p id="qw-done-msg">Bilgilerinizi aldım. Kapsamı inceleyip 24 saat içinde yazılı dönüş yapıyorum.</p>
+        <p id="qw-done-msg">Bilgilerinizi aldım. Kapsamı inceleyip en kısa sürede yazılı dönüş yapıyorum.</p>
         <div id="qw-done-summary" class="qw-summary"></div>
         <p class="qw-done-actions">
           <a id="qw-wa-summary" class="btn" href="${waLink("Merhaba, teklif talebi oluşturdum.")}" target="_blank" rel="noopener">Özeti WhatsApp'tan da paylaş <span class="dot" aria-hidden="true"></span></a>
@@ -85,7 +85,7 @@ export function quoteWizardBody() {
       <ul>
         <li><strong>Net kapsam:</strong> Boş bir mesaj kutusu yerine temel kararları önceden netleştirerek ilk görüşmede vakit kazandırır.</li>
         <li><strong>Şeffaf fiyatlandırma:</strong> Doğrulanmış başlangıç fiyatı yalnızca tanıtım siteleri (${escapeHtml(site.priceFrom)}) içindir; diğer hizmetlerde kesin ücret kapsam görüşmesinden sonra yazılı verilir.</li>
-        <li><strong>Veri gizliliği:</strong> Adım seçimleriniz siz gönder butonuna basmadan kaydedilmez. <a href="/gizlilik/">Gizlilik ve KVKK</a>.</li>
+        <li><strong>Veri gizliliği:</strong> Hizmet ve adım geçişleri yalnızca anonim sayaç olarak ölçülür; adım cevaplarınız ve iletişim bilgileriniz siz gönder butonuna basmadan kaydedilmez. <a href="/gizlilik/">Gizlilik ve KVKK</a>.</li>
       </ul>
     </aside>
   </div>

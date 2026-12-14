@@ -347,13 +347,13 @@ const privacyBody = () => `<section class="s">
   <div class="prose">
     <p>Bu sayfa, ${site.name} üzerinden ilettiğiniz bilgilerin nasıl işlendiğini açıklar.</p>
     <h2>Hangi verileri topluyoruz?</h2>
-    <p>Yalnızca iletişim formunda paylaştığınız ad, e-posta veya telefon ve proje açıklamasını toplarız. Kötüye kullanımı önlemek için gönderimin IP adresi ve tarayıcı bilgisi de kaydedilir.</p>
+    <p>Yalnızca iletişim formunda veya teklif sihirbazında paylaştığınız ad, e-posta veya telefon, hizmet ve kapsam seçimleri, bütçe, proje açıklaması, varsa mevcut site adresi, Checkup özeti ve kampanya kaynak (UTM) bilgilerini toplarız. Kötüye kullanımı önlemek için gönderimin IP adresi ve tarayıcı bilgisi de kaydedilir.</p>
     <h2>Ne için kullanıyoruz?</h2>
     <p>Bu bilgiler yalnızca size dönüş yapmak ve teklif hazırlamak için kullanılır. Reklam amacıyla üçüncü taraflarla paylaşılmaz.</p>
     <h2>Nasıl saklanıyor?</h2>
     <p>Veriler şifreli bağlantı (HTTPS) üzerinden iletilir ve Cloudflare altyapısında, yalnızca yetkili kişinin erişebildiği bir veritabanında saklanır. Kayıtlar en fazla 12 ay tutulur; bu sürenin sonunda otomatik olarak silinir. IP adresi ve tarayıcı bilgisi yalnızca kötüye kullanımı önlemek için kısa süreliğine saklanır.</p>
     <h2>Çerezler ve ziyaret ölçümü</h2>
-    <p>Bu site çerez kullanmaz, tarayıcınıza kimlik kaydetmez ve reklam ya da izleme aracı çalıştırmaz. Yalnızca kaç kişinin hangi sayfayı açtığını görmek için anonim bir sayaç tutarız: sayfa yolu, gün, sizi yönlendiren sitenin adı ve ülke. Bu kayıt tek başına sizi tanımlamaz.</p>
+    <p>Bu site çerez kullanmaz, tarayıcınıza kimlik kaydetmez ve reklam ya da izleme aracı çalıştırmaz. Yalnızca kaç kişinin hangi sayfayı açtığını görmek için anonim bir sayaç (sayfa yolu, gün, yönlendiren sitenin adı, ülke) ve form/sihirbaz adımları için anonim etkileşim sayaçları (olay adı, gün, sayfa yolu) tutarız. Adım cevaplarınız bu sayaçlara yazılmaz ve kayıtlar tek başına sizi tanımlamaz.</p>
     <h2>Haklarınız</h2>
     <p>KVKK kapsamında verilerinize erişmeyi, düzeltilmesini veya silinmesini talep edebilirsiniz. Bunun için <a href="mailto:${site.email}">${site.email}</a> adresine yazabilirsiniz.</p>
   </div>
@@ -1347,7 +1347,7 @@ export const pages = [
     path: "/teklif-hesapla/",
     file: "teklif-hesapla/index.html",
     title: "Teklif ve kapsam sihirbazı",
-    description: "Web tasarım, kurumsal site, e-ticaret, SEO, GEO, özel yazılım ve otomasyon ihtiyacınızı 6 adımda netleştirin; 24 saat içinde yazılı teklif alın.",
+    description: "Web tasarım, kurumsal site, e-ticaret, SEO, GEO, özel yazılım, otomasyon ve bakım ihtiyacınızı 6 adımda netleştirin; yazılı teklif alın.",
     jsonLd: [quoteWizardLd()],
     styles: ["/quote-wizard.css"],
     scripts: ["/quote-wizard.js"],

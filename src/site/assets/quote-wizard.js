@@ -47,15 +47,14 @@
   function track(eventName, meta = "") {
     try {
       const body = JSON.stringify({ event: eventName, path: location.pathname, meta });
-      const blob = new Blob([body], { type: "application/json" });
-      if (!navigator.sendBeacon?.("/api/hit", blob)) {
-        fetch("/api/hit", {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body,
-          keepalive: true,
-        }).catch(() => {});
-      }
+      // Use fetch with keepalive instead of sendBeacon so requests are reliably
+      // observable across engines (including WebKit/Safari) while surviving navigation.
+      fetch("/api/hit", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body,
+        keepalive: true,
+      }).catch(() => {});
     } catch {
       /* never let analytics interfere with the wizard */
     }
@@ -411,7 +410,7 @@
     const wrap = el("div");
     wrap.append(
       el("h2", "qw-legend", "Teklifi nereye gönderelim?"),
-      el("p", "qw-why", "İletişim bilginiz yalnızca kapsamınızı değerlendirip 24 saat içinde yazılı dönüş yapmak için kullanılır."),
+      el("p", "qw-why", "İletişim bilginiz yalnızca kapsamınızı değerlendirip size yazılı dönüş yapmak için kullanılır."),
     );
 
     const sumBox = el("div", "qw-summary");
