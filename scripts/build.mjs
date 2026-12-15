@@ -11,7 +11,7 @@ import { robotsTxt, aiTxt } from "../src/site/robots.mjs";
 import { aiSummary, aiFaq, aiService } from "../src/site/ai-discovery.mjs";
 import { faq } from "../src/site/content/site-content.mjs";
 import { byDateDesc } from "../src/site/components/blog.mjs";
-import { ENTER_SCRIPT } from "../src/site/components/layout.mjs";
+import { ENTER_SCRIPT, GTAG_INIT } from "../src/site/components/layout.mjs";
 import { createHash } from "node:crypto";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -358,12 +358,12 @@ ${faq.items.map((f) => `- ${f.q} ${f.a}`).join("\n")}
   const turnstile = Boolean(site.turnstileSiteKey);
   const csp = [
     "default-src 'self'",
-    "img-src 'self' data: https://agent.ai-ulu.com",
+    `img-src 'self' data: https://agent.ai-ulu.com${site.gtmId ? " https://www.googletagmanager.com https://*.google-analytics.com" : ""}`,
     "media-src 'self' blob:",
     "style-src 'self' 'unsafe-inline'",
-    `script-src 'self' 'sha256-${createHash("sha256").update(ENTER_SCRIPT).digest("base64")}' https://static.cloudflareinsights.com https://agent.ai-ulu.com${turnstile ? " https://challenges.cloudflare.com" : ""}`,
+    `script-src 'self' 'sha256-${createHash("sha256").update(ENTER_SCRIPT).digest("base64")}' https://static.cloudflareinsights.com https://agent.ai-ulu.com${site.gtmId ? ` 'sha256-${createHash("sha256").update(GTAG_INIT).digest("base64")}' https://www.googletagmanager.com` : ""}${turnstile ? " https://challenges.cloudflare.com" : ""}`,
     "font-src 'self'",
-    "connect-src 'self' https://cloudflareinsights.com https://agent.ai-ulu.com",
+    `connect-src 'self' https://cloudflareinsights.com https://agent.ai-ulu.com${site.gtmId ? " https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com" : ""}`,
     "form-action 'self'",
     "base-uri 'self'",
     "object-src 'none'",

@@ -6,6 +6,9 @@ import { escapeHtml } from "../lib/html.mjs";
 // this exact string into the CSP script-src, so edit it only here.
 export const ENTER_SCRIPT = 'document.documentElement.classList.add("m-enter")';
 
+// Google tag init. Hashed into the CSP script-src by the build, so edit it only here.
+export const GTAG_INIT = "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());";
+
 function head({ title, description, path, jsonLd, styles = [], noscript = "", canonical = true, noindex = false, image }) {
   const fullTitle = title ? `${title} · ${site.name}` : site.title;
   const url = `${site.url}${path}`;
@@ -121,11 +124,14 @@ export function page({ title, description = site.description, path, body, jsonLd
   const cfAnalytics = site.cfAnalyticsToken
     ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${escapeHtml(site.cfAnalyticsToken)}"}'></script>`
     : "";
+  const gtm = site.gtmId
+    ? `<script async src="https://www.googletagmanager.com/gtm.js?id=${escapeHtml(site.gtmId)}"></script>\n<script>${GTAG_INIT}</script>\n`
+    : "";
   return `<!doctype html>
 <html lang="${site.lang}">
 <head>
 <script>${ENTER_SCRIPT}</script>
-${head({ title, description, path, jsonLd, styles, noscript, canonical, noindex, image })}
+${gtm}${head({ title, description, path, jsonLd, styles, noscript, canonical, noindex, image })}
 </head>
 <body>
 <a class="skip-link" href="#main">İçeriğe geç</a>

@@ -70,11 +70,12 @@ const external = /(?:src|href)=["'](https?:)?\/\/(?!ai-ulu\.com)[^"']+["']|url\(
 const allowedLink = /href=["']https:\/\/wa\.me\//;
 const allowedBeacon = /src=["']https:\/\/static\.cloudflareinsights\.com\/beacon\.min\.js["']/;
 // Lara chat widget; CSP allows agent.ai-ulu.com in script-src (scripts/build.mjs).
+const allowedGtm = /src=["']https:\/\/www\.googletagmanager\.com\/gtm\.js\?id=GTM-[A-Z0-9]+["']/;
 const allowedWidget = /src=["']https:\/\/agent\.ai-ulu\.com\/widget\.js["']/;
 for await (const file of files(dist)) {
   const text = await readFile(file, "utf8");
   for (const match of text.match(external) ?? []) {
-    if (allowedLink.test(match) || allowedBeacon.test(match) || allowedWidget.test(match)) continue;
+    if (allowedLink.test(match) || allowedBeacon.test(match) || allowedWidget.test(match) || allowedGtm.test(match)) continue;
     const isAsset = !match.startsWith("href=") || /\.(css|js|woff2?|png|jpe?g|webp|svg)["']/.test(match);
     if (isAsset) fail(`dış kaynak (CSP bunu engeller): ${match} → ${file.slice(dist.length + 1)}`);
   }

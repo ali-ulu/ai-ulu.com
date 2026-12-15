@@ -59,6 +59,9 @@ export const site = {
   // The token is public (it appears in page source). CSP already allows
   // static.cloudflareinsights.com; check.mjs allows this exact beacon.
   cfAnalyticsToken: "ce3724575810445d9b48ea3e2f332804",
+  // Google Tag Manager container (GA4 stream for ai-ulu.com). Empty = no tag is emitted.
+  // Public id; layout.mjs hashes the inline init into the CSP, build.mjs allows Google hosts.
+  gtmId: "GTM-M9Q6T6RF",
   // Bump when the site content changes; feeds dateModified in JSON-LD, the
   // og:updated_time meta tag and sitemap lastmod.
   updated: "2026-12-02",
