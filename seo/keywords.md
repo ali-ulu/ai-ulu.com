@@ -40,6 +40,13 @@ Kaynak: OR = OpenRush (Türkiye, Türkçe), US = Ubersuggest (locId 2792, tr). Z
 | 2026-12-14 | GSC (Windsor) | afyon web tasarım / afyon web tasarımı / afyonkarahisar web tasarım / web tasarım afyon | 23 / 9 / 5 / 4 gösterim (28 gün) | sıra 24-36 | /afyon-web-tasarim/ | Başlık/H1 yeni değişti, dokunulmadı |
 | 2026-12-14 | GSC (Windsor) | afyonkarahisar web sitesi fiyatları | 3 gösterim | sıra 12 | /afyon-web-tasarim/ | Fiyat bölümü bu ifadeyle H2 + kısa cevap oldu (bu PR) |
 | 2026-12-15 | GSC (Windsor) | sitem chatgpt'de çıkmıyor / chatgpt sitemi neden görmüyor | 3 / 3 gösterim (28 gün) | sıra 20 / 30 | /blog/chatgpt-isletmemi-gostermiyor/ | Sayfa 32 gösterim, 0 tık; başa "Sitem ChatGPT'de neden çıkmıyor?" kısa cevap bölümü eklendi (bu PR) |
+| 2026-12-15 | US | web sitesi fiyatları | 1.900 | SD 12, CPC $3,09 | /blog/web-sitesi-fiyatlari-2026/ | Mevcut yazı; GSC'de bu sorgu için gösterim yok |
+| 2026-12-15 | US | profesyonel web sitesi fiyatları | 210 | SD 9 | /blog/web-sitesi-fiyatlari-2026/ | Mevcut yazı, ifade başlıkta yok |
+| 2026-12-15 | US | hazır web sitesi fiyatları / en ucuz web sitesi fiyatları | 170 / 170 | SD 30 / 31 | — | Hedeflenmedi (niyet: şablon/en ucuz, hizmetle uyumsuz) |
+| 2026-12-15 | US | kurumsal web sitesi fiyatları | 110 | SD 22 | /kurumsal-web-tasarim/ | Aday: fiyat bölümü |
+| 2026-12-15 | US | web sitesi kurma ücretsiz | 1.600 | SD 56 | — | Hedeflenmedi (kendin kur niyeti, SD yüksek) |
+| 2026-12-15 | US | e ticaret web sitesi fiyatları | 50 | SD 26 | /blog/e-ticaret-sitesi-kurmak/ | Düşük hacim |
+| 2026-12-15 | US | web sitesi domain ücreti | veri yok | — | — | Ubersuggest döndürmedi; PAA sorusu olarak aday |
 
 ## Notlar
 
