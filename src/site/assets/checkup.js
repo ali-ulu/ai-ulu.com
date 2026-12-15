@@ -228,7 +228,11 @@ lead.addEventListener("submit", async (e) => {
     }
     if (data.mail === "failed") {
       const wa = $("ck-wa");
-      status.innerHTML = `Talebiniz alındı. E-posta bildirimi şu an gönderilemedi. <a href="${wa.href}">WhatsApp'tan yazın</a>.`;
+      const link = document.createElement("a");
+      link.href = wa.href;
+      link.textContent = "WhatsApp'tan yazın";
+      status.textContent = "Talebiniz alındı. E-posta bildirimi şu an gönderilemedi. ";
+      status.append(link, ".");
     } else {
       status.textContent = "Aldım. Raporu bugün içinde e-postanıza gönderiyorum.";
     }
