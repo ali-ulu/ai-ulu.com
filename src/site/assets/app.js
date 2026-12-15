@@ -191,6 +191,7 @@
         if (!navigator.sendBeacon?.("/api/hit", new Blob([evBody], { type: "application/json" }))) {
           fetch("/api/hit", { method: "POST", headers: { "content-type": "application/json" }, body: evBody, keepalive: true }).catch(() => {});
         }
+        window.aiuluEvent?.("generate_lead", { lead_source: "home_form" });
         sendAway();
       } else {
         setStatus("error", body.error || "Bir sorun oluştu. Lütfen tekrar deneyin veya e-posta gönderin.");

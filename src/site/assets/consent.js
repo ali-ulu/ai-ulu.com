@@ -14,6 +14,8 @@
     if (loaded) return;
     loaded = true;
     window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); }; // gtag() must push the Arguments object itself
+    window.gtag("js", new Date());
     window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
     const t = document.createElement("script");
     t.async = true;
@@ -30,6 +32,10 @@
       }
     }
   };
+
+  // Page scripts call this for GA4 events. Without consent the tag is not loaded, so it does nothing.
+  // Params must stay anonymous (service category, source), never form answers or contact details.
+  window.aiuluEvent = (name, params) => { if (loaded) window.gtag("event", name, params); };
 
   let box = null;
   const close = () => { if (box) { box.remove(); box = null; } };
