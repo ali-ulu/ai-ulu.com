@@ -390,3 +390,16 @@ html.m-enter [data-enter]{animation:hero-in .6s cubic-bezier(.16,1,.3,1) both}
   .callbar-btn{min-height:44px}
   body{padding-bottom:calc(4.25rem + env(safe-area-inset-bottom,0px))}
 }
+
+/* Cookie consent (consent.js). Reject and accept are the same size on purpose. */
+.consent{position:fixed;left:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:50;width:min(26rem,calc(100vw - 2rem));padding:1.1rem 1.2rem;border:1px solid var(--line);border-radius:18px;background:var(--ink2);color:var(--bone);box-shadow:0 10px 30px rgba(17,17,17,.12)}
+.consent-text{font-size:.95rem;line-height:1.5;color:var(--soft)}
+.consent-text a{color:var(--bone)}
+.consent-row{display:flex;gap:.6rem;margin-top:.9rem}
+.consent-btn{flex:1;min-height:44px;padding:0 1rem;border:1px solid var(--bone);border-radius:999px;background:transparent;color:var(--bone);font:600 1rem/1 var(--sans);cursor:pointer}
+.consent-btn:last-child{background:var(--bone);color:var(--ink)}
+.consent-btn:hover{opacity:.88}
+.consent-open{padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+@media (max-width:640px){.consent{left:.5rem;right:.5rem;width:auto;bottom:calc(.5rem + env(safe-area-inset-bottom,0px))}
+  /* The Lara button would sit on "Kabul et"; lift it above the banner while it is open. */
+  body:has(.consent) #ailu-btn{bottom:calc(13rem + env(safe-area-inset-bottom,0px))}}

@@ -11,7 +11,7 @@ import { robotsTxt, aiTxt } from "../src/site/robots.mjs";
 import { aiSummary, aiFaq, aiService } from "../src/site/ai-discovery.mjs";
 import { faq } from "../src/site/content/site-content.mjs";
 import { byDateDesc } from "../src/site/components/blog.mjs";
-import { ENTER_SCRIPT, GTAG_INIT } from "../src/site/components/layout.mjs";
+import { ENTER_SCRIPT } from "../src/site/components/layout.mjs";
 import { createHash } from "node:crypto";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -30,7 +30,7 @@ async function write(rel, content) {
 // (three.js, the Vite bundle) are left alone, as is fonts.css, whose @font-face
 // rules are tiny and read better unminified.
 const MINIFY_CSS = ["site.css", "blog.css", "faq-drawer.css", "postmark-form.css", "print.css", "work.css", "quote-wizard.css"];
-const MINIFY_JS = ["app.js", "ora.js", "checkup.js", "quote-wizard.js"];
+const MINIFY_JS = ["app.js", "ora.js", "checkup.js", "quote-wizard.js", "consent.js"];
 
 async function minify(rel, loader) {
   const target = join(dist, rel);
@@ -361,7 +361,7 @@ ${faq.items.map((f) => `- ${f.q} ${f.a}`).join("\n")}
     `img-src 'self' data: https://agent.ai-ulu.com${site.gtmId ? " https://www.googletagmanager.com https://*.google-analytics.com" : ""}`,
     "media-src 'self' blob:",
     "style-src 'self' 'unsafe-inline'",
-    `script-src 'self' 'sha256-${createHash("sha256").update(ENTER_SCRIPT).digest("base64")}' https://static.cloudflareinsights.com https://agent.ai-ulu.com${site.gtmId ? ` 'sha256-${createHash("sha256").update(GTAG_INIT).digest("base64")}' https://www.googletagmanager.com` : ""}${turnstile ? " https://challenges.cloudflare.com" : ""}`,
+    `script-src 'self' 'sha256-${createHash("sha256").update(ENTER_SCRIPT).digest("base64")}' https://static.cloudflareinsights.com https://agent.ai-ulu.com${site.gtmId ? ` https://www.googletagmanager.com` : ""}${turnstile ? " https://challenges.cloudflare.com" : ""}`,
     "font-src 'self'",
     `connect-src 'self' https://cloudflareinsights.com https://agent.ai-ulu.com${site.gtmId ? " https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com" : ""}`,
     "form-action 'self'",
@@ -411,6 +411,9 @@ ${revalidate}
 ${revalidate}
 
 /app.js
+${revalidate}
+
+/consent.js
 ${revalidate}
 
 /ora.js
@@ -463,7 +466,7 @@ ${week}
 
 // Root CSS/JS keep fixed names, so each HTML reference gets ?v=<content hash>.
 // A changed file gets a new URL and no browser can pair new HTML with old CSS.
-const VERSIONED = /(href|src)="\/(site\.css|blog\.css|faq-drawer\.css|postmark-form\.css|print\.css|work\.css|app\.js|ora\.js)"/g;
+const VERSIONED = /(href|src)="\/(site\.css|blog\.css|faq-drawer\.css|postmark-form\.css|print\.css|work\.css|app\.js|ora\.js|consent\.js)"/g;
 async function versionAssets() {
   const hashes = {};
   const hashOf = async (name) =>

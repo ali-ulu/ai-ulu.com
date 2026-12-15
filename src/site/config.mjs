@@ -60,7 +60,7 @@ export const site = {
   // static.cloudflareinsights.com; check.mjs allows this exact beacon.
   cfAnalyticsToken: "ce3724575810445d9b48ea3e2f332804",
   // Google Tag Manager container (GA4 stream for ai-ulu.com). Empty = no tag is emitted.
-  // Public id; layout.mjs hashes the inline init into the CSP, build.mjs allows Google hosts.
+  // Public id. consent.js loads it only after the visitor accepts; build.mjs allows the Google hosts in the CSP.
   gtmId: "GTM-M9Q6T6RF",
   // Bump when the site content changes; feeds dateModified in JSON-LD, the
   // og:updated_time meta tag and sitemap lastmod.
