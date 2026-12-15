@@ -1394,7 +1394,7 @@ export const pages = [
   {
     path: "/hakkimizda/",
     file: "hakkimizda/index.html",
-    title: "Hakkında: Ali Ulu, web tasarımcı ve geliştirici",
+    title: "Ali Ulu ve ai-ulu: Lara'yı kim yürütüyor?",
     description: "Lara'yı kim yürütüyor, nasıl çalışıyor ve neyi garanti etmiyor? Ali Ulu'nun çalışma şekli, verdiği sözler, sınırları ve şeffaf kapsamı.",
     jsonLd: ({ h1Text }) => [aboutPageLd(h1Text), personLd()],
     crumbs: [{ href: "/", label: "Ana sayfa" }, { href: "/hakkimizda/", label: "Hakkında" }],

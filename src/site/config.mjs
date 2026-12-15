@@ -6,9 +6,9 @@ export const site = {
   url: "https://ai-ulu.com",
   email: "aliulu@ai-ulu.com",
   lang: "tr",
-  title: "Lara | Müşteri getiren web siteleri",
+  title: "Lara (ai-ulu): müşteri getiren web siteleri",
   description:
-    "Lara, işletmeler için müşteri getiren web siteleri kurar: özgün tasarım, Google'da ve yapay zekâ aramalarında görünürlük, WhatsApp'a bağlı iletişim.",
+    "ai-ulu'nun web tasarım markası Lara: Google'da ve yapay zekâ aramalarında görünen, WhatsApp'a bağlı, özgün tasarımlı işletme siteleri.",
   phone: "+905079581642",
   // Non-breaking spaces keep the number on one line; a telephone should never wrap.
   phoneDisplay: "+90\u00a0507\u00a0958\u00a016\u00a042",

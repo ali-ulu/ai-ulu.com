@@ -1199,8 +1199,8 @@ export const posts = [
   {
     "slug": "chatgpt-business-hub-nedir",
     "title": "ChatGPT Business Hub nedir, nasıl kayıt olunur? İşletme rehberi",
-    "metaTitle": "ChatGPT Business Hub nedir? (2026 rehberi)",
-    "description": "ChatGPT Business Hub ücretsiz mi, kimler kaydolabilir? Türkiye'den işletme profili talebi, Persona doğrulaması ve adım adım kurulum.",
+    "metaTitle": "ChatGPT Business Hub nedir, ücretsiz mi? (2026)",
+    "description": "ChatGPT Business Hub ücretsiz mi, Türkiye'den kaydolunur mu? Kimler kullanabilir, Persona doğrulaması ve profil talebi tek sayfada.",
     "targetQuery": "ChatGPT Business Hub, ChatGPT Business Hub nedir, ChatGPT işletme profili, ChatGPT işletme kaydı, Google İşletme Profili alternatifi",
     "published": "2026-11-12",
     "updated": "2026-11-29",
@@ -1385,7 +1385,7 @@ export const posts = [
   {
     "slug": "chatgpt-business-hub-kurulumu",
     "title": "ChatGPT Business Hub kurulumu: adım adım işletme profili talebi",
-    "metaTitle": "ChatGPT Business Hub kurulumu 2026: adım adım kayıt",
+    "metaTitle": "ChatGPT Business Hub kurulumu: adım adım (2026)",
     "description": "ChatGPT Business Hub kurulumu nasıl yapılır? Profil talebi, alan adı ve Persona doğrulaması ile onay sonrası yapılacaklar.",
     "targetQuery": "ChatGPT Business Hub kurulumu, ChatGPT işletme profili nasıl oluşturulur, ChatGPT business hub kayıt",
     "published": "2026-11-29",
@@ -1541,8 +1541,8 @@ export const posts = [
   {
     "slug": "chatgpt-business-hub-ucretli-mi",
     "title": "ChatGPT Business Hub ücretli mi? ChatGPT Business ile farkı ne?",
-    "metaTitle": "ChatGPT Business Hub ücretli mi? (2026 net cevap)",
-    "description": "ChatGPT Business Hub ücretsizdir; ücretli ChatGPT Business ile karıştırmayın. Kimler kullanabilir ve ne gerekir? Net yanıt.",
+    "metaTitle": "ChatGPT Business Hub ücretli mi? Hayır, ücretsiz",
+    "description": "ChatGPT Business Hub ücretsizdir; ücretli ChatGPT Business ile karıştırmayın. Kurumsal üyelikle farkı, kimler kullanabilir ve ne gerekir?",
     "targetQuery": "ChatGPT Business Hub ücretli mi, ChatGPT Business Hub fiyat, ChatGPT Business ile Business Hub farkı",
     "published": "2026-11-29",
     "updated": "2026-12-08",
