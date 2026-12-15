@@ -1668,9 +1668,9 @@ export const posts = [
     "title": "ChatGPT işletmemi göstermiyor: 6 maddelik kontrol listesi",
     "metaTitle": "ChatGPT işletmemi göstermiyor: 6 kontrol",
     "description": "ChatGPT'de işletmeniz çıkmıyor ya da profil boş mu görünüyor? Listeleme, doğrulama, veri eşiği ve sitenizin okunabilirliği için 6 adım.",
-    "targetQuery": "ChatGPT işletmemi göstermiyor, ChatGPT'de işletme görünmüyor, ChatGPT işletme profili görünmüyor",
+    "targetQuery": "ChatGPT işletmemi göstermiyor, ChatGPT'de işletme görünmüyor, ChatGPT işletme profili görünmüyor, sitem ChatGPT'de çıkmıyor, ChatGPT sitemi neden görmüyor",
     "published": "2026-11-29",
-    "updated": "2026-12-14",
+    "updated": "2026-12-15",
     "image": { "alt": "Arama sonuçlarını inceleyen ve sorunu araştıran işletmeci", "width": 960, "height": 540 },
     "related": [
       "chatgpt-business-hub-nedir",
@@ -1687,6 +1687,15 @@ export const posts = [
       },
       {
         "p": "Bu yazıda altı kontrolü sırayla geçeceğiz. Her birinde \"ne göreceksiniz, nasıl anlarsınız, ne yaparsınız\" var. Sona doğru da şunu ekledim: görünürlüğü nasıl ölçersiniz, çünkü ölçmeden \"oldu mu olmadı mı\" tartışması bitmiyor."
+      },
+      {
+        "h": "Sitem ChatGPT'de neden çıkmıyor?"
+      },
+      {
+        "p": "Kısa cevap: ChatGPT'nin sitenizi anması için sitenin okunabilir, işletme bilgisinin tutarlı ve AI botlarına açık olması gerekir; bunlar sağlansa da anılma garantisi yoktur. Önce 5. maddedeki beş siteyi ilgilendiren kontrole bakın: sayfa kaynağında hizmet adlarınız görünüyor mu, `robots.txt` GPTBot ve OAI-SearchBot'u engelliyor mu, marka adı ve telefon her yerde aynı mı?"
+      },
+      {
+        "p": "Sorun siteden değil de Business Hub profilinden geliyorsa 1-4. maddelere, yani onay, Persona doğrulaması, veri eşiği ve işletme türü kapsamına geçin. Siteniz dışında genel görünürlüğü anlamak için [yapay zekâ aramalarında görünmek](/blog/yapay-zeka-aramalarinda-gorunmek/) yazısı da var."
       },
       {
         "h": "1. Profil gerçekten onaylandı mı?"
