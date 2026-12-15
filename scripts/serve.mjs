@@ -68,8 +68,8 @@ createServer(async (req, res) => {
   const url = new URL(req.url, `http://localhost:${port}`);
 
   if (url.pathname.startsWith("/api/")) {
-    let body = "";
-    for await (const chunk of req) body += chunk;
+    // Drain the request body so the socket can be reused.
+    for await (const _chunk of req);
     res.writeHead(200, { "content-type": "application/json" });
     res.end(JSON.stringify({ ok: true }));
     return;
