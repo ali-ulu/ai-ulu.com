@@ -69,7 +69,7 @@
   else ask();
 
   // Footer link: lets visitors change their mind at any time.
-  const nav = document.querySelector(".site-footer nav");
+  const nav = document.querySelector('.site-footer nav[aria-label="Alt menü"]');
   if (nav) {
     const b = el("button", { type: "button", class: "consent-open" }, "Çerez tercihleri");
     b.addEventListener("click", ask);
