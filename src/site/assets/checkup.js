@@ -232,6 +232,7 @@ lead.addEventListener("submit", async (e) => {
     } else {
       status.textContent = "Aldım. Raporu bugün içinde e-postanıza gönderiyorum.";
     }
+    window.aiuluEvent?.("generate_lead", { lead_source: "checkup" });
     lead.reset();
   } catch {
     status.textContent = "Bağlantı hatası. Lütfen tekrar deneyin.";

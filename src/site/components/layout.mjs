@@ -121,6 +121,9 @@ export function page({ title, description = site.description, path, body, jsonLd
   const cfAnalytics = site.cfAnalyticsToken
     ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${escapeHtml(site.cfAnalyticsToken)}"}'></script>`
     : "";
+  // The Google tag loads only after the visitor accepts (consent.js), so no Google script runs before that.
+  const consent = site.gtmId ? `<script src="/consent.js" data-gtm="${escapeHtml(site.gtmId)}" defer></script>
+` : "";
   return `<!doctype html>
 <html lang="${site.lang}">
 <head>
@@ -141,7 +144,7 @@ ${body}
 </nav>
 ${footer(footerNote)}
 <script src="/app.js" defer></script>
-<script src="https://agent.ai-ulu.com/widget.js" defer></script>
+${consent}<script src="https://agent.ai-ulu.com/widget.js" defer></script>
 
 ${extra}
 ${cfAnalytics}

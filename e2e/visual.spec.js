@@ -22,6 +22,8 @@ test.describe("visual regression", () => {
       test.skip(testInfo.project.name !== "chromium", "baselines are chromium-only");
       // The Lara chat widget is served live from agent.ai-ulu.com; keep it out of baselines.
       await page.route("https://agent.ai-ulu.com/**", (route) => route.abort());
+      // The cookie banner is not part of the page layout; a saved choice keeps it out of baselines.
+      await page.addInitScript(() => localStorage.setItem("ai-ulu-consent", "denied"));
       await page.goto(path);
       // Let fonts settle so the text raster is identical between runs.
       await page.evaluate(() => document.fonts.ready);

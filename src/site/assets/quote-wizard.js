@@ -614,6 +614,7 @@
 
       track("wizard_complete", `service=${state.service || "kararsiz"}`);
       track("lead_submit", `service=${state.service || "kararsiz"}`);
+      window.aiuluEvent?.("generate_lead", { lead_source: "quote_wizard", service: state.service || "kararsiz" });
 
       form.hidden = true;
       doneBox.hidden = false;
