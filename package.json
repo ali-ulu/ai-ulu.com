@@ -29,7 +29,7 @@
     "jsdom": "^31.0.1",
     "stylelint": "^18.2.0",
     "stylelint-config-standard": "^41.1.0",
-    "wrangler": "4.171.0"
+    "wrangler": "4.173.1"
   },
   "workspaces": [
     "apps/sablonlar"
