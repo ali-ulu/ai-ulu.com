@@ -26,6 +26,9 @@ export const CATEGORIES = [
 ];
 
 // Only public hostnames: no IP literals, no single-label or internal names.
+const INTERNAL_NAME = /(^|\.)(localhost|local|internal|lan|home|corp|intranet|private|test|example|invalid|arpa)$/;
+const PUBLIC_HOST = /^(?=.{4,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/;
+
 export function parseHost(input) {
   const raw = String(input || "").trim().toLowerCase();
   if (!raw || raw.length > 253) return null;
@@ -35,9 +38,39 @@ export function parseHost(input) {
   } catch {
     return null;
   }
-  if (!/^(?=.{4,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(host)) return null;
-  if (/(^|\.)(localhost|local|internal|lan|home)$/.test(host)) return null;
+  if (!PUBLIC_HOST.test(host)) return null;
+  if (INTERNAL_NAME.test(host)) return null;
   return host;
+}
+
+// A redirect target is a second, attacker-chosen URL, so it gets the same
+// scrutiny as the host the visitor typed: web ports only, no credentials, and a
+// public hostname. Without this, any public site could bounce our fetch to an
+// internal address or an odd port.
+function safeRedirect(target) {
+  if (target.protocol !== "https:" && target.protocol !== "http:") return false;
+  if (target.username || target.password) return false;
+  if (target.port && target.port !== "80" && target.port !== "443") return false;
+  return PUBLIC_HOST.test(target.hostname) && !INTERNAL_NAME.test(target.hostname);
+}
+
+const MAX_REDIRECTS = 3;
+
+// `follow` is hand-rolled so every hop is validated; `manual` returns the first
+// response so the HTTP→HTTPS redirect status stays visible.
+async function fetchChain(start, ua, follow) {
+  let url = start;
+  for (let hop = 0; ; hop += 1) {
+    const res = await fetch(new Request(url, { redirect: "manual", headers: { "user-agent": ua } }), {
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    if (!follow || res.status < 300 || res.status > 399) return res;
+    const location = res.headers.get("location");
+    if (!location || hop >= MAX_REDIRECTS) return res;
+    const next = new URL(location, url);
+    if (!safeRedirect(next)) return res;
+    url = next.href;
+  }
 }
 
 // The Worker cannot fetch its own hostname over the network, so our own site is
@@ -47,7 +80,9 @@ async function get(url, env, ua = UA, redirect = "follow") {
   try {
     const own = SELF_HOSTS.has(new URL(url).hostname) && env?.ASSETS;
     const req = new Request(url, { redirect, headers: { "user-agent": ua } });
-    const res = own ? await env.ASSETS.fetch(req) : await fetch(req, { signal: AbortSignal.timeout(TIMEOUT_MS) });
+    const res = own
+      ? await env.ASSETS.fetch(req)
+      : await fetchChain(url, ua, redirect === "follow");
     // Time to first byte is when the response headers land; reading the body is a
     // separate cost. Measuring only after `text()` made "fast first response"
     // really mean "small page", which rewards short HTML instead of a fast server.

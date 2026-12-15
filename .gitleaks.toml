@@ -1,0 +1,12 @@
+# Cloudflare Web Analytics beacon tokens are public by design: the token ships
+# inside the page HTML and is visible to every visitor. gitleaks matches the
+# `cfAnalyticsToken` field against its generic-api-key rule, so the file is
+# allowlisted instead of rotating a value that was never a secret.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Cloudflare Web Analytics beacon token in site config"
+paths = ['''src/site/config\.mjs''']
+regexTarget = "line"
+regexes = ['''cfAnalyticsToken''']
