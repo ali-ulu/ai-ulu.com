@@ -1215,6 +1215,48 @@ denizli.body = landingBody({
     <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; ek diller, ürün sayısı ve rezervasyon modülü teklifte ayrı yazılır. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>, piyasa aralıkları <a href="/blog/web-sitesi-fiyatlari-2026/">2026 fiyat rehberinde</a>.</p>`,
 });
 
+// "diyarbakır web tasarım" 720/ay, SD 8 (Ubersuggest, TR, Dec 2026). Stone and food
+// producers, heritage tourism around Sur and regional private clinics.
+const diyarbakirFaq = [
+  { q: "Diyarbakır'da yüz yüze görüşüyor musunuz?", a: "Hayır, görüşme ve teslim online yapılır: görüntülü görüşme, yazılı teklif ve canlı bağlantıdan izlenen ara sürüm. Yüz yüze görüşme yalnızca Afyonkarahisar'da." },
+  { q: "Arapça ya da İngilizce sayfa eklenebilir mi?", a: "Evet. Arapça sayfalar sağdan sola düzenle hazırlanır. Her dil teklifte ayrı kalemdir; metni kimin çevireceği de teklifte yazılır." },
+  { q: "Ürün fotoğrafım yoksa ne olur?", a: "Telefonla gün ışığında çekilmiş net fotoğraflar başlangıç için yeterli olabilir. Taş ve gıda ürünlerinde renk ve doku önemli olduğu için hangi karelerin gerektiğini liste olarak gönderirim." },
+];
+
+const diyarbakir = {
+  slug: "diyarbakir-web-tasarim",
+  name: "Diyarbakır web tasarım",
+  area: { "@type": "City", name: "Diyarbakır" },
+  faq: diyarbakirFaq,
+};
+diyarbakir.body = landingBody({
+  eyebrow: "Diyarbakır",
+  h1: "Diyarbakır <em>web tasarım</em>: taş, gıda ve turizm işletmeleri için",
+  lead: "Diyarbakır'daki işletmelere online web sitesi. Bazalt ve mermer alıcısı ölçü arar, Sur'u gezmeye gelen ziyaretçi adres arar: site ikisine de telefonda hemen cevap vermeli.",
+  wa: "Merhaba, Diyarbakır'daki işletmem için web sitesi yaptırmak istiyorum.",
+  faq: diyarbakirFaq,
+  prose: `<h2>Diyarbakır'da sitenin işi ne?</h2>
+    <ul>
+      <li><strong>Bazalt, mermer ve doğal taş:</strong> taş cinsi, yüzey işlemi, ebat ve kalınlık her ürünün yanında yazar; uygulama fotoğrafları alıcının taşı yerinde görmesini sağlar. Teklif formu metraj ve teslim yerini baştan sorar.</li>
+      <li><strong>Tarım ve gıda:</strong> bakliyat, tahıl ya da yöresel ürün satan firmada ürün grubu, paketleme seçenekleri, asgari sipariş ve bayi başvurusu tek yerde durur.</li>
+      <li><strong>Sur ve turizm:</strong> Diyarbakır Kalesi ve Hevsel Bahçeleri UNESCO Dünya Mirası listesinde. Çevredeki butik otel, kahvaltı salonu ve restoran için konum, çalışma saati, menü ve rezervasyon isteği ilk ekranda olmalı.</li>
+      <li><strong>Sağlık ve eğitim:</strong> klinik, diş hekimi ya da kurs çevre illerden de aranır; uzmanlık, adres ve randevu yolu sade yazılır. Mesleğin reklam kurallarının izin vermediği iddia siteye girmez.</li>
+    </ul>
+    <h2>Organize sanayideki üreticiler</h2>
+    <p>Sanayi bölgesindeki firmayı satın alma sorumlusu teklif istemeden önce arar. Üretim kapasitesi, makine parkı, belgeler ve yetkili kişi güncel olmalı. Sınır ötesine satış yapan firma için Arapça ve İngilizce sayfa, aynı ürün tablosunu kendi dilinde gösterir. Sayfa yapısı <a href="/kurumsal-web-tasarim/">kurumsal web tasarım</a> sayfasında anlatılıyor.</p>
+    <h2>Haritada ve aramada bulunmak</h2>
+    <p>Kayapınar, Bağlar, Yenişehir ve Sur gibi merkez ilçelerde müşteri yakınındaki işletmeyi arar. Sitedeki adres ve telefon <a href="/blog/google-isletme-profili-nedir/">Google İşletme Profili</a> ile birebir aynı olmalı. Profiliniz görünmüyorsa nedenleri <a href="/blog/haritada-gorunmuyor/">bu yazıda</a>.</p>
+    <h2>Teklif için hazırlayın</h2>
+    <ul>
+      <li>Ne sattığınızı ve müşterinin size nereden ulaştığını iki cümleyle yazın.</li>
+      <li>Ürün sayısı ya da hizmet listesi, varsa mevcut alan adı.</li>
+      <li>İstediğiniz diller ve elinizdeki fotoğraflar.</li>
+    </ul>
+    ${processHtml}
+    <h2>Fiyat</h2>
+    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; katalog büyüklüğü, ek diller ve rezervasyon akışı teklifte ayrı yazılır; bu işlerde süre de ayrıca belirlenir. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>, piyasa aralıkları <a href="/blog/web-sitesi-fiyatlari-2026/">2026 fiyat rehberinde</a>.</p>`,
+});
+
 const landings = [
   { ...istanbul, title: "İstanbul web tasarım: ilçe ve e-ticaret odaklı site", description: "İstanbul web tasarım: ilçenizde aranınca bulunan, hızlı açılan ve WhatsApp'tan teklif alan web sitesi. Online süreç, tanıtım siteleri 5.000 ₺'den." },
   { ...ankara, title: "Ankara web tasarım: avukat ve klinik siteleri", description: "Ankara web tasarım: avukat, danışman, klinik ve tedarikçiler için güven veren, hızlı web sitesi. Online süreç, tanıtım siteleri 5.000 ₺'den." },
@@ -1230,6 +1272,7 @@ const landings = [
   { ...konya, title: "Konya web tasarım: tarım makinesi ve katalog siteleri", description: "Konya web tasarım: tarım makinesi ve yan sanayi için teknik tablolu ürün kataloğu, bayi başvuru formu. 5.000 ₺'den başlar." },
   { ...eskisehir, title: "Eskişehir web tasarım: kafe, kurs ve küçük işletmeler", description: "Eskişehir web tasarım: kafe, kurs ve küçük işletmeler için telefonda hızlı açılan, WhatsApp'a bağlı tek sayfa site. 5.000 ₺'den." },
   { ...denizli, title: "Denizli web tasarım: tekstil ve otel siteleri", description: "Denizli web tasarım: havlu tekstili ihracatçıları ve Pamukkale otelleri için çok dilli katalog ve rezervasyon sitesi. 5.000 ₺'den." },
+  { ...diyarbakir, title: "Diyarbakır web tasarım: taş, gıda ve turizm siteleri", description: "Diyarbakır web tasarım: mermer ve gıda firmaları, Sur'daki otel ve restoranlar için katalog, teklif ve rezervasyon sitesi. 5.000 ₺'den." },
 ].map((l) => ({
   path: `/${l.slug}/`,
   file: `${l.slug}/index.html`,

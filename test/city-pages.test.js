@@ -14,7 +14,7 @@ const built = existsSync(join(root, "dist/index.html"));
 // City pages are the site's local surface: one page per city, each written for
 // that city's economy. These tests keep the wiring (home link, sitemap, llms.txt)
 // from silently dropping a page, and keep a copy-paste clone from shipping.
-const CITIES = ["alanya", "kayseri", "bursa", "adana", "konya", "eskisehir", "denizli"];
+const CITIES = ["alanya", "kayseri", "bursa", "adana", "konya", "eskisehir", "denizli", "diyarbakir"];
 
 test("every city page is registered and built", () => {
   for (const slug of CITIES) {
