@@ -29,7 +29,7 @@ export const services = [
     description: "Teknik SEO, indekslenme, site mimarisi ve dönüşüm sorunlarını ölçün. Önceliklendirilmiş düzeltme, uygulama ve tekrar ölçüm.",
     name: "SEO hizmeti",
     h1: "SEO hizmeti: <em>ölç, düzelt, yeniden ölç</em>",
-    lead: "SEO yalnızca anahtar kelime eklemek değildir. Arama motorunun sayfayı bulması, anlaması ve doğru sorguyla eşleştirmesi; ziyaretçinin de kolayca iletişime geçmesi gerekir.",
+    lead: "Arama motoru sayfayı bulmalı, anlamalı ve doğru sorguyla eşleştirmeli. Ziyaretçi de size kolayca ulaşabilmeli.",
     intro: "Önce mevcut durumu incelerim. Teknik engelleri, indeksleme sinyallerini, sayfa niyetini ve dönüşüm yolunu birbirinden ayırırım. Sonra etkisine göre sıralanmış bir iş listesi çıkarırım.",
     scope: [
       ["Tarama ve indeksleme", "robots.txt, sitemap, canonical, noindex, yönlendirmeler ve Search Console verilerinin incelenmesi."],
@@ -86,7 +86,7 @@ export const services = [
     description: "İşletmeniz için ürün kataloğu, sepet, ödeme, kargo ve sipariş yönetimi içeren e-ticaret sitesi. Ürün ve operasyon modeline göre kapsam yazılı teklifte.",
     name: "E-ticaret sitesi",
     h1: "E-ticaret sitesi: <em>üründen siparişe çalışan mağaza</em>",
-    lead: "E-ticaret sitesi yalnızca ürün fotoğraflarından oluşmaz. Ürün bilgisi, sepet, ödeme, kargo, sipariş bildirimi ve iade süreci birlikte tasarlanmalıdır.",
+    lead: "Ürün bilgisi, sepet, ödeme, kargo, sipariş bildirimi ve iade süreci birlikte tasarlanmalıdır.",
     intro: "İlk adım ürün ve operasyon modelini anlamaktır: kaç ürün var, varyantlar nasıl yönetiliyor, hangi ödeme ve kargo sağlayıcıları kullanılacak? Hazır platformun yeterli olduğu yerde özel yazılım önermem.",
     scope: [
       ["Ürün kataloğu", "Kategori, ürün, varyant, stok ve ürün görsellerinin yönetimi."],
@@ -147,7 +147,7 @@ export const services = [
     description: "Web sitesi bakımında erişim, form, bağlantı, yedek ve teknik kontroller. Kapsamı belirli, isteğe bağlı destek. Aylık kontrol listesi.",
     name: "Web sitesi bakımı",
     h1: "Web sitesi bakımı: <em>çalışır, erişilebilir ve güncel kalsın</em>",
-    lead: "Yayındaki bir sitenin ana sayfasının açılması yeterli değildir. Form, telefon bağlantısı, yönlendirmeler, sertifika ve yedeklerin de kontrol edilmesi gerekir.",
+    lead: "Yayındaki bir sitede form, telefon bağlantısı, yönlendirmeler, sertifika ve yedekler de kontrol edilmeli.",
     intro: "Bakım başlamadan önce mevcut altyapıyı ve erişimleri incelerim. Nelerin düzenli kontrol edileceğini, müdahale sınırlarını ve kapsam dışı işleri yazılı belirleriz.",
     scope: [
       ["Erişim ve işlev kontrolleri", "Sayfaların açılması, temel bağlantılar, formlar ve iletişim yollarının kontrolü."],
