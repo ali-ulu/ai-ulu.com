@@ -39,6 +39,21 @@ Kaynak: OR = OpenRush (Türkiye, Türkçe), US = Ubersuggest (locId 2792, tr). Z
 | 2026-12-10 | — | web tasarım ajansı nedir / ne iş yapar | ölçülmedi | — | /blog/web-tasarim-ajansi-nedir/ | Açıklayıcı yazı açıldı (bu PR); AI cevaplarında tanım isteyen sorulara hedef |
 | 2026-12-14 | GSC (Windsor) | afyon web tasarım / afyon web tasarımı / afyonkarahisar web tasarım / web tasarım afyon | 23 / 9 / 5 / 4 gösterim (28 gün) | sıra 24-36 | /afyon-web-tasarim/ | Başlık/H1 yeni değişti, dokunulmadı |
 | 2026-12-14 | GSC (Windsor) | afyonkarahisar web sitesi fiyatları | 3 gösterim | sıra 12 | /afyon-web-tasarim/ | Fiyat bölümü bu ifadeyle H2 + kısa cevap oldu (bu PR) |
+| 2026-12-15 | GSC (Windsor) | sitem chatgpt'de çıkmıyor / chatgpt sitemi neden görmüyor | 3 / 3 gösterim (28 gün) | sıra 20 / 30 | /blog/chatgpt-isletmemi-gostermiyor/ | Sayfa 32 gösterim, 0 tık; başa "Sitem ChatGPT'de neden çıkmıyor?" kısa cevap bölümü eklendi (bu PR) |
+| 2026-12-15 | US | web sitesi fiyatları | 1.900 | SD 12, CPC $3,09 | /blog/web-sitesi-fiyatlari-2026/ | Mevcut yazı; GSC'de bu sorgu için gösterim yok |
+| 2026-12-15 | US | profesyonel web sitesi fiyatları | 210 | SD 9 | /blog/web-sitesi-fiyatlari-2026/ | Mevcut yazı, ifade başlıkta yok |
+| 2026-12-15 | US | hazır web sitesi fiyatları / en ucuz web sitesi fiyatları | 170 / 170 | SD 30 / 31 | — | Hedeflenmedi (niyet: şablon/en ucuz, hizmetle uyumsuz) |
+| 2026-12-15 | US | kurumsal web sitesi fiyatları | 110 | SD 22 | /kurumsal-web-tasarim/ | Aday: fiyat bölümü |
+| 2026-12-15 | US | web sitesi kurma ücretsiz | 1.600 | SD 56 | — | Hedeflenmedi (kendin kur niyeti, SD yüksek) |
+| 2026-12-15 | US | e ticaret web sitesi fiyatları | 50 | SD 26 | /blog/e-ticaret-sitesi-kurmak/ | Düşük hacim |
+| 2026-12-15 | US | web sitesi domain ücreti | veri yok | — | — | Ubersuggest döndürmedi; PAA sorusu olarak aday |
+| 2026-12-16 | US | diyarbakır web tasarım | 720 | SD 8, CPC $1,02 | /diyarbakir-web-tasarim/ | Sayfa açıldı (bu PR) |
+| 2026-12-16 | US | sakarya web tasarım | 720 | SD 7, CPC $2,43 | — | Aday (sıradaki) |
+| 2026-12-16 | US | kocaeli web tasarım | 480 | SD 16, CPC $1,72 | — | Aday |
+| 2026-12-16 | US | samsun web tasarım | 480 | SD 15, CPC $2,88 | — | Aday |
+| 2026-12-16 | US | trabzon web tasarım | 320 | SD 7, CPC $3,32 | — | Aday |
+| 2026-12-16 | US | tekirdağ web tasarım | 210 | SD 9 | — | Aday (düşük hacim) |
+| 2026-12-16 | US | muğla / manisa / balıkesir web tasarım | 140 / 140 / 140 | SD 16 / 12 / 22 | — | Düşük hacim, hedeflenmedi |
 
 ## Notlar
 
@@ -59,3 +74,5 @@ Kaynak: OR = OpenRush (Türkiye, Türkçe), US = Ubersuggest (locId 2792, tr). Z
 - 2026-12-10 İçerik güncellemesi (`/blog/yapay-zeka-aramalarinda-gorunmek/`, #147 sonrası): ClaudeBot/Claude-SearchBot/Claude-User ayrımı, sunucu logu + IP aralığı doğrulaması, ajan tabanlı erişim (erişilebilirlik ağacı, işletme politikaları, API/MCP) ve Surfer'ın 500.000 yanıtlık analizindeki 0,9 puanlık `llms.txt` bulgusu eklendi. Hedef sorgulara `claudebot nedir`, `claude-searchbot` eklendi; aynı gün 7 uzun paragraf bölündü (yerel-seo-nedir listeye çevrildi). Yeni ölçüm gerekmiyor, GSC verisi 1-2 hafta sonra bakılmalı.
 - 2026-12-14: OpenRush kredisi bitti (402, `get_search_performance`); OpenSEO'da Search Console bağlı değil. Sorgu verisi Windsor.ai `searchconsole` (son 28 gün, `date_preset: last_28d`) ile çekildi. Yeni hacim/SERP sorgusu yapılmadı.
 - 2026-12-14 (OpenRush sayfa verisi, 16.11-13.12): 1.060 gösterim, 18 tık, ort. sıra 10,3. Business Hub yazıları gösterimin yarısı (nedir 294 gösterim sıra 9,1 CTR %0,3); meta 6 Aralık'ta yenilendi, etkisi için Aralık sonunda bakılacak.
+- 2026-12-15: OpenRush kredisi hâlâ bitik (402), yeni çağrı yapılmadı. Windsor GSC son 28 gün: sayfa düzeyi 117 sorgu satırı. Tüm büyük şehir sayfaları açık. Business Hub yazıları ve haritada-gorunmuyor #171'de (açık PR) ele alındı, dokunulmadı; yerel-seo-nedir sıra 66, sayfa 1'e uzak. Ubersuggest: 3 günlük rapor hakkı kullanılmadı, kelime metrik güncellemesi 4/10.
+- 2026-12-16: OpenRush kredisi hâlâ bitik (402). Windsor GSC son 28 gün: afyon sayfası 62 gösterim sıra 26,7; haritada-gorunmuyor 65 gösterim sıra 7,7; Business Hub yazıları 700'den fazla gösterim. Gösterim alan sayfalar 14-15 Aralık'ta değiştiği için dokunulmadı; ölçüm için 22 Aralık sonrası bakılacak. Ubersuggest 3/3 rapor kullanıldı. Şehir sayfaları 250-385 kelime (en ince: gaziantep, antalya); yeni il açmadan önce bunları derinleştirmek öncelikli.

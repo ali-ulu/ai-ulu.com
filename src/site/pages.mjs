@@ -10,6 +10,8 @@ import { faq, homeFaq, bigCities, moreCities } from "./content/site-content.mjs"
 import { servicePages } from "./content/services.mjs";
 import { blogCategories } from "./content/blog-categories.mjs";
 import { quoteWizardBody, quoteWizardLd } from "./components/quote-wizard.mjs";
+import { enHomeBody, enServicesBody, enAboutBody, enWorkBody } from "./components/en.mjs";
+import { enHomeFaq, enProducts, enServices } from "./content/en.mjs";
 
 // A compact Person reference that keeps every page self-contained. The about
 // page publishes the full Person; this is the same @id with just enough detail
@@ -63,7 +65,7 @@ function organizationLd() {
       telephone: site.phone,
       email: site.email,
       areaServed: "TR",
-      availableLanguage: ["tr"],
+      availableLanguage: ["tr", "en"],
     },
     ...(site.sameAs.length ? { sameAs: site.sameAs } : {}),
   };
@@ -198,7 +200,7 @@ export function plainText(value = "") {
     .trim();
 }
 
-function webPageLd(path, { title, description, h1Text, datePublished, dateModified }) {
+function webPageLd(path, { title, description, h1Text, datePublished, dateModified, lang = site.lang }) {
   const url = `${site.url}${path}`;
   return {
     "@context": "https://schema.org",
@@ -207,7 +209,7 @@ function webPageLd(path, { title, description, h1Text, datePublished, dateModifi
     name: h1Text || (title ? `${title} · ${site.name}` : site.title),
     description,
     url,
-    inLanguage: site.lang,
+    inLanguage: lang,
     isPartOf: { "@id": `${site.url}/#website` },
     author: { "@id": `${site.url}/hakkimizda/#ali-ulu` },
     publisher: { "@id": `${site.url}/#organization` },
@@ -392,7 +394,7 @@ const aboutBody = () => `<section class="s">
     <ol>
       <li><strong>Ücretsiz görüşme:</strong> hedefi, kapsamı ve takvimi konuşuruz. Satış baskısı yok.</li>
       <li><strong>Yazılı teklif:</strong> görüşmeden sonra 24 saat içinde net bir teklif gelir. Teklifte yazmayan iş kapsam dışıdır.</li>
-      <li><strong>Kurulum:</strong> tasarım ve geliştirme açıkta ilerler; süreç boyunca tıklanabilir önizleme görürsünüz. Tanıtım sitesi en fazla 3 günde yayında.</li>
+      <li><strong>Kurulum:</strong> tasarım ve geliştirme açıkta ilerler. Süreç boyunca tıklanabilir önizleme görürsünüz. Tanıtım sitesi en fazla 3 günde yayında.</li>
       <li><strong>Yayın ve sonrası:</strong> gerçek cihazlarda test eder, yayına alır, gerektiğinde düzeltiriz.</li>
     </ol>
     <h2>Neye söz vermiyoruz?</h2>
@@ -414,9 +416,9 @@ const privacyBody = () => `<section class="s">
     <h2>Ne için kullanıyoruz?</h2>
     <p>Bu bilgiler yalnızca size dönüş yapmak ve teklif hazırlamak için kullanılır. Reklam amacıyla üçüncü taraflarla paylaşılmaz.</p>
     <h2>Nasıl saklanıyor?</h2>
-    <p>Veriler şifreli bağlantı (HTTPS) üzerinden iletilir ve Cloudflare altyapısında, yalnızca yetkili kişinin erişebildiği bir veritabanında saklanır. Kayıtlar en fazla 12 ay tutulur; bu sürenin sonunda otomatik olarak silinir. IP adresi ve tarayıcı bilgisi yalnızca kötüye kullanımı önlemek için kısa süreliğine saklanır.</p>
+    <p>Veriler şifreli bağlantı (HTTPS) üzerinden iletilir ve Cloudflare altyapısında, yalnızca yetkili kişinin erişebildiği bir veritabanında saklanır. Kayıtlar en fazla 12 ay tutulur. Bu sürenin sonunda otomatik olarak silinir. IP adresi ve tarayıcı bilgisi yalnızca kötüye kullanımı önlemek için kısa süreliğine saklanır.</p>
     <h2>Çerezler ve ziyaret ölçümü</h2>
-    <p>Siteye ilk girişte çerez tercihi sorulur. Siz <strong>Kabul et</strong> demeden hiçbir Google betiği yüklenmez ve çerez bırakılmaz. Kabul ederseniz ziyaret ölçümü için Google Analytics (Google Tag Manager üzerinden) çalışır: tarayıcınıza <code>_ga</code> ve <code>_ga_*</code> çerezleri yazılır (en fazla 2 yıl), sayfa görüntüleme ve etkileşim verileri Google'a gönderilir. Tercihinizi sayfa altındaki “Çerez tercihleri” bağlantısından istediğiniz zaman değiştirebilirsiniz; reddederseniz mevcut Google çerezleri silinir. Bunun dışında sayfa görüntülemeleri için çerezsiz anonim sayaç (sayfa yolu, gün, yönlendiren site ve ülke); form/sihirbaz olayları için anonim toplam sayaçları (olay adı, gün, sayfa yolu ve sınırlı meta: hizmet kategorisi, adım numarası veya kaynak etiketi) tutarız. Adım cevapları ve iletişim bilgileriniz bu sayaçlara yazılmaz; kayıtlar tek başına sizi tanımlamaz.</p>
+    <p>Siteye ilk girişte çerez tercihi sorulur. Siz <strong>Kabul et</strong> demeden hiçbir Google betiği yüklenmez ve çerez bırakılmaz. Kabul ederseniz ziyaret ölçümü için Google Analytics (Google Tag Manager üzerinden) çalışır: tarayıcınıza <code>_ga</code> ve <code>_ga_*</code> çerezleri yazılır (en fazla 2 yıl), sayfa görüntüleme ve etkileşim verileri Google'a gönderilir. Tercihinizi sayfa altındaki “Çerez tercihleri” bağlantısından istediğiniz zaman değiştirebilirsiniz. Reddederseniz mevcut Google çerezleri silinir. Bunun dışında sayfa görüntülemeleri için çerezsiz anonim sayaç (sayfa yolu, gün, yönlendiren site ve ülke); form/sihirbaz olayları için anonim toplam sayaçları (olay adı, gün, sayfa yolu ve sınırlı meta: hizmet kategorisi, adım numarası veya kaynak etiketi) tutarız. Adım cevapları ve iletişim bilgileriniz bu sayaçlara yazılmaz. Kayıtlar tek başına sizi tanımlamaz.</p>
     <h2>Haklarınız</h2>
     <p>KVKK kapsamında verilerinize erişmeyi, düzeltilmesini veya silinmesini talep edebilirsiniz. Bunun için <a href="mailto:${site.email}">${site.email}</a> adresine yazabilirsiniz.</p>
   </div>
@@ -438,7 +440,7 @@ const termsBody = () => `<section class="s">
     <h2>Fikri mülkiyet</h2>
     <p>Ödeme tamamlandığında tasarım, kod ve içerik müşteriye aittir; dosyalar yayında teslim edilir. ${site.name}, çalışmayı referans olarak gösterme hakkını saklı tutar.</p>
     <h2>Revizyon ve teslim</h2>
-    <p>Dahil edilen revizyon sayısı teklifte yazılıdır. Kapsam dışı ek talepler ayrıca fiyatlandırılır.</p>
+    <p>Dâhil edilen revizyon sayısı teklifte yazılıdır. Kapsam dışı ek talepler ayrıca fiyatlandırılır.</p>
     <h2>Sorumluluk sınırı</h2>
     <p>Arama motorlarında veya yapay zekâ yanıtlarında belirli bir sıralama ya da sonuç garanti edilmez. Site, üçüncü taraf platformların (arama motorları, barındırma, mesajlaşma) kesintilerinden sorumlu tutulamaz.</p>
     <h2>İletişim</h2>
@@ -468,22 +470,22 @@ const checkupExplain = () => `<section class="s">
   <span class="eyebrow">Yöntem</span>
   <h2>Bu test <em>ne ölçüyor?</em></h2>
   <div class="prose">
-    <p>Test, sitenizi bir ziyaretçinin ve bir yapay zekâ asistanının gördüğü gibi okur. Sonuç, tek bir pazarlama puanı değil; sitenin açılıp açılmadığını, içeriğin sunucudan gelip gelmediğini ve makinelerin siteyi anlayıp anlamadığını gösteren bir kontrol listesidir.</p>
+    <p>Test, sitenizi bir ziyaretçinin ve bir yapay zekâ asistanının gördüğü gibi okur. Sonuç, sitenin açılıp açılmadığını, içeriğin sunucudan gelip gelmediğini ve makinelerin siteyi anlayıp anlamadığını gösteren bir kontrol listesidir.</p>
     <h2>Neye bakıyoruz?</h2>
     <p><strong>Erişim.</strong> Sitenin https ile açılması, eski http adreslerinin güvenli adrese yönlenmesi, sunucunun ilk yanıtı ne kadar hızlı verdiği, sayfanın noindex ile gizlenip gizlenmediği ve telefonda doğru genişlikte çizilip çizilmediği.</p>
     <p><strong>Yapay zekâ erişimi.</strong> robots.txt dosyasının GPTBot, OAI-SearchBot, ClaudeBot ve PerplexityBot gibi tarayıcılara izin verip vermediği; güvenlik duvarının bu tarayıcıları engelleyip engellemediği ve sitenin bir llms.txt özeti yayınlayıp yayınlamadığı.</p>
     <p><strong>Okunabilirlik.</strong> Sayfa içeriğinin JavaScript çalışmadan gelip gelmediği, başlık ve açıklama etiketleri, tek bir ana başlık (H1) ve görsellerin alt metinleri. İçerik sonradan JavaScript ile çiziliyorsa Google ve asistanlar sayfayı neredeyse boş görür.</p>
     <p><strong>Yapılandırılmış veri.</strong> İşletme bilgisini taşıyan JSON-LD, site haritası, paylaşım kartı (Open Graph) ve asıl adres (canonical) etiketi. Bunlar, sitenin ne olduğunu ve hangi sayfanın asıl sayfa olduğunu makineye söyler.</p>
     <p><strong>Dönüşüm.</strong> Telefondan tek dokunuşla arama (tel:), WhatsApp bağlantısı ve çalışan bir iletişim formu. Ziyaretçi aklındayken size ulaşabiliyor mu?</p>
-    <p><strong>GEO skoru.</strong> Aynı sayfayı GeoReady tarzı beş kategoriyle ayrıca puanlıyoruz: yapılandırılmış veri, içerik kalitesi, teknik SEO, yapay zekâ erişimi ve marka/varlık. Organization, Service, FAQPage ve BreadcrumbList; görünür yazar/tarih; llms.txt, ai.txt ve RSS; GPTBot, ClaudeBot ve PerplexityBot erişimi. Bu skor ana sayfa üzerinden hesaplanır; tam raporda iç sayfalar da taranır.</p>
+    <p><strong>GEO skoru.</strong> Aynı sayfayı GeoReady tarzı beş kategoriyle ayrıca puanlıyoruz: yapılandırılmış veri, içerik kalitesi, teknik SEO, yapay zekâ erişimi ve marka/varlık. Organization, Service, FAQPage ve BreadcrumbList; görünür yazar/tarih; llms.txt, ai.txt ve RSS; GPTBot, ClaudeBot ve PerplexityBot erişimi. Bu skor ana sayfa üzerinden hesaplanır. Tam raporda iç sayfalar da taranır.</p>
     <h2>Puan nasıl okunur?</h2>
-    <p>Her kontrolün bir ağırlığı vardır; puan, ölçülebilen kontrollerin toplamına göre hesaplanır. Ölçülemeyen bir kontrol sıfır puan alır ama toplamdan düşülmez; böylece "100" gerçekten her şeyin doğrulandığı anlamına gelir. 90 ve üzeri A, 80-89 B, 70-79 C, 60-69 D, 50-59 E, altı F. Düşük puan bir suçlama değil, sırayla düzeltilecek maddeler listesidir.</p>
+    <p>Her kontrolün bir ağırlığı vardır; puan, ölçülebilen kontrollerin toplamına göre hesaplanır. Ölçülemeyen bir kontrol sıfır puan alır ama toplamdan düşülmez; böylece "100", her şeyin gerçekten doğrulandığını gösterir. 90 ve üzeri A, 80-89 B, 70-79 C, 60-69 D, 50-59 E, altı F. Düşük puan, sırayla düzeltilecek maddeler listesidir.</p>
     <h2>Neyi ölçmüyor?</h2>
-    <p>Google Haritalar puanınızı, ChatGPT'de adınızın geçip geçmediğini, rakiplerinizin durumunu ve WhatsApp'a ne kadar hızlı cevap verdiğinizi otomatik olarak ölçmez. Bunlar için tam raporu elle hazırlıyorum. Ayrıca güvenlik duvarı isteğimizi reddederse test "site ölü" demez; "ölçülemedi" der. Bu ikisi aynı şey değildir.</p>
+    <p>Google Haritalar puanınızı, ChatGPT'de adınızın geçip geçmediğini, rakiplerinizin durumunu ve WhatsApp'a ne kadar hızlı cevap verdiğinizi otomatik olarak ölçmez. Bunlar için tam raporu elle hazırlıyorum. Ayrıca güvenlik duvarı isteğimizi reddederse test "site ölü" demez; "ölçülemedi" der.</p>
     <h2>Sık sorulanlar</h2>
     <p><strong>Test siteyi değiştirir mi?</strong> Hayır. Yalnızca herkese açık sayfaları okur; hiçbir şey yazmaz, kurmaz veya silmez.</p>
     <p><strong>Kaç dakika sürer?</strong> Genellikle 10-20 saniye. Hız ölçümü açıksa bu süre bir dakikaya çıkabilir.</p>
-    <p><strong>Sonucu kim görür?</strong> Puan ve bulgular tarayıcınızda gösterilir. Tam raporu isterseniz iletişim bilginizi bırakırsınız; bilgi yalnızca o raporu göndermek için kullanılır.</p>
+    <p><strong>Sonucu kim görür?</strong> Puan ve bulgular tarayıcınızda gösterilir. Tam raporu isterseniz iletişim bilginizi bırakırsınız. Bilgi yalnızca o raporu göndermek için kullanılır.</p>
     <p>Yöntemin arkasındaki kişi ve çalışma şekli <a href="/hakkimizda/">Hakkında</a> sayfasında.</p>
   </div>
 </section>`;
@@ -565,7 +567,7 @@ ${checkupExplain()}`;
 const afyonFaq = [
   { q: "Afyon'da web sitesi kaç para?", a: "Tanıtım sitesi fiyatları 5.000 ₺'den başlar. Sayfa sayısı, içerik ve fotoğraf ihtiyacı, ürün kataloğu, dil seçenekleri ve özel işlevler toplam fiyatı belirler. Kapsam netleşince yazılı teklif sunulur." },
   { q: "Afyon'daki işletmem için nasıl bir site gerekir?", a: "Amaç müşterinin sizi aramasıysa hizmet ve iletişim sayfaları; ürünleri karşılaştırıp teklif alması gerekiyorsa katalog ve teklif formu; doğrudan sipariş vermesi gerekiyorsa e-ticaret altyapısı gerekir. Önce satış sürecini netleştirir, sonra doğru kapsamı seçeriz." },
-  { q: "Mermer, gıda ve üretim firmalarına katalog sitesi yapıyor musunuz?", a: "Evet. Ürünleri kategori, ölçü, teknik özellik ve fotoğraflarla sunan; alıcının ürün veya proje için teklif isteyebildiği katalog siteleri hazırlanabilir. Ürün sayısı, varyantlar ve dil ihtiyacı teklife dahil edilir." },
+  { q: "Mermer, gıda ve üretim firmalarına katalog sitesi yapıyor musunuz?", a: "Evet. Ürünleri kategori, ölçü, teknik özellik ve fotoğraflarla sunan; alıcının ürün veya proje için teklif isteyebildiği katalog siteleri hazırlanabilir. Ürün sayısı, varyantlar ve dil ihtiyacı teklife dâhil edilir." },
   { q: "Otel, termal tesis ve turizm işletmeleri için ne yapılabilir?", a: "Oda ve hizmetleri tanıtan, konum ve iletişim bilgilerini görünür kılan; rezervasyon veya WhatsApp talebini kolaylaştıran siteler yapılabilir. Online ödeme ya da kanal yönetimi gerekiyorsa ayrıca kapsamlandırılır." },
   { q: "Google'da Afyon aramalarında üst sıralara çıkar mısınız?", a: "Belirli bir sıra garanti edilmez. Teknik SEO, sayfa içeriği, Google İşletme Profili bilgilerinin tutarlılığı ve işletmenin gerçek yerel görünürlüğü birlikte ele alınır. Yapılan işler ve ölçüm yöntemi teklifte netleştirilir." },
   { q: "Mevcut web sitemi yenileyebilir misiniz?", a: "Evet. Önce mevcut sayfaları, mobil kullanımı, açılış hızını, Google görünürlüğünü ve iletişim akışını incelerim. İşe yarayan içerik ve URL'leri koruyarak yenileme kapsamını belirleriz." },
@@ -588,7 +590,7 @@ const afyonServiceLd = () => ({
 const afyonBody = () => `<section class="s">
   <span class="eyebrow">Afyonkarahisar · Web tasarım</span>
   <h1>Afyon web tasarım: işletmenize müşteri kazandıran web sitesi</h1>
-  <p class="lead">Afyonkarahisar'daki işletmeniz için yalnızca internette görünen değil; hizmetinizi anlatan, güven oluşturan ve ziyaretçiyi arama, WhatsApp veya teklif talebine yönlendiren web sitesi hazırlıyorum. Tasarım, kod ve içerik tek elden ilerler.</p>
+  <p class="lead">Afyonkarahisar'daki işletmeniz için hizmetinizi anlatan, güven oluşturan ve ziyaretçiyi arama, WhatsApp veya teklif talebine yönlendiren web sitesi hazırlıyorum. Tasarım, kod ve içerik tek elden ilerler.</p>
   <p><a class="btn" href="${waLink("Merhaba, Afyonkarahisar'daki işletmem için web sitesi teklifi almak istiyorum. İşletmemin faaliyet alanı: ____. İhtiyacım: ____. Mevcut web sitem: ____.")}" rel="noopener">Web sitesi için teklif isteyin <span class="dot" aria-hidden="true"></span></a> <a class="btn ghost" href="/checkup/">Mevcut sitenizi ücretsiz test edin</a></p>
   <div class="prose">
     <h2>Afyon'daki işletmeler için hangi web sitesi?</h2>
@@ -601,7 +603,7 @@ const afyonBody = () => `<section class="s">
       <li><strong>Profesyonel hizmetler:</strong> uzmanlık alanları, çalışma süreci, güven veren açıklamalar ve nitelikli başvuru formu.</li>
     </ul>
     <h2>Site ziyaretçisini nasıl talebe dönüştürür?</h2>
-    <p>Sayfa yalnızca işletmenizi anlatmakla kalmamalı. Ziyaretçi ilk ekranda ne sunduğunuzu anlamalı; ürün veya hizmet ayrıntılarına ulaşmalı; fiyat, randevu ya da teklif için ne yapacağını görmeli.</p>
+    <p>Ziyaretçi ilk ekranda ne sunduğunuzu anlamalı; ürün veya hizmet ayrıntılarına ulaşmalı; fiyat, randevu ya da teklif için ne yapacağını görmeli.</p>
     <ul>
       <li>Her hizmet veya ürün grubu için anlaşılır başlık ve açıklama.</li>
       <li>Telefon ekranında kolay kullanılan arama, WhatsApp ve teklif bağlantıları.</li>
@@ -723,11 +725,11 @@ const processHtml = `<h2>Nasıl çalışıyoruz?</h2>
 
 const kurumsalFaq = [
   { q: "Kurumsal web sitesi kaç sayfa olur?", a: "Çoğu işletme için 5-8 sayfa yeter: ana sayfa, hakkımızda, hizmetler, referanslar, iletişim ve gerekirse blog. Sayfa adları teklifte tek tek yazılır." },
-  { q: "Kurumsal web tasarım fiyatı ne kadar?", a: "Tanıtım siteleri 5.000 ₺'den başlar. Sayfa sayısı, özgün metin ve görsel ihtiyacı, dil seçenekleri, ürün kataloğu ve özel entegrasyonlar fiyatı belirler. Piyasa aralıkları fiyat rehberinde kaynaklarıyla yer alıyor." },
+  { q: "Kurumsal web tasarım fiyatı ne kadar?", a: "Tanıtım siteleri 5.000 ₺'den başlar. Sayfa sayısı, özgün metin ve görsel ihtiyacı, dil seçenekleri, ürün kataloğu ve özel entegrasyonlar fiyatı belirler. Piyasa aralıkları kaynaklarıyla birlikte fiyat rehberinde." },
   { q: "Teklif almak için neler gerekli?", a: "İşletmenizin faaliyet alanı, istediğiniz sayfalar, varsa örnek aldığınız siteler ve mevcut alan adınız başlangıç için yeterli. İlk görüşme ücretsiz; kapsam, takvim ve ücret yazılı teklifte kalem kalem belirtilir." },
-  { q: "Site yayına girdikten sonra kod ve alan adı kimin olur?", a: "Teslim koşulları teklifte yazılır. Proje kapsamında üretilen kod ve alan adı müşteriye teslim edilir; üçüncü taraf abonelikleri ve lisanslar ayrıca belirtilir." },
-  { q: "SEO çalışması fiyata dahil mi?", a: "Teknik başlangıç ayarları, sayfa başlıkları ve indekslenebilir yapı kurulum kapsamındadır. Sürekli içerik üretimi, rakip takibi ve kapsamlı SEO çalışması ayrı hizmettir." },
-  { q: "Kurumsal e-posta da kuruluyor mu?", a: "Alan adınıza bağlı ad@firmaniz.com adresleri kurulabilir. E-posta hizmeti çoğu zaman ayrı bir abonelik ister; bu maliyet teklifte ayrıca yazılır." },
+  { q: "Site yayına girdikten sonra kod ve alan adı kimin olur?", a: "Teslim koşulları teklifte yazılır. Proje kapsamında üretilen kod ve alan adı müşteriye teslim edilir. Üçüncü taraf abonelikleri ve lisanslar ayrıca belirtilir." },
+  { q: "SEO çalışması fiyata dâhil mi?", a: "Teknik başlangıç ayarları, sayfa başlıkları ve indekslenebilir yapı kurulum kapsamındadır. Sürekli içerik üretimi, rakip takibi ve kapsamlı SEO çalışması ayrı hizmettir." },
+  { q: "Kurumsal e-posta da kuruluyor mu?", a: "Alan adınıza bağlı ad@firmaniz.com adresleri kurulabilir. E-posta hizmeti çoğu zaman ayrı bir abonelik ister. Bu maliyet teklifte ayrıca yazılır." },
   { q: "Hazır şablon mu kullanılıyor?", a: "Tasarım işletmenizin ihtiyaçlarına göre hazırlanır. Hazır tema veya özel tasarım tercihi, bütçe ve ihtiyaçla birlikte değerlendirilir." },
 ];
 
@@ -745,7 +747,7 @@ kurumsal.body = landingBody({
   ctaLabel: "Kurumsal web sitesi için teklif isteyin",
   faq: kurumsalFaq,
   prose: `<h2>Kurumsal web sitesi kimler için?</h2>
-    <p>Hizmet firmaları, danışmanlar, klinikler, üreticiler, ihracatçılar ve B2B tedarikçiler için site; yalnızca kartvizit değil, satın alma öncesi güven ve teklif toplama noktasıdır. Ziyaretçi faaliyet alanınızı, kapasitenizi, hizmet bölgenizi ve doğru iletişim kişisini kolayca bulmalıdır.</p>
+    <p>Hizmet firmaları, danışmanlar, klinikler, üreticiler, ihracatçılar ve B2B tedarikçiler için site, satın alma öncesi güven ve teklif toplama noktasıdır. Ziyaretçi faaliyet alanınızı, kapasitenizi, hizmet bölgenizi ve doğru iletişim kişisini kolayca bulmalıdır.</p>
     <h2>Kurumsal web sitesi neleri içermeli?</h2>
     <ul>
       <li><strong>Açık bir ana sayfa:</strong> ne yaptığınız, kime hizmet verdiğiniz ve teklif için atılacak ilk adım.</li>
@@ -757,7 +759,7 @@ kurumsal.body = landingBody({
     <h2>Web sitesi yapan firmalar nasıl karşılaştırılır?</h2>
     <p>Teklif alırken yalnızca toplam rakama bakmayın. Aynı kapsamı karşılaştırmak için her firmaya aynı soruları sorun:</p>
     <ul>
-      <li><strong>Kapsam:</strong> Kaç sayfa hazırlanacak? Metin, fotoğraf, ürün kataloğu, çoklu dil ve formlar fiyata dahil mi?</li>
+      <li><strong>Kapsam:</strong> Kaç sayfa hazırlanacak? Metin, fotoğraf, ürün kataloğu, çoklu dil ve formlar fiyata dâhil mi?</li>
       <li><strong>Teslim:</strong> Takvim, revizyon sayısı, test ve yayına alma ölçütleri yazılı mı?</li>
       <li><strong>Sahiplik:</strong> Alan adı, yönetim hesapları ve kaynak kod kimin adına olacak; size nasıl teslim edilecek?</li>
       <li><strong>Yayın sonrası:</strong> Hosting, e-posta, lisans, bakım ve içerik değişikliklerinin yıllık maliyeti nedir?</li>
@@ -765,7 +767,7 @@ kurumsal.body = landingBody({
     </ul>
     <p>AI-ULU'nun <a href="/calismalar/">çalışmalar sayfasındaki</a> HUQAN, LEVH ve LeadScout müşteri referansı değil, kendi geliştirdiğim ürünlerdir. Bir web sitesi teklifi değerlendirirken bu ayrımı ve örnek işlerin gerçek kapsamını sorun.</p>
     <h2>Kurumsal web tasarım fiyatı nasıl belirlenir?</h2>
-    <p>Tanıtım siteleri 5.000 ₺'den başlar. Net teklif; sayfa sayısı, metin ve görsel üretimi, dil seçenekleri, ürün kataloğu, form alanları ve özel entegrasyonlara göre hazırlanır. Alan adı, hosting, e-posta ve lisans gibi yenilenen üçüncü taraf ücretleri teklifte ayrı gösterilir. <a href="/blog/web-sitesi-fiyatlari-2026/">2026 web sitesi fiyat rehberi</a> piyasa aralıklarını; <a href="/blog/web-sitesi-fiyatini-ne-belirler/">fiyatı belirleyen kalemler</a> ise kapsam farklarını açıklar.</p>
+    <p>Tanıtım siteleri 5.000 ₺'den başlar. Net teklif sayfa sayısı, metin ve görsel üretimi, dil seçenekleri, ürün kataloğu, form alanları ve özel entegrasyonlara göre hazırlanır. Alan adı, hosting, e-posta ve lisans gibi yenilenen üçüncü taraf ücretleri teklifte ayrı gösterilir. <a href="/blog/web-sitesi-fiyatlari-2026/">2026 web sitesi fiyat rehberi</a> piyasa aralıklarını; <a href="/blog/web-sitesi-fiyatini-ne-belirler/">fiyatı belirleyen kalemler</a> ise kapsam farklarını açıklar.</p>
     <p>İlk kez site yaptıranlar için hazırlık, sağlayıcı seçimi ve teklif kontrolünü <a href="/blog/web-sitesi-yaptirmak-istiyorum/">web sitesi yaptırma rehberinde</a> adım adım anlattım.</p>
     <h2>Teklif sürecini hızlandırmak için</h2>
     <ul>
@@ -775,14 +777,14 @@ kurumsal.body = landingBody({
       <li>Çok dilli içerik, katalog, teklif formu veya özel entegrasyon ihtiyacınızı belirtin.</li>
     </ul>
     <h2>Hazır tema mı, özel tasarım mı?</h2>
-    <p>Hazır altyapı, standart ihtiyaçlarda daha ekonomik olabilir. Özel tasarım ise marka kimliği, içerik ve kullanıcı akışını işletmenize göre şekillendirir. Kararı yalnızca görsele göre değil; güncelleme kolaylığı, hız, sahiplik ve toplam maliyete göre verin. Sözleşmede neye bakılacağı <a href="/blog/web-sitesi-sozlesmesinde-olmasi-gerekenler/">bu yazıda</a>.</p>
+    <p>Hazır altyapı, standart ihtiyaçlarda daha ekonomik olabilir. Özel tasarım ise marka kimliği, içerik ve kullanıcı akışını işletmenize göre şekillendirir. Kararı görselle birlikte güncelleme kolaylığı, hız, sahiplik ve toplam maliyete bakarak verin. Sözleşmede neye bakılacağı <a href="/blog/web-sitesi-sozlesmesinde-olmasi-gerekenler/">bu yazıda</a>.</p>
     ${processHtml}`,
 });
 
 const antalyaFaq = [
-  { q: "Otelim Booking'de var, ayrıca site gerekir mi?", a: "Gerekir. Platformlar her rezervasyondan komisyon alır; kendi sitenizden gelen doğrudan talepte komisyon yoktur. Site, platformdaki misafirin sizi aratıp bulduğu yerdir." },
+  { q: "Otelim Booking'de var, ayrıca site gerekir mi?", a: "Gerekir. Platformlar her rezervasyondan komisyon alır. Kendi sitenizden gelen doğrudan talepte komisyon yoktur. Site, platformdaki misafirin sizi aratıp bulduğu yerdir." },
   { q: "Site birden fazla dilde olabilir mi?", a: "Evet. Türkçe yanında İngilizce, Almanca ya da Rusça sayfalar eklenebilir; her dil teklifte ayrı kalem olarak yazılır." },
-  { q: "Antalya'da yüz yüze görüşüyor musunuz?", a: "Görüşme ve teslim online yapılır; süreç ve fiyat yüz yüze çalıştığım müşterilerle aynıdır." },
+  { q: "Antalya'da yüz yüze görüşüyor musunuz?", a: "Görüşme ve teslim online yapılır. Süreç ve fiyat yüz yüze çalıştığım müşterilerle aynıdır." },
 ];
 
 const antalya = {
@@ -812,9 +814,9 @@ antalya.body = landingBody({
 });
 
 const gaziantepFaq = [
-  { q: "İhracat için İngilizce ya da Arapça site yapılır mı?", a: "Evet. Türkçe yanında İngilizce ve Arapça sayfalar eklenebilir; Arapça sayfalar sağdan sola düzenle hazırlanır. Her dil teklifte ayrı kalemdir." },
+  { q: "İhracat için İngilizce ya da Arapça site yapılır mı?", a: "Evet. Türkçe yanında İngilizce ve Arapça sayfalar eklenebilir. Arapça sayfalar sağdan sola düzenle hazırlanır. Her dil teklifte ayrı kalemdir." },
   { q: "Ürün kataloğu sitede nasıl gösterilir?", a: "Ürünler kategori ve ürün sayfaları olarak listelenir, her üründe teklif isteme düğmesi olur. Fiyat göstermek zorunlu değil." },
-  { q: "Gaziantep'te yüz yüze görüşüyor musunuz?", a: "Görüşme ve teslim online yapılır; süreç ve fiyat yüz yüze çalıştığım müşterilerle aynıdır." },
+  { q: "Gaziantep'te yüz yüze görüşüyor musunuz?", a: "Görüşme ve teslim online yapılır. Süreç ve fiyat yüz yüze çalıştığım müşterilerle aynıdır." },
 ];
 
 const gaziantep = {
@@ -837,7 +839,7 @@ gaziantep.body = landingBody({
       <li><strong>Yemek ve gıda işletmeleri:</strong> menü, sipariş için WhatsApp ve haritada doğru görünmek.</li>
     </ul>
     <h2>Kurumsal site mi, katalog mu?</h2>
-    <p>Az ürünlü firmalarda birkaç sayfalık <a href="/kurumsal-web-tasarim/">kurumsal site</a> yeter. Yüzlerce ürün varsa katalog yapısı gerekir; online satış yapılacaksa <a href="/blog/e-ticaret-sitesi-kurmak/">e-ticaret yazısına</a> bakın.</p>
+    <p>Az ürünlü firmalarda birkaç sayfalık <a href="/kurumsal-web-tasarim/">kurumsal site</a> yeter. Yüzlerce ürün varsa katalog yapısı gerekir. Online satış yapılacaksa <a href="/blog/e-ticaret-sitesi-kurmak/">e-ticaret yazısına</a> bakın.</p>
     ${processHtml}
     <h2>Fiyat</h2>
     <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; ek diller ve katalog büyüklüğü teklifte ayrı yazılır. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>.</p>`,
@@ -866,7 +868,7 @@ istanbul.body = landingBody({
   faq: istanbulFaq,
   prose: `<h2>İstanbul'da sitenin işi ne?</h2>
     <ul>
-      <li><strong>İlçe bazlı görünmek:</strong> kuaför, klinik, tamirci, emlakçı gibi hizmet işletmeleri müşteriyi çoğu zaman kendi ilçesinden ve yakın semtlerden alır. Sitede hizmet verdiğiniz ilçeler açıkça yazar; Google İşletme Profili ile aynı adres ve telefon. Haritada neden çıkmadığınızı <a href="/blog/haritada-gorunmuyor/">bu yazıda</a>, yerel aramanın mantığını <a href="/blog/yerel-seo-nedir/">bu yazıda</a> anlattım.</li>
+      <li><strong>İlçe bazlı görünmek:</strong> kuaför, klinik, tamirci, emlakçı gibi hizmet işletmeleri müşteriyi çoğu zaman kendi ilçesinden ve yakın semtlerden alır. Sitede hizmet verdiğiniz ilçeler açıkça yazar. Google İşletme Profili ile aynı adres ve telefon. Haritada neden çıkmadığınızı <a href="/blog/haritada-gorunmuyor/">bu yazıda</a>, yerel aramanın mantığını <a href="/blog/yerel-seo-nedir/">bu yazıda</a> anlattım.</li>
       <li><strong>Rekabette hız:</strong> aynı aramada onlarca firma var. Telefonda hızlı açılan, ilk ekranda ne iş yaptığınızı ve fiyat/teklif yolunu gösteren site, ziyaretçiyi geri tuşuna basmadan tutar.</li>
       <li><strong>Tek dokunuşla iletişim:</strong> WhatsApp'a hazır mesajla düşen teklif ya da randevu isteği.</li>
       <li><strong>Dizinlere bağımlı kalmamak:</strong> "İstanbul web tasarım" gibi aramalarda ilk sırada çoğu zaman dizin siteleri ve "en iyi firmalar" listeleri çıkıyor. Kendi siteniz, o listelerden gelen müşterinin sizi kontrol ettiği yer.</li>
@@ -885,7 +887,7 @@ istanbul.body = landingBody({
 const ankaraFaq = [
   { q: "Ankara'da yüz yüze görüşüyor musunuz?", a: "Hayır, görüşme ve teslim online yapılır: görüntülü görüşme, yazılı teklif ve canlı bağlantıdan izlenen ara sürüm. Yüz yüze görüşme yalnızca Afyonkarahisar'da." },
   { q: "Avukat, doktor ya da danışman sitesinde neler olmalı?", a: "Uzmanlık alanları, çalışma şekli, iletişim ve randevu yolu sade ve doğrulanabilir biçimde yazılmalı. Meslek kurallarının izin vermediği iddialar (garanti, kıyaslama) siteye girmez; bunu sizin meslek odanızın kuralları belirler, metni ona göre yazarım." },
-  { q: "Kamuya ya da büyük firmalara tedarik yapıyoruz, site işe yarar mı?", a: "Yarar. Satın alma yapan kişi teklif öncesi firmayı arar. Faaliyet alanı, belgeler, iletişim ve yetkili bilgisi tek yerde, güncel olmalı. Kapsam büyüyorsa teklifte ayrı yazılır; 3 günlük süre yalnızca tanıtım siteleri için geçerli." },
+  { q: "Kamuya ya da büyük firmalara tedarik yapıyoruz, site işe yarar mı?", a: "Yarar. Satın alma yapan kişi teklif öncesi firmayı arar. Faaliyet alanı, belgeler, iletişim ve yetkili bilgisi tek yerde, güncel olmalı. Kapsam büyüyorsa teklifte ayrı yazılır. 3 günlük süre yalnızca tanıtım siteleri için geçerli." },
 ];
 
 const ankara = {
@@ -897,7 +899,7 @@ const ankara = {
 ankara.body = landingBody({
   eyebrow: "Ankara",
   h1: "Ankara <em>web tasarım</em>: güven veren, sade site",
-  lead: "Ankara'daki avukat, danışman, klinik, eğitim kurumu ve tedarikçiler için online web sitesi. Bu işlerde müşteri önce araştırır; site uzmanlığınızı ve ulaşma yolunuzu net göstermeli.",
+  lead: "Ankara'daki avukat, danışman, klinik, eğitim kurumu ve tedarikçiler için online web sitesi. Bu işlerde müşteri önce araştırır. Site uzmanlığınızı ve ulaşma yolunuzu net göstermeli.",
   wa: "Merhaba, Ankara'daki işletmem için web sitesi yaptırmak istiyorum.",
   faq: ankaraFaq,
   prose: `<h2>Ankara'da sitenin işi ne?</h2>
@@ -920,7 +922,7 @@ ankara.body = landingBody({
 // and coastal tourism, so the page is about export catalogs and seasonal booking.
 const izmirFaq = [
   { q: "İzmir'de yüz yüze görüşüyor musunuz?", a: "Hayır, görüşme ve teslim online yapılır: görüntülü görüşme, yazılı teklif ve canlı bağlantıdan izlenen ara sürüm. Yüz yüze görüşme yalnızca Afyonkarahisar'da." },
-  { q: "İhracat yapıyoruz, site İngilizce de olur mu?", a: "Evet. Türkçe yanında İngilizce ve gerekirse başka diller eklenebilir; her dil teklifte ayrı kalem olarak yazılır. Ürün ve firma bilgisi her dilde aynı düzende durur." },
+  { q: "İhracat yapıyoruz, site İngilizce de olur mu?", a: "Evet. Türkçe yanında İngilizce ve gerekirse başka diller eklenebilir. Her dil teklifte ayrı kalem olarak yazılır. Ürün ve firma bilgisi her dilde aynı düzende durur." },
   { q: "Katalog sitesi de 3 günde biter mi?", a: "Hayır. 3 günlük süre yalnızca tanıtım siteleri için geçerli. Çok ürünlü katalog, çok dilli yapı ya da e-ticaret için süre teklifte ayrıca yazılır." },
 ];
 
@@ -956,7 +958,7 @@ izmir.body = landingBody({
 // producers in the districts, and coastal tourism, so the page covers those.
 const mersinFaq = [
   { q: "Mersin'de yüz yüze görüşüyor musunuz?", a: "Hayır, görüşme ve teslim online yapılır: görüntülü görüşme, yazılı teklif ve canlı bağlantıdan izlenen ara sürüm. Yüz yüze görüşme yalnızca Afyonkarahisar'da." },
-  { q: "Lojistik ya da gümrük firmasıyız, hangi sayfalar gerekir?", a: "Hizmet türleri, çalışılan hatlar, belgeler ve teklif isteme formu yeterli bir başlangıçtır. Yabancı müşteri varsa İngilizce sayfa eklenir; her dil teklifte ayrı kalem olarak yazılır." },
+  { q: "Lojistik ya da gümrük firmasıyız, hangi sayfalar gerekir?", a: "Hizmet türleri, çalışılan hatlar, belgeler ve teklif isteme formu yeterli bir başlangıçtır. Yabancı müşteri varsa İngilizce sayfa eklenir. Her dil teklifte ayrı kalem olarak yazılır." },
   { q: "Tanıtım sitesi 3 günde biter mi?", a: "Evet, yalnızca tanıtım siteleri için. Çok dilli yapı, ürün kataloğu ya da e-ticaret için süre teklifte ayrıca yazılır." },
 ];
 
@@ -976,8 +978,8 @@ mersin.body = landingBody({
     <ul>
       <li><strong>Liman, lojistik ve gümrük hizmetleri:</strong> nakliye, depolama, gümrük müşavirliği ve forwarding firmalarında müşteri teklif istemeden önce firmanın hangi hatlarda ve hangi belgelerle çalıştığına bakar. Hizmet türleri, çalışılan yönler ve yetkili iletişimi tek sayfada okunmalı. Firma ölçeği için <a href="/kurumsal-web-tasarim/">kurumsal web tasarım</a> sayfasına bakın.</li>
       <li><strong>Serbest bölge ve ihracatçı firmalar:</strong> yurt dışı alıcıya dönük ürün grupları, kapasite ve belgeler İngilizce sayfada da aynı düzende durmalı; her ürüne teklif isteme düğmesi konur, fiyat göstermek zorunlu değildir.</li>
-      <li><strong>İlçelerdeki üreticiler:</strong> Erdemli, Silifke ya da Anamur gibi ilçelerde sera, narenciye ve muz üretenler için ürün listesi, sevkiyat bilgisi ve doğrudan sipariş ya da toptan teklif yolu yeterlidir. Haritada kayıt doğruysa yöre aramalarında da görünürsünüz; haritada çıkmama nedenleri <a href="/blog/haritada-gorunmuyor/">bu yazıda</a>.</li>
-      <li><strong>Sahil turizmi ve şehir içi hizmetler:</strong> Kızkalesi, Erdemli ya da merkez ilçelerdeki pansiyon, restoran ve klinik gibi işletmelerde sitedeki adres ve telefon <a href="/blog/google-isletme-profili-nedir/">Google İşletme Profili</a> ile aynı olmalı; rezervasyon ya da randevu talebi WhatsApp'a düşmeli.</li>
+      <li><strong>İlçelerdeki üreticiler:</strong> Erdemli, Silifke ya da Anamur gibi ilçelerde sera, narenciye ve muz üretenler için ürün listesi, sevkiyat bilgisi ve doğrudan sipariş ya da toptan teklif yolu yeterlidir. Haritada kayıt doğruysa yöre aramalarında da görünürsünüz. Haritada çıkmama nedenleri <a href="/blog/haritada-gorunmuyor/">bu yazıda</a>.</li>
+      <li><strong>Sahil turizmi ve şehir içi hizmetler:</strong> Kızkalesi, Erdemli ya da merkez ilçelerdeki pansiyon, restoran ve klinik gibi işletmelerde sitedeki adres ve telefon <a href="/blog/google-isletme-profili-nedir/">Google İşletme Profili</a> ile aynı olmalı. Rezervasyon ya da randevu talebi WhatsApp'a düşmeli.</li>
     </ul>
     <h2>Tanıtım sitesi mi, katalog mu, e-ticaret mi?</h2>
     <p>Hizmet firmasında birkaç sayfalık tanıtım sitesi yeter. Ürün sayısı büyüdükçe kategori ve ürün sayfalarıyla katalog yapısı gerekir. Online satış yapılacaksa gerekenler <a href="/blog/e-ticaret-sitesi-kurmak/">e-ticaret yazısında</a>.</p>
@@ -1010,12 +1012,12 @@ alanya.body = landingBody({
   prose: `<h2>Alanya'da sitenin işi ne?</h2>
     <ul>
       <li><strong>Emlak ofisleri:</strong> yabancı alıcı ilanı uzaktan inceler. Her ilanda mahalle (Mahmutlar, Oba, Kestel gibi), metrekare, oda sayısı, denize uzaklık ve fotoğraf aynı sırayla durmalı; soru sorma düğmesi ilanın adını mesaja hazır yazmalı.</li>
-      <li><strong>Kiralık villa ve apart:</strong> müsaitlik sorusu, kişi sayısı ve tarih tek mesajda gelmeli. Konutu 100 gün veya daha kısa süreyle turistlere kiralıyorsanız 7464 sayılı Kanun izin belgesi ister; belge bilgisini sayfada göstermek güven verir.</li>
-      <li><strong>Tur, tekne ve transfer:</strong> güzergâh, kalkış saati, fiyata dahil olanlar ve buluşma noktası telefonda okunacak kadar kısa yazılmalı. Misafir çoğu zaman Alanya'dayken, aynı gün karar verir.</li>
+      <li><strong>Kiralık villa ve apart:</strong> müsaitlik sorusu, kişi sayısı ve tarih tek mesajda gelmeli. Konutu 100 gün veya daha kısa süreyle turistlere kiralıyorsanız 7464 sayılı Kanun izin belgesi ister. Belge bilgisini sayfada göstermek güven verir.</li>
+      <li><strong>Tur, tekne ve transfer:</strong> güzergâh, kalkış saati, fiyata dâhil olanlar ve buluşma noktası telefonda okunacak kadar kısa yazılmalı. Misafir çoğu zaman Alanya'dayken, aynı gün karar verir.</li>
       <li><strong>Yerleşik yabancılara hizmet:</strong> klinik, güzellik, tadilat ve danışmanlık işletmelerinde konuşulan diller açıkça yazılmalı; adres ve telefon <a href="/blog/google-isletme-profili-nedir/">Google İşletme Profili</a> ile aynı olmalı. Haritada çıkmama nedenleri <a href="/blog/haritada-gorunmuyor/">bu yazıda</a>.</li>
     </ul>
     <h2>İlan sitesi ve sosyal medya yeterli mi?</h2>
-    <p>Portal ilanı ve Instagram müşteri getirir ama sayfanın düzeni, dili ve iletişim yolu sizin elinizde değildir. Kendi sitenizde alan adı sizindir; ayrıntılı karşılaştırma <a href="/blog/instagram-varken-web-sitesi-gerekli-mi/">bu yazıda</a>. Otel, pansiyon ve restoranlar için kapsam <a href="/antalya-web-tasarim/">Antalya web tasarım</a> sayfasında.</p>
+    <p>Portal ilanı ve Instagram müşteri getirir ama sayfanın düzeni, dili ve iletişim yolu sizin elinizde değildir. Kendi sitenizde alan adı sizindir. Ayrıntılı karşılaştırma <a href="/blog/instagram-varken-web-sitesi-gerekli-mi/">bu yazıda</a>. Otel, pansiyon ve restoranlar için kapsam <a href="/antalya-web-tasarim/">Antalya web tasarım</a> sayfasında.</p>
     ${processHtml}
     <h2>Fiyat</h2>
     <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; ek diller, ilan paneli ve rezervasyon modülü teklifte ayrı yazılır. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>, piyasa aralıkları <a href="/blog/web-sitesi-fiyatlari-2026/">2026 fiyat rehberinde</a>.</p>`,
@@ -1023,8 +1025,8 @@ alanya.body = landingBody({
 
 const kayseriFaq = [
   { q: "Kayseri'de yüz yüze görüşüyor musunuz?", a: "Görüşme ve teslim online: görüntülü görüşme, yazılı teklif, canlı bağlantıdan izlenen ara sürüm. Yüz yüze görüşme yalnızca Afyonkarahisar'da yapılıyor." },
-  { q: "Mobilya kataloğunda kaç ürün gösterilebilir?", a: "Ürün sayısında sert bir sınır yok; sınırı katalog yapısı belirler. 30 ürüne kadar tek sayfada kategori blokları yeter, yüzlerce üründe kategori ve ürün sayfaları gerekir. Fiyat göstermek zorunlu değil, her ürüne teklif düğmesi konabilir." },
-  { q: "Bayi listemizi sitede yayınlayabilir miyiz?", a: "Evet. İl bazlı bayi listesi, bayiye özel iletişim ve \"bayimiz olun\" formu eklenebilir. Bayi verisi sizden gelir; olmayan bayi adı siteye yazılmaz." },
+  { q: "Mobilya kataloğunda kaç ürün gösterilebilir?", a: "Ürün sayısında sert bir sınır yok. Sınırı katalog yapısı belirler. 30 ürüne kadar tek sayfada kategori blokları yeter, yüzlerce üründe kategori ve ürün sayfaları gerekir. Fiyat göstermek zorunlu değil, her ürüne teklif düğmesi konabilir." },
+  { q: "Bayi listemizi sitede yayınlayabilir miyiz?", a: "Evet. İl bazlı bayi listesi, bayiye özel iletişim ve \"bayimiz olun\" formu eklenebilir. Bayi verisi sizden gelir. Olmayan bayi adı siteye yazılmaz." },
 ];
 
 const kayseri = {
@@ -1047,7 +1049,7 @@ kayseri.body = landingBody({
       <li><strong>Erciyes ve şehir içi hizmetler:</strong> kayak sezonu için konaklama ve tur talebi, şehir içinde ise kuaför, klinik ve oto servis gibi işletmelerde haritadaki kaydın siteyle aynı adres ve telefonu göstermesi. Ayrıntı <a href="/blog/google-isletme-profili-nedir/">işletme profili yazısında</a>.</li>
     </ul>
     <h2>Katalog mu, kurumsal site mi?</h2>
-    <p>Az ürünlü firmada birkaç sayfalık tanıtım sitesi yeter. Ürün sayısı arttıkça kategori ve ürün sayfaları gerekir; online satış yapılacaksa <a href="/blog/e-ticaret-sitesi-kurmak/">e-ticaret yazısına</a> bakın. Sektöre göre tasarım örnekleri <a href="/sablonlar/">şablonlar sayfasında</a>.</p>
+    <p>Az ürünlü firmada birkaç sayfalık tanıtım sitesi yeter. Ürün sayısı arttıkça kategori ve ürün sayfaları gerekir. Online satış yapılacaksa <a href="/blog/e-ticaret-sitesi-kurmak/">e-ticaret yazısına</a> bakın. Sektöre göre tasarım örnekleri <a href="/sablonlar/">şablonlar sayfasında</a>.</p>
     ${processHtml}
     <h2>Fiyat</h2>
     <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; katalog büyüklüğü ve ek diller teklifte ayrı yazılır. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>, piyasa aralıkları <a href="/blog/web-sitesi-fiyatlari-2026/">2026 fiyat rehberinde</a>.</p>`,
@@ -1055,7 +1057,7 @@ kayseri.body = landingBody({
 
 const bursaFaq = [
   { q: "Bursa'da yüz yüze görüşüyor musunuz?", a: "Görüşme ve teslim online yürüyor; yazılı teklif 24 saat içinde gelir, site canlı bağlantıdan izlenir. Yüz yüze görüşme yalnızca Afyonkarahisar'da." },
-  { q: "Tedarikçi firmayız, sitede ne göstermeliyiz?", a: "Faaliyet alanı, üretim kapasitesi, makine parkı, sertifikalar ve yetkili iletişim. Satın almacı fiyat sormadan önce bunları arıyor; İngilizce sayfa yurt dışı müşteri için aynı düzende olmalı." },
+  { q: "Tedarikçi firmayız, sitede ne göstermeliyiz?", a: "Faaliyet alanı, üretim kapasitesi, makine parkı, sertifikalar ve yetkili iletişim. Satın almacı fiyat sormadan önce bunları arıyor. İngilizce sayfa yurt dışı müşteri için aynı düzende olmalı." },
   { q: "Tekstil ürünleri için katalog mu, e-ticaret mi?", a: "Toptan satıyorsanız katalog ve teklif formu yeterli, fiyat göstermek zorunda değilsiniz. Perakende satış hedefliyorsanız ürün, sepet, ödeme ve kargo gerekir; süre ve fiyat teklifte ayrı yazılır." },
 ];
 
@@ -1076,7 +1078,7 @@ bursa.body = landingBody({
       <li><strong>Otomotiv yan sanayi:</strong> kalıp, plastik, metal ve kablo üreten firmada satın almacı teklif istemeden önce kapasiteye, makine parkına ve kalite belgelerine bakıyor. IATF/ISO gibi belgeler, üretim adedi ve yetkili iletişim tek sayfada okunmalı. Kapsam büyükse <a href="/kurumsal-web-tasarim/">kurumsal web tasarım</a> sayfasına bakın.</li>
       <li><strong>Tekstil ve havlu:</strong> toptan satışta katalog ve teklif formu yeterli; ürünün kumaşı, gramajı ve ölçüsü yazılmalı. Yurt dışı alıcı için İngilizce sayfa aynı düzende durur. Perakende satılacaksa <a href="/blog/e-ticaret-sitesi-kurmak/">e-ticaret yapısı</a> gerekir.</li>
       <li><strong>Uludağ ve İznik:</strong> kayak sezonunda konaklama ve tur talebi, İznik'te günübirlik ziyaretçi için yol ve saat bilgisi. Rezervasyon talebi WhatsApp'a düşmeli.</li>
-      <li><strong>Şehir içi hizmetler:</strong> Nilüfer, Osmangazi, Yıldırım ilçelerinden gelen aramalarda sitedeki adres ve telefon <a href="/blog/google-isletme-profili-nedir/">Google İşletme Profili</a> ile aynı olmalı; haritada çıkmama nedenleri <a href="/blog/haritada-gorunmuyor/">bu yazıda</a>.</li>
+      <li><strong>Şehir içi hizmetler:</strong> Nilüfer, Osmangazi, Yıldırım ilçelerinden gelen aramalarda sitedeki adres ve telefon <a href="/blog/google-isletme-profili-nedir/">Google İşletme Profili</a> ile aynı olmalı. Haritada çıkmama nedenleri <a href="/blog/haritada-gorunmuyor/">bu yazıda</a>.</li>
     </ul>
     <h2>"Bursa web tasarım" ararken nelere bakın?</h2>
     <p>Teklifte kapsamın, sürenin ve sahipliğin yazılı olmasına bakın: alan adı ve dosyalar sizin adınıza kaydedilmeli. Ajans mı serbest çalışan mı sorusunu <a href="/blog/freelance-mi-ajans-mi/">bu yazıda</a>, sözleşmede bulunması gerekenleri <a href="/blog/web-sitesi-sozlesmesinde-olmasi-gerekenler/">bu yazıda</a> anlattım.</p>
@@ -1088,7 +1090,7 @@ bursa.body = landingBody({
 const adanaFaq = [
   { q: "Adana'da yüz yüze görüşüyor musunuz?", a: "Görüşme ve teslim online yapılıyor: görüntülü görüşme, yazılı teklif ve canlı bağlantı. Yüz yüze görüşme yalnızca Afyonkarahisar'da." },
   { q: "Tarım ürünü satıyoruz, site nasıl kurulur?", a: "Ürün grubu, hasat dönemi, paketleme ve sevkiyat bilgisi öne çıkar; alıcı numune istemeden önce bunları okur. Toptan teklif formu ve WhatsApp yeterli olur, fiyat göstermek zorunda değilsiniz." },
-  { q: "Yabancı alıcı için hangi dil gerekir?", a: "İhracat yapılan ülkeye göre İngilizce, Arapça ya da Rusça eklenebilir. Çeviriyi siz verirseniz maliyet düşer; her dil teklifte ayrı kalem olarak yazılır." },
+  { q: "Yabancı alıcı için hangi dil gerekir?", a: "İhracat yapılan ülkeye göre İngilizce, Arapça ya da Rusça eklenebilir. Çeviriyi siz verirseniz maliyet düşer. Her dil teklifte ayrı kalem olarak yazılır." },
 ];
 
 const adana = {
@@ -1105,13 +1107,13 @@ adana.body = landingBody({
   faq: adanaFaq,
   prose: `<h2>Adana'da sitenin işi ne?</h2>
     <ul>
-      <li><strong>Tarım ve tarım ürünleri:</strong> pamuk, narenciye, mısır ve sebze üreticisi ya da tüccarı için ürün grubu, hasat dönemi, paketleme ve sevkiyat bilgisi öne çıkar. Toptan alıcı numune istemeden önce bunları okuyor; teklif formu ve WhatsApp yeterli.</li>
-      <li><strong>Gıda işletmeleri:</strong> üretim, soğuk zincir ve belge bilgisi. Yurt dışına satış varsa İngilizce ve Arapça sayfa; menü ve şube bilgisi restoranlar için.</li>
+      <li><strong>Tarım ve tarım ürünleri:</strong> pamuk, narenciye, mısır ve sebze üreticisi ya da tüccarı için ürün grubu, hasat dönemi, paketleme ve sevkiyat bilgisi öne çıkar. Toptan alıcı numune istemeden önce bunları okuyor. Teklif formu ve WhatsApp yeterli.</li>
+      <li><strong>Gıda işletmeleri:</strong> üretim, soğuk zincir ve belge bilgisi. Yurt dışına satış varsa İngilizce ve Arapça sayfa. Menü ve şube bilgisi restoranlar için.</li>
       <li><strong>Tekstil ve makine:</strong> ürün kataloğu ve teklif düğmesi. Fiyat göstermek zorunlu değil, ürün ölçüsü ve kapasite yazılmalı. Kapsam büyükse <a href="/kurumsal-web-tasarim/">kurumsal web tasarım</a> sayfasına bakın.</li>
       <li><strong>Şehir içi hizmetler:</strong> Seyhan, Yüreğir, Çukurova ve Sarıçam ilçelerinden gelen aramalarda adres ve telefon <a href="/blog/google-isletme-profili-nedir/">Google İşletme Profili</a> ile aynı olmalı. Haritada çıkmama nedenleri <a href="/blog/haritada-gorunmuyor/">bu yazıda</a>.</li>
     </ul>
     <h2>Tarımda site ne kazandırır?</h2>
-    <p>Ürünü ve üreticiyi arayan alıcı çoğu zaman ilk kez sizi duyuyor. Bu yüzden site bir vitrin değil, doğrulama aracı: kim olduğunuz, ne ürettiğiniz, hangi dönemde sevk ettiğiniz ve nasıl ulaşılacağı tek sayfada net olmalı. Ürün sayısı arttıkça katalog yapısı gerekir; online satış düşünüyorsanız <a href="/blog/e-ticaret-sitesi-kurmak/">e-ticaret yazısına</a> bakın.</p>
+    <p>Ürünü ve üreticiyi arayan alıcı çoğu zaman ilk kez sizi duyuyor. Bu yüzden site bir doğrulama aracı: kim olduğunuz, ne ürettiğiniz, hangi dönemde sevk ettiğiniz ve nasıl ulaşılacağı tek sayfada net olmalı. Ürün sayısı arttıkça katalog yapısı gerekir. Online satış düşünüyorsanız <a href="/blog/e-ticaret-sitesi-kurmak/">e-ticaret yazısına</a> bakın.</p>
     ${processHtml}
     <h2>Fiyat</h2>
     <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; ek diller ve katalog büyüklüğü teklifte ayrı yazılır. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>, piyasa aralıkları <a href="/blog/web-sitesi-fiyatlari-2026/">2026 fiyat rehberinde</a>.</p>`,
@@ -1119,7 +1121,7 @@ adana.body = landingBody({
 
 const konyaFaq = [
   { q: "Konya'da yüz yüze görüşüyor musunuz?", a: "Hayır, görüşme ve teslim online: görüntülü görüşme, yazılı teklif, canlı bağlantıdan izlenen ara sürüm. Yüz yüze görüşme yalnızca Afyonkarahisar'da." },
-  { q: "Makine kataloğunda teknik özellikler nasıl gösterilir?", a: "Her makine için ayrı sayfa açılır: kapasite, güç, ölçü, kullanım alanı ve isteğe bağlı aksesuar tablo halinde yazılır. Teknik çizim ve video eklenebilir; alıcı karşılaştırma yapabilsin diye ölçüler aynı düzende durur." },
+  { q: "Makine kataloğunda teknik özellikler nasıl gösterilir?", a: "Her makine için ayrı sayfa açılır: kapasite, güç, ölçü, kullanım alanı ve isteğe bağlı aksesuar tablo hâlinde yazılır. Teknik çizim ve video eklenebilir. Alıcı karşılaştırma yapabilsin diye ölçüler aynı düzende durur." },
   { q: "Yurt dışı bayi arıyoruz, site işe yarar mı?", a: "Yarar. İngilizce katalog, yetkili bölge listesi ve bayi başvuru formu yurt dışından gelen talebi toplar. Başvurular e-postanıza düşer, verdiğiniz bilgi dışında bir şey yayınlanmaz." },
 ];
 
@@ -1138,7 +1140,7 @@ konya.body = landingBody({
   prose: `<h2>Konya'da sitenin işi ne?</h2>
     <ul>
       <li><strong>Tarım makineleri:</strong> mibzer, gübre serpme, balya ve sulama ekipmanı üreten firmada her makine kendi sayfasında, teknik tabloyla durmalı: kapasite, güç, ölçü, kullanım alanı. Alıcı iki modeli karşılaştırabilsin diye ölçüler aynı düzende yazılır.</li>
-      <li><strong>Yurt dışı satış:</strong> İngilizce katalog, yetkili bölge listesi ve bayi başvuru formu. Gelen talep e-postanıza düşer; yayınlanan bilgi yalnızca sizin verdiğinizdir.</li>
+      <li><strong>Yurt dışı satış:</strong> İngilizce katalog, yetkili bölge listesi ve bayi başvuru formu. Gelen talep e-postanıza düşer. Yayınlanan bilgi yalnızca sizin verdiğinizdir.</li>
       <li><strong>Gıda ve un sanayi:</strong> ürün grubu, kapasite, belge ve toptan teklif yolu. Perakende satış hedefleniyorsa <a href="/blog/e-ticaret-sitesi-kurmak/">e-ticaret yapısı</a> gerekir.</li>
       <li><strong>Mevlana ve şehir turizmi:</strong> konaklama, tur ve restoran için rezervasyon talebi WhatsApp'a düşmeli; haritadaki kayıt siteyle aynı adres ve saati göstermeli. Ayrıntı <a href="/blog/haritada-gorunmuyor/">haritada görünmeme yazısında</a>.</li>
     </ul>
@@ -1150,7 +1152,7 @@ konya.body = landingBody({
 });
 
 const eskisehirFaq = [
-  { q: "Eskişehir'de yüz yüze görüşüyor musunuz?", a: "Görüşme ve teslim online yürüyor. Yüz yüze görüşme yalnızca Afyonkarahisar'da; süreç ve fiyat diğer şehirlerle aynı." },
+  { q: "Eskişehir'de yüz yüze görüşüyor musunuz?", a: "Görüşme ve teslim online yürüyor. Yüz yüze görüşme yalnızca Afyonkarahisar'da. Süreç ve fiyat diğer şehirlerle aynı." },
   { q: "Kafem için tek sayfalık site yeter mi?", a: "Çoğu zaman yeter. Menü, konum, çalışma saati ve Instagram bağlantısı olan tek sayfa, telefonda hızlı açıldığı sürece iş görür. Şube sayısı artarsa her şube için ayrı bölüm eklenir." },
   { q: "Öğrenciye satış yapıyorum, site neyi değiştirir?", a: "Bu kitle mobilde ve Instagram'da geziyor. Site, hesabınızın kapanma ya da erişim riskine karşı kendi adresiniz olur; ayrıca kampanya ve menüyü tek yerde tutar. Instagram'ın yeterli olup olmadığını blogdaki \"Instagram varken web sitesi gerekli mi\" yazısında anlattım." },
 ];
@@ -1169,13 +1171,13 @@ eskisehir.body = landingBody({
   faq: eskisehirFaq,
   prose: `<h2>Eskişehir'de sitenin işi ne?</h2>
     <ul>
-      <li><strong>Kafe, restoran ve bar:</strong> menü, konum, çalışma saati ve etkinlik takvimi tek sayfada. Müşteri sokakta telefonundan bakıyor; sayfa iki saniyede açılmazsa geri dönüyor.</li>
+      <li><strong>Kafe, restoran ve bar:</strong> menü, konum, çalışma saati ve etkinlik takvimi tek sayfada. Müşteri sokakta telefonundan bakıyor. Sayfa iki saniyede açılmazsa geri dönüyor.</li>
       <li><strong>Kurs ve etüt merkezleri:</strong> program, ücret aralığı, kayıt yolu ve veliye güven veren bilgi. Kayıt talebi WhatsApp ya da forma düşmeli.</li>
-      <li><strong>Havacılık ve savunma tedarikçileri:</strong> Eskişehir'de bu sektörde çalışan firmada satın almacı belge ve kapasiteye bakıyor; kapsam büyükse <a href="/kurumsal-web-tasarim/">kurumsal web tasarım</a> sayfasına bakın.</li>
+      <li><strong>Havacılık ve savunma tedarikçileri:</strong> Eskişehir'de bu sektörde çalışan firmada satın almacı belge ve kapasiteye bakıyor. Kapsam büyükse <a href="/kurumsal-web-tasarim/">kurumsal web tasarım</a> sayfasına bakın.</li>
       <li><strong>Instagram'dan satanlar:</strong> site, hesabın kapanma riskine karşı kendi adresiniz. Instagram yeterli mi sorusunu <a href="/blog/instagram-varken-web-sitesi-gerekli-mi/">bu yazıda</a> anlattım.</li>
     </ul>
     <h2>Genç müşteriye site nasıl olur?</h2>
-    <p>Uzun metin değil, hızlı karar: ne sattığınız, nerede olduğunuz, ne kadar olduğu ve nasıl ulaşılacağı. Mobil önce tasarım, gerçek fotoğraf ve tek dokunuşla yol tarifi ya da WhatsApp. Ağır animasyon ve video, telefonda interneti yavaşlattığı için burada işe yaramıyor; efekt yerine hız.</p>
+    <p>Hızlı karar için: ne sattığınız, nerede olduğunuz, ne kadar olduğu ve nasıl ulaşılacağı. Mobil önce tasarım, gerçek fotoğraf ve tek dokunuşla yol tarifi ya da WhatsApp. Ağır animasyon ve video, telefonda interneti yavaşlattığı için burada işe yaramıyor; efekt yerine hız.</p>
     ${processHtml}
     <h2>Fiyat</h2>
     <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; menü yönetimi, rezervasyon ve ek diller teklifte ayrı yazılır. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>, piyasa aralıkları <a href="/blog/web-sitesi-fiyatlari-2026/">2026 fiyat rehberinde</a>.</p>`,
@@ -1201,16 +1203,58 @@ denizli.body = landingBody({
   faq: denizliFaq,
   prose: `<h2>Denizli'de sitenin işi ne?</h2>
     <ul>
-      <li><strong>Havlu, bornoz ve ev tekstili:</strong> yurt dışı alıcı ürünü görmeden sipariş veriyor. Gramaj, ölçü, kumaş ve paketleme bilgisi ürün sayfasında tablo halinde durmalı; İngilizce sayfa aynı düzende olmalı. Toptan satışta fiyat göstermek zorunlu değil.</li>
+      <li><strong>Havlu, bornoz ve ev tekstili:</strong> yurt dışı alıcı ürünü görmeden sipariş veriyor. Gramaj, ölçü, kumaş ve paketleme bilgisi ürün sayfasında tablo hâlinde durmalı; İngilizce sayfa aynı düzende olmalı. Toptan satışta fiyat göstermek zorunlu değil.</li>
       <li><strong>Pamukkale ve turizm:</strong> otel, pansiyon ve tur işletmesinde doğrudan rezervasyon talebi, çok dilli sayfa ve haritada doğru konum. Misafir çoğu zaman yurt dışından geliyor.</li>
       <li><strong>Sanayi tedarikçileri:</strong> makine parkı, kapasite, belge ve yetkili iletişim. Kapsam büyükse <a href="/kurumsal-web-tasarim/">kurumsal web tasarım</a> sayfasına bakın.</li>
       <li><strong>Şehir içi hizmetler:</strong> Merkezefendi ve Pamukkale ilçelerinden gelen aramalarda adres ve telefon <a href="/blog/google-isletme-profili-nedir/">Google İşletme Profili</a> ile aynı olmalı.</li>
     </ul>
     <h2>İhracatçı tekstil firması için site</h2>
-    <p>Yurt dışı alıcı için site bir katalog değil, güven kontrolü: firma bilgisi, üretim kapasitesi, belgeler ve iletişim. Ürün sayısı arttıkça kategori ve ürün sayfaları gerekir; her üründe teklif düğmesi olur. Online perakende satış düşünüyorsanız <a href="/blog/e-ticaret-sitesi-kurmak/">e-ticaret yazısına</a> bakın.</p>
+    <p>Yurt dışı alıcı için site bir güven kontrolü: firma bilgisi, üretim kapasitesi, belgeler ve iletişim. Ürün sayısı arttıkça kategori ve ürün sayfaları gerekir. Her üründe teklif düğmesi olur. Online perakende satış düşünüyorsanız <a href="/blog/e-ticaret-sitesi-kurmak/">e-ticaret yazısına</a> bakın.</p>
     ${processHtml}
     <h2>Fiyat</h2>
     <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; ek diller, ürün sayısı ve rezervasyon modülü teklifte ayrı yazılır. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>, piyasa aralıkları <a href="/blog/web-sitesi-fiyatlari-2026/">2026 fiyat rehberinde</a>.</p>`,
+});
+
+// "diyarbakır web tasarım" 720/ay, SD 8 (Ubersuggest, TR, Dec 2026). Stone and food
+// producers, heritage tourism around Sur and regional private clinics.
+const diyarbakirFaq = [
+  { q: "Diyarbakır'da yüz yüze görüşüyor musunuz?", a: "Hayır, görüşme ve teslim online yapılır: görüntülü görüşme, yazılı teklif ve canlı bağlantıdan izlenen ara sürüm. Yüz yüze görüşme yalnızca Afyonkarahisar'da." },
+  { q: "Arapça ya da İngilizce sayfa eklenebilir mi?", a: "Evet. Arapça sayfalar sağdan sola düzenle hazırlanır. Her dil teklifte ayrı kalemdir. Metni kimin çevireceği de teklifte yazılır." },
+  { q: "Ürün fotoğrafım yoksa ne olur?", a: "Telefonla gün ışığında çekilmiş net fotoğraflar başlangıç için yeterli olabilir. Taş ve gıda ürünlerinde renk ve doku önemli olduğu için hangi karelerin gerektiğini liste olarak gönderirim." },
+];
+
+const diyarbakir = {
+  slug: "diyarbakir-web-tasarim",
+  name: "Diyarbakır web tasarım",
+  area: { "@type": "City", name: "Diyarbakır" },
+  faq: diyarbakirFaq,
+};
+diyarbakir.body = landingBody({
+  eyebrow: "Diyarbakır",
+  h1: "Diyarbakır <em>web tasarım</em>: taş, gıda ve turizm işletmeleri için",
+  lead: "Diyarbakır'daki işletmelere online web sitesi. Bazalt ve mermer alıcısı ölçü arar, Sur'u gezmeye gelen ziyaretçi adres arar: site ikisine de telefonda hemen cevap vermeli.",
+  wa: "Merhaba, Diyarbakır'daki işletmem için web sitesi yaptırmak istiyorum.",
+  faq: diyarbakirFaq,
+  prose: `<h2>Diyarbakır'da sitenin işi ne?</h2>
+    <ul>
+      <li><strong>Bazalt, mermer ve doğal taş:</strong> taş cinsi, yüzey işlemi, ebat ve kalınlık her ürünün yanında yazar; uygulama fotoğrafları alıcının taşı yerinde görmesini sağlar. Teklif formu metraj ve teslim yerini baştan sorar.</li>
+      <li><strong>Tarım ve gıda:</strong> bakliyat, tahıl ya da yöresel ürün satan firmada ürün grubu, paketleme seçenekleri, asgari sipariş ve bayi başvurusu tek yerde durur.</li>
+      <li><strong>Sur ve turizm:</strong> Diyarbakır Kalesi ve Hevsel Bahçeleri UNESCO Dünya Mirası listesinde. Çevredeki butik otel, kahvaltı salonu ve restoran için konum, çalışma saati, menü ve rezervasyon isteği ilk ekranda olmalı.</li>
+      <li><strong>Sağlık ve eğitim:</strong> klinik, diş hekimi ya da kurs çevre illerden de aranır; uzmanlık, adres ve randevu yolu sade yazılır. Mesleğin reklam kurallarının izin vermediği iddia siteye girmez.</li>
+    </ul>
+    <h2>Organize sanayideki üreticiler</h2>
+    <p>Sanayi bölgesindeki firmayı satın alma sorumlusu teklif istemeden önce arar. Üretim kapasitesi, makine parkı, belgeler ve yetkili kişi güncel olmalı. Sınır ötesine satış yapan firma için Arapça ve İngilizce sayfa, aynı ürün tablosunu kendi dilinde gösterir. Sayfa yapısı <a href="/kurumsal-web-tasarim/">kurumsal web tasarım</a> sayfasında anlatılıyor.</p>
+    <h2>Haritada ve aramada bulunmak</h2>
+    <p>Kayapınar, Bağlar, Yenişehir ve Sur gibi merkez ilçelerde müşteri yakınındaki işletmeyi arar. Sitedeki adres ve telefon <a href="/blog/google-isletme-profili-nedir/">Google İşletme Profili</a> ile birebir aynı olmalı. Profiliniz görünmüyorsa nedenleri <a href="/blog/haritada-gorunmuyor/">bu yazıda</a>.</p>
+    <h2>Teklif için hazırlayın</h2>
+    <ul>
+      <li>Ne sattığınızı ve müşterinin size nereden ulaştığını iki cümleyle yazın.</li>
+      <li>Ürün sayısı ya da hizmet listesi, varsa mevcut alan adı.</li>
+      <li>İstediğiniz diller ve elinizdeki fotoğraflar.</li>
+    </ul>
+    ${processHtml}
+    <h2>Fiyat</h2>
+    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; katalog büyüklüğü, ek diller ve rezervasyon akışı teklifte ayrı yazılır; bu işlerde süre de ayrıca belirlenir. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>, piyasa aralıkları <a href="/blog/web-sitesi-fiyatlari-2026/">2026 fiyat rehberinde</a>.</p>`,
 });
 
 const landings = [
@@ -1228,6 +1272,7 @@ const landings = [
   { ...konya, title: "Konya web tasarım: tarım makinesi ve katalog siteleri", description: "Konya web tasarım: tarım makinesi ve yan sanayi için teknik tablolu ürün kataloğu, bayi başvuru formu. 5.000 ₺'den başlar." },
   { ...eskisehir, title: "Eskişehir web tasarım: kafe, kurs ve küçük işletmeler", description: "Eskişehir web tasarım: kafe, kurs ve küçük işletmeler için telefonda hızlı açılan, WhatsApp'a bağlı tek sayfa site. 5.000 ₺'den." },
   { ...denizli, title: "Denizli web tasarım: tekstil ve otel siteleri", description: "Denizli web tasarım: havlu tekstili ihracatçıları ve Pamukkale otelleri için çok dilli katalog ve rezervasyon sitesi. 5.000 ₺'den." },
+  { ...diyarbakir, title: "Diyarbakır web tasarım: taş, gıda ve turizm siteleri", description: "Diyarbakır web tasarım: mermer ve gıda firmaları, Sur'daki otel ve restoranlar için katalog, teklif ve rezervasyon sitesi. 5.000 ₺'den." },
 ].map((l) => ({
   path: `/${l.slug}/`,
   file: `${l.slug}/index.html`,
@@ -1249,7 +1294,7 @@ export function reviewsPage(reviews = site.reviews) {
   const body = () => `<section class="s">
   <span class="eyebrow">Yorumlar</span>
   <h1>Müşteri <em>yorumları</em></h1>
-  <p class="lead">${rating.reviewCount} yorumun ortalaması ${rating.ratingValue} / 5. Yorumlar teslimden sonra müşterinin kendi cümleleriyle alındı; metne dokunulmadı.</p>
+  <p class="lead">${rating.reviewCount} yorumun ortalaması ${rating.ratingValue} / 5. Yorumlar teslimden sonra müşterinin kendi cümleleriyle alındı. Metne dokunulmadı.</p>
   <div class="prose">
     ${newest
       .map(
@@ -1290,10 +1335,106 @@ export function reviewsPage(reviews = site.reviews) {
 
 const reviewsPageDef = reviewsPage();
 
+// English mirror of the home Service block. The name is the visible H2 on the
+// English home page, so the schema never says more than the page.
+function enServiceLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${site.url}/en/#web-service`,
+    name: "Website design and development",
+    serviceType: "Website design and development",
+    description:
+      "Lara designs and builds fast, original websites and web applications for small businesses: visible on Google, readable by AI assistants and connected to WhatsApp.",
+    url: `${site.url}/en/#services`,
+    provider: { "@id": `${site.url}/#organization` },
+    areaServed: "TR",
+    availableChannel: {
+      "@type": "ServiceChannel",
+      serviceUrl: `${site.url}/en/#contact`,
+      availableLanguage: ["en", "tr"],
+    },
+    ...(site.priceFromAmount
+      ? {
+          offers: {
+            "@type": "AggregateOffer",
+            lowPrice: site.priceFromAmount,
+            priceCurrency: "TRY",
+            availability: "https://schema.org/InStock",
+            url: `${site.url}/en/#services`,
+          },
+        }
+      : {}),
+  };
+}
+
+function enServicesLd(name) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${site.url}/en/services/#webpage`,
+    name,
+    description:
+      "Web design, SEO, GEO/AEO, e-commerce, custom web software and website care from an independent studio.",
+    url: `${site.url}/en/services/`,
+    inLanguage: "en",
+    isPartOf: { "@id": `${site.url}/#website` },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: enServices.length,
+      itemListElement: enServices.map((service, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: service.name,
+        url: `${site.url}/en/services/#${service.id}`,
+      })),
+    },
+  };
+}
+
+function enAboutPageLd(name) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "@id": `${site.url}/en/about/#aboutpage`,
+    name,
+    url: `${site.url}/en/about/`,
+    description: `Who runs ${site.name}, how the studio works and what it does not guarantee.`,
+    inLanguage: "en",
+    isPartOf: { "@id": `${site.url}/#website` },
+    mainEntity: { "@id": `${site.url}/hakkimizda/#ali-ulu` },
+    datePublished: site.updated,
+    dateModified: site.updated,
+  };
+}
+
+function enWorkLd(name) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${site.url}/en/work/#webpage`,
+    name,
+    description: "Open-source products built by Ali Ulu and English articles published on other platforms.",
+    url: `${site.url}/en/work/`,
+    inLanguage: "en",
+    isPartOf: { "@id": `${site.url}/#website` },
+    about: enProducts.map((product) => ({
+      "@type": "SoftwareApplication",
+      name: product.name,
+      description: product.summary,
+      applicationCategory: "DeveloperApplication",
+      operatingSystem: "Cross-platform",
+      url: product.links[0].href,
+      author: { "@id": `${site.url}/hakkimizda/#ali-ulu` },
+    })),
+  };
+}
+
 export const pages = [
   {
     path: "/",
     file: "index.html",
+    altPath: "/en/",
     jsonLd: [professionalServiceLd(), serviceLd(), faqLd(homeFaq)],
     noscript: noJsStyles,
     scripts: ["/ora.js"],
@@ -1378,10 +1519,11 @@ export const pages = [
     body: onlineBody,
   },
   ...landings,
-  ...servicePages,
+  ...servicePages.map((p) => (p.path === "/hizmetler/" ? { ...p, altPath: "/en/services/" } : p)),
   {
     path: "/calismalar/",
     file: "calismalar/index.html",
+    altPath: "/en/work/",
     title: "Çalışmalar: açık kaynak projeler ve yazılar",
     description:
       "ai-ulu'nun kendi geliştirdiği yazılımlar: AI ajanları için doğrulama katmanı HUQAN, yerel hafıza aracı LEVH ve satış sistemi LeadScout.",
@@ -1394,6 +1536,7 @@ export const pages = [
   {
     path: "/hakkimizda/",
     file: "hakkimizda/index.html",
+    altPath: "/en/about/",
     title: "Ali Ulu ve ai-ulu: Lara'yı kim yürütüyor?",
     description: "Lara'yı kim yürütüyor, nasıl çalışıyor ve neyi garanti etmiyor? Ali Ulu'nun çalışma şekli, verdiği sözler, sınırları ve şeffaf kapsamı.",
     jsonLd: ({ h1Text }) => [aboutPageLd(h1Text), personLd()],
@@ -1404,7 +1547,7 @@ export const pages = [
     path: "/checkup/",
     file: "checkup/index.html",
     title: "Ücretsiz site ve GEO checkup",
-    description: "Siteniz açılıyor mu, Google ve ChatGPT onu okuyabiliyor mu? Ücretsiz site checkup'ı ve GEO skoru ile ölçün; kayıt gerekmez.",
+    description: "Siteniz açılıyor mu, Google ve ChatGPT onu okuyabiliyor mu? Ücretsiz site checkup'ı ve GEO skoru ile ölçün. Kayıt gerekmez.",
     scripts: ["/checkup.js"],
     crumbs: [{ href: "/", label: "Ana sayfa" }, { href: "/checkup/", label: "Checkup" }],
     body: checkupBody,
@@ -1435,6 +1578,57 @@ export const pages = [
     description: "Lara ile çalışırken geçerli genel koşullar: hizmet kapsamı, ödeme, fikri mülkiyet, teslim, revizyon, sorumluluk ve fesih.",
     crumbs: [{ href: "/", label: "Ana sayfa" }, { href: "/kullanim-sartlari/", label: "Kullanım şartları" }],
     body: termsBody,
+  },
+  // English section. Each page carries the Turkish page it mirrors in altPath,
+  // so hreflang, the language switch and the sitemap stay in step.
+  {
+    path: "/en/",
+    file: "en/index.html",
+    lang: "en",
+    altPath: "/",
+    title: "Websites that bring you customers",
+    description:
+      "Lara builds original, fast websites for small businesses: found on Google, readable by AI assistants and one tap from WhatsApp. Brochure sites from 5,000 ₺.",
+    jsonLd: [enServiceLd(), faqLd(enHomeFaq)],
+    styles: ["/postmark-form.css"],
+    body: enHomeBody,
+  },
+  {
+    path: "/en/services/",
+    file: "en/services/index.html",
+    lang: "en",
+    altPath: "/hizmetler/",
+    title: "Web design, SEO and software services",
+    description:
+      "Website design, SEO, GEO/AEO, e-commerce, custom web software and website care. Scope, deliverables and how a written quote works.",
+    jsonLd: ({ h1Text }) => [enServicesLd(h1Text)],
+    crumbs: [{ href: "/en/", label: "Home" }, { href: "/en/services/", label: "Services" }],
+    body: enServicesBody,
+  },
+  {
+    path: "/en/about/",
+    file: "en/about/index.html",
+    lang: "en",
+    altPath: "/hakkimizda/",
+    title: "About Ali Ulu, web designer and developer",
+    description:
+      "Who runs Lara, how the studio works, what it promises and what it does not. Design, code and copy from the same person.",
+    jsonLd: ({ h1Text }) => [enAboutPageLd(h1Text), personLd()],
+    crumbs: [{ href: "/en/", label: "Home" }, { href: "/en/about/", label: "About" }],
+    body: enAboutBody,
+  },
+  {
+    path: "/en/work/",
+    file: "en/work/index.html",
+    lang: "en",
+    altPath: "/calismalar/",
+    title: "Work: open-source products and articles",
+    description:
+      "Products built by Ali Ulu: HUQAN, a trust layer for AI agents; LEVH, local memory for AI tools; LeadScout, a local-business sales system.",
+    jsonLd: ({ h1Text }) => [enWorkLd(h1Text)],
+    styles: ["/work.css"],
+    crumbs: [{ href: "/en/", label: "Home" }, { href: "/en/work/", label: "Work" }],
+    body: enWorkBody,
   },
 ];
 

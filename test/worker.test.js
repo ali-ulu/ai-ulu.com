@@ -222,6 +222,17 @@ test("accepts phone number as reach", async () => {
   assert.equal(res.status, 200);
 });
 
+// The phone pattern is permissive on purpose, but punctuation alone used to
+// pass: "+++++++" satisfied the character class and stored an unusable lead.
+test("rejects a reach that is punctuation without digits", async () => {
+  const env = makeEnv();
+  for (const reach of ["+++++++", ".......", "() () ()", "---------"]) {
+    const res = await worker.fetch(post({ name: "Ali", reach }), env);
+    assert.equal(res.status, 422, `${reach} must not pass as a phone number`);
+  }
+  assert.equal(env.DB.leads.length, 0, "nothing may be stored for an unusable reach");
+});
+
 test("rate limits after max submissions from one IP", async () => {
   const env = makeEnv();
   for (let i = 0; i < 5; i++) {
@@ -808,6 +819,20 @@ test("report queue rejects a missing or wrong token", async () => {
   const env = makeEnv({ REPORT_QUEUE_TOKEN: "s3cret-token" });
   assert.equal((await worker.fetch(queueRequest(), env)).status, 401);
   assert.equal((await worker.fetch(queueRequest({ authorization: "Bearer yanlis" }), env)).status, 401);
+});
+
+// A token is the only lock on the two owner endpoints, so guessing has to cost
+// something. The budget is per IP and generous enough for the report builder.
+test("token endpoints budget repeated guesses", async () => {
+  const env = makeEnv({ REPORT_QUEUE_TOKEN: "s3cret-token" });
+  let last;
+  for (let i = 0; i < 121; i += 1) {
+    last = await worker.fetch(queueRequest({ authorization: "Bearer yanlis" }), env);
+  }
+  assert.equal(last.status, 429, "the 121st guess within an hour must be refused");
+
+  const ok = await worker.fetch(queueRequest({ authorization: "Bearer s3cret-token" }), env);
+  assert.equal(ok.status, 429, "the same IP stays limited even with the right token");
 });
 
 test("report queue returns only checkup leads and parses the tag", async () => {

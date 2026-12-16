@@ -60,12 +60,12 @@ test("review text is escaped, not injected", () => {
 });
 
 test("the work page stops claiming there are no references once reviews exist", () => {
-  assert.match(workBody(), /müşteri referansı henüz yok/, "empty state is honest");
+  assert.match(workBody(), /[Mm]üşteri referansı henüz yok/, "empty state is honest");
   const saved = site.reviews;
   try {
     site.reviews = [{ author: "Elif K.", rating: 5, date: "2026-12-20", body: "Yayında." }];
     const html = workBody();
-    assert.doesNotMatch(html, /müşteri referansı henüz yok/, "the stale claim is gone");
+    assert.doesNotMatch(html, /[Mm]üşteri referansı henüz yok/, "the stale claim is gone");
     assert.match(html, /href="\/yorumlar\/"/, "the intro points at the reviews page");
   } finally {
     site.reviews = saved;

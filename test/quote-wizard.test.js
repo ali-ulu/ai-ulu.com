@@ -100,7 +100,7 @@ test("buildScopeSummary formats single, multi-select, timeline, budget, URL and 
   });
   assert.match(summary, /Hizmet: E-ticaret/);
   assert.match(summary, /Hedefler: Sıfırdan online satış mağazası açmak, Sepet, ödeme veya mobil satış akışını düzeltmek/);
-  assert.match(summary, /51–500 ürün/);
+  assert.match(summary, /51-500 ürün/);
   assert.match(summary, /Sanal POS \/ Online ödeme, Kargo entegrasyonu/);
   assert.match(summary, /1 ay içinde/);
   assert.match(summary, /25\.000-50\.000/);

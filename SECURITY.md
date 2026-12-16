@@ -24,6 +24,12 @@ reply within a few days.
   `/api/lead` uses a 16 KB cap, `/api/hit` 2 KB, `/api/error` 4 KB.
 - `/api/lead` also enforces a JSON content type, a honeypot, and a per-IP rate
   limit that fails closed.
+- `/api/checkup` only accepts a public hostname (no IP literals, no internal
+  names) and follows redirects by hand, one hop at a time, so a site being
+  measured cannot bounce the fetch to a private address, a non-web port or a
+  URL with credentials.
+- `/api/rapor-kuyrugu` and `/api/bot-hits` compare the bearer token in constant
+  time, return 404 until a token exists, and budget guessing attempts per IP.
 - `/api/hit` and `/api/error` each have their own per-IP hourly budget under a
   separate key, so analytics and error reporting cannot exhaust the lead budget
   or each other. The error budget fails open on a limiter outage so a report is
@@ -42,8 +48,9 @@ reply within a few days.
 - [ ] **Lead CAPTCHA (Turnstile).** `turnstileOk` returns `true` when
       `TURNSTILE_SECRET` is unset, so the CAPTCHA is **off** until you set both the
       Worker secret and the site key. This is deliberate (the form keeps working
-      until then), but it means the live posture depends on a deployment fact. To
-      switch it on: `wrangler secret put TURNSTILE_SECRET` and set
+      until then), but it means the live posture depends on a deployment fact; the
+      Worker logs a warning the first time it accepts a lead without the secret.
+      To switch it on: `wrangler secret put TURNSTILE_SECRET` and set
       `turnstileSiteKey` in `src/site/config.mjs`, then redeploy. Verify with
       `wrangler secret list` and by confirming the widget renders on the live form.
 - [ ] **D1 retention.** Confirm the daily cron runs (`wrangler tail` shows the

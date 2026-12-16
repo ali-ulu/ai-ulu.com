@@ -19,7 +19,7 @@ export const faq = {
     {
       tab: "Süre",
       q: "Bir site ne kadar sürede hazır olur?",
-      a: "Tanıtım sitesi en fazla 3 günde yayında. Büyük siteler ve uygulamalar daha uzun sürer; takvim teklifte yazılıdır.",
+      a: "Tanıtım sitesi en fazla 3 günde yayında. Büyük siteler ve uygulamalar daha uzun sürer. Takvim teklifte yazılıdır.",
     },
     {
       tab: "Fiyat",
@@ -49,27 +49,27 @@ export const faq = {
     {
           "tab": "ChatGPT",
           "q": "ChatGPT Business Hub ile ChatGPT Business aynı mı?",
-          "a": "Hayır. ChatGPT Business ekiplerin kullandığı ücretli çalışma alanıdır. Business Hub ise uygun işletmelerin ChatGPT'deki profilini talep edip bilgilerini yönetebildiği ayrı bir arayüzdür. Uygun bir profili talep etmek için reklam hesabı veya ChatGPT Enterprise sözleşmesi gerekmez; sahiplik ve kimlik doğrulaması gerekir."
+          "a": "Hayır. ChatGPT Business ekiplerin kullandığı ücretli çalışma alanıdır. Business Hub ise uygun işletmelerin ChatGPT'deki profilini talep edip bilgilerini yönetebildiği ayrı bir arayüzdür. Uygun bir profili talep etmek için reklam hesabı veya ChatGPT Enterprise sözleşmesi gerekmez. Sahiplik ve kimlik doğrulaması gerekir."
     },
     {
           "tab": "ChatGPT",
           "q": "Türkiye'deki işletmeler ChatGPT'de profil talep edebilir mi?",
-          "a": "Evet — 29 Kasım 2026 itibarıyla Türkiye'den, web sitesi olan çevrimiçi hizmet ve e-ticaret işletmelerinde Business Hub'da yeni profil ekleme seçeneği açılıyor. Yerel mağaza ve restoranlar için hâlâ yalnızca mevcut ABD listelemeleri geçerli. En sık takılınan adım belge aşaması (Persona): kimlik, işletme kayıt belgesi ve temsil yetkisi isteniyor; bunları önceden hazırlayın. Ayrıntılı kurulum blogda.",
+          "a": "Evet. 29 Kasım 2026 itibarıyla Türkiye'den, web sitesi olan çevrimiçi hizmet ve e-ticaret işletmelerinde Business Hub'da yeni profil ekleme seçeneği açılıyor. Yerel mağaza ve restoranlar için hâlâ yalnızca mevcut ABD listelemeleri geçerli. En sık takılınan adım belge aşaması (Persona): kimlik, işletme kayıt belgesi ve temsil yetkisi isteniyor; bunları önceden hazırlayın. Ayrıntılı kurulum blogda.",
     },
     {
           "tab": "ChatGPT",
           "q": "ChatGPT Business Hub kurulumu nasıl yapılır?",
-          "a": "ChatGPT'de Business Hub'ı açıp işletmenizi adıyla ararsınız; eşleşen listeleme varsa seçip sahiplik doğrulamasını (telefon, e-posta, alan adı veya Shopify) tamamlarsınız. OpenAI talebi inceler ve e-postayla karar verir. Ardından Persona ile kimlik doğrulaması gerekir; bilgi güncelleme ve içgörüler bu onaydan sonra açılır. Adım adım anlatım blogdaki kurulum rehberinde."
+          "a": "ChatGPT'de Business Hub'ı açıp işletmenizi adıyla ararsınız; eşleşen listeleme varsa seçip sahiplik doğrulamasını (telefon, e-posta, alan adı veya Shopify) tamamlarsınız. OpenAI talebi inceler ve e-postayla karar verir. Ardından Persona ile kimlik doğrulaması gerekir. Bilgi güncelleme ve içgörüler bu onaydan sonra açılır. Adım adım anlatım blogdaki kurulum rehberinde."
     },
     {
           "tab": "ChatGPT",
           "q": "Business Agent Türkiye'de kullanılabiliyor mu?",
-          "a": "Şu anda Business Agent, web sitesi bulunan uygun e-ticaret ve çevrimiçi hizmet işletmeleri için ABD'de sunuluyor. Türkiye'den Business Hub işletme profili talep edebilmek, Business Agent özelliğine de erişilebileceği anlamına gelmez."
+          "a": "Şu anda Business Agent, web sitesi bulunan uygun e-ticaret ve çevrimiçi hizmet işletmeleri için ABD'de sunuluyor. Türkiye'den Business Hub işletme profili talep edebilmek, Business Agent özelliğine de erişebileceğinizi göstermez."
     },
     {
           "tab": "Görünürlük",
           "q": "ChatGPT'de işletme profili açmak daha üst sırada çıkmamı sağlar mı?",
-          "a": "Hayır. Profil talebi işletme bilgilerinizi yönetmenizi ve toplulaştırılmış etkileşim verilerini görmenizi sağlar; ChatGPT'nin bağımsız önerilerini kontrol etmez. OpenAI daha yüksek görünürlük veya satış garantisi vermiyor."
+          "a": "Hayır. Profil talebi işletme bilgilerinizi yönetmenizi ve toplulaştırılmış etkileşim verilerini görmenizi sağlar. ChatGPT'nin bağımsız önerilerini kontrol etmez. OpenAI daha yüksek görünürlük veya satış garantisi vermiyor."
     },
     {
           "tab": "Gizlilik",
@@ -129,6 +129,7 @@ export const footerLinks = [
   { href: "/sablonlar/", label: "Örnek tasarımlar" },
   { href: "/blog/", label: "Blog" },
   { href: "/afyon-web-tasarim/", label: "Afyon web tasarım" },
+  { href: "/istanbul-web-tasarim/", label: "İstanbul web tasarım" },
   { href: "/kurumsal-web-tasarim/", label: "Kurumsal web tasarım" },
   { href: "/online-web-tasarim/", label: "Online web tasarım" },
   { href: "/checkup/", label: "Ücretsiz site testi" },
@@ -167,5 +168,6 @@ export const moreCities = [
   { name: "Adana", href: "/adana-web-tasarim/" },
   { name: "Eskişehir", href: "/eskisehir-web-tasarim/" },
   { name: "Denizli", href: "/denizli-web-tasarim/" },
+  { name: "Diyarbakır", href: "/diyarbakir-web-tasarim/" },
   { name: "Alanya", href: "/alanya-web-tasarim/" },
 ];

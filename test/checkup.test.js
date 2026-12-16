@@ -8,8 +8,76 @@ test("parseHost accepts public domains, our own site, and strips URL parts", () 
 });
 
 test("parseHost rejects IPs, internal names and garbage", () => {
-  for (const bad of ["127.0.0.1", "http://169.254.169.254/", "localhost", "intranet", "printer.local", "[::1]", "", "a b.com"]) {
+  for (const bad of ["127.0.0.1", "http://169.254.169.254/", "localhost", "intranet", "printer.local",
+    "mail.corp", "db.internal", "staging.test", "[::1]", "", "a b.com"]) {
     assert.equal(parseHost(bad), null, bad);
+  }
+});
+
+// The checkup fetches whatever host a stranger types, so a redirect is a second
+// attacker-chosen URL. Following it blindly turned the tool into an open proxy
+// that any public site could point at a private address or a non-web port.
+// The stub honours the request's redirect mode like a real fetch, otherwise a
+// "follow" regression would go unnoticed.
+function stubFetch(handler) {
+  const realFetch = globalThis.fetch;
+  const seen = [];
+  globalThis.fetch = async (req, init) => {
+    let url = typeof req === "string" ? req : req.url;
+    const mode = init?.redirect ?? (typeof req === "string" ? "follow" : req.redirect);
+    for (let hop = 0; hop < 5; hop += 1) {
+      seen.push(url);
+      const res = await handler(url, req, init);
+      if (mode !== "follow" || res.status < 300 || res.status > 399) return res;
+      const location = res.headers.get("location");
+      if (!location) return res;
+      url = new URL(location, url).href;
+    }
+    return new Response("too many redirects", { status: 508 });
+  };
+  return { seen, restore: () => { globalThis.fetch = realFetch; } };
+}
+
+test("a redirect to a private address is never requested", async () => {
+  const stub = stubFetch(() => new Response(null, {
+    status: 302,
+    headers: { location: "http://169.254.169.254/latest/meta-data/" },
+  }));
+  try {
+    await collect("example.com", {});
+    assert.equal(stub.seen.some((u) => u.includes("169.254.169.254")), false,
+      "the metadata address must never be fetched");
+  } finally {
+    stub.restore();
+  }
+});
+
+test("a redirect to a non-web port is not followed", async () => {
+  const stub = stubFetch(() => new Response(null, {
+    status: 302,
+    headers: { location: "http://example.com:8080/admin" },
+  }));
+  try {
+    await collect("example.com", {});
+    assert.equal(stub.seen.some((u) => u.includes(":8080")), false,
+      "only ports 80 and 443 may be fetched");
+  } finally {
+    stub.restore();
+  }
+});
+
+test("a redirect to another public page is still followed", async () => {
+  const stub = stubFetch((url) => (url.startsWith("https://example.com/")
+    ? new Response(null, { status: 301, headers: { location: "https://www.example.com/" } })
+    : new Response("<html><head><title>t</title></head><body><h1>x</h1></body></html>",
+      { status: 200, headers: { "content-type": "text/html" } })));
+  try {
+    const data = await collect("example.com", {});
+    assert.equal(stub.seen.includes("https://www.example.com/"), true,
+      "a moved site must still be measured at its new address");
+    assert.equal(data.page.ok, true);
+  } finally {
+    stub.restore();
   }
 });
 

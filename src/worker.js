@@ -66,20 +66,30 @@ function crossOrigin(request) {
 }
 
 // Validates an e-mail OR a phone-ish reach string. Kept permissive on purpose:
-// users type either one and we only need a way to reply.
+// users type either one and we only need a way to reply. Punctuation alone
+// ("+++...") used to pass as a phone, so at least seven digits are required.
 function validReach(value) {
   const v = value.trim();
   if (v.length < 5 || v.length > 160) return false;
   const email = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const phone = /^[+()\d\s.-]{7,}$/;
-  return email.test(v) || phone.test(v);
+  return email.test(v) || (phone.test(v) && v.replace(/\D/g, "").length >= 7);
 }
 
 // Cloudflare Turnstile check. Skipped entirely when TURNSTILE_SECRET is not set,
-// so the form keeps working (honeypot + rate limit) until the secret is added.
+// so the form keeps working (honeypot + rate limit) until the secret is added —
+// but that silent downgrade is logged once per isolate, so a deploy that forgets
+// the secret shows up in Workers Logs instead of quietly losing the CAPTCHA.
 // Fails closed: a verification error is treated as a failed challenge.
+let turnstileMissingLogged = false;
 async function turnstileOk(env, request, token) {
-  if (!env.TURNSTILE_SECRET) return true;
+  if (!env.TURNSTILE_SECRET) {
+    if (!turnstileMissingLogged) {
+      turnstileMissingLogged = true;
+      console.warn("TURNSTILE_SECRET is not set: lead submissions run without a CAPTCHA (honeypot and rate limit only).");
+    }
+    return true;
+  }
   if (!token) return false;
   try {
     const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
@@ -102,13 +112,12 @@ function clientIp(request) {
   return request.headers.get("cf-connecting-ip") || "unknown";
 }
 
-async function rateLimited(env, ip) {
-  const windowMinutes = Number(env.RATE_LIMIT_WINDOW_MINUTES || 15);
-  const maxSubs = Number(env.RATE_LIMIT_MAX_SUBMISSIONS || 5);
+// One row per budget key in the shared rate_limits table. Every caller passes
+// its own key prefix, so a visitor browsing many pages cannot exhaust the lead
+// budget and a checkup cannot exhaust the page-view one.
+async function overBudget(env, key, windowMs, max) {
   const now = Date.now();
-  const windowMs = windowMinutes * 60 * 1000;
   const windowStart = now - windowMs;
-
   const row = await env.DB.prepare(
     `INSERT INTO rate_limits (ip, window_started_at, submissions, updated_at)
      VALUES (?1, ?2, 1, ?2)
@@ -116,48 +125,27 @@ async function rateLimited(env, ip) {
        window_started_at = CASE WHEN rate_limits.window_started_at < ?3 THEN ?2 ELSE rate_limits.window_started_at END,
        submissions = CASE WHEN rate_limits.window_started_at < ?3 THEN 1 ELSE rate_limits.submissions + 1 END,
        updated_at = ?2
-     RETURNING submissions, window_started_at`
-  ).bind(ip, now, windowStart).first();
-
-  return row && row.submissions > maxSubs;
+     RETURNING submissions`
+  ).bind(key, now, windowStart).first();
+  return Boolean(row && row.submissions > max);
 }
 
-// Page-view counter. Shares the rate_limits table but under a separate key, so a
-// visitor browsing many pages cannot exhaust the lead-submission budget.
+const HOUR_MS = 60 * 60 * 1000;
+
+function rateLimited(env, ip) {
+  const windowMinutes = Number(env.RATE_LIMIT_WINDOW_MINUTES || 15);
+  const max = Number(env.RATE_LIMIT_MAX_SUBMISSIONS || 5);
+  return overBudget(env, ip, windowMinutes * 60 * 1000, max);
+}
+
+// Page-view counter, kept apart from the lead-submission budget.
 const HIT_MAX_PER_HOUR = 200;
-async function hitRateLimited(env, ip) {
-  const now = Date.now();
-  const windowStart = now - 60 * 60 * 1000;
-  const row = await env.DB.prepare(
-    `INSERT INTO rate_limits (ip, window_started_at, submissions, updated_at)
-     VALUES (?1, ?2, 1, ?2)
-     ON CONFLICT(ip) DO UPDATE SET
-       window_started_at = CASE WHEN rate_limits.window_started_at < ?3 THEN ?2 ELSE rate_limits.window_started_at END,
-       submissions = CASE WHEN rate_limits.window_started_at < ?3 THEN 1 ELSE rate_limits.submissions + 1 END,
-       updated_at = ?2
-     RETURNING submissions`
-  ).bind(`hit:${ip}`, now, windowStart).first();
-  return row && row.submissions > HIT_MAX_PER_HOUR;
-}
+const hitRateLimited = (env, ip) => overBudget(env, `hit:${ip}`, HOUR_MS, HIT_MAX_PER_HOUR);
 
-// Client-error reports. Same shape as the page-view budget, under its own key,
-// so a broken page cannot fill the log without limit while a limiter outage
-// still lets the report through (handleError swallows a thrown error).
+// Client-error reports. handleError swallows a thrown error, so a limiter outage
+// still lets the report through.
 const ERROR_MAX_PER_HOUR = 60;
-async function errorRateLimited(env, ip) {
-  const now = Date.now();
-  const windowStart = now - 60 * 60 * 1000;
-  const row = await env.DB.prepare(
-    `INSERT INTO rate_limits (ip, window_started_at, submissions, updated_at)
-     VALUES (?1, ?2, 1, ?2)
-     ON CONFLICT(ip) DO UPDATE SET
-       window_started_at = CASE WHEN rate_limits.window_started_at < ?3 THEN ?2 ELSE rate_limits.window_started_at END,
-       submissions = CASE WHEN rate_limits.window_started_at < ?3 THEN 1 ELSE rate_limits.submissions + 1 END,
-       updated_at = ?2
-     RETURNING submissions`
-  ).bind(`err:${ip}`, now, windowStart).first();
-  return row && row.submissions > ERROR_MAX_PER_HOUR;
-}
+const errorRateLimited = (env, ip) => overBudget(env, `err:${ip}`, HOUR_MS, ERROR_MAX_PER_HOUR);
 
 // Each checkup makes eight outbound requests, so it keeps its own per-IP budget,
 // separate from the lead form. Ten was too tight for the tool's own audience: a
@@ -165,20 +153,13 @@ async function errorRateLimited(env, ip) {
 // their site with a competitor's hits the wall on the third try. Thirty still
 // bounds the outbound fan-out at 240 requests per IP per hour.
 const CHECKUP_MAX_PER_HOUR = 30;
-async function checkupRateLimited(env, ip) {
-  const now = Date.now();
-  const windowStart = now - 60 * 60 * 1000;
-  const row = await env.DB.prepare(
-    `INSERT INTO rate_limits (ip, window_started_at, submissions, updated_at)
-     VALUES (?1, ?2, 1, ?2)
-     ON CONFLICT(ip) DO UPDATE SET
-       window_started_at = CASE WHEN rate_limits.window_started_at < ?3 THEN ?2 ELSE rate_limits.window_started_at END,
-       submissions = CASE WHEN rate_limits.window_started_at < ?3 THEN 1 ELSE rate_limits.submissions + 1 END,
-       updated_at = ?2
-     RETURNING submissions`
-  ).bind(`chk:${ip}`, now, windowStart).first();
-  return row && row.submissions > CHECKUP_MAX_PER_HOUR;
-}
+const checkupRateLimited = (env, ip) => overBudget(env, `chk:${ip}`, HOUR_MS, CHECKUP_MAX_PER_HOUR);
+
+// Token-guarded endpoints. The constant-time compare is what protects them; the
+// budget only slows a brute-force attempt down. 120/hour leaves room for the
+// report builder polling the queue every 30 seconds.
+const TOKEN_MAX_PER_HOUR = 120;
+const tokenRateLimited = (env, ip) => overBudget(env, `tok:${ip}`, HOUR_MS, TOKEN_MAX_PER_HOUR);
 
 async function handleCheckup(request, env) {
   if (request.method !== "GET") return json({ error: "Yöntem desteklenmiyor." }, 405);
@@ -572,10 +553,27 @@ function sameToken(a, b) {
   return diff === 0;
 }
 
+// Guessing the token is the only way into the two owner endpoints, so the
+// attempt itself is budgeted. A limiter outage must not open the door: it
+// answers 503 instead of skipping the check.
+async function tokenGuard(request, env) {
+  let limited;
+  try {
+    limited = await tokenRateLimited(env, clientIp(request));
+  } catch (err) {
+    console.error("token rate limit failed", err);
+    return json({ error: "Şu anda yanıt verilemiyor. Lütfen biraz sonra tekrar deneyin." }, 503);
+  }
+  return limited ? json({ error: "Çok fazla deneme." }, 429) : null;
+}
+
 async function handleReportQueue(request, env) {
   if (request.method !== "GET") return json({ error: "Yöntem desteklenmiyor." }, 405);
   const token = env.REPORT_QUEUE_TOKEN;
   if (!token) return json({ error: "Kuyruk kapalı." }, 404);
+
+  const limited = await tokenGuard(request, env);
+  if (limited) return limited;
 
   const auth = request.headers.get("authorization") || "";
   if (!sameToken(auth.replace(/^Bearer\s+/i, ""), token)) return json({ error: "Yetkisiz." }, 401);
@@ -620,6 +618,9 @@ async function handleBotHits(request, env) {
   if (request.method !== "GET") return json({ error: "Yöntem desteklenmiyor." }, 405);
   const token = env.BOT_LOG_TOKEN || env.REPORT_QUEUE_TOKEN;
   if (!token) return json({ error: "Kayıt kapalı." }, 404);
+
+  const limited = await tokenGuard(request, env);
+  if (limited) return limited;
 
   const auth = request.headers.get("authorization") || "";
   if (!sameToken(auth.replace(/^Bearer\s+/i, ""), token)) return json({ error: "Yetkisiz." }, 401);

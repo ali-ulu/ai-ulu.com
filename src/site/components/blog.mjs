@@ -158,7 +158,7 @@ export const blogIndexBody = () => `<section class="s bl">
     <header class="bl-head">
       <p class="eyebrow">Blog</p>
       <h1>Web sitesi, arama ve <em>müşteri</em> üzerine notlar</h1>
-      <p class="lead">Teklif almadan önce bilmeniz gerekenler: fiyatı ne belirler, site ne zaman gerekir, aramada nasıl görünürsünüz. Uydurma istatistik yok; her yazı kendi başına okunur.</p>
+      <p class="lead">Teklif almadan önce bilmeniz gerekenler: fiyatı ne belirler, site ne zaman gerekir, aramada nasıl görünürsünüz. Uydurma istatistik yok. Her yazı kendi başına okunur.</p>
     </header>
     <ul class="bl-list">
       ${byDateDesc.map((p) => `<li>

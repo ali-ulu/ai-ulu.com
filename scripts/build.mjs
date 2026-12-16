@@ -196,6 +196,11 @@ async function build() {
 /tr/                 /             301
 /frame_              /             301
 /frame_/             /             301
+# English section: bare paths land on the trailing-slash page
+/en                  /en/            301
+/en/services         /en/services/   301
+/en/about            /en/about/      301
+/en/work             /en/work/       301
 `,
   );
 
@@ -238,9 +243,21 @@ async function build() {
   await write(`${site.indexNowKey}.txt`, `${site.indexNowKey}\n`);
 
   const paths = [...pages.map((p) => p.path), "/sablonlar/"];
+  // hreflang pairs come from the page objects, so the sitemap cannot drift from
+  // the <link rel="alternate"> tags the pages carry.
+  const pairOf = new Map();
+  for (const p of pages) {
+    if (!p.altPath) continue;
+    pairOf.set(p.path, { tr: p.lang === "en" ? p.altPath : p.path, en: p.lang === "en" ? p.path : p.altPath });
+  }
+  const altLinks = (path) => {
+    const pair = pairOf.get(path);
+    if (!pair) return "";
+    return `\n    <xhtml:link rel="alternate" hreflang="tr" href="${site.url}${pair.tr}"/>\n    <xhtml:link rel="alternate" hreflang="en" href="${site.url}${pair.en}"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="${site.url}${pair.tr}"/>`;
+  };
   await write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${paths.map((p) => `  <url><loc>${site.url}${p}</loc><lastmod>${lastmod(p)}</lastmod></url>`).join("\n")}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${paths.map((p) => `  <url><loc>${site.url}${p}</loc>${altLinks(p)}<lastmod>${lastmod(p)}</lastmod></url>`).join("\n")}
 </urlset>
 `);
 
@@ -318,10 +335,17 @@ ${feedItems}
 - [Adana web tasarım](${site.url}/adana-web-tasarim/): tarım, gıda ve tekstil firmaları için katalog ve teklif sitesi
 - [Eskişehir web tasarım](${site.url}/eskisehir-web-tasarim/): kafe, kurs ve küçük işletmeler için hızlı tek sayfa site
 - [Denizli web tasarım](${site.url}/denizli-web-tasarim/): havlu tekstili ihracatçıları ve Pamukkale otelleri için site
+- [Diyarbakır web tasarım](${site.url}/diyarbakir-web-tasarim/): bazalt-mermer, gıda ve turizm işletmeleri için site
 - [Alanya web tasarım](${site.url}/alanya-web-tasarim/): otel, tur ve yabancı yerleşikler için çok dilli site
 - [SSS](${site.url}/sss/): fiyat, süre, sahiplik ve görünürlük hakkında en çok sorulan sorular
 - [Gizlilik ve KVKK](${site.url}/gizlilik/)
 - [Kullanım şartları](${site.url}/kullanim-sartlari/): hizmet kapsamı, ödeme, fikri mülkiyet ve sorumluluk
+
+## English pages
+- [Home](${site.url}/en/): the studio, services, process, FAQ and contact form in English
+- [Services](${site.url}/en/services/): website design, SEO, GEO/AEO, e-commerce, custom software and care
+- [About](${site.url}/en/about/): who runs the studio, how it works and what it does not promise
+- [Work](${site.url}/en/work/): open-source products and English articles
 
 ## Blog kategorileri
 ${blogCategories.map((c) => `- [${c.title}](${site.url}/blog/${c.slug}/): ${c.description}`).join("\n")}
