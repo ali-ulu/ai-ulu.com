@@ -15,7 +15,7 @@ export function quoteWizardLd() {
     "@id": `${site.url}/teklif-hesapla/#quote-wizard`,
     name: `Teklif ve kapsam sihirbazı · ${site.name}`,
     url: `${site.url}/teklif-hesapla/`,
-    description: "İhtiyacınızı 6 kısa adımda netleştirin; kapsamınıza göre yazılı teklif alın.",
+    description: "İhtiyacınızı 6 kısa adımda netleştirin. Kapsamınıza göre yazılı teklif alın.",
     inLanguage: site.lang,
     isPartOf: { "@id": `${site.url}/#website` },
   };
@@ -36,7 +36,7 @@ export function quoteWizardBody() {
   <div class="qw-wrap">
     <p class="eyebrow">Kapsam ve teklif</p>
     <h1 id="qw-heading">İhtiyacınızı <em>6 kısa adımda</em> netleştirin</h1>
-    <p class="lead">İlk adımda form doldurmanız gerekmez. Önce ihtiyacınızı ve kapsamı seçin; iletişim bilginizi yalnızca en sonda isteyelim.</p>
+    <p class="lead">İlk adımda form doldurmanız gerekmez. Önce ihtiyacınızı ve kapsamı seçin. İletişim bilginizi yalnızca en sonda isteyelim.</p>
 
     <div id="qw-checkup-banner" class="qw-banner" hidden role="status" aria-live="polite"></div>
 
@@ -85,7 +85,7 @@ export function quoteWizardBody() {
       <ul>
         <li><strong>Net kapsam:</strong> Boş bir mesaj kutusu yerine temel kararları önceden netleştirerek ilk görüşmede vakit kazandırır.</li>
         <li><strong>Şeffaf fiyatlandırma:</strong> Doğrulanmış başlangıç fiyatı yalnızca tanıtım siteleri (${escapeHtml(site.priceFrom)}) içindir; diğer hizmetlerde kesin ücret kapsam görüşmesinden sonra yazılı verilir.</li>
-        <li><strong>Veri gizliliği:</strong> Hizmet ve adım geçişleri yalnızca anonim sayaç olarak ölçülür; adım cevaplarınız ve iletişim bilgileriniz siz gönder butonuna basmadan kaydedilmez. <a href="/gizlilik/">Gizlilik ve KVKK</a>.</li>
+        <li><strong>Veri gizliliği:</strong> Hizmet ve adım geçişleri yalnızca anonim sayaç olarak ölçülür. Adım cevaplarınız ve iletişim bilgileriniz siz gönder butonuna basmadan kaydedilmez. <a href="/gizlilik/">Gizlilik ve KVKK</a>.</li>
       </ul>
     </aside>
   </div>

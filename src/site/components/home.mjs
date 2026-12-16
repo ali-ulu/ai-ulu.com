@@ -32,14 +32,14 @@ export const noJsStyles = `<noscript><style>
 const hero = `<section class="hero" id="c0" data-enter aria-labelledby="hero-title">
   <div class="hero-panel">
     <h1 id="hero-title">Müşteri getiren <em>web siteleri</em></h1>
-    <ul class="hero-list" aria-label="Neler dahil">
+    <ul class="hero-list" aria-label="Neler dâhil">
       <li>Özgün tasarım</li>
       <li>Google'da görünürlük</li>
       <li>Yapay zekâ aramaları</li>
       <li>Tek dokunuşla iletişim</li>
     </ul>
     <div class="hero-foot">
-      <p>Sıfırdan tasarlanan, aranınca bulunan, WhatsApp'a bağlı siteler kuruyoruz. Tanıtım sitesi 5.000 ₺'den; en fazla 3 günde yayında. Görüşmeden sonra 24 saat içinde yazılı teklif.</p>
+      <p>Sıfırdan tasarlanan, aranınca bulunan, WhatsApp'a bağlı siteler kuruyoruz. Tanıtım sitesi 5.000 ₺'den. En fazla 3 günde yayında. Görüşmeden sonra 24 saat içinde yazılı teklif.</p>
       <div class="cta">
         <a class="btn" href="${waTalk}" rel="noopener">Ücretsiz 30 dakikalık görüşme <span class="dot" aria-hidden="true"></span></a>
         <a class="btn ghost" href="/teklif-hesapla/">6 adımda teklifini oluştur</a>
@@ -55,7 +55,7 @@ const film = `<div id="film">
   <div class="stage">
     <video id="gl" muted playsinline preload="none" poster="/img/film-start.webp" aria-hidden="true"></video>
 ${hero}
-    <img class="poster" src="/img/film.webp" width="1280" height="720" alt="Amber ve siyah kod parçalarından kurulmuş tenteli minyatür bir dükkan vitrini ve yanında aynı vitrini web sitesi olarak gösteren bir telefon" decoding="async" loading="lazy">
+    <img class="poster" src="/img/film.webp" width="1280" height="720" alt="Amber ve siyah kod parçalarından kurulmuş tenteli minyatür bir dükkân vitrini ve yanında aynı vitrini web sitesi olarak gösteren bir telefon" decoding="async" loading="lazy">
 
     <div class="ch" id="c1" data-a=".1" data-b=".34">
       <h2>Her satır <em>sizin için</em> yazılır.</h2>
@@ -97,7 +97,7 @@ const why = `<section class="s split" id="neden" aria-labelledby="neden-title">
     <p class="lead">"Yapay zekâ ile bedava yaparım" diyenlere <a href="/blog/yapay-zeka-ile-web-sitesi-yapmak/">kısa cevabımız</a>.</p>
   </div>
   <ul class="points">
-    <li><h3>Doğru metin, doğru müşteri</h3><p>Araç işinizi ve müşterinizi bilmez; arayan kişinin duymak istediği cümleyi biz yazarız.</p></li>
+    <li><h3>Doğru metin, doğru müşteri</h3><p>Araç işinizi ve müşterinizi bilmez. Arayan kişinin duymak istediği cümleyi biz yazarız.</p></li>
     <li><h3>Siteniz sizin</h3><p>Alan adı, kod ve içerik sizin adınıza teslim edilir.</p></li>
     <li><h3>Yayından sonra da çalışır</h3><p>Hızı, görünürlüğü ve dönüşümü ölçer, gerektiğinde düzeltiriz.</p></li>
   </ul>
@@ -130,8 +130,8 @@ const shortFaq = `<section class="s split" id="sorular" aria-labelledby="sorular
 const packages = `<section class="s" id="paketler" aria-labelledby="paketler-title">
   <div class="pk-head">
     <h2 id="paketler-title">Paketi seçin, <em>net teklif</em> alın.</h2>
-    <p class="lead"><a href="/hizmetler/">Tüm hizmetleri inceleyin</a> — SEO, GEO, e-ticaret, özel yazılım ve bakım.</p>
-    <p class="lead">${site.priceFrom ? `Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; kalan kapsam projeye göre netleşir.` : "Fiyat listesi yok; her proje kendi kapsamıyla fiyatlanır."} Fiyatı neyin belirlediğini <a href="/blog/web-sitesi-fiyatini-ne-belirler/">rehberde</a> anlattık.</p>${site.serviceAreas.length ? `
+    <p class="lead"><a href="/hizmetler/">Tüm hizmetleri inceleyin</a>: SEO, GEO, e-ticaret, özel yazılım ve bakım.</p>
+    <p class="lead">${site.priceFrom ? `Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; kalan kapsam projeye göre netleşir.` : "Fiyat listesi yok. Her proje kendi kapsamıyla fiyatlanır."} Fiyatı neyin belirlediğini <a href="/blog/web-sitesi-fiyatini-ne-belirler/">rehberde</a> anlattık.</p>${site.serviceAreas.length ? `
     <p class="pk-areas">Şehir bazlı çalışma için <a href="/online-web-tasarim/">online web tasarım</a>, <a href="/afyon-web-tasarim/">Afyon web tasarım</a> ve <a href="/istanbul-web-tasarim/">İstanbul web tasarım</a> sayfalarına bakın.</p>` : ""}
   </div>
   <div class="grid g3">

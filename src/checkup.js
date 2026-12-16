@@ -327,13 +327,13 @@ export function evaluate(d) {
       return { reachable: null, score: null, grade: null, categories: [], speed: null,
         checks: [check("erisim", "Site ölçülemedi", 0, null,
           `Sunucu isteğimizi ${code} ile reddetti. Bu genelde bot koruması (Cloudflare, WAF) ya da hız sınırıdır; site tarayıcıda açılıyor olabilir. Otomatik test yapamadım.`,
-          "Bu bir hata değil, ölçüm engeli. Güvenlik duvarınızın arama botlarına izin verdiğini kontrol edin ya da tam raporu elle isteyin.")] };
+          "Bu bir ölçüm engeli. Güvenlik duvarınızın arama botlarına izin verdiğini kontrol edin ya da tam raporu elle isteyin.")] };
     }
     const detail = placeholder
       ? `Adres açılıyor ama site yok: hostingin boş varsayılan sayfası geliyor${https.ok ? "" : `, https de çalışmıyor (${errText(https)})`}.`
       : `Site açılmıyor (https: ${errText(https)}, http: ${errText(http)}).`;
     return { reachable: false, score: 0, grade: "F", categories: [], speed: null,
-      checks: [check("erisim", "Site açılıyor", 100, false, `${detail} Google'dan gelen ziyaretçi işletmeniz yerine hata ya da boş sayfa görüyor.`, "Hosting ve alan adı ayarlarını kontrol edin; site yeniden yayına alınmalı.")] };
+      checks: [check("erisim", "Site açılıyor", 100, false, `${detail} Google'dan gelen ziyaretçi işletmeniz yerine hata ya da boş sayfa görüyor.`, "Hosting ve alan adı ayarlarını kontrol edin. Site yeniden yayına alınmalı.")] };
   }
   const pick = (re) => (html.match(re) || [])[1]?.trim() || "";
   const text = visibleText(html).length;
@@ -373,18 +373,18 @@ export function evaluate(d) {
       "Önbellek (cache) ve daha hızlı bir sunucu/CDN kullanın.", page.ttfb < 3000 ? 2 : 0),
     check("erisim", "Arama motorlarına açık (noindex yok)", 3, !noindex, noindex ? "Sayfa noindex ile arama sonuçlarından gizlenmiş." : "Sayfa dizine eklenebilir.", "Sayfadaki noindex etiketini kaldırın."),
     check("erisim", "Telefonda düzgün açılıyor (viewport)", 2, mobileOk,
-      mobileOk === null ? "Sayfada viewport etiketi yok; telefon tarayıcısı sayfayı masaüstü genişliğinde çizip küçültür, yazı okunmaz hale gelir."
+      mobileOk === null ? "Sayfada viewport etiketi yok; telefon tarayıcısı sayfayı masaüstü genişliğinde çizip küçültür, yazı okunmaz hâle gelir."
         : mobileOk ? "viewport etiketi width=device-width olarak ayarlı." : "viewport etiketi var ama genişliği cihaza uyarlamıyor.",
       'Sayfa başına <meta name="viewport" content="width=device-width, initial-scale=1"> ekleyin.'),
     ...SEARCH_BOTS.map(([bot, pts]) => {
       const ok = robotsAllows(robotsTxt, bot);
-      return check("yz", `${bot} siteye girebiliyor`, pts, ok, ok ? "robots.txt izin veriyor." : "robots.txt bu tarayıcıyı engelliyor; bu kanaldaki aramalarda görünmezsiniz.", `robots.txt'e "User-agent: ${bot}" ve "Allow: /" ekleyin.`);
+      return check("yz", `${bot} siteye girebiliyor`, pts, ok, ok ? "robots.txt izin veriyor." : "robots.txt bu tarayıcıyı engelliyor. Bu kanaldaki aramalarda görünmezsiniz.", `robots.txt'e "User-agent: ${bot}" ve "Allow: /" ekleyin.`);
     }),
     check("yz", "Güvenlik duvarı yapay zekâyı engellemiyor", 5, !oaiBlocked, oaiBlocked ? `Site tarayıcıya açılıyor ama ChatGPT'nin arama tarayıcısına ${asOai.status} hatası veriyor.` : "ChatGPT'nin arama tarayıcısı sayfayı alabiliyor.", "Cloudflare/hosting güvenlik ayarlarında OAI-SearchBot'a izin verin."),
     check("okunur", "İçerik JavaScript olmadan okunuyor", 10, readable, readable ? `Sayfada ${text} karakter okunabilir yazı var.` : `Sunucunun verdiği sayfada yalnız ${text} karakter yazı var; içerik sonradan JavaScript ile çiziliyor. Google ve yapay zekâ sayfayı neredeyse boş görür.`, "Sayfayı sunucuda oluşturun (SSR/statik HTML) ya da ana metni HTML'e koyun.", text >= 100 ? 5 : 0),
     check("okunur", "Sayfa başlığı", 3, Boolean(pick(/<title[^>]*>([\s\S]*?)<\/title>/i)), "Google sonucunda görünen başlık.", "Her sayfaya işletme adı + hizmet + şehir içeren bir başlık (title) yazın."),
     check("okunur", "Arama açıklaması", 3, hasMeta(html, "description"), "Google sonucunda başlığın altındaki metin.", "150-160 karakterlik bir meta description ekleyin."),
-    check("okunur", "Tek ana başlık (H1)", 2, h1 === 1 && !h1Empty, h1Empty ? "H1 var ama içi boş; başlık metni yok." : `Sayfada ${h1} adet H1 var.`, "Sayfada tek bir H1 olsun; konuyu açıkça söylesin."),
+    check("okunur", "Tek ana başlık (H1)", 2, h1 === 1 && !h1Empty, h1Empty ? "H1 var ama içi boş. Başlık metni yok." : `Sayfada ${h1} adet H1 var.`, "Sayfada tek bir H1 olsun. Konuyu açıkça söylesin."),
     check("okunur", "Görsellerde alt metin", 2, altOk,
       altOk === null ? "İçerik JavaScript ile çizildiği için görseller okunamadı."
         : imgs.length === 0 ? "Sayfada görsel yok, kontrol atlandı."
@@ -422,15 +422,15 @@ export function evaluate(d) {
 function mapsChecks(m, host) {
   if (m === undefined) return [];
   if (m === null) {
-    return [check("harita", "Google Haritalar profili", 5, false, "Yazdığınız adla bir Google Haritalar profili bulunamadı.", "Adı ve şehri tam yazıp tekrar deneyin; profil yoksa Google İşletme Profili açın.")];
+    return [check("harita", "Google Haritalar profili", 5, false, "Yazdığınız adla bir Google Haritalar profili bulunamadı.", "Adı ve şehri tam yazıp tekrar deneyin. Profil yoksa Google İşletme Profili açın.")];
   }
   const linked = bareHost(m.website);
   const same = linked && linked === host.replace(/^www\./, "");
   return [
     check("harita", "Google Haritalar profili", 5, true, `Profil bulundu: ${m.name}.`, ""),
-    check("harita", "Haritalar puanı", 5, m.rating !== null && m.rating >= 4.3, m.rating === null ? "Henüz puan yok." : `Puan ${m.rating} / 5.`, "Memnun müşterilerden yorum isteyin; olumsuz yorumlara kibarca cevap verin.", m.rating !== null && m.rating >= 4 ? 2 : 0),
+    check("harita", "Haritalar puanı", 5, m.rating !== null && m.rating >= 4.3, m.rating === null ? "Henüz puan yok." : `Puan ${m.rating} / 5.`, "Memnun müşterilerden yorum isteyin. Olumsuz yorumlara kibarca cevap verin.", m.rating !== null && m.rating >= 4 ? 2 : 0),
     check("harita", "Yorum sayısı", 5, m.reviews >= 30, `${m.reviews} yorum var.`, "Her işlemden sonra yorum linkini WhatsApp'tan gönderin.", m.reviews >= 10 ? 2 : 0),
-    check("harita", "Profildeki site linki bu siteye gidiyor", 5, Boolean(same), !m.website ? "Profilde site linki yok; Haritalar'dan gelen ziyaretçi sitenize ulaşamıyor." : same ? "Profil bu siteye bağlı." : `Profildeki link başka bir adrese gidiyor: ${linked}.`, "Google İşletme Profili'nde web sitesi alanını bu adresle güncelleyin."),
+    check("harita", "Profildeki site linki bu siteye gidiyor", 5, Boolean(same), !m.website ? "Profilde site linki yok. Haritalar'dan gelen ziyaretçi sitenize ulaşamıyor." : same ? "Profil bu siteye bağlı." : `Profildeki link başka bir adrese gidiyor: ${linked}.`, "Google İşletme Profili'nde web sitesi alanını bu adresle güncelleyin."),
   ];
 }
 
@@ -557,7 +557,7 @@ export function evaluateGeo(d) {
   checks.push(sameAs.length >= 2
     ? gPass("schema", "sameas", "sameAs profilleri", 3, `${sameAs.length} profil bağlı.`, "Profilleri güncel tutun.")
     : sameAs.length === 1
-      ? gWarn("schema", "sameas", "sameAs profilleri", 3, 1, "Yalnızca 1 profil bağlı.", "En az 2 sahip olunan profil ekleyin.", "high")
+      ? gWarn("schema", "sameas", "sameAs profilleri", 3, 1, "Yalnızca 1 profil bağlı.", "Size ait en az 2 profil ekleyin.", "high")
       : gFail("schema", "sameas", "sameAs profilleri", 3, "sameAs bağlantısı yok.", "Organization veya Person şemasına sameAs ekleyin.", "high"));
   const orgContact = Boolean(org?.contactPoint || org?.telephone || org?.email);
   checks.push(orgContact
@@ -571,13 +571,13 @@ export function evaluateGeo(d) {
     : gFail("schema", "webpage", "WebPage şeması", 2, "WebPage JSON-LD yok.", "Her sayfaya WebPage şeması ekleyin.", "medium"));
   checks.push(types.some((t) => ["Article", "BlogPosting", "NewsArticle", "TechArticle"].includes(t))
     ? gPass("schema", "article", "Article / BlogPosting şeması", 2, "Article veya BlogPosting şeması var.", "Yazar ve tarih alanlarını koruyun.")
-    : gPass("schema", "article", "Article / BlogPosting şeması", 2, "Ana sayfa için uygulanmıyor; blog yazıları ayrı denetlenir.", "Blog yazılarına Article/BlogPosting şeması ekleyin."));
+    : gPass("schema", "article", "Article / BlogPosting şeması", 2, "Ana sayfa için uygulanmıyor. Blog yazıları ayrı denetlenir.", "Blog yazılarına Article/BlogPosting şeması ekleyin."));
   checks.push(types.includes("FAQPage")
     ? gPass("schema", "faq", "FAQPage şeması", 2, "FAQPage JSON-LD var.", "Soruları görünür metinle birlikte tutun.")
     : gFail("schema", "faq", "FAQPage şeması", 2, "FAQPage şeması yok.", "SSS bölümüne FAQPage JSON-LD ekleyin; yoksa 3-5 soruluk bir SSS açın.", "medium"));
   checks.push(types.includes("BreadcrumbList")
     ? gPass("schema", "breadcrumb", "BreadcrumbList şeması", 1, "BreadcrumbList var.", "İç sayfalarda breadcrumb'ı koruyun.")
-    : gPass("schema", "breadcrumb", "BreadcrumbList şeması", 1, "Ana sayfa için uygulanmıyor; iç sayfalarda denetlenir.", "İç sayfalara BreadcrumbList ekleyin."));
+    : gPass("schema", "breadcrumb", "BreadcrumbList şeması", 1, "Ana sayfa için uygulanmıyor. İç sayfalarda denetlenir.", "İç sayfalara BreadcrumbList ekleyin."));
   checks.push(service
     ? gPass("schema", "offer", "Hizmet / ürün şeması", 1, "Service, Product, Offer veya ItemList var.", "Fiyat ve kapsam alanlarını ekleyin.")
     : gFail("schema", "offer", "Hizmet / ürün şeması", 1, "Hizmet veya ürün şeması yok.", "Hizmetleriniz için Service, ürünler için Product/Offer JSON-LD ekleyin.", "medium"));
@@ -663,7 +663,7 @@ export function evaluateGeo(d) {
     }
     const allowed = robotsAllows(robotsTxt, bot);
     checks.push(allowed
-      ? gPass("ai", `bot-${bot}`, `${bot} erişimi`, points, robotsMissing ? "robots.txt yok; varsayılan olarak izinli." : "robots.txt izin veriyor.", "Engeli kaldırmayın.")
+      ? gPass("ai", `bot-${bot}`, `${bot} erişimi`, points, robotsMissing ? "robots.txt yok. Varsayılan olarak izinli." : "robots.txt izin veriyor.", "Engeli kaldırmayın.")
       : gFail("ai", `bot-${bot}`, `${bot} erişimi`, points, `robots.txt ${bot} tarayıcısını engelliyor.`, `robots.txt'te ${bot} için "Allow: /" tanımlayın.`, ["GPTBot", "OAI-SearchBot", "ClaudeBot", "Claude-SearchBot", "PerplexityBot"].includes(bot) ? "critical" : "medium"));
   }
   checks.push(llmsOk
@@ -687,7 +687,7 @@ export function evaluateGeo(d) {
     : gFail("brand", "linkedin", "LinkedIn profili", 2, "sameAs içinde LinkedIn yok.", "Organization veya Person şemasına LinkedIn profilini ekleyin.", "medium"));
   checks.push(profiles.length >= 2
     ? gPass("brand", "profiles", "Sahip olunan profiller", 2, `${profiles.length} profil bağlı.`, "Profilleri güncel tutun.")
-    : gFail("brand", "profiles", "Sahip olunan profiller", 2, `Yalnızca ${profiles.length} profil bağlı.`, "En az 2 sahip olunan profil ekleyin.", "medium"));
+    : gFail("brand", "profiles", "Sahip olunan profiller", 2, `Yalnızca ${profiles.length} profil bağlı.`, "Size ait en az 2 profil ekleyin.", "medium"));
   checks.push(hasKg
     ? gPass("brand", "kg", "Bilgi grafiği kaydı", 2, "Wikipedia, Wikidata veya Crunchbase bağlantısı var.", "Kaydı güncel tutun.")
     : gFail("brand", "kg", "Bilgi grafiği kaydı", 2, "sameAs alanında Wikipedia, Wikidata veya Crunchbase bağlantısı yok.", "Mevcut bir Wikidata veya Crunchbase kaydınız varsa bağlantısını sameAs listesine ekleyin.", "low"));

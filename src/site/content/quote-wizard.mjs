@@ -33,9 +33,9 @@ export function resolvePricingGuidance(serviceId, rules = DEFAULT_PRICING_RULES)
 }
 
 export const TIMELINE_OPTIONS = [
-  { value: "acil", label: "Mümkün olan en kısa sürede (1–2 hafta)" },
+  { value: "acil", label: "Mümkün olan en kısa sürede (1-2 hafta)" },
   { value: "1-ay", label: "1 ay içinde" },
-  { value: "1-3-ay", label: "1–3 ay içinde" },
+  { value: "1-3-ay", label: "1-3 ay içinde" },
   { value: "esnek", label: "Zamanım esnek" },
   { value: "kararsiz", label: "Henüz karar vermedim" },
 ];
@@ -89,8 +89,8 @@ export const WIZARD_SERVICES = [
         type: "radio",
         options: [
           { value: "tek-sayfa", label: "Tek sayfa tanıtım" },
-          { value: "2-5", label: "2–5 sayfa" },
-          { value: "6-12", label: "6–12 sayfa" },
+          { value: "2-5", label: "2-5 sayfa" },
+          { value: "6-12", label: "6-12 sayfa" },
           { value: "12+", label: "12 sayfadan fazla" },
           { value: "bilmiyorum", label: "Bilmiyorum" },
         ],
@@ -110,7 +110,7 @@ export const WIZARD_SERVICES = [
     ],
     examples: [
       "Diş kliniğimiz için mobil uyumlu, tedavi sayfaları olan ve WhatsApp'a yönlendiren bir site istiyoruz.",
-      "Mevcut sitemiz çok eski; hizmetlerimizi sade biçimde anlatan hızlı bir tanıtım sitesine geçmek istiyoruz.",
+      "Mevcut sitemiz çok eski. Hizmetlerimizi sade biçimde anlatan hızlı bir tanıtım sitesine geçmek istiyoruz.",
       "Yeni açtığımız işletme için tek sayfa tanıtım ve Google Haritalar uyumlu iletişim sayfası gerekiyor.",
     ],
   },
@@ -145,9 +145,9 @@ export const WIZARD_SERVICES = [
         why: "Katalog ve kategori derinliği veri yapısını belirler.",
         type: "radio",
         options: [
-          { value: "5-10-sayfa", label: "5–10 kurumsal sayfa" },
-          { value: "10-50-urun", label: "10–50 ürün / hizmet grubu" },
-          { value: "50-250-urun", label: "50–250 ürün" },
+          { value: "5-10-sayfa", label: "5-10 kurumsal sayfa" },
+          { value: "10-50-urun", label: "10-50 ürün / hizmet grubu" },
+          { value: "50-250-urun", label: "50-250 ürün" },
           { value: "250+", label: "250'den fazla ürün" },
           { value: "bilmiyorum", label: "Bilmiyorum" },
         ],
@@ -179,7 +179,7 @@ export const WIZARD_SERVICES = [
     ],
     examples: [
       "Mermer üretim firmamız için Türkçe ve İngilizce ürün kataloğu ve proje bazlı teklif formu istiyoruz.",
-      "Toptan gıda dağıtımı yapıyoruz; bayilerin ürünleri kategori ve koli bazında görüp teklif isteyebileceği bir site gerekiyor.",
+      "Toptan gıda dağıtımı yapıyoruz. Bayilerin ürünleri kategori ve koli bazında görüp teklif isteyebileceği bir site gerekiyor.",
       "Mühendislik firmamız için kurumsal tanıtım, tamamlanan işler ve indirilebilir teknik broşür alanı istiyoruz.",
     ],
   },
@@ -201,8 +201,8 @@ export const WIZARD_SERVICES = [
         why: "Ürün ve varyant hacmi hazır altyapı mı özel kurulum mu gerektiğini netleştirir.",
         type: "radio",
         options: [
-          { value: "1-50", label: "1–50 ürün" },
-          { value: "51-500", label: "51–500 ürün" },
+          { value: "1-50", label: "1-50 ürün" },
+          { value: "51-500", label: "51-500 ürün" },
           { value: "500+", label: "500'den fazla ürün" },
           { value: "bilmiyorum", label: "Bilmiyorum" },
         ],
@@ -248,7 +248,7 @@ export const WIZARD_SERVICES = [
     examples: [
       "Yaklaşık 120 giyim ürünümüz var; PayTR ve kargo entegrasyonlu, mobilde hızlı açılan bir mağaza kurmak istiyoruz.",
       "Bayilerimizin giriş yapıp koli bazlı sipariş verebileceği sade bir B2B e-ticaret akışı gerekiyor.",
-      "Mevcut mağazamızda ödeme adımı sorunlu ve sayfa yavaş; altyapıyı gözden geçirip toparlamak istiyoruz.",
+      "Mevcut mağazamızda ödeme adımı sorunlu ve sayfa yavaş. Altyapıyı gözden geçirip toparlamak istiyoruz.",
     ],
   },
   {
@@ -312,8 +312,8 @@ export const WIZARD_SERVICES = [
       },
     ],
     examples: [
-      "Sitemiz yayında ama Google'da hizmet adımızla görünmüyoruz; teknik engelleri ve yerel SEO eksiklerini düzeltmek istiyoruz.",
-      "Google Haritalar profilimiz ve site sayfalarımız uyumsuz; tek seferlik kapsamlı teknik inceleme istiyoruz.",
+      "Sitemiz yayında ama Google'da hizmet adımızla görünmüyoruz. Teknik engelleri ve yerel SEO eksiklerini düzeltmek istiyoruz.",
+      "Google Haritalar profilimiz ve site sayfalarımız uyumsuz. Tek seferlik kapsamlı teknik inceleme istiyoruz.",
       "E-ticaret sitemizde kategori sayfaları indekslenmiyor, Search Console hatalarını çözmek istiyoruz.",
     ],
   },
@@ -366,8 +366,8 @@ export const WIZARD_SERVICES = [
       },
     ],
     examples: [
-      "ChatGPT'de sektörümüz sorulduğunda sitemiz okunmuyor; bot erişimi ve JSON-LD şemalarını düzeltmek istiyoruz.",
-      "Checkup testinde GEO puanımız düşük çıktı; eksik teknik sinyalleri ve içerik yapısını toparlamak istiyoruz.",
+      "ChatGPT'de sektörümüz sorulduğunda sitemiz okunmuyor. Bot erişimi ve JSON-LD şemalarını düzeltmek istiyoruz.",
+      "Checkup testinde GEO puanımız düşük çıktı. Eksik teknik sinyalleri ve içerik yapısını toparlamak istiyoruz.",
       "ChatGPT Business Hub alan adı doğrulaması ve kaynak sayfalarının kurulumunda destek arıyoruz.",
     ],
   },
@@ -386,7 +386,7 @@ export const WIZARD_SERVICES = [
       {
         id: "workflow",
         label: "Hangi iş akışı çözülecek?",
-        why: "Önce hazır araçla çözülüp çözülemeyeceğini, değilse çekirdek akışı belirleriz.",
+        why: "Önce hazır araçla çözülüp çözülemeyeceğini, çözülemiyorsa çekirdek akışı belirleriz.",
         type: "radio",
         options: [
           { value: "teklif-siparis", label: "Teklif / Sipariş / İş takibi" },
@@ -402,8 +402,8 @@ export const WIZARD_SERVICES = [
         why: "Yetki katmanları ve ekran ayrımı rol sayısına göre tasarlanır.",
         type: "radio",
         options: [
-          { value: "tek-yonetici", label: "Yalnızca tek yönetici / küçük ekip (1–5 kişi)" },
-          { value: "coklu-rol", label: "2–3 farklı rol (ör. yönetici, ekip, müşteri)" },
+          { value: "tek-yonetici", label: "Yalnızca tek yönetici / küçük ekip (1-5 kişi)" },
+          { value: "coklu-rol", label: "2-3 farklı rol (ör. yönetici, ekip, müşteri)" },
           { value: "genis-ekip", label: "4+ rol veya çok sayıda dış kullanıcı" },
           { value: "bilmiyorum", label: "Bilmiyorum" },
         ],
@@ -436,7 +436,7 @@ export const WIZARD_SERVICES = [
       },
     ],
     examples: [
-      "Teklif ve siparişlerimizi Excel'de takip ediyoruz; satış ekibi ve yönetici için iki rollü basit bir web paneli istiyoruz.",
+      "Teklif ve siparişlerimizi Excel'de takip ediyoruz. Satış ekibi ve yönetici için iki rollü basit bir web paneli istiyoruz.",
       "Müşterilerin dosya yükleyip işlem durumunu görebileceği şifreli bir takip portalı gerekiyor.",
       "Saha ekibinin mobilden form doldurup merkeze onay göndereceği bir iş takip uygulaması planlıyoruz.",
     ],
@@ -450,7 +450,7 @@ export const WIZARD_SERVICES = [
       { value: "hizli-donus", label: "Gelen taleplere daha hızlı kayıt ve dönüş akışı kurmak" },
       { value: "hata-azaltma", label: "Kopyala-yapıştır kaynaklı veri hatalarını azaltmak" },
       { value: "rapor-bildirim", label: "Otomatik bildirim, hatırlatma veya özet rapor almak" },
-      { value: "bilmiyorum", label: "Hangi sürecin otomatikleşebileceğini birlikte bakalım" },
+      { value: "bilmiyorum", label: "Hangi sürecin otomatikleşebileceğine birlikte bakalım" },
     ],
     questions: [
       {
@@ -473,7 +473,7 @@ export const WIZARD_SERVICES = [
         type: "radio",
         options: [
           { value: "0-100", label: "Ayda 100 işlemden az" },
-          { value: "100-1000", label: "Ayda 100–1.000 işlem" },
+          { value: "100-1000", label: "Ayda 100-1.000 işlem" },
           { value: "1000+", label: "Ayda 1.000'den fazla" },
           { value: "bilmiyorum", label: "Bilmiyorum" },
         ],
@@ -497,8 +497,8 @@ export const WIZARD_SERVICES = [
         why: "Otomasyonun gerçekten değip değmeyeceğini şeffaf biçimde değerlendiririz.",
         type: "radio",
         options: [
-          { value: "1-3-saat", label: "Haftada 1–3 saat" },
-          { value: "4-10-saat", label: "Haftada 4–10 saat" },
+          { value: "1-3-saat", label: "Haftada 1-3 saat" },
+          { value: "4-10-saat", label: "Haftada 4-10 saat" },
           { value: "10+-saat", label: "Haftada 10 saatten fazla" },
           { value: "bilmiyorum", label: "Ölçmedim / Bilmiyorum" },
         ],
@@ -562,9 +562,9 @@ export const WIZARD_SERVICES = [
       },
     ],
     examples: [
-      "Sitemiz bir süredir açılmıyor ve alan adı erişimini bilmiyoruz; kurtarıp güncel bir tanıtım sitesine geçmek istiyoruz.",
-      "Eski WordPress sitemiz çok yavaş ve iletişim formu çalışmıyor; mevcut içerikleri koruyarak yenilemek istiyoruz.",
-      "Checkup testinde hız ve mobil sorunları çıktı; siteyi baştan temiz kurmak istiyoruz.",
+      "Sitemiz bir süredir açılmıyor ve alan adı erişimini bilmiyoruz. Kurtarıp güncel bir tanıtım sitesine geçmek istiyoruz.",
+      "Eski WordPress sitemiz çok yavaş ve iletişim formu çalışmıyor. Mevcut içerikleri koruyarak yenilemek istiyoruz.",
+      "Checkup testinde hız ve mobil sorunları çıktı. Siteyi baştan temiz kurmak istiyoruz.",
     ],
   },
   {
@@ -659,8 +659,8 @@ export const UNSURE_SERVICE = {
     },
   ],
   examples: [
-    "İşletmemiz için nereden başlamamız gerektiğini bilmiyoruz; mevcut durumumuza göre en doğru kapsamı konuşmak istiyoruz.",
-    "Instagram'dan müşteri geliyor ama Google'da yokuz; nasıl bir yol izlemeliyiz?",
+    "İşletmemiz için nereden başlamamız gerektiğini bilmiyoruz. Mevcut durumumuza göre en doğru kapsamı konuşmak istiyoruz.",
+    "Instagram'dan müşteri geliyor ama Google'da yokuz. Nasıl bir yol izlemeliyiz?",
   ],
 };
 

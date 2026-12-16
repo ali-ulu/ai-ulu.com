@@ -8,8 +8,8 @@ export const services = [
     description: "Lara'nın web tasarım, SEO, GEO, e-ticaret, özel web yazılımı ve bakım hizmetleri. Kapsamı inceleyin, doğru hizmeti seçin.",
     name: "Tüm hizmetler",
     h1: "İşletmeniz için <em>doğru dijital hizmet</em>",
-    lead: "Yeni bir web sitesine mi ihtiyacınız var, mevcut siteniz müşteri mi getirmiyor, yoksa iş akışınızı yazılıma mı taşımak istiyorsunuz? Önce ihtiyacı belirleyelim; sonra kapsamı ve maliyeti yazılı netleştirelim.",
-    intro: "Beş ayrı hizmet alanı sunuyorum. Her biri farklı bir sorunu çözer; ihtiyacınız olmayan işi paket diye satmıyorum.",
+    lead: "Yeni bir web sitesine mi ihtiyacınız var, mevcut siteniz müşteri mi getirmiyor, yoksa iş akışınızı yazılıma mı taşımak istiyorsunuz? Önce ihtiyacı belirleyelim. Sonra kapsamı ve maliyeti yazılı netleştirelim.",
+    intro: "Beş ayrı hizmet alanı sunuyorum. Her biri farklı bir sorunu çözer. İhtiyacınız olmayan işi paket diye satmıyorum.",
     scope: [
       ["SEO hizmeti", "Google aramasında teknik ve içerik kaynaklı görünürlük sorunlarını tespit etme ve düzeltme.", "/seo-hizmeti/"],
       ["GEO / AEO", "Yapay zekâ asistanlarının sitenize erişimini, içeriği anlamasını ve kaynakları doğru ilişkilendirmesini iyileştirme.", "/geo-hizmeti/"],
@@ -18,8 +18,8 @@ export const services = [
       ["Web sitesi bakımı", "Yayındaki sitenin erişimini, formlarını, yedeklerini ve teknik durumunu düzenli kontrol etme.", "/web-sitesi-bakim/"],
     ],
     faq: [
-      ["Hangi hizmetten başlamalıyım?", "Siteniz yoksa kurumsal web tasarım; siteniz varsa önce ücretsiz checkup. Rapor ve görüşme, ihtiyacın SEO, GEO veya bakım olup olmadığını netleştirir."],
-      ["Birden fazla hizmeti birlikte alabilir miyim?", "Evet. Birbirine bağlı işler tek kapsamda planlanabilir; ortak işler iki kez fiyatlandırılmaz."],
+      ["Hangi hizmetten başlamalıyım?", "Siteniz yoksa kurumsal web tasarım. Siteniz varsa önce ücretsiz checkup. Rapor ve görüşme, ihtiyacın SEO, GEO veya bakım olup olmadığını netleştirir."],
+      ["Birden fazla hizmeti birlikte alabilir miyim?", "Evet. Birbirine bağlı işler tek kapsamda planlanabilir. Ortak işler iki kez fiyatlandırılmaz."],
       ["Fiyatlar neden sayfada sabit değil?", "İşin kapsamı, mevcut altyapı, sayfa ve entegrasyon sayısı değişir. Görüşmeden sonra kalemleri ve teslim ölçütlerini içeren yazılı teklif hazırlanır."],
     ],
   },
@@ -72,10 +72,10 @@ export const services = [
       ["İçerik ve yapı iyileştirmesi", "Bulgulara göre başlık, bölüm, şema ve iç bağlantı düzeltmeleri."],
       ["Tekrar ölçüm", "Aynı motor ve soru setiyle sınırlı örneklemde önce/sonra karşılaştırması."],
     ],
-    limits: "Ölçüm sabit bir motor ve soru setiyle yapılır; örneklem küçüktür. Bir soruda alınan yanıt, başka sorularda veya motorlarda aynı sonucu vermez ve tek yanıt genellenemez.",
+    limits: "Ölçüm sabit bir motor ve soru setiyle yapılır. Örneklem küçüktür. Bir soruda alınan yanıt, başka sorularda veya motorlarda aynı sonucu vermez ve tek yanıt genellenemez.",
     faq: [
       ["ChatGPT'de görünmeyi garanti ediyor musunuz?", "Hayır. Üretken yapay zekâ sistemlerinin kaynak seçimini kontrol etmek mümkün değildir. Erişim, okunabilirlik ve doğrulanabilir içerik üzerinde çalışılır."],
-      ["llms.txt tek başına yeterli mi?", "Hayır. Bu dosya yardımcı bir içerik özeti olabilir; tek başına Google sıralaması veya yapay zekâ yanıtlarında görünürlük sağlamaz."],
+      ["llms.txt tek başına yeterli mi?", "Hayır. Bu dosya yardımcı bir içerik özeti olabilir. Tek başına Google sıralaması veya yapay zekâ yanıtlarında görünürlük sağlamaz."],
       ["GEO ile SEO aynı mı?", "Teknik temellerin bir bölümü ortaktır. SEO klasik arama görünürlüğünü; GEO/AEO ise üretken sistemlerin kaynakları bulup anlamasını da kapsayan daha geniş bir hazırlığı ele alır."],
     ],
     related: [["Ücretsiz GEO checkup", "/checkup/"], ["SEO hizmeti", "/seo-hizmeti/"], ["Çalışmalar", "/calismalar/"], ["Yapay zekâ görünürlüğü yazıları", "/blog/"], ["Tüm hizmetler", "/hizmetler/"]],
@@ -92,7 +92,7 @@ export const services = [
       ["Ürün kataloğu", "Kategori, ürün, varyant, stok ve ürün görsellerinin yönetimi."],
       ["Sepet ve ödeme", "Sepet, ödeme sağlayıcısı entegrasyonu ve başarılı/başarısız işlem senaryoları."],
       ["Sipariş operasyonu", "Sipariş durumu, bildirim, kargo bilgisi ve temel yönetim ekranları."],
-      ["Güven ve yasal içerik", "İşletmenin faaliyet modeline uygun bilgilendirme ve politika sayfalarının teknik yerleşimi; hukuki danışmanlık değildir."],
+      ["Güven ve yasal içerik", "İşletmenin faaliyet modeline uygun bilgilendirme ve politika sayfalarının teknik yerleşimi. Hukuki danışmanlık değildir."],
       ["Ölçüm ve görünürlük", "Ürün sayfası metaverisi, indekslenebilir kategori yapısı ve temel analitik bağlantıları."],
     ],
     faq: [
@@ -127,7 +127,7 @@ export const services = [
       ["Hazır araç daha doğru olabilir", "İhtiyaç yalnızca standart iletişim formu, basit takvim, temel CRM veya yaygın e-ticaret akışıysa. Önce mevcut araçları değerlendiririz."],
     ],
     delivery: [
-      ["İş akışı ve kapsam", "Kullanıcı rolleri, ekranlar, durumlar, yetkiler, entegrasyonlar ve kapsam dışı işler yazılı hale getirilir."],
+      ["İş akışı ve kapsam", "Kullanıcı rolleri, ekranlar, durumlar, yetkiler, entegrasyonlar ve kapsam dışı işler yazılı hâle getirilir."],
       ["Ekran taslağı ve veri modeli", "Geliştirmeden önce temel ekranlar, veri alanları ve kayıt ilişkileri netleştirilir."],
       ["Geliştirme ve doğrulama", "Form doğrulama, sunucu tarafı yetki kontrolleri, hata senaryoları ve kararlaştırılan kabul testleri uygulanır."],
       ["Devir ve işletim", "Teklifte kararlaştırılan kaynak kodu, erişimler, kurulum bilgileri ve kullanım notları teslim edilir."],
@@ -159,7 +159,7 @@ export const services = [
     faq: [
       ["Bakım zorunlu mu?", "Hayır. Bakım ayrı ve isteğe bağlı bir hizmettir. Kapsam ve iptal koşulları yazılı teklifte belirtilir."],
       ["Başka bir yerde yapılmış siteye bakım verebilir misiniz?", "Önce kod, hosting ve yönetim erişimleri incelenir. Güvenli erişim sağlanamıyorsa işe başlanmaz."],
-      ["Yeni özellikler bakıma dahil mi?", "Yeni modül, büyük tasarım değişikliği veya kapsamlı içerik üretimi bakımın dışında tutulur ve ayrıca teklif edilir."],
+      ["Yeni özellikler bakıma dâhil mi?", "Yeni modül, büyük tasarım değişikliği veya kapsamlı içerik üretimi bakımın dışında tutulur ve ayrıca teklif edilir."],
     ],
     related: [["SEO hizmeti", "/seo-hizmeti/"], ["GEO / AEO hizmeti", "/geo-hizmeti/"], ["Özel web yazılımı", "/ozel-web-yazilimi/"], ["Tüm hizmetler", "/hizmetler/"]],
   },
@@ -228,7 +228,7 @@ const renderBody = (service) => () => {
     <ol>
       <li><strong>İhtiyaç:</strong> hedef, mevcut altyapı ve öncelikler belirlenir.</li>
       <li><strong>Kapsam:</strong> yapılacak işler, hariç tutulanlar, teslim ölçütleri ve ücret yazılı teklifte netleşir.</li>
-      <li><strong>Uygulama:</strong> üzerinde anlaşılan işler geliştirilir; uygun aşamalarda kontrol için paylaşılır.</li>
+      <li><strong>Uygulama:</strong> üzerinde anlaşılan işler geliştirilir. Uygun aşamalarda kontrol için paylaşılır.</li>
       <li><strong>Kontrol ve devir:</strong> kabul ölçütleri kontrol edilir, kararlaştırılan erişim ve dosyalar teslim edilir.</li>
     </ol>${extrasHtml}
     <h2>Fiyatlandırma</h2>

@@ -104,7 +104,7 @@ export default function App() {
       </div>
 
       <p className="px-6 pb-6 text-center text-xs text-muted-foreground">
-        Görseller tarz örneğidir; siteniz markanıza ve içeriğinize göre sıfırdan tasarlanır.
+        Görseller tarz örneğidir. Siteniz markanıza ve içeriğinize göre sıfırdan tasarlanır.
       </p>
 
       {openItem && !isFull && (
