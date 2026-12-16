@@ -1,19 +1,12 @@
 import { site, waLink } from "../config.mjs";
 import { budgets, homeFaq, projectTypes } from "../content/site-content.mjs";
 import { escapeHtml } from "../lib/html.mjs";
+import { contactSection } from "./contact-form.mjs";
 
 // One primary action: a free call on WhatsApp. Each block that offers it uses
 // its own message so no two buttons on one screen are the same link.
 const waTalk = waLink("Merhaba, web sitem için ücretsiz görüşme istiyorum.");
 const waQuote = waLink("Merhaba, web sitesi için teklif almak istiyorum.");
-
-// Cloudflare Turnstile, rendered only when a site key is configured. Empty key
-// means no third-party script, no iframe, and the CSP stays 'self'-only.
-function turnstileWidget() {
-  if (!site.turnstileSiteKey) return "";
-  return `<div class="cf-turnstile" data-sitekey="${escapeHtml(site.turnstileSiteKey)}" data-theme="light"></div>
-        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>`;
-}
 
 // Kept for compatibility; the home page no longer covers the hero with a
 // loader, so the title is readable on the first paint.
@@ -153,91 +146,34 @@ const packages = `<section class="s" id="paketler" aria-labelledby="paketler-tit
 </section>`;
 
 
-// Postcard contact form (adapted from the Framer "Postmark" block). The field
-// names, the ids (lead-form, form-status) and the JSON shape are the /api/lead
-// contract in src/worker.js — do not rename them. Stamps are the form's topics
-// and map onto the existing `type` field, so the endpoint is unchanged.
-const stampMarkup = (o, i) => `<label>
-        <input type="radio" name="type" value="${o.value}"${i === 0 ? " checked" : ""}>
-        <span class="pm-stamp" style="--pm-tilt-stamp:${["-2deg", "1.5deg", "-1deg", "2.5deg"][i % 4]}">
-          <i class="pm-glyph" aria-hidden="true">${escapeHtml(o.glyph)}</i>
-          <span>${escapeHtml(o.label)}</span>
-        </span>
-      </label>`;
+const trContactCopy = {
+  id: "iletisim",
+  titleId: "iletisim-title",
+  title: "Siteniz için <em>ilk adım.</em>",
+  lead: '30 dakikalık ücretsiz görüşmede hedefinizi konuşalım. Ya da arayın: <a class="nowrap" href="tel:{{phone}}">{{phoneDisplay}}</a>',
+  ctaLabel: 'Ücretsiz görüşme <span class="dot" aria-hidden="true"></span>',
+  alt: "Form doldurmayı tercih ederseniz aşağıya yazın, 24 saat içinde dönelim.",
+  seal: "LARA · POSTA DAMGASI · WEB SITESI ·",
+  greet: "Sevgili Lara,",
+  msgLabel: "Kısaca projeniz",
+  msgPlaceholder: "Sektörünüz, istediğiniz sayfalar, beğendiğiniz bir site…",
+  signFallback: "imzanız",
+  signSuffix: ", gönderen",
+  legend: "Konu · bir pul seçin",
+  toLabel: "Kime",
+  toAddress: "<strong>Lara</strong>Stüdyo · web siteleri ve uygulamalar",
+  fromLabel: "Kimden",
+  nameLabel: "Ad Soyad / Firma",
+  reachLabel: "E-posta veya telefon",
+  budgetLabel: "Bütçe",
+  honeypotLabel: "Şirket",
+  submitLabel: "Gönder",
+  note: 'Bilgileriniz yalnızca size dönüş yapmak için kullanılır. Ayrıntılar: <a href="/gizlilik/">Gizlilik ve KVKK</a>.',
+  thanksTitle: "Posta yola çıktı",
+  thanksBody: "Teşekkürler! Mesajınız alındı, 24 saat içinde dönüş yapacağız.",
+};
 
-const postmarkSeal = `<svg class="pm-seal" viewBox="0 0 100 100" aria-hidden="true">
-      <defs><path id="pm-seal-arc" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs>
-      <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="1.4"/>
-      <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="0.8"/>
-      <text><textPath href="#pm-seal-arc" startOffset="0%">LARA · POSTA DAMGASI · WEB SITESI ·</textPath></text>
-    </svg>`;
-
-const contact = () => `<section class="s" id="iletisim" aria-labelledby="iletisim-title">
-  <div class="close-panel">
-    <h2 id="iletisim-title">Siteniz için <em>ilk adım.</em></h2>
-    <p class="lead">30 dakikalık ücretsiz görüşmede hedefinizi konuşalım. Ya da arayın: <a class="nowrap" href="tel:${site.phone}">${site.phoneDisplay}</a></p>
-    <a class="btn" href="${waTalk}" rel="noopener">Ücretsiz görüşme <span class="dot" aria-hidden="true"></span></a>
-    <p class="close-alt">Form doldurmayı tercih ederseniz aşağıya yazın, 24 saat içinde dönelim.</p>
-  </div>
-  <div class="pm">
-    <form class="pm-card" id="lead-form" novalidate>
-      ${postmarkSeal}
-      <div class="pm-body">
-        <div class="pm-left">
-          <p class="pm-greet" aria-hidden="true">Sevgili Lara,</p>
-          <div class="pm-write">
-            <label class="pm-label" for="msg">Kısaca projeniz</label>
-            <textarea id="msg" name="msg" maxlength="280" placeholder="Sektörünüz, istediğiniz sayfalar, beğendiğiniz bir site…"></textarea>
-            <span class="pm-count" id="pm-count" aria-hidden="true">0 / 280</span>
-          </div>
-          <p class="pm-sign" aria-hidden="true"><b id="pm-sign">imzanız</b>, gönderen</p>
-        </div>
-        <div class="pm-right">
-          <fieldset class="pm-stamps">
-            <legend>Konu · bir pul seçin</legend>
-            ${projectTypes.map(stampMarkup).join("\n            ")}
-          </fieldset>
-          <div class="pm-block">
-            <p class="pm-label">Kime</p>
-            <p class="pm-addr"><strong>Lara</strong>Stüdyo · web siteleri ve uygulamalar</p>
-          </div>
-          <div class="pm-block">
-            <p class="pm-label">Kimden</p>
-            <div class="pm-fields">
-              <label class="pm-label" for="name">Ad Soyad / Firma</label>
-              <input id="name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="120">
-              <label class="pm-label" for="reach">E-posta veya telefon</label>
-              <input id="reach" name="reach" type="text" autocomplete="off" inputmode="text" required maxlength="160">
-            </div>
-          </div>
-          <div class="pm-block">
-            <label class="pm-label" for="budget">Bütçe</label>
-            <div class="pm-fields">
-              <select id="budget" name="budget">
-                ${budgets.map((b) => `<option value="${b.value}">${escapeHtml(b.label)}</option>`).join("\n                ")}
-              </select>
-            </div>
-          </div>
-          <div class="field--hp" aria-hidden="true">
-            <label for="company">Şirket</label>
-            <input id="company" name="company" type="text" tabindex="-1" autocomplete="off">
-          </div>
-          <input type="hidden" id="utm_source" name="utm_source" value="">
-          <input type="hidden" id="utm_campaign" name="utm_campaign" value="">
-        </div>
-      </div>
-      <div class="pm-foot">
-        ${turnstileWidget()}<button class="pm-btn" type="submit">Gönder</button>
-        <p class="form__note">Bilgileriniz yalnızca size dönüş yapmak için kullanılır. Ayrıntılar: <a href="/gizlilik/">Gizlilik ve KVKK</a>.</p>
-        <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
-      </div>
-    </form>
-    <div class="pm-thanks" id="pm-thanks" hidden>
-      <b>Posta yola çıktı</b>
-      <p>Teşekkürler! Mesajınız alındı, 24 saat içinde dönüş yapacağız.</p>
-    </div>
-  </div>
-</section>`;
+const contact = () => contactSection({ copy: trContactCopy, projectTypes, budgets, waHref: waTalk });
 
 // Price (packages) comes right after the first benefits block; "why us" and the
 // process follow for readers who want more. The free test lives in the hero link.

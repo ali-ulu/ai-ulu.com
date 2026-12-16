@@ -56,6 +56,10 @@ em{font-style:normal;color:var(--amber)}
 .nav-glass nav a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;text-decoration:none;text-underline-offset:6px;transition:color .16s ease-out}
 .nav-glass nav a:hover{color:var(--bone);text-decoration:underline;text-decoration-color:var(--amber)}
 .nav-cta{position:relative;z-index:1;min-height:44px;padding:0 1.1rem}
+/* Language switch: a small, always-visible pill so a visitor can change
+   language without opening a menu. */
+.lang-switch{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 .45rem;border:1px solid var(--line);border-radius:999px;color:var(--amber);font:600 .78rem/1 var(--sans);letter-spacing:.06em;text-decoration:none;transition:color .16s ease-out,border-color .16s ease-out}
+.lang-switch:hover{color:var(--bone);border-color:var(--amber)}
 
 /* home: scroll-scrubbed film */
 #film{height:420vh;position:relative}

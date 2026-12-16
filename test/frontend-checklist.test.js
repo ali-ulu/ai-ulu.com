@@ -151,7 +151,7 @@ test("the sitemap lists the about page and never a redirect-only URL", async () 
   if (!built) return;
   const sitemap = await read("dist/sitemap.xml");
   assert.match(sitemap, /<loc>https:\/\/ai-ulu\.com\/hakkimizda\/<\/loc>/, "the about page is indexable");
-  assert.doesNotMatch(sitemap, /\/about\/?<|iletisim/, "redirect-only URLs stay out of the sitemap");
+  assert.doesNotMatch(sitemap, /<loc>https:\/\/ai-ulu\.com\/about\/?<\/loc>|iletisim/, "redirect-only URLs stay out of the sitemap");
 });
 
 test("legacy service hubs redirect to the new service hub", async () => {
