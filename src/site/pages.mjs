@@ -10,6 +10,8 @@ import { faq, homeFaq, bigCities, moreCities } from "./content/site-content.mjs"
 import { servicePages } from "./content/services.mjs";
 import { blogCategories } from "./content/blog-categories.mjs";
 import { quoteWizardBody, quoteWizardLd } from "./components/quote-wizard.mjs";
+import { enHomeBody, enServicesBody, enAboutBody, enWorkBody } from "./components/en.mjs";
+import { enHomeFaq, enProducts, enServices } from "./content/en.mjs";
 
 // A compact Person reference that keeps every page self-contained. The about
 // page publishes the full Person; this is the same @id with just enough detail
@@ -63,7 +65,7 @@ function organizationLd() {
       telephone: site.phone,
       email: site.email,
       areaServed: "TR",
-      availableLanguage: ["tr"],
+      availableLanguage: ["tr", "en"],
     },
     ...(site.sameAs.length ? { sameAs: site.sameAs } : {}),
   };
@@ -198,7 +200,7 @@ export function plainText(value = "") {
     .trim();
 }
 
-function webPageLd(path, { title, description, h1Text, datePublished, dateModified }) {
+function webPageLd(path, { title, description, h1Text, datePublished, dateModified, lang = site.lang }) {
   const url = `${site.url}${path}`;
   return {
     "@context": "https://schema.org",
@@ -207,7 +209,7 @@ function webPageLd(path, { title, description, h1Text, datePublished, dateModifi
     name: h1Text || (title ? `${title} · ${site.name}` : site.title),
     description,
     url,
-    inLanguage: site.lang,
+    inLanguage: lang,
     isPartOf: { "@id": `${site.url}/#website` },
     author: { "@id": `${site.url}/hakkimizda/#ali-ulu` },
     publisher: { "@id": `${site.url}/#organization` },
@@ -1290,10 +1292,106 @@ export function reviewsPage(reviews = site.reviews) {
 
 const reviewsPageDef = reviewsPage();
 
+// English mirror of the home Service block. The name is the visible H2 on the
+// English home page, so the schema never says more than the page.
+function enServiceLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${site.url}/en/#web-service`,
+    name: "Website design and development",
+    serviceType: "Website design and development",
+    description:
+      "Lara designs and builds fast, original websites and web applications for small businesses: visible on Google, readable by AI assistants and connected to WhatsApp.",
+    url: `${site.url}/en/#services`,
+    provider: { "@id": `${site.url}/#organization` },
+    areaServed: "TR",
+    availableChannel: {
+      "@type": "ServiceChannel",
+      serviceUrl: `${site.url}/en/#contact`,
+      availableLanguage: ["en", "tr"],
+    },
+    ...(site.priceFromAmount
+      ? {
+          offers: {
+            "@type": "AggregateOffer",
+            lowPrice: site.priceFromAmount,
+            priceCurrency: "TRY",
+            availability: "https://schema.org/InStock",
+            url: `${site.url}/en/#services`,
+          },
+        }
+      : {}),
+  };
+}
+
+function enServicesLd(name) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${site.url}/en/services/#webpage`,
+    name,
+    description:
+      "Web design, SEO, GEO/AEO, e-commerce, custom web software and website care from an independent studio.",
+    url: `${site.url}/en/services/`,
+    inLanguage: "en",
+    isPartOf: { "@id": `${site.url}/#website` },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: enServices.length,
+      itemListElement: enServices.map((service, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: service.name,
+        url: `${site.url}/en/services/#${service.id}`,
+      })),
+    },
+  };
+}
+
+function enAboutPageLd(name) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "@id": `${site.url}/en/about/#aboutpage`,
+    name,
+    url: `${site.url}/en/about/`,
+    description: `Who runs ${site.name}, how the studio works and what it does not guarantee.`,
+    inLanguage: "en",
+    isPartOf: { "@id": `${site.url}/#website` },
+    mainEntity: { "@id": `${site.url}/hakkimizda/#ali-ulu` },
+    datePublished: site.updated,
+    dateModified: site.updated,
+  };
+}
+
+function enWorkLd(name) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${site.url}/en/work/#webpage`,
+    name,
+    description: "Open-source products built by Ali Ulu and English articles published on other platforms.",
+    url: `${site.url}/en/work/`,
+    inLanguage: "en",
+    isPartOf: { "@id": `${site.url}/#website` },
+    about: enProducts.map((product) => ({
+      "@type": "SoftwareApplication",
+      name: product.name,
+      description: product.summary,
+      applicationCategory: "DeveloperApplication",
+      operatingSystem: "Cross-platform",
+      url: product.links[0].href,
+      author: { "@id": `${site.url}/hakkimizda/#ali-ulu` },
+    })),
+  };
+}
+
 export const pages = [
   {
     path: "/",
     file: "index.html",
+    altPath: "/en/",
     jsonLd: [professionalServiceLd(), serviceLd(), faqLd(homeFaq)],
     noscript: noJsStyles,
     scripts: ["/ora.js"],
@@ -1378,10 +1476,11 @@ export const pages = [
     body: onlineBody,
   },
   ...landings,
-  ...servicePages,
+  ...servicePages.map((p) => (p.path === "/hizmetler/" ? { ...p, altPath: "/en/services/" } : p)),
   {
     path: "/calismalar/",
     file: "calismalar/index.html",
+    altPath: "/en/work/",
     title: "Çalışmalar: açık kaynak projeler ve yazılar",
     description:
       "ai-ulu'nun kendi geliştirdiği yazılımlar: AI ajanları için doğrulama katmanı HUQAN, yerel hafıza aracı LEVH ve satış sistemi LeadScout.",
@@ -1394,6 +1493,7 @@ export const pages = [
   {
     path: "/hakkimizda/",
     file: "hakkimizda/index.html",
+    altPath: "/en/about/",
     title: "Hakkında: Ali Ulu, web tasarımcı ve geliştirici",
     description: "Lara'yı kim yürütüyor, nasıl çalışıyor ve neyi garanti etmiyor? Ali Ulu'nun çalışma şekli, verdiği sözler, sınırları ve şeffaf kapsamı.",
     jsonLd: ({ h1Text }) => [aboutPageLd(h1Text), personLd()],
@@ -1435,6 +1535,57 @@ export const pages = [
     description: "Lara ile çalışırken geçerli genel koşullar: hizmet kapsamı, ödeme, fikri mülkiyet, teslim, revizyon, sorumluluk ve fesih.",
     crumbs: [{ href: "/", label: "Ana sayfa" }, { href: "/kullanim-sartlari/", label: "Kullanım şartları" }],
     body: termsBody,
+  },
+  // English section. Each page carries the Turkish page it mirrors in altPath,
+  // so hreflang, the language switch and the sitemap stay in step.
+  {
+    path: "/en/",
+    file: "en/index.html",
+    lang: "en",
+    altPath: "/",
+    title: "Websites that bring you customers",
+    description:
+      "Lara builds original, fast websites for small businesses: found on Google, readable by AI assistants and one tap from WhatsApp. Brochure sites from 5,000 ₺.",
+    jsonLd: [enServiceLd(), faqLd(enHomeFaq)],
+    styles: ["/postmark-form.css"],
+    body: enHomeBody,
+  },
+  {
+    path: "/en/services/",
+    file: "en/services/index.html",
+    lang: "en",
+    altPath: "/hizmetler/",
+    title: "Web design, SEO and software services",
+    description:
+      "Website design, SEO, GEO/AEO, e-commerce, custom web software and website care. Scope, deliverables and how a written quote works.",
+    jsonLd: ({ h1Text }) => [enServicesLd(h1Text)],
+    crumbs: [{ href: "/en/", label: "Home" }, { href: "/en/services/", label: "Services" }],
+    body: enServicesBody,
+  },
+  {
+    path: "/en/about/",
+    file: "en/about/index.html",
+    lang: "en",
+    altPath: "/hakkimizda/",
+    title: "About Ali Ulu, web designer and developer",
+    description:
+      "Who runs Lara, how the studio works, what it promises and what it does not. Design, code and copy from the same person.",
+    jsonLd: ({ h1Text }) => [enAboutPageLd(h1Text), personLd()],
+    crumbs: [{ href: "/en/", label: "Home" }, { href: "/en/about/", label: "About" }],
+    body: enAboutBody,
+  },
+  {
+    path: "/en/work/",
+    file: "en/work/index.html",
+    lang: "en",
+    altPath: "/calismalar/",
+    title: "Work: open-source products and articles",
+    description:
+      "Products built by Ali Ulu: HUQAN, a trust layer for AI agents; LEVH, local memory for AI tools; LeadScout, a local-business sales system.",
+    jsonLd: ({ h1Text }) => [enWorkLd(h1Text)],
+    styles: ["/work.css"],
+    crumbs: [{ href: "/en/", label: "Home" }, { href: "/en/work/", label: "Work" }],
+    body: enWorkBody,
   },
 ];
 

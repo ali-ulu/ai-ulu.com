@@ -6,6 +6,24 @@
   const id = script && script.dataset.gtm;
   if (!id) return;
   const KEY = "ai-ulu-consent";
+  const isEn = document.documentElement.lang === "en";
+  const copy = isEn
+    ? {
+        label: "Cookie preference",
+        text: "We use Google Analytics to measure visits. No Google script runs and no cookie is set until you accept. ",
+        link: "Privacy policy (Turkish)",
+        no: "Decline",
+        yes: "Accept",
+        settings: "Cookie settings",
+      }
+    : {
+        label: "Çerez tercihi",
+        text: "Ziyaretleri ölçmek için Google Analytics kullanıyoruz. Siz kabul etmeden hiçbir Google betiği çalışmaz ve çerez bırakılmaz. ",
+        link: "Gizlilik ve KVKK",
+        no: "Reddet",
+        yes: "Kabul et",
+        settings: "Çerez tercihleri",
+      };
   const read = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
   const write = (v) => { try { localStorage.setItem(KEY, v); } catch { /* private mode: asked again next visit */ } };
 
@@ -56,12 +74,12 @@
   };
   const ask = () => {
     if (box) return;
-    box = el("section", { class: "consent", "aria-label": "Çerez tercihi" });
-    const p = el("p", { class: "consent-text" }, "Ziyaretleri ölçmek için Google Analytics kullanıyoruz. Siz kabul etmeden hiçbir Google betiği çalışmaz ve çerez bırakılmaz. ");
-    p.appendChild(el("a", { href: "/gizlilik/" }, "Gizlilik ve KVKK"));
+    box = el("section", { class: "consent", "aria-label": copy.label });
+    const p = el("p", { class: "consent-text" }, copy.text);
+    p.appendChild(el("a", { href: "/gizlilik/" }, copy.link));
     const row = el("div", { class: "consent-row" });
-    const no = el("button", { type: "button", class: "consent-btn" }, "Reddet");
-    const yes = el("button", { type: "button", class: "consent-btn" }, "Kabul et");
+    const no = el("button", { type: "button", class: "consent-btn" }, copy.no);
+    const yes = el("button", { type: "button", class: "consent-btn" }, copy.yes);
     no.addEventListener("click", () => choose("denied"));
     yes.addEventListener("click", () => choose("granted"));
     row.append(no, yes);
@@ -75,9 +93,9 @@
   else ask();
 
   // Footer link: lets visitors change their mind at any time.
-  const nav = document.querySelector('.site-footer nav[aria-label="Alt menü"]');
+  const nav = document.querySelector('.site-footer nav[aria-label="Alt menü"], .site-footer nav[aria-label="Footer"]');
   if (nav) {
-    const b = el("button", { type: "button", class: "consent-open" }, "Çerez tercihleri");
+    const b = el("button", { type: "button", class: "consent-open" }, copy.settings);
     b.addEventListener("click", ask);
     nav.appendChild(b);
   }

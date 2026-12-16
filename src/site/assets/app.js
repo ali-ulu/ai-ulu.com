@@ -111,6 +111,16 @@
   const sign = document.getElementById("pm-sign");
   const nameField = form.querySelector("#name");
   const thanks = document.getElementById("pm-thanks");
+  const isEn = document.documentElement.lang === "en";
+  const msgSent = isEn
+    ? "Thank you! Your message arrived and we will reply shortly."
+    : "Teşekkürler! Mesajınız alındı, en kısa sürede dönüş yapacağız.";
+  const msgError = isEn
+    ? "Something went wrong. Please try again or send an email."
+    : "Bir sorun oluştu. Lütfen tekrar deneyin veya e-posta gönderin.";
+  const msgOffline = isEn
+    ? "Connection error. Please try again or send an email."
+    : "Bağlantı hatası. Lütfen tekrar deneyin veya e-posta gönderin.";
 
   // The counter fills as you write, and the hand gets smaller so the card
   // keeps fitting. The limit is the textarea's own maxlength.
@@ -129,7 +139,7 @@
   // The sender's name signs the card as they type it.
   function refreshSign() {
     if (!sign || !nameField) return;
-    sign.textContent = nameField.value.trim() || "imzanız";
+    sign.textContent = nameField.value.trim() || sign.dataset.sign || "imzanız";
   }
   if (nameField) {
     nameField.addEventListener("input", refreshSign);
@@ -152,7 +162,7 @@
     if (!pm) {
       form.reset();
       refreshWrite();
-      setStatus("ok", "Teşekkürler! Mesajınız alındı, en kısa sürede dönüş yapacağız.");
+      setStatus("ok", msgSent);
       return;
     }
     let done = false;
@@ -194,10 +204,10 @@
         window.aiuluEvent?.("generate_lead", { lead_source: "home_form" });
         sendAway();
       } else {
-        setStatus("error", body.error || "Bir sorun oluştu. Lütfen tekrar deneyin veya e-posta gönderin.");
+        setStatus("error", body.error || msgError);
       }
     } catch {
-      setStatus("error", "Bağlantı hatası. Lütfen tekrar deneyin veya e-posta gönderin.");
+      setStatus("error", msgOffline);
     } finally {
       submit.disabled = false;
     }

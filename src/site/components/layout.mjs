@@ -1,14 +1,24 @@
 import { site, waLink } from "../config.mjs";
 import { nav, footerLinks, socials } from "../content/site-content.mjs";
+import { enNav, enFooterLinks } from "../content/en.mjs";
 import { escapeHtml } from "../lib/html.mjs";
 
 // Runs before first paint so the entrance animation starts hidden. The build hashes
 // this exact string into the CSP script-src, so edit it only here.
 export const ENTER_SCRIPT = 'document.documentElement.classList.add("m-enter")';
 
-function head({ title, description, path, jsonLd, styles = [], noscript = "", canonical = true, noindex = false, image }) {
+function head({ title, description, path, jsonLd, styles = [], noscript = "", canonical = true, noindex = false, image, lang = site.lang, altPath = null }) {
   const fullTitle = title ? `${title} · ${site.name}` : site.title;
   const url = `${site.url}${path}`;
+  const isEn = lang === "en";
+  // Paired pages point at each other (and at x-default = Turkish) so search
+  // engines serve the right language instead of treating the two as duplicates.
+  const alternates = altPath
+    ? `<link rel="alternate" hreflang="tr" href="${site.url}${isEn ? altPath : path}">
+<link rel="alternate" hreflang="en" href="${site.url}${isEn ? path : altPath}">
+<link rel="alternate" hreflang="x-default" href="${site.url}${isEn ? altPath : path}">
+`
+    : "";
   // JSON.stringify leaves "<" alone, so a string containing "</script>" would
   // close the tag and break out of the block. Escaping "<" as \u003c keeps the
   // JSON valid and the script intact, whatever text ends up in the data.
@@ -24,7 +34,7 @@ function head({ title, description, path, jsonLd, styles = [], noscript = "", ca
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${escapeHtml(fullTitle)}</title>
 <meta name="description" content="${escapeHtml(description)}">
-${canonicalTag}${robotsTag}<meta name="theme-color" content="#F4F1EA">
+${canonicalTag}${robotsTag}${alternates}<meta name="theme-color" content="#F4F1EA">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${site.name}">
 <meta property="og:title" content="${escapeHtml(fullTitle)}">
@@ -34,7 +44,8 @@ ${canonicalTag}${robotsTag}<meta name="theme-color" content="#F4F1EA">
 <meta property="og:image:alt" content="${escapeHtml(image?.alt ?? fullTitle)}">
 <meta property="og:image:width" content="${image ? image.width : 1200}">
 <meta property="og:image:height" content="${image ? image.height : 630}">
-<meta property="og:locale" content="tr_TR">
+<meta property="og:locale" content="${isEn ? "en_US" : "tr_TR"}">
+<meta property="og:locale:alternate" content="${isEn ? "tr_TR" : "en_US"}">
 <meta property="og:updated_time" content="${site.updated}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${escapeHtml(fullTitle)}">
@@ -59,7 +70,7 @@ ${ld}${noscript}`;
 
 // Visible breadcrumb trail. Google shows it in the result and the BreadcrumbList
 // JSON-LD (built in pages.mjs) mirrors the same order.
-function breadcrumbNav(crumbs) {
+function breadcrumbNav(crumbs, label = "Site yolu") {
   if (!crumbs?.length) return "";
   const items = crumbs
     .map((c, i) => {
@@ -70,22 +81,26 @@ function breadcrumbNav(crumbs) {
       return `<li>${inner}</li>`;
     })
     .join("");
-  return `<nav class="crumbs" aria-label="Site yolu"><ol>${items}</ol></nav>`;
+  return `<nav class="crumbs" aria-label="${label}"><ol>${items}</ol></nav>`;
 }
 
-function header() {
-  const links = nav
+function header({ lang = site.lang, altPath = null } = {}) {
+  const isEn = lang === "en";
+  const links = (isEn ? enNav : nav)
     .map((n) => `<a href="${n.href}"${n.keep ? ' class="keep"' : ""}>${escapeHtml(n.label)}</a>`)
     .join("\n      ");
+  const altHref = isEn ? (altPath ?? "/") : (altPath ?? "/en/");
+  const altLang = isEn ? "tr" : "en";
   return `<header class="site-header">
   <div class="nav-glass">
-    <a class="logo" href="/" aria-label="${site.name} ana sayfa">
+    <a class="logo" href="${isEn ? "/en/" : "/"}" aria-label="${site.name} ${isEn ? "home" : "ana sayfa"}">
       <img class="logo-lara" src="/img/logo-lara-glass.svg" width="90" height="40" alt="" decoding="async">
     </a>
-    <nav aria-label="Ana menü">
+    <nav aria-label="${isEn ? "Main menu" : "Ana menü"}">
       ${links}
     </nav>
-    <a class="btn nav-cta" href="${waLink("Merhaba, web sitem için yazıyorum.")}" rel="noopener">WhatsApp</a>
+    <a class="lang-switch" href="${altHref}" hreflang="${altLang}" lang="${altLang}" aria-label="${isEn ? "TR — Türkçe sayfaya geç" : "EN — Switch to English"}">${altLang.toUpperCase()}</a>
+    <a class="btn nav-cta" href="${waLink(isEn ? "Hi Lara, I would like a website for my business." : "Merhaba, web sitem için yazıyorum.")}" rel="noopener">WhatsApp</a>
   </div>
 </header>`;
 }
@@ -102,21 +117,22 @@ const socialIcons = {
     '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.64-.07-4.85s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg>',
 };
 
-function footer(note) {
-  const links = footerLinks.map((l) => `<a href="${l.href}">${escapeHtml(l.label)}</a>`).join("");
+function footer(note, lang = site.lang) {
+  const isEn = lang === "en";
+  const links = (isEn ? enFooterLinks : footerLinks).map((l) => `<a href="${l.href}">${escapeHtml(l.label)}</a>`).join("");
   const social = socials.length
     ? `<nav class="footer-social" aria-label="Profiller">${socials
         .map((s) => `<a class="social-btn" href="${s.href}" rel="noopener" target="_blank" aria-label="${escapeHtml(s.label)}">${socialIcons[s.icon] ?? ""}</a>`)
         .join("")}</nav>`
     : "";
   return `<footer class="site-footer">
-  <span>© ${new Date().getFullYear()} <a href="/hakkimizda/" rel="author">${escapeHtml(site.owner)}</a> · ${site.name}, web sitesi tasarımı ve geliştirme yapan bir ${site.company} markasıdır${note ? ` · ${escapeHtml(note)}` : ""}</span>
-  <div class="footer-end">${social}<nav aria-label="Alt menü">${links}</nav></div>
+  <span>© ${new Date().getFullYear()} <a href="/hakkimizda/" rel="author">${escapeHtml(site.owner)}</a> · ${isEn ? `${site.name} is the independent web design studio of ${site.company}` : `${site.name}, web sitesi tasarımı ve geliştirme yapan bir ${site.company} markasıdır`}${note ? ` · ${escapeHtml(note)}` : ""}</span>
+  <div class="footer-end">${social}<nav aria-label="${isEn ? "Footer" : "Alt menü"}">${links}</nav></div>
 </footer>`;
 }
 
 // before: markup placed ahead of the header (the home preloader); scripts: extra module scripts.
-export function page({ title, description = site.description, path, body, jsonLd = null, before = "", scripts = [], styles = [], footerNote = "", crumbs = [], trail = null, noscript = "", canonical = true, noindex = false, image = null }) {
+export function page({ title, description = site.description, path, body, jsonLd = null, before = "", scripts = [], styles = [], footerNote = "", crumbs = [], trail = null, noscript = "", canonical = true, noindex = false, image = null, lang = site.lang, altPath = null }) {
   const extra = scripts.map((src) => `<script type="module" src="${src}"></script>`).join("\n");
   const cfAnalytics = site.cfAnalyticsToken
     ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${escapeHtml(site.cfAnalyticsToken)}"}'></script>`
@@ -125,24 +141,24 @@ export function page({ title, description = site.description, path, body, jsonLd
   const consent = site.gtmId ? `<script src="/consent.js" data-gtm="${escapeHtml(site.gtmId)}" defer></script>
 ` : "";
   return `<!doctype html>
-<html lang="${site.lang}">
+<html lang="${lang}">
 <head>
 <script>${ENTER_SCRIPT}</script>
-${head({ title, description, path, jsonLd, styles, noscript, canonical, noindex, image })}
+${head({ title, description, path, jsonLd, styles, noscript, canonical, noindex, image, lang, altPath })}
 </head>
 <body>
-<a class="skip-link" href="#main">İçeriğe geç</a>
+<a class="skip-link" href="#main">${lang === "en" ? "Skip to content" : "İçeriğe geç"}</a>
 ${before}
-${header()}
+${header({ lang, altPath })}
 <main id="main">
-${breadcrumbNav(trail ?? crumbs)}
+${breadcrumbNav(trail ?? crumbs, lang === "en" ? "Breadcrumb" : "Site yolu")}
 ${body}
 </main>
-<nav class="callbar" aria-label="Hızlı iletişim">
-<a class="callbar-btn tel" href="tel:${site.phone}">Ara</a>
-<a class="callbar-btn wa" href="${waLink("Merhaba, web sitem için yazıyorum.")}" rel="noopener">WhatsApp</a>
+<nav class="callbar" aria-label="${lang === "en" ? "Quick contact" : "Hızlı iletişim"}">
+<a class="callbar-btn tel" href="tel:${site.phone}">${lang === "en" ? "Call" : "Ara"}</a>
+<a class="callbar-btn wa" href="${waLink(lang === "en" ? "Hi Lara, I would like a website for my business." : "Merhaba, web sitem için yazıyorum.")}" rel="noopener">WhatsApp</a>
 </nav>
-${footer(footerNote)}
+${footer(footerNote, lang)}
 <script src="/app.js" defer></script>
 ${consent}<script src="https://agent.ai-ulu.com/widget.js" defer></script>
 
