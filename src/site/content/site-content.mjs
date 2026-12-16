@@ -129,6 +129,7 @@ export const footerLinks = [
   { href: "/sablonlar/", label: "Örnek tasarımlar" },
   { href: "/blog/", label: "Blog" },
   { href: "/afyon-web-tasarim/", label: "Afyon web tasarım" },
+  { href: "/istanbul-web-tasarim/", label: "İstanbul web tasarım" },
   { href: "/kurumsal-web-tasarim/", label: "Kurumsal web tasarım" },
   { href: "/online-web-tasarim/", label: "Online web tasarım" },
   { href: "/checkup/", label: "Ücretsiz site testi" },

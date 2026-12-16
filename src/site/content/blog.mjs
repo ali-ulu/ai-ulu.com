@@ -50,6 +50,9 @@ export const posts = [
         "note": "Aralıklar 2026'da yayımlanan sektör rehberlerinden derlendi (Kod16, Tasarlab, Comsuite, İşinn, Piksel & Co). Bunlar tahmini bantlar; her proje kendi kapsamıyla fiyatlanır. Sizin teklifiniz bu bandın neresine düşer, kapsam konuşulunca netleşir."
       },
       {
+        "p": "İstanbul'daki bir işletme için tanıtım sitesinin kapsamını ve başlangıç fiyatını [İstanbul'da web sitesi fiyatı](/istanbul-web-tasarim/) sayfasında bulabilirsiniz."
+      },
+      {
         "h": "Site türüne göre: hangi aralık kime uyar?"
       },
       {
@@ -377,7 +380,7 @@ export const posts = [
         ]
       },
       {
-        "p": "Üçünün cevabı \"müşteri, evet, sizi\" ise bir kuruluma ihtiyacınız var. \"Var olmak, fark etmez, kimseyi\" ise ücretsiz araçla başlamanız mantıklı; bütçenizi de büyük işe saklarsınız."
+        "p": "Üçünün cevabı \"müşteri, evet, sizi\" ise bir kuruluma ihtiyacınız var. İstanbul'daysanız, ilçenizde aranınca bulunan bir sitenin neleri içerdiğini [İstanbul web tasarım sayfasında](/istanbul-web-tasarim/) görebilirsiniz. \"Var olmak, fark etmez, kimseyi\" ise ücretsiz araçla başlamanız mantıklı; bütçenizi de büyük işe saklarsınız."
       },
       {
         "h": "Sık sorulan sorular"
@@ -1541,8 +1544,8 @@ export const posts = [
   {
     "slug": "chatgpt-business-hub-ucretli-mi",
     "title": "ChatGPT Business Hub ücretli mi? ChatGPT Business ile farkı ne?",
-    "metaTitle": "ChatGPT Business Hub ücretli mi? (2026 net cevap)",
-    "description": "ChatGPT Business Hub ücretsizdir; ücretli ChatGPT Business ile karıştırmayın. Kimler kullanabilir ve ne gerekir? Net yanıt.",
+    "metaTitle": "ChatGPT kurumsal üyelik mi, Business Hub mı? Fark",
+    "description": "ChatGPT Business koltuk sayısına göre ücretli, Enterprise ayrı sözleşmeyle satılır, Business Hub profili ücretsizdir. Hangisi size lazım, karşılaştırdık.",
     "targetQuery": "ChatGPT Business Hub ücretli mi, ChatGPT Business Hub fiyat, ChatGPT Business ile Business Hub farkı",
     "published": "2026-11-29",
     "updated": "2026-12-08",
@@ -2345,7 +2348,7 @@ export const posts = [
         "h": "6. Arayan kişi sizden uzakta"
       },
       {
-        "p": "Mesafe, yerel sıralamanın üç faktöründen biridir ve siz değiştiremezsiniz. Müşteri başka semtte arıyorsa ve hizmet bölgeniz o semti kapsamıyorsa çıkmamanız doğaldır. Çözüm: hizmet bölgenizi gerçekten hizmet verdiğiniz yerlerle sınırlayın, o yerler için gerçek içerikli sayfalar oluşturun."
+        "p": "Mesafe, yerel sıralamanın üç faktöründen biridir ve siz değiştiremezsiniz. Müşteri başka semtte arıyorsa ve hizmet bölgeniz o semti kapsamıyorsa çıkmamanız doğaldır. İstanbul'da hizmet verenler için sitenin ilçeleri nasıl anlatması gerektiğini [İstanbul'da ilçe odaklı web sitesi](/istanbul-web-tasarim/) sayfasında topladık. Çözüm: hizmet bölgenizi gerçekten hizmet verdiğiniz yerlerle sınırlayın, o yerler için gerçek içerikli sayfalar oluşturun."
       },
       {
         "h": "7. Belirginlik düşük"
@@ -2432,7 +2435,7 @@ export const posts = [
         "p": "Yerel SEO, işletmenizin bulunduğunuz bölgede yapılan aramalarda çıkmanız için yaptığınız iştir. Müşteri \"yakınımda fırın\", \"Bornova diş kliniği\" ya da haritada \"kahveci\" diye arar. Çıkan sonuçlar bu çalışmanın ürünü. Fark şu: arama coğrafi. Aynı sorgu başka semtte başka sonuç verir."
       },
       {
-        "p": "Bunu şöyle düşünün: normal SEO'da \"en iyi kim\" sorusuna cevap arıyorsunuz. Yerel SEO'da soru \"bana en yakın kim\" oluyor. Bu yüzden aynı sektörde, aynı kalitede iki işletmeden biri İstanbul'da birinci, diğeri İzmir'de birinci olabiliyor. Rekabet ülke çapında değil, sokak ölçeğinde."
+        "p": "Bunu şöyle düşünün: normal SEO'da \"en iyi kim\" sorusuna cevap arıyorsunuz. Yerel SEO'da soru \"bana en yakın kim\" oluyor. Bu yüzden aynı sektörde, aynı kalitede iki işletmeden biri İstanbul'da birinci, diğeri İzmir'de birinci olabiliyor. İstanbul gibi büyük bir şehirde rekabet ilçe ilçe değişir; bunun siteye nasıl yansıdığını [İstanbul web tasarım rehberimizde](/istanbul-web-tasarim/) anlattık. Rekabet ülke çapında değil, sokak ölçeğinde."
       },
       {
         "p": "Yerel arama ve harita görünürlüğü kadar sitenizin taranma, indekslenme ve sayfa içi sorunları da önemlidir. Bu alanları birlikte değerlendirmek için [SEO hizmetinin kapsamını](/seo-hizmeti/) inceleyebilirsiniz."
