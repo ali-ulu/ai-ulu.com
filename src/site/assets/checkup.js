@@ -8,18 +8,18 @@ let last = null;
 const el = (tag, cls, text) => Object.assign(document.createElement(tag), cls ? { className: cls } : {}, text ? { textContent: text } : {});
 const SUMMARY = {
   A: "Siteniz Google'a ve yapay zekâ asistanlarına hazır.",
-  B: "İyi durumda; birkaç düzeltmeyle tam puana yaklaşır.",
+  B: "İyi durumda. Birkaç düzeltmeyle tam puana yaklaşır.",
   C: "Temeller var. Aşağıdaki kontrollerde düzeltilmesi gereken eksikler çıktı.",
-  D: "Ciddi eksikler var; ziyaretçi ve yapay zekâ sizi zor buluyor.",
+  D: "Ciddi eksikler var. Ziyaretçi ve yapay zekâ sizi zor buluyor.",
   E: "Siteniz ziyaretçinin ve yapay zekânın önünde engel oluyor.",
   F: "Birden fazla temel kontrol başarısız. Öncelikli maddeler aşağıda.",
 };
 const GEO_SUMMARY = {
   A: "Yapay zekâ aramaları için teknik temel güçlü.",
-  B: "GEO temeli iyi; birkaç şema ve içerik düzeltmesi kaldı.",
+  B: "GEO temeli iyi. Birkaç şema ve içerik düzeltmesi kaldı.",
   C: "GEO temeli var, ama yapay zekâ görünürlüğü için önemli eksikler var.",
-  D: "GEO sinyalleri zayıf; yapay zekâ sizi zor anlar.",
-  E: "GEO temeli eksik; önce şema ve erişim sorunları çözülmeli.",
+  D: "GEO sinyalleri zayıf. Yapay zekâ sizi zor anlar.",
+  E: "GEO temeli eksik. Önce şema ve erişim sorunları çözülmeli.",
   F: "GEO sinyalleri kritik seviyede eksik.",
 };
 const SEVERITY = { critical: "Kritik", high: "Yüksek", medium: "Orta", low: "Düşük" };
@@ -199,8 +199,8 @@ lead.addEventListener("submit", async (e) => {
   const phone = lead.phone.value.trim();
   const siteScore = typeof last.score === "number" ? last.score : "";
   const headline = typeof last.score === "number"
-    ? `Checkup: ${last.host} — ${last.score}/100 (${last.grade})${geo ? ` · GEO ${geo.score}/100 (${geo.grade})` : ""}`
-    : `Checkup: ${last.host} — otomatik ölçüm engellendi (bot koruması)`;
+    ? `Checkup: ${last.host} · ${last.score}/100 (${last.grade})${geo ? ` · GEO ${geo.score}/100 (${geo.grade})` : ""}`
+    : `Checkup: ${last.host} · otomatik ölçüm engellendi (bot koruması)`;
   const geoTop = geo?.recommendations?.slice(0, 3).map((r, i) => `GEO ${i + 1}. ${r.title}: ${r.evidence}`).join("\n") || "";
   // First line is machine-readable so the reply can be written without opening the report.
   const tag = `[checkup] site=${last.host} site_score=${siteScore} geo=${geo ? geo.score : ""}`;

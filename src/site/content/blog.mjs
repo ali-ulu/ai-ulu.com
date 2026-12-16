@@ -15,19 +15,19 @@ export const posts = [
     "related": ["web-sitesi-yaptirmak-istiyorum", "web-sitesi-fiyatini-ne-belirler", "freelance-mi-ajans-mi", "web-sitesi-sozlesmesinde-olmasi-gerekenler"],
     "body": [
       {
-        "p": "Önce dürüst olayım: bu rakamlar bizim fiyatlarımız değil. 2026'da yayımlanan ajans ve yazılım rehberlerinden derlendi. Tek teklif alınca rakamın nereye oturduğunu görebilin diye topladım."
+        "p": "Önce dürüst olayım: bu rakamlar bizim fiyatlarımız değil. 2026'da yayımlanan ajans ve yazılım rehberlerinden derlendi. Tek teklif alınca rakamın nereye oturduğunu görebilesiniz diye topladım."
       },
       {
         "p": "Bu aralıkları kendi projenize uyarlarken standart mağaza ihtiyacı için [e-ticaret sitesi hizmetinin kapsamına](/e-ticaret-sitesi/), özel panel ve entegrasyon gerekiyorsa [özel web yazılımı hizmetine](/ozel-web-yazilimi/) bakabilirsiniz."
       },
       {
-        "p": "Kısa cevap: \"web sitesi\" tek bir ürün değil. Aynı işe 8.000 lira da deniyor, 180.000 lira da. Aradaki fark keyfi değil; kapsam ve işi kimin yaptığı belirliyor."
+        "p": "Kısa cevap: \"web sitesi\" tek bir ürün değil. Aynı işe 8.000 lira da deniyor, 180.000 lira da. Aradaki farkı kapsam ve işi kimin yaptığı belirliyor."
       },
       {
         "h": "Web sitesi tasarımı fiyatları ne kadar?"
       },
       {
-        "p": "Web site tasarımı fiyatları; sayfa sayısı, hazır tema veya özel tasarım tercihi, içerik üretimi ve istenen işlevlere göre değişir. Tek sayfalık tanıtım sitesiyle ürün kataloğu, ödeme ve sipariş yönetimi olan e-ticaret sitesi aynı kapsamda değildir. Aşağıdaki aralıklar farklı proje türlerini karşılaştırmak için başlangıç noktasıdır; kesin teklif değildir. Aralıklar tek seferlik kurulum içindir; alan adı ve barındırma gibi yenilenen giderler ayrı sütunda."
+        "p": "Web site tasarımı fiyatları; sayfa sayısı, hazır tema veya özel tasarım tercihi, içerik üretimi ve istenen işlevlere göre değişir. Tek sayfalık tanıtım sitesiyle ürün kataloğu, ödeme ve sipariş yönetimi olan e-ticaret sitesi aynı kapsamda değildir. Aşağıdaki aralıklar farklı proje türlerini karşılaştırmak için başlangıç noktasıdır. Kesin teklif değildir. Aralıklar tek seferlik kurulum içindir. Alan adı ve barındırma gibi yenilenen giderler ayrı sütunda."
       },
       {
         "h": "2026 aralıkları"
@@ -47,7 +47,7 @@ export const posts = [
         }
       },
       {
-        "note": "Aralıklar 2026'da yayımlanan sektör rehberlerinden derlendi (Kod16, Tasarlab, Comsuite, İşinn, Piksel & Co). Bunlar tahmini bantlar; her proje kendi kapsamıyla fiyatlanır. Sizin teklifiniz bu bandın neresine düşer, kapsam konuşulunca netleşir."
+        "note": "Aralıklar 2026'da yayımlanan sektör rehberlerinden derlendi (Kod16, Tasarlab, Comsuite, İşinn, Piksel & Co). Bunlar tahmini bantlar. Her proje kendi kapsamıyla fiyatlanır. Sizin teklifiniz bu bandın neresine düşer, kapsam konuşulunca netleşir."
       },
       {
         "p": "İstanbul'daki bir işletme için tanıtım sitesinin kapsamını ve başlangıç fiyatını [İstanbul'da web sitesi fiyatı](/istanbul-web-tasarim/) sayfasında bulabilirsiniz."
@@ -56,13 +56,13 @@ export const posts = [
         "h": "Site türüne göre: hangi aralık kime uyar?"
       },
       {
-        "p": "Rakam tek başına bir şey söylemez; hangi satırın kime ait olduğunu bilmeniz gerekir."
+        "p": "Rakam tek başına bir şey söylemez. Hangi satırın kime ait olduğunu bilmeniz gerekir."
       },
       {
         "ul": [
           "**Tek sayfa:** Bir hizmeti ya da etkinliği tanıtan, altta telefon ve WhatsApp butonu olan tek uzun sayfa. Berber, çilingir, tek bir kursu satan eğitmen, kampanya sayfası. Çoğu küçük işletme için ilk adım bu.",
           "**Şablon temelli kurumsal site:** Hazır temanın içine logo, renk ve metinlerin girdiği 5-8 sayfalık site. Hızlı çıkar, ucuzdur; aynı temayı başka işletmelerin de kullandığını bilin. Örnek tasarımlara [şablonlar sayfasından](/sablonlar/) bakabilirsiniz.",
-          "**Freelancer WordPress sitesi:** Tek kişinin kurduğu, eklentilerle genişleyen site. Fiyat iyidir; asıl soru kişi bir ay sonra ulaşılabilir mi.",
+          "**Freelancer WordPress sitesi:** Tek kişinin kurduğu, eklentilerle genişleyen site. Fiyat iyidir. Asıl soru kişi bir ay sonra ulaşılabilir mi.",
           "**Ajans işi özel tasarım:** Tasarımcı, yazılımcı ve proje yöneticisi aynı teklifin içinde. Marka kimliği, çok sayfalı yapı ve özel özellikler gerekiyorsa mantıklı.",
           "**E-ticaret:** Ürün yönetimi, ödeme altyapısı, kargo ve fatura işin içine girdiği için bant en geniş olanı. Ürün sayısı ve ödeme yöntemi fiyatı doğrudan oynatır.",
           "**Özel yazılım:** Rezervasyon sistemi, müşteri paneli gibi hazırda karşılığı olmayan işler. Bunu yalnızca hazır çözümler gerçekten yetmiyorsa düşünün."
@@ -72,7 +72,7 @@ export const posts = [
         "h": "Neden bu kadar geniş?"
       },
       {
-        "p": "Fiyatı yedi kalem belirliyor: sayfa sayısı, metin ve fotoğrafın kimden çıktığı, tasarımın hazır mı özel mi olduğu, özellikler, revizyon hakkı, yayın sonrası destek ve siteyi kimin sahiplendiği. Teklifleri bu yedi soruyla karşılaştırın; fark kendiliğinden açılır."
+        "p": "Fiyatı yedi kalem belirliyor: sayfa sayısı, metin ve fotoğrafın kimden çıktığı, tasarımın hazır mı özel mi olduğu, özellikler, revizyon hakkı, yayın sonrası destek ve siteyi kimin sahiplendiği. Teklifleri bu yedi soruyla karşılaştırın. Fark kendiliğinden açılır."
       },
       {
         "h": "Fiyatı düşüren ve yükselten şeyler"
@@ -92,7 +92,7 @@ export const posts = [
       {
         "ul": [
           "**Alan adı yenilemesi:** Adresiniz her yıl yenilenir. Fiyat kayıt firmasına göre değişir; ilk yıl indirimli, sonraki yıllar daha pahalı olabilir.",
-          "**Barındırma (hosting):** Sitenin durduğu sunucu. Aylık ya da yıllık ödenir; pakete göre hız ve yedek farkı olur.",
+          "**Barındırma (hosting):** Sitenin durduğu sunucu. Aylık ya da yıllık ödenir. Pakete göre hız ve yedek farkı olur.",
           "**Güvenlik sertifikası (SSL):** Adres çubuğundaki kilit. Birçok sağlayıcıda ücretsizdir, bazılarında ayrı kalemdir. Sormadan varsaymayın.",
           "**Bakım ve güncelleme:** WordPress gibi sistemlerde tema ve eklentiler düzenli güncellenmezse site açık verir. Kimin yaptığı yazılı olsun.",
           "**Kurumsal e-posta:** `ad@isletmeniz.com` adresleri çoğu zaman ayrı bir abonelik ister.",
@@ -100,7 +100,7 @@ export const posts = [
         ]
       },
       {
-        "p": "Bu kalemlerin tutarını burada yazmıyorum; firmadan firmaya değişiyor. Sizin yapacağınız tek şey: teklife **ilk yıl ve ikinci yıl toplam maliyetini** yazdırmak. Sözleşme tarafı için [sözleşmede olması gereken 6 madde](/blog/web-sitesi-sozlesmesinde-olmasi-gerekenler/) yazısına bakın."
+        "p": "Bu kalemlerin tutarını burada yazmıyorum. Firmadan firmaya değişiyor. Sizin yapacağınız tek şey: teklife **ilk yıl ve ikinci yıl toplam maliyetini** yazdırmak. Sözleşme tarafı için [sözleşmede olması gereken 6 madde](/blog/web-sitesi-sozlesmesinde-olmasi-gerekenler/) yazısına bakın."
       },
       {
         "h": "Ucuz teklif ne zaman pahalı olur?"
@@ -113,7 +113,7 @@ export const posts = [
       },
       {
         "ul": [
-          "Fiyata hangi sayfalar dahil, sayfa adlarıyla?",
+          "Fiyata hangi sayfalar dâhil, sayfa adlarıyla?",
           "Metin ve fotoğrafı kim hazırlıyor?",
           "Kaç revizyon turu var, hangi tarihlerde?",
           "Yayından sonraki ilk yıl ve ikinci yıl toplam maliyet ne?",
@@ -127,7 +127,7 @@ export const posts = [
         "h": "Üç teklif aldınız, rakamlar birbirinden çok farklı"
       },
       {
-        "p": "Bu normal ve çoğu zaman biri \"yanlış\" değil. Örneğin biri metni sizden alıp hazır temaya yerleştirir, ikincisi metni de yazar, üçüncüsü baştan tasarım çizer; üçü de \"kurumsal site\" der. Teklifleri aynı kapsama indirmek için hepsine aynı soruyu sorun: sayfalar, metin, revizyon, yayın sonrası maliyet. Cevaplar eşitlenince rakamlar da yaklaşır; yaklaşmıyorsa fark gerçek bir kapsam farkıdır."
+        "p": "Bu normal ve çoğu zaman biri \"yanlış\" değil. Örneğin biri metni sizden alıp hazır temaya yerleştirir, ikincisi metni de yazar, üçüncüsü baştan tasarım çizer; üçü de \"kurumsal site\" der. Teklifleri aynı kapsama indirmek için hepsine aynı soruyu sorun: sayfalar, metin, revizyon, yayın sonrası maliyet. Cevaplar eşitlenince rakamlar da yaklaşır. Yaklaşmıyorsa fark gerçek bir kapsam farkıdır."
       },
       {
         "h": "Bütçe dar: neyi kısmalı, neyi kısmamalı?"
@@ -136,7 +136,7 @@ export const posts = [
         "p": "Fiyatı düşürmek istiyorsanız kısılabilecek şeyler belli: sayfa sayısını azaltmak, metni ve fotoğrafı kendiniz hazırlamak, özel tasarım yerine hazır tema seçmek, ilk sürümde randevu ya da ödeme gibi özellikleri sonraya bırakmak. Bunların hepsi sonradan eklenebilir."
       },
       {
-        "p": "Kısılmaması gerekenler sonradan telafisi zor olanlardır: alan adının sizin adınıza kayıtlı olması, dosyaların size teslim edilmesi, telefonda hızlı açılması ve ulaşım butonları. Ucuz bir siteyi sonradan büyütebilirsiniz; başkasının elinde kalmış bir siteyi geri almak zor."
+        "p": "Kısılmaması gerekenler sonradan telafisi zor olanlardır: alan adının sizin adınıza kayıtlı olması, dosyaların size teslim edilmesi, telefonda hızlı açılması ve ulaşım butonları. Ucuz bir siteyi sonradan büyütebilirsiniz. Başkasının elinde kalmış bir siteyi geri almak zor."
       },
       {
         "h": "Hangi sitenin bana yettiğini nasıl anlarım?"
@@ -148,7 +148,7 @@ export const posts = [
         "h": "ai-ulu nerede duruyor?"
       },
       {
-        "p": "Şablon kullanmayız; her site özgün tasarımla ve işinize göre yazılmış metinle kurulur. Bu yüzden şablon bandında değiliz. Kapsamı ücretsiz görüşmede konuşuruz, 24 saat içinde yazılı teklif göndeririz; alan adı, kod ve içerik yayında size teslim edilir."
+        "p": "Şablon kullanmayız. Her site özgün tasarımla ve işinize göre yazılmış metinle kurulur. Bu yüzden şablon bandında değiliz. Kapsamı ücretsiz görüşmede konuşuruz, 24 saat içinde yazılı teklif göndeririz; alan adı, kod ve içerik yayında size teslim edilir."
       },
       {
         "note": "**ai-ulu'da:** İlk görüşme ücretsiz. Kapsam, takvim ve teslim edilecekler teklifte yazılıdır. Belirli bir sıralama garanti edilmez."
@@ -171,10 +171,10 @@ export const posts = [
     "related": ["web-sitesi-yaptirmak-istiyorum", "web-sitesi-fiyatlari-2026", "freelance-mi-ajans-mi"],
         "body": [
       {
-        "p": "Bu soruyu artık herkes soruyor: \"ChatGPT'ye yaptırsam olmaz mı?\" Dürüst cevap: çoğuna olur. Amaç araçları kötülemek değil, hangi durumda hangisinin yettiğini göstermek. Karar sizin."
+        "p": "Bu soruyu artık herkes soruyor: \"ChatGPT'ye yaptırsam olmaz mı?\" Dürüst cevap: çoğuna olur. Amaç, hangi durumda hangisinin yettiğini göstermek. Karar sizin."
       },
       {
-        "p": "Bir ayrımı baştan yapalım, çünkü tartışmaların çoğu burada karışıyor: **site yapmak** ile **site işletmek** aynı iş değil. Yapay zekâ birincisinde gerçekten iyi. İkincisinde henüz kimsenin yerini almıyor, çünkü işin özü kod yazmak değil; ne yazılacağına karar vermek, yayına almak ve aylar boyunca düzeltmek."
+        "p": "Bir ayrımı baştan yapalım, çünkü tartışmaların çoğu burada karışıyor: **site yapmak** ile **site işletmek** aynı iş değil. Yapay zekâ birincisinde gerçekten iyi. İkincisinde henüz kimsenin yerini almıyor, çünkü işin özü ne yazılacağına karar vermek, yayına almak ve aylar boyunca düzeltmek."
       },
       {
         "h": "Yapay zekâ neyi gerçekten iyi yapıyor?"
@@ -195,7 +195,7 @@ export const posts = [
         ]
       },
       {
-        "p": "Bu beş kalemde yapay zekâ iyi. Vakit kazandırır, maliyeti düşürür ve tek başına çalışan biri için gerçek bir kaldıraç. Bunu küçümsemek için bir sebep yok."
+        "p": "Bu beş kalemde yapay zekâ iyi. Vakit kazandırır, maliyeti düşürür ve tek başına çalışan birinin elini gerçekten güçlendirir. Bunu küçümsemek için bir sebep yok."
       },
       {
         "h": "Nerede tıkanıyor: beş kalem"
@@ -207,10 +207,10 @@ export const posts = [
         "h3": "1. Metin: kalıbın bittiği yer"
       },
       {
-        "p": "Araç size \"sektörünüzde kalite ve güven\" gibi cümleler verir. Müşterinin aradığı cümle bu değil. Müşteri \"kaç günde teslim ediyorsunuz\", \"kargo kim ödüyor\", \"garanti neyi kapsıyor\" diye soruyor. Bu cümleleri yazabilmek için sizin işinizi bilmek gerekir; araç bilmiyor."
+        "p": "Araç size \"sektörünüzde kalite ve güven\" gibi cümleler verir. Müşterinin aradığı cümle bu değil. Müşteri \"kaç günde teslim ediyorsunuz\", \"kargo kim ödüyor\", \"garanti neyi kapsıyor\" diye soruyor. Bu cümleleri yazabilmek için sizin işinizi bilmek gerekir. Araç bilmiyor."
       },
       {
-        "p": "Bunun bir ikinci sonucu var: aynı araç, aynı sektördeki on binlerce işletmeye aynı kalıbı veriyor. Ortaya çıkan metinler birbirine benziyor. Arama motorları ve asistanlar da bu benzerliği görüyor."
+        "p": "Bunun ikinci bir sonucu var: aynı araç, aynı sektördeki on binlerce işletmeye aynı kalıbı veriyor. Ortaya çıkan metinler birbirine benziyor. Arama motorları ve asistanlar da bu benzerliği görüyor."
       },
       {
         "h3": "2. Sahiplik: bir yıl sonra site kimin?"
@@ -226,8 +226,8 @@ export const posts = [
       },
       {
         "ul": [
-          "İçerik sunucudan gelsin; sayfa kaynağında metin yoksa asistanlar sayfayı boş görür.",
-          "Her hizmetin kendi adresi olsun; tek sayfada on hizmet anlatmak hiçbirinde sıralanmaz.",
+          "İçerik sunucudan gelsin. Sayfa kaynağında metin yoksa asistanlar sayfayı boş görür.",
+          "Her hizmetin kendi adresi olsun. Tek sayfada on hizmet anlatmak hiçbirinde sıralanmaz.",
           "Sayfada ne olduğunuz açık yazılsın; \"kurumsal çözümler\" kimseyi ikna etmiyor."
         ]
       },
@@ -258,7 +258,7 @@ export const posts = [
         }
       },
       {
-        "p": "Tablonun ortak noktası şu: **araçlar siteyi kurar, işletmeyi kurmaz.** Aradaki fark teknoloji değil, karar."
+        "p": "Tablonun ortak noktası şu: **araçlar siteyi kurar, işletmeyi kurmaz.**"
       },
       {
         "h": "Alan adı ve sahiplik: bir yıl sonra site kimin?"
@@ -294,12 +294,12 @@ export const posts = [
         "p": "Yapay zekâ ile yazılmış bir metin, sırf yapay zekâ ile yazıldığı için ceza almaz. Google'ın spam politikası aracı değil, **sonucu** hedefliyor: insanlar için yazılmamış, özgün değeri olmayan, arama motorunu memnun etmek için üretilmiş içerik. Bu tanım, kötü el yazısı metni de kapsıyor."
       },
       {
-        "p": "Pratikte sıralamayı belirleyen şey şu üç soru oluyor:"
+        "p": "Pratikte sıralamayı şu üç soru belirliyor:"
       },
       {
         "ol": [
           "**Bu sayfa, başka bir sayfada olmayan bir şey söylüyor mu?** (kendi fiyatınız, kendi süreciniz, kendi vaka anlatımınız)",
-          "**Bunu yazacak tecrübeye sahip biri mi yazdı?** (yani metinde, işi gerçekten yapmış birinin ayrıntısı var mı)",
+          "**Bunu yazacak tecrübesi olan biri mi yazdı?** (yani metinde, işi gerçekten yapmış birinin ayrıntısı var mı)",
           "**Bir müşteri bu sayfayı okuyup karar verebilir mi?** (yoksa sonunda hâlâ \"bize ulaşın\" mı yazıyor)"
         ]
       },
@@ -307,7 +307,7 @@ export const posts = [
         "p": "Üçüne de \"evet\" diyorsanız, metni kimin yazdığı ikinci planda kalıyor. Üçüne de \"hayır\" diyorsanız, en iyi yazılmış metin de işe yaramıyor."
       },
       {
-        "p": "Bu yüzden yapay zekâyı bir yazar olarak değil, **bir editör ve hızlandırıcı** olarak kullanmak daha verimli: kendi bildiklerinizi siz yazarsınız, araç düzenler ve kısaltır."
+        "p": "Bu yüzden yapay zekâyı **bir editör ve hızlandırıcı** olarak kullanmak daha verimli: kendi bildiklerinizi siz yazarsınız, araç düzenler ve kısaltır."
       },
       {
         "h": "Yapay zekâ ile başladıysanız düzeltmeniz gereken 8 şey"
@@ -320,7 +320,7 @@ export const posts = [
           "**Hizmet adları sayfada geçsin.** \"Çözümlerimiz\" başlığının altında ne sattığınızı yazın: \"mutfak dolabı montajı\", \"diş implantı\", \"kurumsal eğitim\".",
           "**Telefon ve adres her yerde aynı olsun.** Site, Google profili, Instagram, rehberler. Aynı bilgi iki farklı biçimde yazılıysa tutarsızlık sayılır.",
           "**Her hizmete bir sayfa açın.** Tek sayfada beş hizmet varsa, hiçbiri kendi sorgusunda çıkmaz.",
-          "**Yapılandırılmış veri ekleyin.** `Organization` ve uygunsa `LocalBusiness`, `Service`, `FAQPage`. Bunlar sıralama hilesi değil; makinenin sayfayı doğru okuması için düzen.",
+          "**Yapılandırılmış veri ekleyin.** `Organization` ve uygunsa `LocalBusiness`, `Service`, `FAQPage`. Bunlar makinenin sayfayı doğru okuması için düzen.",
           "**Kapak görseli koyun.** Sosyal paylaşımda boş kart çıkmasın. Her yazının kendi görseli olsun.",
           "**Sitemap ve robots kontrol edin.** Sitemap'te olmayan sayfa, arama motorunun bulmak zorunda kaldığı sayfadır. `robots.txt` içinde AI tarayıcıları (GPTBot, OAI-SearchBot, ClaudeBot) gereksiz yere engellenmiş olmasın.",
           "**Ölçüm kurun.** Search Console ve Analytics sizin hesabınızda olsun. Ölçüm yoksa hangi sayfanın işe yaradığını bilemezsiniz.",
@@ -333,7 +333,7 @@ export const posts = [
       {
         "ul": [
           "Kişisel bir vitrin, hobi, henüz karar vermediğiniz bir deneme: ücretsiz araç yeter. Önce fikri deneyin.",
-          "Müşteriden iş bekleyen bir işletme (klinik, atölye, danışman, mağaza): fark burada başlar. Site sizi arayanı getirmeli; bu yüzden kurulum ve devamlılık gerekir.",
+          "Müşteriden iş bekleyen bir işletme (klinik, atölye, danışman, mağaza): fark burada başlar. Site sizi arayanı getirmeli. Bu yüzden kurulum ve devamlılık gerekir.",
           "Sipariş, randevu, ödeme alan bir site: burada araçların sınırına gelirsiniz. Bunlar özel kurulum ister.",
           "Birden fazla şubesi olan işletme: her şube için ayrı doğru bilgi ve ayrı yerel görünürlük gerekir. Şablon bunu kendiliğinden çözmez."
         ]
@@ -361,13 +361,13 @@ export const posts = [
         "h": "Peki ücretsiz araçla başlayıp sonra taşınabilir miyim?"
       },
       {
-        "p": "Genelde hayır, ya da zor. Ücretsiz planlar alan adını ve tasarımı kendine bağlar; taşımak istediğinizde baştan başlarsınız. En sık yaşanan senaryo şu: iş büyür, site yetersiz kalır, taşınmaya karar verilir ve o güne kadar yazılmış bütün içerik elle yeniden girilir."
+        "p": "Genelde hayır, ya da zor. Ücretsiz planlar alan adını ve tasarımı kendine bağlar. Taşımak istediğinizde baştan başlarsınız. En sık yaşanan senaryo şu: iş büyür, site yetersiz kalır, taşınmaya karar verilir ve o güne kadar yazılmış bütün içerik elle yeniden girilir."
       },
       {
-        "p": "Taşınabilirlik için üç şey gerekir: kendi alan adınız, dışa aktarılabilir içerik, ve bir yere kilitlenmemiş kod. Üçü de baştan ayarlanabilir; sonradan ayarlamak çok daha zahmetli."
+        "p": "Taşınabilirlik için üç şey gerekir: kendi alan adınız, dışa aktarılabilir içerik ve bir yere kilitlenmemiş kod. Üçü de baştan ayarlanabilir. Sonradan ayarlamak çok daha zahmetli."
       },
       {
-        "p": "Bu yüzden mesele \"bedava mı, paralı mı\" değil, \"bu site bir yıl sonra da benim elimde mi\" sorusudur."
+        "p": "Bu yüzden sorulacak soru şu: \"bu site bir yıl sonra da benim elimde mi?\""
       },
       {
         "h": "Karar için üç soru"
@@ -380,7 +380,7 @@ export const posts = [
         ]
       },
       {
-        "p": "Üçünün cevabı \"müşteri, evet, sizi\" ise bir kuruluma ihtiyacınız var. İstanbul'daysanız, ilçenizde aranınca bulunan bir sitenin neleri içerdiğini [İstanbul web tasarım sayfasında](/istanbul-web-tasarim/) görebilirsiniz. \"Var olmak, fark etmez, kimseyi\" ise ücretsiz araçla başlamanız mantıklı; bütçenizi de büyük işe saklarsınız."
+        "p": "Üçünün cevabı \"müşteri, evet, sizi\" ise bir kuruluma ihtiyacınız var. İstanbul'daysanız, ilçenizde aranınca bulunan bir sitenin neleri içerdiğini [İstanbul web tasarım sayfasında](/istanbul-web-tasarim/) görebilirsiniz. \"Var olmak, fark etmez, kimseyi\" ise ücretsiz araçla başlamanız mantıklı. Bütçenizi de büyük işe saklarsınız."
       },
       {
         "h": "Sık sorulan sorular"
@@ -395,7 +395,7 @@ export const posts = [
         "p": "**Alan adı ajans adına kayıtlıysa ne yapmalıyım?** Devir işlemini yazılı olarak isteyin; mümkünse sözleşmeye \"alan adı müşteri adına kayıtlıdır\" maddesi ekleyin. Devir yapılmıyorsa, sitenin o adreste kalacağı garanti değil; bu riski bilerek karar verin."
       },
       {
-        "p": "**Tek sayfalık site yeterli mi?** Tek sayfa, tek bir hizmet ve tek bir şehir için bazen yeter. Ama birden fazla hizmet varsa her biri kendi sayfasını istiyor; tek sayfada beş hizmet anlatmak hiçbirinde görünmüyor."
+        "p": "**Tek sayfalık site yeterli mi?** Tek sayfa, tek bir hizmet ve tek bir şehir için bazen yeter. Ama birden fazla hizmet varsa her biri kendi sayfasını istiyor. Tek sayfada beş hizmet anlatmak hiçbirinde görünmüyor."
       },
       {
         "p": "**Ne kadar sürede sonuç alınır?** Bu soruya dürüst cevap: garanti yok. Sıralama; içeriğin durumuna, sitenin teknik sağlığına, rekabetin sertliğine ve zamanla ölçülür. Kim \"üç ayda garanti\" diyorsa, sözleşmede ne yazdığına bakın."
@@ -430,13 +430,13 @@ export const posts = [
         "p": "Üç yerden teklif aldınız. Biri çok ucuz, biri on katı. Hangisi doğru? Büyük ihtimalle üçü de farklı bir şeyin fiyatını verdi."
       },
       {
-        "p": "\"Web sitesi\" tek bir ürün değil; fiyatı aşağıdaki yedi kalem belirler. Rakam aralıklarını merak ediyorsanız [web sitesi fiyatları 2026](/blog/web-sitesi-fiyatlari-2026/) yazısına bakın; burada rakam değil, teklifin içini nasıl okuyacağınızı anlatıyorum."
+        "p": "\"Web sitesi\" tek bir ürün değil. Fiyatı aşağıdaki yedi kalem belirler. Rakam aralıklarını merak ediyorsanız [web sitesi fiyatları 2026](/blog/web-sitesi-fiyatlari-2026/) yazısına bakın; burada teklifin içini nasıl okuyacağınızı anlatıyorum."
       },
       {
         "p": "İhtiyacınız standart bir tanıtım sitesinden fazlasıysa; panel, portal veya entegrasyon içeren [özel web yazılımı hizmetinin kapsamını](/ozel-web-yazilimi/) ayrıca inceleyin."
       },
       {
-        "p": "Her soruda iki şey var: ne sormalı ve karşı taraftan nasıl bir cevap gelirse rahat edersiniz. Cevap belirsizse bu, firmanın kötü olduğu anlamına gelmez; yalnızca kapsamın henüz yazılmadığını gösterir. Yazılmayan kapsam ise ileride ek ücrete dönüşür."
+        "p": "Her soruda iki şey var: ne sormalı ve karşı taraftan nasıl bir cevap gelirse rahat edersiniz. Belirsiz cevap firmanın kötü olduğunu göstermez, yalnızca kapsamın henüz yazılmadığını gösterir. Yazılmayan kapsam ise ileride ek ücrete dönüşür."
       },
       {
         "h": "1. Kaç sayfa olacak?"
@@ -451,7 +451,7 @@ export const posts = [
         "h": "2. Metinleri ve fotoğrafları kim hazırlayacak?"
       },
       {
-        "p": "En çok geciken ve en çok tartışma çıkaran kalem budur. Metni siz yazacaksanız fiyat düşer ama site, siz yazana kadar bekler. Yazım teklife dahilse kaç sayfa için dahil olduğu belirtilmeli."
+        "p": "En çok geciken ve en çok tartışma çıkaran kalem budur. Metni siz yazacaksanız fiyat düşer ama site, siz yazana kadar bekler. Yazım teklife dâhilse kaç sayfa için dâhil olduğu belirtilmeli."
       },
       {
         "p": "**İyi cevap:** \"Metinleri biz yazıyoruz, siz bilgileri veriyorsunuz; fotoğraf için sizin çekimlerinizi kullanıyoruz.\" **Kötü cevap:** \"İçerik sizden gelecek\" deyip bunu fiyatın dışında bırakmak ya da hiç söylememek. Stok fotoğraf kullanılacaksa bunu da yazdırın."
@@ -460,7 +460,7 @@ export const posts = [
         "h": "3. Tasarım hazır temadan mı, size özel mi?"
       },
       {
-        "p": "Hazır tema hızlı ve ucuzdur; aynı temayı kullanan yüzlerce site vardır. Özel tasarım daha uzun sürer, sizi rakipten ayırır. İkisi de meşru; hangisini aldığınızı bilin yeter."
+        "p": "Hazır tema hızlı ve ucuzdur. Aynı temayı kullanan yüzlerce site vardır. Özel tasarım daha uzun sürer, sizi rakipten ayırır. İkisi de meşru. Hangisini aldığınızı bilin yeter."
       },
       {
         "p": "**İyi cevap:** \"Hazır tema kullanıyoruz, adı şu, lisansı şu\" ya da \"Sıfırdan çiziyoruz, ilk taslağı şu tarihte göreceksiniz.\" **Kötü cevap:** \"Size özel\" deyip hazır temayı satmak. Emin olmak için gösterilen örnek çalışmaların başka sitelerde aynen var olup olmadığına bakın."
@@ -472,7 +472,7 @@ export const posts = [
         "p": "Randevu formu, çoklu dil, ödeme, üye girişi, blog. Her biri ayrı iştir. İhtiyacınız olmayanı aldırmayın, olanı teklife yazdırın."
       },
       {
-        "p": "**İyi cevap:** Her özelliğin adı, nasıl çalışacağı ve kime bağlı olduğu yazılı: \"Randevu formu, mesajlar şu e-postaya düşer.\" **Kötü cevap:** \"Hepsi dahil\" ya da \"entegrasyon yapılır\" gibi muğlak cümleler. Ödeme ve dil gibi kalemlerde hangi hizmet sağlayıcının kullanılacağını ve onun ayrı bir ücreti olup olmadığını sorun."
+        "p": "**İyi cevap:** Her özelliğin adı, nasıl çalışacağı ve kime bağlı olduğu yazılı: \"Randevu formu, mesajlar şu e-postaya düşer.\" **Kötü cevap:** \"Hepsi dâhil\" ya da \"entegrasyon yapılır\" gibi muğlak cümleler. Ödeme ve dil gibi kalemlerde hangi hizmet sağlayıcının kullanılacağını ve onun ayrı bir ücreti olup olmadığını sorun."
       },
       {
         "h": "5. Kaç revizyon hakkınız var?"
@@ -490,7 +490,7 @@ export const posts = [
         "p": "Alan adı, barındırma, güvenlik sertifikası, yedek ve küçük değişiklikler. Bunlar yıllık mı, aylık mı, kime ödeniyor? İlk yıl \"hediye\" olan kalemlerin ikinci yıl fiyatını şimdiden sorun."
       },
       {
-        "p": "**İyi cevap:** \"İlk yıl şu kadar, ikinci yıl şu kadar; küçük metin değişiklikleri şu pakete dahil.\" **Kötü cevap:** \"Sonra konuşuruz.\" Teklife **ilk yıl ve ikinci yıl toplam maliyetini** yazdırmak bu sorunun en kısa yoludur."
+        "p": "**İyi cevap:** \"İlk yıl şu kadar, ikinci yıl şu kadar; küçük metin değişiklikleri şu pakete dâhil.\" **Kötü cevap:** \"Sonra konuşuruz.\" Teklife **ilk yıl ve ikinci yıl toplam maliyetini** yazdırmak bu sorunun en kısa yoludur."
       },
       {
         "h": "7. Site kimin?"
@@ -508,7 +508,7 @@ export const posts = [
         "ul": [
           "Rakam var, kapsam yok: sayfa adı, özellik ve teslim tarihi hiçbir yerde geçmiyor.",
           "\"Sınırsız\" kelimesi: sınırsız revizyon, sınırsız sayfa, sınırsız destek.",
-          "Ödeme planı teslimden önce tamamen peşin; işin yarısı bitmeden son taksit isteniyor.",
+          "Ödeme planı teslimden önce tamamen peşin. İşin yarısı bitmeden son taksit isteniyor.",
           "Alan adı ya da hosting firmanın kendi hesabında, sizin adınıza değil.",
           "İkinci yıl maliyeti sorulunca net bir cevap yok.",
           "Karşılaştırma yapmanızdan rahatsız olmak: iyi teklif soruya açık olur."
@@ -518,7 +518,7 @@ export const posts = [
         "h": "Teklifleri nasıl karşılaştırmalı?"
       },
       {
-        "p": "Yedi soruyu bir tabloya yazın, her teklif için doldurun. Boş kalan her hücre, sonradan çıkacak bir ek ücrettir. En düşük rakamı değil, en az boş hücresi olan teklifi ciddiye alın."
+        "p": "Yedi soruyu bir tabloya yazın, her teklif için doldurun. Boş kalan her hücre, sonradan çıkacak bir ek ücrettir. En az boş hücresi olan teklifi ciddiye alın."
       },
       {
         "table": {
@@ -527,7 +527,7 @@ export const posts = [
             ["Sayfalar", "Adlarıyla yazılı mı?", "Sonradan eklenen sayfa ayrı fiyatlanır"],
             ["Metin ve fotoğraf", "Kim hazırlıyor, kaç sayfa için?", "İş, metin gelene kadar bekler"],
             ["Tasarım", "Hazır tema mı, özel mi?", "Aynı tema başka sitelerde de görünür"],
-            ["Özellikler", "Tek tek yazılı mı?", "\"Hepsi dahil\" sonradan ek ücrete döner"],
+            ["Özellikler", "Tek tek yazılı mı?", "\"Hepsi dâhil\" sonradan ek ücrete döner"],
             ["Revizyon", "Kaç tur, hangi tarihlerde?", "Bitiş tarihi belirsiz kalır"],
             ["Yayın sonrası", "İlk yıl ve ikinci yıl toplamı ne?", "İkinci yıl fatura sürprizi çıkar"],
             ["Sahiplik", "Alan adı ve kod kimin adına, ne zaman teslim?", "Siteyi alıp gidemezsiniz"]
@@ -535,7 +535,7 @@ export const posts = [
         }
       },
       {
-        "p": "Bir teklif yedi hücrenin altısını dolduruyor, diğeri ikisini dolduruyorsa, ucuz olan ikinciyi seçmek tasarruf değil, bilinmeyeni satın almaktır. Önce eksik hücreleri firmaya sorun; yazılı cevap vermeyen firmayla çalışırken de aynı belirsizlik sürer."
+        "p": "Bir teklif yedi hücrenin altısını dolduruyor, diğeri ikisini dolduruyorsa, ucuz olan ikinciyi seçmek bilinmeyeni satın almaktır. Önce eksik hücreleri firmaya sorun. Yazılı cevap vermeyen firmayla çalışırken de aynı belirsizlik sürer."
       },
       {
         "h": "Bütçe dar ama kapsam geniş ise"
@@ -570,7 +570,7 @@ export const posts = [
         "h": "1. Müşteriniz sizi adınızla değil, ihtiyacıyla arıyorsa"
       },
       {
-        "p": "\"Kadıköy diş beyazlatma\", \"yakınımda halı yıkama\" yazan kişi sizi tanımıyor. Bu aramalarda Google haritayı ve siteleri gösterir. Instagram profiliniz bu yarışta genelde yoktur. Sizi tanımayan müşteriyi getiren kanal aramadır. Aramada var olmanın yolu site ve Google İşletme Profili'dir."
+        "p": "\"Kadıköy diş beyazlatma\", \"yakınımda halı yıkama\" yazan kişi sizi tanımıyor. Bu aramalarda Google haritayı ve siteleri gösterir. Instagram profiliniz bu yarışta genelde yoktur. Sizi tanımayan müşteriyi arama getirir. Aramada var olmanın yolu site ve Google İşletme Profili'dir."
       },
       {
         "h": "2. Aynı soruları her gün DM'den cevaplıyorsanız"
@@ -597,7 +597,7 @@ export const posts = [
         "ul": [
           "**Google aramasında düzenli çıkmak:** Instagram, uygun hesapların herkese açık gönderilerinin aramada görünmesine izin verebiliyor; haberlere göre bu, 18 yaş üstü hesap sahiplerinin 1 Ocak 2020'den sonraki herkese açık gönderilerini kapsıyor. Ama bu bir \"çıkabilir\" izni, sıralama garantisi değil. Gönderiniz bir hizmet aramasında ilk sayfaya çıkmayabilir; çıksa bile müşteri tek bir fotoğraf görür, fiyatı ve adresi değil.",
           "**Haritada bulunmak:** \"Yakınımda\" aramalarındaki harita kutusu Google İşletme Profili'nden beslenir, Instagram'dan değil. Profili doğruladığınızda işletme bilgilerinin sahibi olursunuz; saat, telefon ve adresi siz düzenlersiniz.",
-          "**Randevu ve form almak:** Instagram'da müşteri size yazmak zorunda; siz de her mesajı elle cevaplarsınız. Sitede tek dokunuşla WhatsApp, kısa bir form ya da randevu bağlantısı vardır. Mesai dışında gelen soru da kaybolmaz.",
+          "**Randevu ve form almak:** Instagram'da müşteri size yazmak zorunda. Siz de her mesajı elle cevaplarsınız. Sitede tek dokunuşla WhatsApp, kısa bir form ya da randevu bağlantısı vardır. Mesai dışında gelen soru da kaybolmaz.",
           "**Hesabın size ait olmasını sağlamak:** Hesap kapatılırsa ya da erişim kaybedilirse takipçi listenizle birlikte vitrininiz de gider. Alan adınız ve siteniz sizin adınıza kayıtlıysa bu risk yoktur.",
           "**Yapay zekâ asistanlarına okunabilir bilgi sunmak:** ChatGPT gibi araçlar bir işletmeyi önerirken okuyabildikleri, açık ve tutarlı kaynaklara dayanır. Giriş gerektiren ya da görsel ağırlıklı bir sosyal profil bunun için zayıf bir kaynak. Ayrıntısı için [yapay zekâ aramalarında görünmek](/blog/yapay-zeka-aramalarinda-gorunmek/) yazısına bakın."
         ]
@@ -625,7 +625,7 @@ export const posts = [
         "h": "Link listesi (linktree benzeri) site yerine geçer mi?"
       },
       {
-        "p": "Kısmen. Link listesi, biyografideki tek bağlantıyı birkaç yere bölmenin pratik yolu. Başlangıç için fena değil. Ama \"Kadıköy diş beyazlatma\" diye arayan kişiye cevap veren bir sayfa olmaz: hizmetlerinizi, fiyat aralığınızı, adresinizi ve sık sorulan soruları anlatan metni barındırmaz. Link listesi bir kapıdır; site kapının arkasındaki oda."
+        "p": "Kısmen. Link listesi, biyografideki tek bağlantıyı birkaç yere bölmenin pratik yolu. Başlangıç için fena değil. Ama \"Kadıköy diş beyazlatma\" diye arayan kişiye cevap veren bir sayfa olmaz: hizmetlerinizi, fiyat aralığınızı, adresinizi ve sık sorulan soruları anlatan metni barındırmaz. Link listesi bir kapıdır. Site kapının arkasındaki oda."
       },
       {
         "h": "İlk sürüm sitede neler olmalı?"
@@ -636,9 +636,9 @@ export const posts = [
       {
         "ul": [
           "Ne iş yaptığınız, hangi şehir ve semtte hizmet verdiğiniz ilk ekranda.",
-          "Hizmetler ve, mümkünse, fiyat aralığı ya da \"fiyat için yazın\" butonu.",
+          "Hizmetler ve mümkünse fiyat aralığı ya da \"fiyat için yazın\" butonu.",
           "Adres, harita, çalışma saatleri ve ekranın altında sabit Ara ve WhatsApp butonları.",
-          "Instagram'daki en iyi birkaç iş ya da müşteri yorumu; gerçek fotoğraflarla.",
+          "Instagram'daki en iyi birkaç iş ya da müşteri yorumu. Gerçek fotoğraflarla.",
           "En çok sorulan beş sorunun kısa cevabı."
         ]
       },
@@ -656,7 +656,7 @@ export const posts = [
         ]
       },
       {
-        "p": "Bu durumda önce ücretsiz olan Google İşletme Profili'ni açın. Siteyi büyümek istediğinizde yaparsınız; ne zaman geçeceğinizi önceden belirleyin yeter. DM'lerde aynı soruları tekrar cevaplamaya başladığınızda, yeni bir semte ya da şehre açıldığınızda, reklam vermeyi düşündüğünüzde: o gün siteyi yapma zamanıdır."
+        "p": "Bu durumda önce ücretsiz olan Google İşletme Profili'ni açın. Siteyi büyümek istediğinizde yaparsınız. Ne zaman geçeceğinizi önceden belirleyin yeter. DM'lerde aynı soruları tekrar cevaplamaya başladığınızda, yeni bir semte ya da şehre açıldığınızda, reklam vermeyi düşündüğünüzde: o gün siteyi yapma zamanıdır."
       },
       {
         "h": "Kendinize beş soru"
@@ -671,7 +671,7 @@ export const posts = [
         ]
       },
       {
-        "p": "Kendi cevaplarınızı yazarken bir ölçü kullanın: bir müşteri sizi bugün Google'da ararsa ne görür, Instagram'a ulaşmadan önce hangi bilgiye ihtiyaç duyar? Bu iki soru boş çıkıyorsa sorun Instagram'ın kalitesi değil; eksik olan onun yanında duran ikinci kanal."
+        "p": "Kendi cevaplarınızı yazarken bir ölçü kullanın: bir müşteri sizi bugün Google'da ararsa ne görür, Instagram'a ulaşmadan önce hangi bilgiye ihtiyaç duyar? Bu iki soru boş çıkıyorsa Instagram'ın yanında duran ikinci kanal eksik demektir."
       },
       {
         "p": "İlk ve dördüncü soruda tereddüt ediyorsanız siteye büyük olasılıkla ihtiyacınız var. Maliyeti merak ediyorsanız [web sitesi fiyatları 2026](/blog/web-sitesi-fiyatlari-2026/) yazısı aralıkları gösteriyor; mevcut durumunuzu ücretsiz [site checkup](/checkup/) aracıyla ölçebilirsiniz."
@@ -692,7 +692,7 @@ export const posts = [
         ]
       },
       {
-        "note": "**Emin değilseniz:** İşletmenizin adını ve sektörünüzü yazın, aramada şu an nasıl göründüğünüzü birlikte bakalım. Site gerekmiyorsa onu da söyleriz."
+        "note": "**Emin değilseniz:** İşletmenizin adını ve sektörünüzü yazın, aramada şu an nasıl göründüğünüze birlikte bakalım. Site gerekmiyorsa onu da söyleriz."
       }
     ],
     "cta": {
@@ -711,7 +711,7 @@ export const posts = [
     "image": { "alt": "Dizüstü bilgisayarda çevrimiçi araştırma yapan kişi", "width": 480, "height": 270 },
     "body": [
       {
-        "p": "İnsanlar artık \"en iyi X hangisi\" sorusunu Google'ın yanı sıra ChatGPT, Gemini ve Perplexity gibi asistanlara da soruyor. Bu asistanlar cevabı büyük ölçüde web sayfalarını okuyarak kurar. Siteniz okunmuyor ya da bilgileri tutarsızsa cevapta yer almanız zorlaşır. Aşağıdaki altı adımı kendiniz kontrol edebilirsiniz; çoğu bir akşamlık iş."
+        "p": "İnsanlar artık \"en iyi X hangisi\" sorusunu Google'ın yanı sıra ChatGPT, Gemini ve Perplexity gibi asistanlara da soruyor. Bu asistanlar cevabı büyük ölçüde web sayfalarını okuyarak kurar. Siteniz okunmuyor ya da bilgileri tutarsızsa cevapta yer almanız zorlaşır. Aşağıdaki altı adımı kendiniz kontrol edebilirsiniz. Çoğu bir akşamlık iş."
       },
       {
         "p": "Bu teknik kontrollerin uygulamalı değerlendirmesi için [GEO / AEO hizmetinin kapsamına](/geo-hizmeti/) bakabilirsiniz. Hiçbir çalışma belirli bir yapay zekâ yanıtında görünmeyi garanti etmez."
@@ -730,7 +730,7 @@ export const posts = [
         ]
       },
       {
-        "p": "Cevaplar her denemede değişebilir; tek sonuca değil, birkaç denemedeki genel tabloya bakın. Yanlış telefon, eski adres ya da hiç anılmama, hangi adıma yükleneceğinizi gösterir. Bu bir ölçüm değil, ilk fotoğraf; asistanların ne önereceğini kimse kontrol etmiyor."
+        "p": "Cevaplar her denemede değişebilir. Birkaç denemedeki genel tabloya bakın. Yanlış telefon, eski adres ya da hiç anılmama, hangi adıma yükleneceğinizi gösterir. Bu ilk fotoğraf. Asistanların ne önereceğini kimse kontrol etmiyor."
       },
       {
         "h": "1. Arama robotlarına kapıyı açın"
@@ -743,11 +743,11 @@ export const posts = [
           "**OAI-SearchBot (OpenAI):** ChatGPT'nin arama özelliğinde sitelerin gösterilmesi için kullanılır. OpenAI, bu robotu engelleyen sitelerin ChatGPT arama cevaplarında gösterilmeyeceğini yazıyor. Değişikliklerin sisteme yansıması yaklaşık 24 saat sürebilir.",
           "**GPTBot (OpenAI):** Modellerin eğitimi için içerik toplar. Engellemek, içeriğinizin eğitimde kullanılmaması yönünde bir tercih; ChatGPT aramasındaki görünürlüğü ayrı robot belirler. Eğitime izin vermemek ile aramada görünmek birbirinden bağımsız seçilebilir.",
           "**PerplexityBot:** Perplexity, sitenizin arama sonuçlarında gösterilmesi için bu robota izin vermenizi öneriyor ve bu robotun yapay zekâ modellerini eğitmek için kullanılmadığını belirtiyor. Kullanıcı bir soru sorduğunda sayfaya giden Perplexity-User ise robots.txt kurallarını genellikle dikkate almıyor.",
-          "**ClaudeBot ve Claude-SearchBot (Anthropic):** Anthropic de botlarını ikiye ayırıyor. `ClaudeBot` model eğitimi için, `Claude-SearchBot` ise Claude'un arama yanıtları için tarıyor; kullanıcı bir soru sorduğunda sayfaya giden `Claude-User` ayrı bir robot. Anthropic, botlarının robots.txt kurallarına uyduğunu belirtiyor: izin de engel de sizin elinizde."
+          "**ClaudeBot ve Claude-SearchBot (Anthropic):** Anthropic de botlarını ikiye ayırıyor. `ClaudeBot` model eğitimi için, `Claude-SearchBot` ise Claude'un arama yanıtları için tarıyor. Kullanıcı bir soru sorduğunda sayfaya giden `Claude-User` ayrı bir robot. Anthropic, botlarının robots.txt kurallarına uyduğunu belirtiyor: izin de engel de sizin elinizde."
         ]
       },
       {
-        "p": "Google tarafında `Google-Extended`, Gemini modellerinin eğitimi ve bazı Gemini uygulamalarında kullanım için bir tercih belirteci. Google, bunun Google Arama'ya dahil olmayı da sıralamayı da etkilemediğini söylüyor. Google aramasında ve AI Overviews'da görünmek için normal Googlebot'un sayfalarınızı tarayabilmesi yeter."
+        "p": "Google tarafında `Google-Extended`, Gemini modellerinin eğitimi ve bazı Gemini uygulamalarında kullanım için bir tercih belirteci. Google, bunun Google Arama'ya dâhil olmayı da sıralamayı da etkilemediğini söylüyor. Google aramasında ve AI Overviews'da görünmek için normal Googlebot'un sayfalarınızı tarayabilmesi yeter."
       },
       {
         "p": "Kontrol: tarayıcıya `siteniz.com/robots.txt` yazın. İçinde bu robotlar için `Disallow: /` satırı görüyorsanız, bunu bilinçli bir kararla koyup koymadığınızı sorun. Bazı barındırma paketleri, güvenlik eklentileri ve CDN'ler (örneğin bot koruma modları) robotları sizin haberiniz olmadan engelleyebilir; Perplexity bu uyarıyı kendi belgesinde Cloudflare için ayrıca yapıyor."
@@ -759,10 +759,10 @@ export const posts = [
         "p": "`robots.txt` izni bir niyet beyanı. Robotun gerçekten geldiğini görmek için sunucu loglarına bakmanız gerekir. Ama log'daki `user-agent` satırı tek başına kanıt değil: bir botun adını taklit etmek bir satırlık iş."
       },
       {
-        "p": "Bu yüzden isme değil, IP aralığına bakın. OpenAI, Anthropic, Google ve Perplexity hangi IP bloklarından geldiklerini yayımlıyor. Log'daki IP bu listeyle eşleşmiyorsa istek o bota ait değildir. Cloudflare gibi bir CDN kullanıyorsanız doğrulanmış bot bilgisini panelden okuyabilirsiniz; kendi sunucunuzdaysa aralık listesini bir betikle karşılaştırın."
+        "p": "Bu yüzden IP aralığına bakın. OpenAI, Anthropic, Google ve Perplexity hangi IP bloklarından geldiklerini yayımlıyor. Log'daki IP bu listeyle eşleşmiyorsa istek o bota ait değildir. Cloudflare gibi bir CDN kullanıyorsanız doğrulanmış bot bilgisini panelden okuyabilirsiniz. Kendi sunucunuzdaysa aralık listesini bir betikle karşılaştırın."
       },
       {
-        "p": "Pratik kontrol: son 30 günde `GPTBot`, `OAI-SearchBot`, `ClaudeBot`, `Claude-SearchBot` ve `PerplexityBot` isimleriyle gelen istekleri sayın. Hiç yoksa sorun izin değil erişimdir: güvenlik duvarı, bot koruma modu ya da sunucu tarafındaki bir kural araya giriyor olabilir."
+        "p": "Pratik kontrol: son 30 günde `GPTBot`, `OAI-SearchBot`, `ClaudeBot`, `Claude-SearchBot` ve `PerplexityBot` isimleriyle gelen istekleri sayın. Hiç yoksa sorun erişimdedir: güvenlik duvarı, bot koruma modu ya da sunucu tarafındaki bir kural araya giriyor olabilir."
       },
       {
         "h": "2. İçerik JavaScript olmadan da görünsün"
@@ -774,10 +774,10 @@ export const posts = [
         "h": "3. Yapılandırılmış veri: Organization ve LocalBusiness"
       },
       {
-        "p": "Schema.org işaretlemesi (JSON-LD), sayfanın ne hakkında olduğunu makinenin anlayacağı biçimde yazar. Google'ın yerel işletme belgesinde `name` ve `address` zorunlu alanlar; çalışma saatleri gibi ek bilgiler de verilebilir. Dükkânınız ya da ofisiniz varsa `LocalBusiness`, yoksa `Organization` işaretlemesi kullanın; ad, adres ve telefon sayfada görünenle birebir aynı olsun."
+        "p": "Schema.org işaretlemesi (JSON-LD), sayfanın ne hakkında olduğunu makinenin anlayacağı biçimde yazar. Google'ın yerel işletme belgesinde `name` ve `address` zorunlu alanlar. Çalışma saatleri gibi ek bilgiler de verilebilir. Dükkânınız ya da ofisiniz varsa `LocalBusiness`, yoksa `Organization` işaretlemesi kullanın; ad, adres ve telefon sayfada görünenle birebir aynı olsun."
       },
       {
-        "p": "Bir ayrıntı: Google, AI Overviews ve AI Mode'da yer almak için ayrıca bir işaretleme ya da özel dosya gerekmediğini, özel bir schema.org verisi eklemenize gerek olmadığını yazıyor. Yapılandırılmış veri bir sıralama hilesi değil; bilginin doğru okunmasını kolaylaştıran bir düzen."
+        "p": "Bir ayrıntı: Google, AI Overviews ve AI Mode'da yer almak için ayrıca bir işaretleme ya da özel dosya gerekmediğini, özel bir schema.org verisi eklemenize gerek olmadığını yazıyor. Yapılandırılmış veri, bilginin doğru okunmasını kolaylaştıran bir düzen."
       },
       {
         "h": "4. Müşterinin sorduğu soruya cevap veren sayfalar"
@@ -793,7 +793,7 @@ export const posts = [
         ]
       },
       {
-        "p": "Google'a göre AI özelliklerinde bir sayfanın bağlantı olarak gösterilebilmesi için dizinde olması ve snippet ile gösterilmeye uygun olması gerekir; bunun ötesinde ek bir koşul yok. Dizine alınma kontrolünü [siteniz var ama kimse aramıyor](/blog/web-sitem-var-musteri-gelmiyor/) yazısındaki Search Console adımıyla yapabilirsiniz."
+        "p": "Google'a göre AI özelliklerinde bir sayfanın bağlantı olarak gösterilebilmesi için dizinde olması ve snippet ile gösterilmeye uygun olması gerekir. Bunun ötesinde ek bir koşul yok. Dizine alınma kontrolünü [siteniz var ama kimse aramıyor](/blog/web-sitem-var-musteri-gelmiyor/) yazısındaki Search Console adımıyla yapabilirsiniz."
       },
       {
         "h": "5. llms.txt: isteğe bağlı, garanti değil"
@@ -802,7 +802,7 @@ export const posts = [
         "p": "`llms.txt`, sitenin kısa bir özetini tek dosyada sunmayı öneren bir fikir. Google, AI özelliklerinde görünmek için böyle bir dosyaya ihtiyaç olmadığını açıkça söylüyor. OpenAI ve Perplexity'nin robot belgelerinde de bu dosyadan söz edilmiyor."
       },
       {
-        "p": "Ölçüm de aynı yöne bakıyor: Surfer'ın 500.000 yanıtlık analizinde `llms.txt` dosyası olan siteler yalnızca 0,9 yüzde puan daha sık alıntılandı. Yani dosya zarar vermiyor, ama tek başına görünürlük getirmiyor. Hazırlamak düşük maliyetli; emek ayıracaksanız önce 1-4 ve 6. adımlara ayırın."
+        "p": "Ölçüm de aynı yöne bakıyor: Surfer'ın 500.000 yanıtlık analizinde `llms.txt` dosyası olan siteler yalnızca 0,9 yüzde puan daha sık alıntılandı. Yani dosya zarar vermiyor, ama tek başına görünürlük getirmiyor. Hazırlamak düşük maliyetli. Emek ayıracaksanız önce 1-4 ve 6. adımlara ayırın."
       },
       {
         "h": "6. Site dışında da tutarlı olun"
@@ -817,13 +817,13 @@ export const posts = [
         "h": "Sıradaki dalga: ajanlar siteyi nasıl okur?"
       },
       {
-        "p": "Arama botları sayfayı okuyup özetliyor. Otonom ajanlar ise siteyi bir kullanıcı gibi dolaşıyor: bağlantılara tıklıyor, form alanlarını görüyor, erişilebilirlik ağacını (ekran okuyucunun gördüğü yapı) yorumluyor. Bu yüzden etiketsiz düğme ve form alanı artık yalnızca erişilebilirlik sorunu değil; ajanın o adımı atlamasına da yol açıyor."
+        "p": "Arama botları sayfayı okuyup özetliyor. Otonom ajanlar ise siteyi bir kullanıcı gibi dolaşıyor: bağlantılara tıklıyor, form alanlarını görüyor, erişilebilirlik ağacını (ekran okuyucunun gördüğü yapı) yorumluyor. Bu yüzden etiketsiz düğme ve form alanı artık erişilebilirlik sorunu olmanın yanında ajanın o adımı atlamasına da yol açıyor."
       },
       {
         "p": "Ajanların en çok aradığı bilgi işletme politikaları: iade, kargo, stok, çalışma saatleri, iptal koşulları. Bunlar bir görselin içinde ya da yalnızca açılır menüde duruyorsa ajan bulamaz. Düz metin, tek bir sayfada ve başlıklı olmalı."
       },
       {
-        "p": "Bazı işletmeler ajanlara API ya da MCP sunucusu açıyor; ajan stok ve fiyatı canlı sorup işlem başlatabiliyor. Küçük bir işletme için şart değil. Şart olan, sitenin makine tarafından okunabilir kalması: temiz HTML, etiketli form alanları ve metin olarak duran politikalar."
+        "p": "Bazı işletmeler ajanlara API ya da MCP sunucusu açıyor. Ajan stok ve fiyatı canlı sorup işlem başlatabiliyor. Küçük bir işletme için şart değil. Şart olan, sitenin makine tarafından okunabilir kalması: temiz HTML, etiketli form alanları ve metin olarak duran politikalar."
       },
       {
         "h": "ChatGPT'de görünmek ne demek?"
@@ -836,7 +836,7 @@ export const posts = [
       },
       {
         "ul": [
-          "\"ChatGPT'de birinci çıkarırım\" vaadi. Hiçbir platform işletmelere önerilerde yer garantisi vermiyor; Perplexity ve OpenAI belgeleri de böyle bir söz içermiyor.",
+          "\"ChatGPT'de birinci çıkarırım\" vaadi. Hiçbir platform işletmelere önerilerde yer garantisi vermiyor. Perplexity ve OpenAI belgeleri de böyle bir söz içermiyor.",
           "Robots.txt'e izin satırı eklemek tek başına bir şey değiştirmez. Okunabilir, doğru ve işe yarar içerik yoksa robotun okuyacağı bir şey de yok.",
           "Her şehir için kopyala-yapıştır sayfalar.",
           "Aynı soruyu bir kez sorup sonuca göre karar vermek. Cevaplar değişir."
@@ -863,7 +863,7 @@ export const posts = [
         "h": "Dürüst uyarı"
       },
       {
-        "p": "Asistanların neyi önereceğini kimse kontrol etmiyor. Yapılabilecek olan, sitenizi okunabilir ve tutarlı kılıp aday olmaktır. Okunamayan site aday bile değildir."
+        "p": "Asistanların neyi önereceğini kimse kontrol etmiyor. Sitenizi okunabilir ve tutarlı kılıp aday olabilirsiniz. Okunamayan site aday bile değildir."
       },
       {
         "h": "Resmî kaynaklar"
@@ -916,7 +916,7 @@ export const posts = [
     "related": ["yerel-seo-nedir", "yapay-zeka-aramalarinda-gorunmek", "web-sitesi-yaptirmak-istiyorum"],
     "body": [
       {
-        "p": "Site yaptırdınız, para verdiniz, bekliyorsunuz. Telefon çalmıyor. Sorun çoğu zaman tasarımın güzelliği değil; aşağıdaki beş şeyden biridir. İlk beşini kendi telefonunuzdan on dakikada, Google ile ilgili son ikisini bir akşamda kontrol edebilirsiniz."
+        "p": "Site yaptırdınız, para verdiniz, bekliyorsunuz. Telefon çalmıyor. Sorun çoğu zaman aşağıdaki beş şeyden biridir. İlk beşini kendi telefonunuzdan on dakikada, Google ile ilgili son ikisini bir akşamda kontrol edebilirsiniz."
       },
       {
         "p": "Sorun teknik görünürlük, tarama veya indeksleme tarafındaysa [SEO hizmetinin kapsamını](/seo-hizmeti/) inceleyin; çalışma ölçümle başlar, düzeltmeler önceliklendirilir."
@@ -928,7 +928,7 @@ export const posts = [
         "p": "Ziyaretçilerinizin büyük kısmı siteye telefondan, çoğu zaman mobil internetle girer. Sitenizi Wi-Fi'ı kapatıp açın. Ekran birkaç saniye boş kalıyorsa ziyaretçi geri tuşuna basmıştır. Ağır görseller ve gereksiz eklentiler en sık nedenler. Google'ın ücretsiz PageSpeed Insights aracı mobil skorunuzu ve nedenini söyler."
       },
       {
-        "p": "Neye bakacaksınız? Google'ın Core Web Vitals eşiklerine göre ana içeriğin yüklenmesi (LCP) 2,5 saniye ya da altında, tıklamaya yanıt (INP) 200 milisaniye ya da altında, sayfanın kaymaması (CLS) 0,1 ya da altında olmalı; LCP için 4 saniyenin üstü \"zayıf\" sayılıyor. Google'ın yayımladığı bir kıyaslamaya göre mobil ziyaretlerin yüzde 53'ü sayfa üç saniyeden uzun sürerse terk ediliyor. Bu veri 2016 tarihli; bugünün kesin oranı olarak değil, yön gösteren bir referans olarak okuyun."
+        "p": "Neye bakacaksınız? Google'ın Core Web Vitals eşiklerine göre ana içeriğin yüklenmesi (LCP) 2,5 saniye ya da altında, tıklamaya yanıt (INP) 200 milisaniye ya da altında, sayfanın kaymaması (CLS) 0,1 ya da altında olmalı; LCP için 4 saniyenin üstü \"zayıf\" sayılıyor. Google'ın yayımladığı bir kıyaslamaya göre mobil ziyaretlerin yüzde 53'ü sayfa üç saniyeden uzun sürerse terk ediliyor. Bu veri 2016 tarihli. Yalnızca yön gösteren bir referans olarak okuyun."
       },
       {
         "p": "Kendiniz yapabileceğiniz en etkili iki şey: görselleri küçültmek (telefon fotoğrafı doğrudan yüklenmesin) ve kullanmadığınız eklentileri silmek."
@@ -943,7 +943,7 @@ export const posts = [
         "h": "3. Ulaşmak zahmetli"
       },
       {
-        "p": "İletişim sayfasını bulmak, numarayı kopyalamak, rehbere kaydetmek. Her adımda insan kaybedersiniz. Telefonda ekranın altında sabit duran iki buton yeter: Ara ve WhatsApp. Tek dokunuş. Uzun formlar da aynı sorunu yaratır; ad ve telefon çoğu iş için yeterlidir."
+        "p": "İletişim sayfasını bulmak, numarayı kopyalamak, rehbere kaydetmek. Her adımda insan kaybedersiniz. Telefonda ekranın altında sabit duran iki buton yeter: Ara ve WhatsApp. Tek dokunuş. Uzun formlar da aynı sorunu yaratır. Ad ve telefon çoğu iş için yeterlidir."
       },
       {
         "p": "Kontrol: telefonunuzdan siteyi açın ve bir yabancı gibi \"şimdi ne yapmam gerekiyor?\" diye sorun. Cevap için kaydırmanız gerekiyorsa net bir çağrı eksik demektir. Buton metni de önemli: \"Gönder\" yerine \"Ücretsiz keşif için WhatsApp'tan yaz\" ne olacağını söyler."
@@ -952,39 +952,39 @@ export const posts = [
         "h": "4. Güvenmek için neden yok"
       },
       {
-        "p": "Sizi tanımayan biri neden sizi arasın? Gerçek iş fotoğrafları, müşteri yorumları, kaç yıldır bu işi yaptığınız, adresiniz. Stok fotoğraftaki gülümseyen ekip güven vermez; sizin dükkânınızın önünde çekilmiş vasat bir fotoğraf verir."
+        "p": "Sizi tanımayan biri neden sizi arasın? Gerçek iş fotoğrafları, müşteri yorumları, kaç yıldır bu işi yaptığınız, adresiniz. Stok fotoğraftaki gülümseyen ekip güven vermez. Sizin dükkânınızın önünde çekilmiş vasat bir fotoğraf verir."
       },
       {
         "h": "5. Zaten kimse gelmiyor"
       },
       {
-        "p": "Belki sorun dönüşüm değil, ziyaretçi yokluğudur. Bunu bilmenin tek yolu ölçmek. Sitenizde bir ziyaretçi sayacı yoksa karanlıkta yürüyorsunuz. Ayda kaç kişi geliyor, nereden geliyor, hangi sayfadan çıkıyor: bu üç sayı olmadan yapılan her değişiklik tahmindir."
+        "p": "Belki sorun ziyaretçi yokluğudur. Bunu bilmenin tek yolu ölçmek. Sitenizde bir ziyaretçi sayacı yoksa karanlıkta yürüyorsunuz. Ayda kaç kişi geliyor, nereden geliyor, hangi sayfadan çıkıyor: bu üç sayı olmadan yapılan her değişiklik tahmindir."
       },
       {
         "h": "6. Google siteyi hiç görmemiş olabilir"
       },
       {
-        "p": "Bazen sorun sitenin kötü olması değil, Google'ın onu dizine eklememiş olmasıdır. Önce Google'a işletme adınızı yazın; çıkıyor mu? Sonra ücretsiz Google Search Console'a sitenizi ekleyin ve üstteki kutuya ana sayfa adresinizi yapıştırın. \"URL is on Google\" yazıyorsa sayfa dizinde demektir. \"URL is not on Google\" yazıyorsa nedenini aynı ekran gösterir; son tarama tarihi boşsa Google sayfayı henüz bulmamıştır ve \"Test live URL\", ardından \"Request indexing\" diyebilirsiniz."
+        "p": "Bazen sorun, Google'ın siteyi dizine eklememiş olmasıdır. Önce Google'a işletme adınızı yazın. Çıkıyor mu? Sonra ücretsiz Google Search Console'a sitenizi ekleyin ve üstteki kutuya ana sayfa adresinizi yapıştırın. \"URL is on Google\" yazıyorsa sayfa dizinde demektir. \"URL is not on Google\" yazıyorsa nedenini aynı ekran gösterir; son tarama tarihi boşsa Google sayfayı henüz bulmamıştır ve \"Test live URL\", ardından \"Request indexing\" diyebilirsiniz."
       },
       {
-        "p": "İki uyarı. Google'ın kendi yardım sayfası, \"dizinde\" yazmasının sayfanın aramada çıkacağını garanti etmediğini söylüyor. `site:` aramaları da eksik sonuç verebilir; kesin cevabı Search Console verir. Siteyi yeni yaptırdıysanız birkaç gün beklemek normaldir. Haftalar geçtiyse sayfa kodunda yanlışlıkla `noindex` kalmış olabilir; siteyi yapan kişiye sorun."
+        "p": "İki uyarı. Google'ın kendi yardım sayfası, \"dizinde\" yazmasının sayfanın aramada çıkacağını garanti etmediğini söylüyor. `site:` aramaları da eksik sonuç verebilir. Kesin cevabı Search Console verir. Siteyi yeni yaptırdıysanız birkaç gün beklemek normaldir. Haftalar geçtiyse sayfa kodunda yanlışlıkla `noindex` kalmış olabilir. Siteyi yapan kişiye sorun."
       },
       {
         "h": "7. Google İşletme Profili yok ya da yarım"
       },
       {
-        "p": "Yerel aramalarda (\"yakınımda\", \"Bornova çilingir\") insanlar çoğu zaman siteye değil haritadaki kutuya bakar. Profil doğrulanmamışsa bilgilerini düzenleyemezsiniz; Google, eksik profilin müşterinin sizi bulmasını zorlaştırabileceğini söylüyor. Telefonla doğrulama çıkarsa numaranın gerçekten cevap verebilmesi gerekir; sesli yanıt sistemi (IVR) kodu alamıyor. Kurulumdan doğrulamaya kadar adım adım [Google İşletme Profili rehberi](/blog/google-isletme-profili-nedir/) yazısında."
+        "p": "Yerel aramalarda (\"yakınımda\", \"Bornova çilingir\") insanlar çoğu zaman siteye değil haritadaki kutuya bakar. Profil doğrulanmamışsa bilgilerini düzenleyemezsiniz; Google, eksik profilin müşterinin sizi bulmasını zorlaştırabileceğini söylüyor. Telefonla doğrulama çıkarsa numaranın gerçekten cevap verebilmesi gerekir. Sesli yanıt sistemi (IVR) kodu alamıyor. Kurulumdan doğrulamaya kadar adım adım [Google İşletme Profili rehberi](/blog/google-isletme-profili-nedir/) yazısında."
       },
       {
         "ul": [
-          "Çalışma saatlerini, tatil günleri dahil, girin.",
-          "Telefonu ve site adresini yazın; ikisi sitenizdekiyle birebir aynı olsun.",
+          "Çalışma saatlerini, tatil günleri dâhil, girin.",
+          "Telefonu ve site adresini yazın. İkisi sitenizdekiyle birebir aynı olsun.",
           "Dükkân önü, iç mekân ve çalışma fotoğrafı yükleyin.",
           "Gelen yorumlara kısa ve gerçek cevap verin."
         ]
       },
       {
-        "p": "Google, fotoğraf ekleyen işletmelerin yol tarifi isteklerinin yüzde 42 daha fazla olduğunu yazıyor. Bu Google'ın kendi yayımladığı bir rakam; biz bağımsız olarak doğrulamadık."
+        "p": "Google, fotoğraf ekleyen işletmelerin yol tarifi isteklerinin yüzde 42 daha fazla olduğunu yazıyor. Bu Google'ın kendi yayımladığı bir rakam. Biz bağımsız olarak doğrulamadık."
       },
       {
         "h": "Hangisinden başlamalı?"
@@ -1000,7 +1000,7 @@ export const posts = [
       },
       {
         "ul": [
-          "Telefonda Wi-Fi kapalıyken siteyi açın; ekran kaç saniyede doluyor?",
+          "Telefonda Wi-Fi kapalıyken siteyi açın. Ekran kaç saniyede doluyor?",
           "PageSpeed Insights'ta mobil sonucunuza bakın, kırmızı uyarıları not edin.",
           "İlk ekranda iş, şehir ve ulaşım yolu görünüyor mu?",
           "Ekranın altında sabit Ara ve WhatsApp butonu var mı?",
@@ -1066,13 +1066,13 @@ export const posts = [
     "related": ["web-sitesi-yaptirmak-istiyorum", "web-sitesi-fiyatlari-2026", "freelance-mi-ajans-mi"],
     "body": [
       {
-        "p": "Web sitesi işlerinde en pahalı sorunlar site yapılırken değil, bir yıl sonra çıkar: ajansla yollar ayrılır ve sitenin aslında size ait olmadığını öğrenirsiniz. Aşağıdaki altı madde yazılı değilse imzalamadan önce yazdırın. Bu hukuki tavsiye değildir; büyük projelerde sözleşmeyi bir avukata gösterin."
+        "p": "Web sitesi işlerinde en pahalı sorunlar bir yıl sonra çıkar: ajansla yollar ayrılır ve sitenin aslında size ait olmadığını öğrenirsiniz. Aşağıdaki altı madde yazılı değilse imzalamadan önce yazdırın. Bu hukuki tavsiye değildir. Büyük projelerde sözleşmeyi bir avukata gösterin."
       },
       {
         "h": "1. Alan adı sizin adınıza kayıtlı olmalı"
       },
       {
-        "p": "`isletmeniz.com` adresi kimin hesabında? Yapan kişinin hesabındaysa, yenilemeyi unuttuğunda ya da aranız bozulduğunda adresinizi kaybedebilirsiniz. Alan adını kendi adınıza, kendi e-postanızla alın. Yönetim yetkisini yapan kişiye siz verin, tersi değil."
+        "p": "`isletmeniz.com` adresi kimin hesabında? Yapan kişinin hesabındaysa, yenilemeyi unuttuğunda ya da aranız bozulduğunda adresinizi kaybedebilirsiniz. Alan adını kendi adınıza, kendi e-postanızla alın. Yönetim yetkisini yapan kişiye siz verin."
       },
       {
         "p": "Kontrol: alan adı firmasının sitesine kendi hesabınızla girebiliyor musunuz? Kayıt sahibi olarak adınız ya da şirket unvanınız görünüyor mu? Yenileme tarihi ve yenileme uyarılarının gideceği e-posta da sizin olmalı."
@@ -1090,7 +1090,7 @@ export const posts = [
         "p": "Yani sözleşmede yalnızca \"site teslim edilir\" yazıyorsa, kodu değiştirme ya da başka birine verme hakkınız tartışmaya açılabilir. Şunu yazdırın: kaynak kodun, tasarım dosyalarının ve metin ile görsellerin kullanım ve değiştirme hakkı ödeme tamamlanınca size geçer."
       },
       {
-        "p": "Üçüncü taraf eklenti ve yazı tipi lisansları ayrıca listelensin; onlar yapanın değil, lisans sahibinin malıdır."
+        "p": "Üçüncü taraf eklenti ve yazı tipi lisansları ayrıca listelensin. Onlar lisans sahibinin malıdır."
       },
       {
         "h": "3. Tüm giriş bilgileri sizde olmalı"
@@ -1109,9 +1109,9 @@ export const posts = [
       },
       {
         "ul": [
-          "**Kapsam:** sayfa listesi ve özellikler tek tek yazılsın; yazılmayan şey kapsam dışıdır.",
+          "**Kapsam:** sayfa listesi ve özellikler tek tek yazılsın. Yazılmayan şey kapsam dışıdır.",
           "**Revizyon:** \"iki tur revizyon\" gibi bir sayı ve bir turun ne demek olduğu (tek toplu geri bildirim) yazılsın.",
-          "**Takvim:** içerik ve görselleri siz geç verirseniz tarihin kayacağı da yazılsın; ikisi birbirine bağlı olmalı.",
+          "**Takvim:** içerik ve görselleri siz geç verirseniz tarihin kayacağı da yazılsın. İkisi birbirine bağlı olmalı.",
           "**Teslim kriteri:** \"yayında ve telefonda çalışıyor\" gibi kontrol edebileceğiniz bir tanım olsun."
         ]
       },
@@ -1119,7 +1119,7 @@ export const posts = [
         "h": "5. Ödeme teslimata bağlı olmalı"
       },
       {
-        "p": "Tamamı peşin ödenen işin bitme hızı düşer. Yaygın ve adil olan, bir kısmı başta, kalanı yayında ödenen plandır. Hangi aşamada ne ödeneceği yazılsın; örneğin ilk kısım başlangıçta, ikinci kısım tasarım onayında, son kısım yayında ve teslimle birlikte. Kod ve giriş bilgilerinin teslimi son ödemeyle aynı gün olsun."
+        "p": "Tamamı peşin ödenen işin bitme hızı düşer. Bir kısmı başta, kalanı yayında ödenen plan yaygın ve adildir. Hangi aşamada ne ödeneceği yazılsın; örneğin ilk kısım başlangıçta, ikinci kısım tasarım onayında, son kısım yayında ve teslimle birlikte. Kod ve giriş bilgilerinin teslimi son ödemeyle aynı gün olsun."
       },
       {
         "h": "6. Yayından sonraki maliyetler belli olmalı"
@@ -1128,25 +1128,25 @@ export const posts = [
         "p": "Barındırma, alan adı yenileme, bakım. Yıllık ne tutuyor? Bakım almazsanız site çalışmaya devam ediyor mu? Küçük bir değişiklik için ne ödersiniz? İlk yıl ücretsiz olan kalemin ikinci yıl fiyatı şimdiden yazılsın."
       },
       {
-        "p": "Bakım istiyorsanız \"bakım\" kelimesinin neyi kapsadığı yazılsın: güvenlik güncellemeleri, yedekleme, küçük içerik değişikliği, arıza halinde ne kadar sürede dönüş. Süre yazılmamışsa sizin beklentinizle yapanınki farklı çıkar."
+        "p": "Bakım istiyorsanız \"bakım\" kelimesinin neyi kapsadığı yazılsın: güvenlik güncellemeleri, yedekleme, küçük içerik değişikliği, arıza hâlinde ne kadar sürede dönüş. Süre yazılmamışsa sizin beklentinizle yapanınki farklı çıkar."
       },
       {
         "h": "Kişisel veri: kim sorumlu?"
       },
       {
-        "p": "Sitenizde iletişim formu, rezervasyon ya da üyelik varsa kişisel veri topluyorsunuz demektir. Kişisel Verileri Koruma Kurumu'nun yayınına göre veri sorumlusu, verilerin hangi amaçla ve nasıl işleneceğini belirleyen taraftır; veri işleyen ise onun yetkisiyle ve adına veriyi işleyendir."
+        "p": "Sitenizde iletişim formu, rezervasyon ya da üyelik varsa kişisel veri topluyorsunuz demektir. Kişisel Verileri Koruma Kurumunun yayınına göre veri sorumlusu, verilerin hangi amaçla ve nasıl işleneceğini belirleyen taraftır; veri işleyen ise onun yetkisiyle ve adına veriyi işleyendir."
       },
       {
         "p": "İşletme olarak sorumlu genellikle sizsiniz. Siteyi kuran ya da barındıran taraf sizin adınıza veri işliyorsa veri işleyen olabilir. Bu ayrım her olayda aynı çıkmaz, o yüzden sözleşmeye şunlar yazılsın: formdan gelen verilerin nerede tutulduğu, kimin erişebildiği ve ilişki bittiğinde silinmesi ya da size teslimi."
       },
       {
-        "p": "Aydınlatma metni gibi yükümlülükler için güncel bilgiyi kvkk.gov.tr'den kontrol edin; kesin cevap için avukata sorun."
+        "p": "Aydınlatma metni gibi yükümlülükler için güncel bilgiyi kvkk.gov.tr'den kontrol edin. Kesin cevap için avukata sorun."
       },
       {
         "h": "İlişki biterse ne olur?"
       },
       {
-        "p": "Sözleşmeyi imzalarken ayrılığı da düşünün. Fesih halinde ödenmiş işin ne kadarının size ait olacağı, giriş bilgilerinin kaç gün içinde devredileceği ve yapılan işin kısmen teslim edilip edilmeyeceği yazılsın. Bu üç satır, anlaşmazlıkta konuşmayı kısaltır."
+        "p": "Sözleşmeyi imzalarken ayrılığı da düşünün. Fesih hâlinde ödenmiş işin ne kadarının size ait olacağı, giriş bilgilerinin kaç gün içinde devredileceği ve yapılan işin kısmen teslim edilip edilmeyeceği yazılsın. Bu üç satır, anlaşmazlıkta konuşmayı kısaltır."
       },
       {
         "h": "İmzadan önce kontrol listesi"
@@ -1158,7 +1158,7 @@ export const posts = [
           "Tüm hesaplarda yönetici ben miyim?",
           "Sayfalar, revizyon sayısı ve teslim tarihi yazılı mı?",
           "Ödeme planı aşamalara bağlı mı, son ödeme teslimle birlikte mi?",
-          "Yıllık barındırma, yenileme ve bakım ücretleri ikinci yıl dahil yazılı mı?",
+          "Yıllık barındırma, yenileme ve bakım ücretleri ikinci yıl dâhil yazılı mı?",
           "Kişisel veri ve fesih maddesi var mı?"
         ]
       },
@@ -1235,7 +1235,7 @@ export const posts = [
         "h": "Kısa cevap"
       },
       {
-        "p": "Business Hub, işletmenizin ChatGPT'deki profilini talep ettiğiniz ve yönettiğiniz arayüzdür. Uygun bir profili talep etmek için reklam hesabı veya ChatGPT Enterprise sözleşmesi gerekmez; gereken şey işletmeyi temsil yetkiniz ve doğrulamadır."
+        "p": "Business Hub, işletmenizin ChatGPT'deki profilini talep ettiğiniz ve yönettiğiniz arayüzdür. Uygun bir profili talep etmek için reklam hesabı veya ChatGPT Enterprise sözleşmesi gerekmez. Gereken şey işletmeyi temsil yetkiniz ve doğrulamadır."
       },
       {
         "ul": [
@@ -1255,7 +1255,7 @@ export const posts = [
         "p": "Doğrudan değil. Google İşletme Profili; Google Arama ve Haritalar'da adres, çalışma saatleri, telefon, fotoğraf ve yorumlar üzerinden yerel keşfe odaklanır. Business Hub ise ChatGPT'deki işletme bilgilerini yönetmeye ve konuşmalı keşif sırasında işletmenin nasıl temsil edildiğini anlamaya yarar."
       },
       {
-        "p": "İkisi birbirinin alternatifi değil, farklı keşif kanallarını tamamlayan iki araç. Business Hub, Google Haritalar'ın veya Google İşletme Profili'nin yerine geçen bir harita ve yorum yönetimi sistemi değildir."
+        "p": "İkisi farklı keşif kanallarını tamamlayan iki araç. Business Hub, Google Haritalar'ın veya Google İşletme Profili'nin yerine geçen bir harita ve yorum yönetimi sistemi değildir."
       },
       {
         "h": "Business Hub üzerinden neler yapılabilir?"
@@ -1279,7 +1279,7 @@ export const posts = [
         "p": "Burada fiziksel işletmelerle çevrimiçi işletmeleri ayırmak gerekiyor. Rehbere göre uygun bir çevrimiçi işletme, listede yoksa yeni profil ekleme seçeneği görebilir. Yerel mağaza ve restoranlar ise şu anda yalnızca mevcut ABD listelemelerini talep edebiliyor. Türkiye'de fiziksel bir mağaza ya da restoranın yeni profil oluşturabileceğini varsaymayın."
       },
       {
-        "p": "29 Kasım 2026 itibarıyla Türkiye'den, web sitesi olan çevrimiçi hizmet işletmeleri için Business Hub'da yeni profil ekleme seçeneği görünür hâle geldi. Yani \"Türkiye'de aktif mi?\" sorusunun cevabı çevrimiçi işletmeler için evet; başvuru ekranı açılıyor."
+        "p": "29 Kasım 2026 itibarıyla Türkiye'den, web sitesi olan çevrimiçi hizmet işletmeleri için Business Hub'da yeni profil ekleme seçeneği görünür hâle geldi. Yani \"Türkiye'de aktif mi?\" sorusunun cevabı çevrimiçi işletmeler için evet. Başvuru ekranı açılıyor."
       },
       {
         "p": "Başvurunun açılması, kabul edilip tüm özelliklere erişileceği anlamına gelmez. En sık takılınan adım belge aşaması: Persona kimlik doğrulamasında devlet tarafından verilmiş kimlik, işletme kayıt belgesi ve temsil yetkisi isteniyor. Bu belgeler hazır değilse başvuru orada bekler. Önce belgeleri toplayıp sonra başlamak en hızlısıdır. Ayrıntılı adımlar [kurulum rehberinde](/blog/chatgpt-business-hub-kurulumu/)."
@@ -1302,7 +1302,7 @@ export const posts = [
         ]
       },
       {
-        "p": "Persona aşamasında devlet tarafından verilmiş kimlik, işletme kayıt bilgileri ve işletmeyi temsil etme yetkisini gösteren belgeler istenebilir. Mavi doğrulama işareti, yalnızca ilk sahiplenme talebi onaylandığında değil, Persona kimlik doğrulaması da onaylandıktan sonra gösterilir."
+        "p": "Persona aşamasında devlet tarafından verilmiş kimlik, işletme kayıt bilgileri ve işletmeyi temsil etme yetkisini gösteren belgeler istenebilir. Mavi doğrulama işareti, ilk sahiplenme talebiyle birlikte Persona kimlik doğrulaması da onaylandıktan sonra gösterilir."
       },
       {
         "note": "Sahiplik talebi, Persona kimlik doğrulaması ve Business Agent'ı yayımlama birbirinden ayrı adımlardır. İşletme profili yönetmek için Business Agent yayımlamak veya reklam vermek zorunlu değildir."
@@ -1311,7 +1311,7 @@ export const posts = [
         "h": "ChatGPT işletme görünürlüğü nasıl ölçülüyor?"
       },
       {
-        "p": "Business Hub'ın Insights alanı, onaylı işletme profilleri için son 28 güne ilişkin toplulaştırılmış veriler sunar. Bu veriler işletmenin ChatGPT içinde nasıl keşfedildiğine dair fikir verebilir; tek tek kullanıcıların ne yazdığını göstermez."
+        "p": "Business Hub'ın Insights alanı, onaylı işletme profilleri için son 28 güne ilişkin toplulaştırılmış veriler sunar. Bu veriler işletmenin ChatGPT içinde nasıl keşfedildiğine dair fikir verebilir. Tek tek kullanıcıların ne yazdığını göstermez."
       },
       {
         "ul": [
@@ -1406,31 +1406,31 @@ export const posts = [
         "p": "Kurulum tek ekranda bitmiyor. Sıra şu: profil talebi, kimlik doğrulaması, bilgilerin yayımlanması. Adımlar OpenAI'nin 29 Kasım 2026 tarihli kurulum rehberine dayanıyor."
       },
       {
-        "note": "Ekranlar OpenAI tarafından değiştirilebilir. Bir adım sizde farklı görünüyorsa resmi yardım sayfasındaki güncel metni esas alın. Bu bir rehber, garanti değil."
+        "note": "Ekranlar OpenAI tarafından değiştirilebilir. Bir adım sizde farklı görünüyorsa resmî yardım sayfasındaki güncel metni esas alın. Bu bir rehber, garanti değil."
       },
       {
         "h": "0. Önce uygunluğu kontrol edin"
       },
       {
-        "p": "Profil talebi her işletmeye açık değil. OpenAI'ye göre uygunluk işletmenin türüne ve bulunduğu yere bağlı. Web sitesi olan çevrimiçi hizmet ve e-ticaret işletmeleri profil talep edebiliyor; uygunlarsa Business Agent yayımlayabiliyor. Yerel mağaza ve restoranlar ise şu anda yalnızca mevcut ABD listelemelerini talep edebiliyor."
+        "p": "Profil talebi her işletmeye açık değil. OpenAI'ye göre uygunluk işletmenin türüne ve bulunduğu yere bağlı. Web sitesi olan çevrimiçi hizmet ve e-ticaret işletmeleri profil talep edebiliyor. Uygunlarsa Business Agent yayımlayabiliyor. Yerel mağaza ve restoranlar ise şu anda yalnızca mevcut ABD listelemelerini talep edebiliyor."
       },
       {
-        "p": "İlk soru şu: işletmeniz çevrimiçi hizmet/ticaret mi, fiziksel mağaza mı? Web sitesi olan çevrimiçi hizmet ve e-ticaret işletmeleri için Türkiye'de 29 Kasım 2026 itibarıyla yeni profil ekleme seçeneği görünüyor; başvuru ekranı açılıyor."
+        "p": "İlk soru şu: işletmeniz çevrimiçi hizmet/ticaret mi, fiziksel mağaza mı? Web sitesi olan çevrimiçi hizmet ve e-ticaret işletmeleri için Türkiye'de 29 Kasım 2026 itibarıyla yeni profil ekleme seçeneği görünüyor. Başvuru ekranı açılıyor."
       },
       {
-        "p": "Yerel mağaza ve restoranlar için hâlâ yalnızca mevcut ABD listelemeleri geçerli. Bu bir hata değil, kapsam sınırı. Ayrıntı için [Business Hub nedir?](/blog/chatgpt-business-hub-nedir/) yazısına bakın."
+        "p": "Yerel mağaza ve restoranlar için hâlâ yalnızca mevcut ABD listelemeleri geçerli. Bu bir kapsam sınırı. Ayrıntı için [Business Hub nedir?](/blog/chatgpt-business-hub-nedir/) yazısına bakın."
       },
       {
         "h": "1. Business Hub'ı açın ve işletmeyi arayın"
       },
       {
-        "p": "ChatGPT'ye girin, kenar çubuğundan Business Hub'ı açın, işletmenizi adıyla arayın. Müşterilerin sizi tanıdığı adı kullanın; onaylı profilde görünecek ad budur. Ticari adınız farklıysa ikisini de deneyin."
+        "p": "ChatGPT'ye girin, kenar çubuğundan Business Hub'ı açın, işletmenizi adıyla arayın. Müşterilerin sizi tanıdığı adı kullanın. Onaylı profilde görünecek ad budur. Ticari adınız farklıysa ikisini de deneyin."
       },
       {
         "h": "2. Listeyi seçin ya da yeni profil ekleyin"
       },
       {
-        "p": "İşletmenizle eşleşen bir listeleme varsa onu seçin. Listeleme yoksa ve uygunsanız yeni profil ekleme seçeneği görünür. Bu seçenek her işletmede çıkmaz; çıkmıyorsa uygunluk koşulları sağlanmıyor demektir."
+        "p": "İşletmenizle eşleşen bir listeleme varsa onu seçin. Listeleme yoksa ve uygunsanız yeni profil ekleme seçeneği görünür. Bu seçenek her işletmede çıkmaz. Çıkmıyorsa uygunluk koşulları sağlanmıyor demektir."
       },
       {
         "h": "3. Sahiplik doğrulamasını tamamlayın"
@@ -1481,20 +1481,20 @@ export const posts = [
         "p": "Red gelirse panik yok. OpenAI desteğine profil bağlantısı, hata metni, saat ve saat dilimiyle yazın."
       },
       {
-        "p": "Mavi doğrulama işareti, sahiplik talebi onaylandığında değil, Persona doğrulaması da onaylandığında görünür. Yeni profil oluşturduysanız Persona onayı profili otomatik yayımlar; ayrı bir yayımlama adımı yoktur. Formu göndermeden önce bilgilerin doğru olduğundan emin olun."
+        "p": "Mavi doğrulama işareti, Persona doğrulaması da onaylandığında görünür. Yeni profil oluşturduysanız Persona onayı profili otomatik yayımlar. Ayrı bir yayımlama adımı yoktur. Formu göndermeden önce bilgilerin doğru olduğundan emin olun."
       },
       {
         "h": "6. Profili doldurun"
       },
       {
-        "p": "Onaydan sonra web sitesi, işletme açıklaması, ürün veya hizmet kategorisi, logo, teslimat ve iade politikası gibi alanları güncelleyebilirsiniz. Değişiklikleri OpenAI inceler ve yayımlar; yayına girmesi zaman alabilir. ChatGPT işletmenizden bahsederken başka kaynakları da kullanır."
+        "p": "Onaydan sonra web sitesi, işletme açıklaması, ürün veya hizmet kategorisi, logo, teslimat ve iade politikası gibi alanları güncelleyebilirsiniz. Değişiklikleri OpenAI inceler ve yayımlar. Yayına girmesi zaman alabilir. ChatGPT işletmenizden bahsederken başka kaynakları da kullanır."
       },
       {
         "h": "Sık takılınan yerler"
       },
       {
         "ul": [
-          "**Liste görünmüyor:** İşletme adı farklı yazılmış olabilir; bilinen adı ve kayıtlı ticari adı ayrı ayrı deneyin.",
+          "**Liste görünmüyor:** İşletme adı farklı yazılmış olabilir. Bilinen adı ve kayıtlı ticari adı ayrı ayrı deneyin.",
           "**Numaraya veya e-postaya erişim yok:** Listede varsa alan adı doğrulamasını kullanın.",
           "**Kurumsal hesap:** Liste bir yönetici gerektiriyorsa talebi ChatGPT Enterprise çalışma alanının yöneticisi başlatmalı.",
           "**Profil başkası adına görünüyor:** Profildeki üç nokta menüsünden \"Dispute ownership\" ile itiraz başlatılır.",
@@ -1511,10 +1511,10 @@ export const posts = [
         "h": "Kurulum bittikten sonra"
       },
       {
-        "p": "Profil, ChatGPT'de görünmenin tek şartı değil. Sitenizin hızlı açılması, hizmetlerin sayfada açık yazılması ve yapılandırılmış verinin doğru olması da işin parçası. Profil talebi görünürlük veya satış garantisi vermez; OpenAI bunu açıkça belirtiyor. Profil onaylı olduğu hâlde işletme anılmıyorsa [şu kontrol listesine](/blog/chatgpt-isletmemi-gostermiyor/) bakın."
+        "p": "Profil, ChatGPT'de görünmenin tek şartı değil. Sitenizin hızlı açılması, hizmetlerin sayfada açık yazılması ve yapılandırılmış verinin doğru olması da işin parçası. Profil talebi görünürlük veya satış garantisi vermez. OpenAI bunu açıkça belirtiyor. Profil onaylı olduğu hâlde işletme anılmıyorsa [şu kontrol listesine](/blog/chatgpt-isletmemi-gostermiyor/) bakın."
       },
       {
-        "note": "**ai-ulu'da:** Profil talebini sizin adınıza yapamayız; sahiplik ve Persona doğrulaması işletme sahibinin kendi hesabından yürür. Yaptığımız iş, profilin dayandığı siteyi makinelerin okuyabildiği hâle getirmek: hızlı sayfalar, açık hizmet metinleri, doğru yapılandırılmış veri. Belirli bir platformda görünürlük garantisi vermiyoruz."
+        "note": "**ai-ulu'da:** Profil talebini sizin adınıza yapamayız. Sahiplik ve Persona doğrulaması işletme sahibinin kendi hesabından yürür. Yaptığımız iş, profilin dayandığı siteyi makinelerin okuyabildiği hâle getirmek: hızlı sayfalar, açık hizmet metinleri, doğru yapılandırılmış veri. Belirli bir platformda görünürlük garantisi vermiyoruz."
       },
       {
         "h": "Resmî kaynaklar"
@@ -1537,7 +1537,7 @@ export const posts = [
       }
     ],
     "cta": {
-      "text": "Sitenizin bu profile hazır olup olmadığını birlikte bakalım →",
+      "text": "Sitenizin bu profile hazır olup olmadığına birlikte bakalım →",
       "message": "Merhaba, ChatGPT Business Hub profilim için web sitemin hazır olup olmadığını değerlendirmek istiyorum."
     }
   },
@@ -1575,7 +1575,7 @@ export const posts = [
       {
         "ul": [
           "**Business Hub:** İşletmenizin ChatGPT'deki profilini talep ettiğiniz, doğruladığınız ve bilgilerini güncellediğiniz arayüz.",
-          "**ChatGPT Business:** Ekipler için ücretli çalışma alanı; koltuk sayısına göre satılır. İşletme profiliyle ilgisi yok.",
+          "**ChatGPT Business:** Ekipler için ücretli çalışma alanı. Koltuk sayısına göre satılır. İşletme profiliyle ilgisi yok.",
           "**ChatGPT Enterprise:** Kurumlar için ayrı sözleşmeyle satılan sürüm. Profil talebi için şart değildir."
         ]
       },
@@ -1583,7 +1583,7 @@ export const posts = [
         "h": "ChatGPT Enterprise nedir?"
       },
       {
-        "p": "Enterprise, kurumlar için ayrı sözleşmeyle satılan ChatGPT sürümüdür. ChatGPT Business'ın üst paketi değil, ayrı bir üründür; Business Hub'da işletme profili talep etmek için de gerekmez."
+        "p": "Enterprise, kurumlar için ayrı sözleşmeyle satılan ChatGPT sürümüdür. ChatGPT Business'tan ayrı bir üründür. Business Hub'da işletme profili talep etmek için de gerekmez."
       },
       {
         "h": "ChatGPT Enterprise fiyatı ne kadar?"
@@ -1595,13 +1595,13 @@ export const posts = [
         "h": "Kurumsal üyelik, şirket hesabı, business plan: hangisi ne?"
       },
       {
-        "p": "Aramalarda \"kurumsal üyelik\", \"şirket üyeliği\", \"işletme hesabı\" ve \"business plan\" gibi farklı adlar geçiyor; çoğu aynı iki üründen birini kastediyor. Ekip için ücretli çalışma alanı arıyorsanız aradığınız ChatGPT Business'tır. Büyük kurum için ayrı sözleşme arıyorsanız ChatGPT Enterprise'tır. İşletmenizin ChatGPT'de görünmesi için profil talep etmekse üçüncü, ayrı bir iştir: Business Hub. Plan adları ve koşullar değişebildiği için satın almadan önce güncel bilgiyi OpenAI'nin kendi sayfalarından kontrol edin."
+        "p": "Aramalarda \"kurumsal üyelik\", \"şirket üyeliği\", \"işletme hesabı\" ve \"business plan\" gibi farklı adlar geçiyor. Çoğu aynı iki üründen birini kastediyor. Ekip için ücretli çalışma alanı arıyorsanız aradığınız ChatGPT Business'tır. Büyük kurum için ayrı sözleşme arıyorsanız ChatGPT Enterprise'dır. İşletmenizin ChatGPT'de görünmesi için profil talep etmekse üçüncü, ayrı bir iştir: Business Hub. Plan adları ve koşullar değişebildiği için satın almadan önce güncel bilgiyi OpenAI'nin kendi sayfalarından kontrol edin."
       },
       {
         "h": "Profil talebi için ne gerekiyor?"
       },
       {
-        "p": "Reklam hesabı gerekmiyor, Enterprise sözleşmesi gerekmiyor. Gereken şey işletmeyi temsil yetkiniz ve doğrulama: önce sahiplik doğrulaması (telefon, e-posta, alan adı veya Shopify), ardından Persona ile kimlik doğrulaması. İkisi ayrı adım; biri diğerinin yerine geçmez."
+        "p": "Reklam hesabı gerekmiyor, Enterprise sözleşmesi gerekmiyor. Gereken şey işletmeyi temsil yetkiniz ve doğrulama: önce sahiplik doğrulaması (telefon, e-posta, alan adı veya Shopify), ardından Persona ile kimlik doğrulaması. İkisi ayrı adım. Biri diğerinin yerine geçmez."
       },
       {
         "p": "Adımların sırası ve her adımda ne istendiği [kurulum rehberinde](/blog/chatgpt-business-hub-kurulumu/) yazıyor."
@@ -1613,14 +1613,14 @@ export const posts = [
         "ul": [
           "**ChatGPT Business veya Enterprise aboneliği:** Ayrı ürün, ayrı ücret; Business Hub için gerekmiyor.",
           "**Business Agent:** İsteğe bağlı ve ayrı uygunluk koşullarına bağlı. Profil doğrulaması tek başına agent kurma hakkı vermiyor.",
-          "**Reklam:** Ayrı bir kanal. Profil talebi reklam vermeyi gerektirmiyor; reklam da profil talebini gerektirmiyor."
+          "**Reklam:** Ayrı bir kanal. Profil talebi reklam vermeyi gerektirmiyor. Reklam da profil talebini gerektirmiyor."
         ]
       },
       {
         "h": "Ücretsiz sanıp sonra sürprizle karşılaşmamak için"
       },
       {
-        "p": "İki şeyi baştan netleştirin. Birincisi: profil yönetimi ile ekip aboneliği ayrı faturalardır; birini almak diğerini getirmez. İkincisi: ChatGPT'de görünürlük satın alınan bir şey değil. Profil talebi bir yönetim kanalı açar, sıralama satmaz."
+        "p": "İki şeyi baştan netleştirin. Birincisi: profil yönetimi ile ekip aboneliği ayrı faturalardır. Birini almak diğerini getirmez. İkincisi: ChatGPT'de görünürlük satın alınan bir şey değil. Profil talebi bir yönetim kanalı açar, sıralama satmaz."
       },
       {
         "h": "Profil talebi bana ne kazandırır?"
@@ -1633,13 +1633,13 @@ export const posts = [
       },
       {
         "ul": [
-          "**Web sitesi olan çevrimiçi hizmet veya e-ticaret işletmesiyseniz:** başvuruyu denemek mantıklı; maliyeti zaman.",
-          "**Fiziksel mağaza veya restoransanız ve Türkiye'deyseniz:** şu anda yeni profil ekleme seçeneği görünmüyor; beklemek dışında yapılacak bir şey yok.",
-          "**ChatGPT'de daha çok görünmek istiyorsanız:** asıl iş profilde değil, sitenizin okunabilirliğinde ve içeriğinde."
+          "**Web sitesi olan çevrimiçi hizmet veya e-ticaret işletmesiyseniz:** başvuruyu denemek mantıklı. Maliyeti zaman.",
+          "**Fiziksel mağaza veya restoransanız ve Türkiye'deyseniz:** şu anda yeni profil ekleme seçeneği görünmüyor. Beklemek dışında yapılacak bir şey yok.",
+          "**ChatGPT'de daha çok görünmek istiyorsanız:** asıl iş sitenizin okunabilirliğinde ve içeriğinde."
         ]
       },
       {
-        "note": "**ai-ulu'da:** Web sitenizin yapay zekâ asistanları tarafından okunabilir olup olmadığını ölçüyoruz; profil talebini sizin adınıza yapamayız. Ücretsiz görüşmede kapsamı konuşur, 24 saat içinde yazılı teklif göndeririz. Görünürlük garantisi vermiyoruz."
+        "note": "**ai-ulu'da:** Web sitenizin yapay zekâ asistanları tarafından okunabilir olup olmadığını ölçüyoruz. Profil talebini sizin adınıza yapamayız. Ücretsiz görüşmede kapsamı konuşur, 24 saat içinde yazılı teklif göndeririz. Görünürlük garantisi vermiyoruz."
       },
       {
         "h": "Resmî kaynaklar"
@@ -1683,19 +1683,19 @@ export const posts = [
   ],
         "body": [
       {
-        "p": "Profil talebini yaptınız ama ChatGPT hâlâ işletmenizi anmıyor. Bunun tek nedeni yok; altı ayrı yerde tıkanıyor olabilir. Aşağıdaki sıra en sık görülenden başlar."
+        "p": "Profil talebini yaptınız ama ChatGPT hâlâ işletmenizi anmıyor. Bunun tek nedeni yok. Altı ayrı yerde tıkanıyor olabilir. Aşağıdaki sıra en sık görülenden başlar."
       },
       {
-        "p": "Baştan bir şeyi söyleyeyim, çünkü en çok yanlış anlaşılan nokta bu: **[Business Hub'ta](/blog/chatgpt-business-hub-nedir/) profiliniz olması, ChatGPT'nin sizi anacağı anlamına gelmiyor.** Profil bir kayıt; anılma ise bir sonuç. İkisi arasında birkaç adım var ve her adımda durabilirsiniz."
+        "p": "Baştan bir şeyi söyleyeyim, çünkü en çok yanlış anlaşılan nokta bu: **[Business Hub'da](/blog/chatgpt-business-hub-nedir/) profiliniz olması, ChatGPT'nin sizi anacağı anlamına gelmiyor.** Profil bir kayıt; anılma ise bir sonuç. İkisi arasında birkaç adım var ve her adımda durabilirsiniz."
       },
       {
-        "p": "Bu yazıda altı kontrolü sırayla geçeceğiz. Her birinde \"ne göreceksiniz, nasıl anlarsınız, ne yaparsınız\" var. Sona doğru da şunu ekledim: görünürlüğü nasıl ölçersiniz, çünkü ölçmeden \"oldu mu olmadı mı\" tartışması bitmiyor."
+        "p": "Her kontrolde \"ne göreceksiniz, nasıl anlarsınız, ne yaparsınız\" var. Sona doğru da şunu ekledim: görünürlüğü nasıl ölçersiniz, çünkü ölçmeden \"oldu mu olmadı mı\" tartışması bitmiyor."
       },
       {
         "h": "Sitem ChatGPT'de neden çıkmıyor?"
       },
       {
-        "p": "Kısa cevap: ChatGPT'nin sitenizi anması için sitenin okunabilir, işletme bilgisinin tutarlı ve AI botlarına açık olması gerekir; bunlar sağlansa da anılma garantisi yoktur. Önce 5. maddedeki beş siteyi ilgilendiren kontrole bakın: sayfa kaynağında hizmet adlarınız görünüyor mu, `robots.txt` GPTBot ve OAI-SearchBot'u engelliyor mu, marka adı ve telefon her yerde aynı mı?"
+        "p": "Kısa cevap: ChatGPT'nin sitenizi anması için sitenin okunabilir, işletme bilgisinin tutarlı ve AI botlarına açık olması gerekir; bunlar sağlansa da anılma garantisi yoktur. Önce 5. maddedeki, siteyi ilgilendiren beş kontrole bakın: sayfa kaynağında hizmet adlarınız görünüyor mu, `robots.txt` GPTBot ve OAI-SearchBot'u engelliyor mu, marka adı ve telefon her yerde aynı mı?"
       },
       {
         "p": "Sorun siteden değil de Business Hub profilinden geliyorsa 1-4. maddelere, yani onay, Persona doğrulaması, veri eşiği ve işletme türü kapsamına geçin. Siteniz dışında genel görünürlüğü anlamak için [yapay zekâ aramalarında görünmek](/blog/yapay-zeka-aramalarinda-gorunmek/) yazısı da var."
@@ -1704,14 +1704,14 @@ export const posts = [
         "h": "1. Profil gerçekten onaylandı mı?"
       },
       {
-        "p": "Talep göndermek ile onaylanmak aynı şey değil. Business Hub'da profili açın ve durumuna bakın: talep incelemede mi, reddedildi mi, ek bilgi mi istendi? Karar e-postayla gelir; spam klasörüne de bakın."
+        "p": "Talep göndermek ile onaylanmak aynı şey değil. Business Hub'da profili açın ve durumuna bakın: talep incelemede mi, reddedildi mi, ek bilgi mi istendi? Karar e-postayla gelir. Spam klasörüne de bakın."
       },
       {
         "p": "Burada üç ayrı durum var ve karıştırılıyor:"
       },
       {
         "ul": [
-          "**İncelemede:** Bekleyeceksiniz. Bu aşamada yapılacak bir şey yok; tekrar talep göndermek süreci hızlandırmıyor.",
+          "**İncelemede:** Bekleyeceksiniz. Bu aşamada yapılacak bir şey yok. Tekrar talep göndermek süreci hızlandırmıyor.",
           "**Ek bilgi istendi:** E-postada ne istendiğine bakın. Genellikle işletme kaydı, adres kanıtı ya da site bağlantısı isteniyor. Cevap vermeden süreç ilerlemiyor.",
           "**Reddedildi:** Ret gerekçesi okunmadan yeniden başvurmayın. Aynı bilgiyle ikinci başvuru aynı sonucu verir."
         ]
@@ -1747,19 +1747,19 @@ export const posts = [
         "h": "4. İşletme türü kapsam içinde mi?"
       },
       {
-        "p": "Yerel mağaza ve restoranlar şu anda yalnızca mevcut ABD listelemeleri için talep açabiliyor. Türkiye'deki fiziksel bir işletmede yeni profil ekleme seçeneği görünmüyorsa bu bir hata değil, kapsam sınırı. Web sitesi olan çevrimiçi hizmet ve e-ticaret işletmeleri için durum farklı: kapsam ülkeye ve işletme türüne göre değişiyor ve zamanla genişliyor."
+        "p": "Yerel mağaza ve restoranlar şu anda yalnızca mevcut ABD listelemeleri için talep açabiliyor. Türkiye'deki fiziksel bir işletmede yeni profil ekleme seçeneği görünmüyorsa bu bir kapsam sınırı. Web sitesi olan çevrimiçi hizmet ve e-ticaret işletmeleri için durum farklı: kapsam ülkeye ve işletme türüne göre değişiyor ve zamanla genişliyor."
       },
       {
-        "p": "Bu, en çok zaman kaybettiren madde. Çünkü kişi ekranda seçeneği göremediğinde \"yanlış hesaptan giriyorum\", \"VPN gerekli\", \"tarayıcı değiştireyim\" diye saatler harcıyor. Oysa mesele ülke ya da hesap değil, işletme türü."
+        "p": "Bu, en çok zaman kaybettiren madde. Çünkü kişi ekranda seçeneği göremediğinde \"yanlış hesaptan giriyorum\", \"VPN gerekli\", \"tarayıcı değiştireyim\" diye saatler harcıyor. Oysa mesele işletme türü."
       },
       {
-        "p": "Kendinize sorun: işletmenizin müşterisi fiziksel olarak bir adrese geliyor mu, yoksa hizmet uzaktan mı veriliyor? Cevap ikincisiyse kapsam daha geniş. Cevap birincisiyse ve Türkiye'desiniz, o seçeneğin açılmasını beklemekten başka yol yok."
+        "p": "Kendinize sorun: işletmenizin müşterisi fiziksel olarak bir adrese geliyor mu, yoksa hizmet uzaktan mı veriliyor? Cevap ikincisiyse kapsam daha geniş. Cevap birincisiyse ve Türkiye'deyseniz, o seçeneğin açılmasını beklemekten başka yol yok."
       },
       {
         "h": "5. Siteniz makineler için okunabilir mi?"
       },
       {
-        "p": "ChatGPT bir işletmeden bahsederken yalnızca Business Hub'a bakmaz; web sitenizi ve diğer kaynakları da kullanır. İçeriğin JavaScript çalışmadan gelmemesi, hizmetlerin sayfada açık yazılmaması ya da iletişim bilgisinin tutarsız olması, profiliniz doğru olsa bile görünmeyi zorlaştırır."
+        "p": "ChatGPT bir işletmeden bahsederken yalnızca Business Hub'a bakmaz. Web sitenizi ve diğer kaynakları da kullanır. İçeriğin JavaScript çalışmadan gelmemesi, hizmetlerin sayfada açık yazılmaması ya da iletişim bilgisinin tutarsız olması, profiliniz doğru olsa bile görünmeyi zorlaştırır."
       },
       {
         "p": "Bu maddeyi beş alt kontrolle ayırıyorum:"
@@ -1767,7 +1767,7 @@ export const posts = [
       {
         "ul": [
           "**İçerik sunucudan gelsin:** Sayfa kaynağında metin yoksa asistanlar sayfayı boş görür. Test: sayfayı açın, Ctrl+U ile kaynağa bakın, hizmet adlarınız orada geçiyor mu?",
-          "**Hizmet adı sayfada geçsin:** \"Kurumsal çözümler\" yerine ne yaptığınızı açık yazın. Makine, \"ne yapıyorsunuz\" sorusuna sayfadan cevap arıyor, slogandan değil.",
+          "**Hizmet adı sayfada geçsin:** \"Kurumsal çözümler\" yerine ne yaptığınızı açık yazın. Makine, \"ne yapıyorsunuz\" sorusuna sayfadan cevap arıyor.",
           "**Bilgiler tutarlı olsun:** Marka adı, telefon ve adres her yerde aynı olsun. Bir yerde \"Ltd. Şti.\" var, başka yerde yoksa bu bir tutarsızlık.",
           "**Yapılandırılmış veri ekleyin:** `Organization` ve `Service` işaretlemesi işletmeyi tanımlar. Ad, adres, telefon, hizmet listesi ve hizmet bölgesi makinenin okuyabileceği biçimde durur.",
           "**AI tarayıcılarına izin verin:** `robots.txt` içinde GPTBot, OAI-SearchBot ve ClaudeBot gibi botlar engellenmemiş olsun. Birçok site, \"botları engelle\" eklentisini açarken farkında olmadan bunları da kapatıyor."
@@ -1780,7 +1780,7 @@ export const posts = [
         "h": "6. Aynı işletme başkası adına sahiplenilmiş mi?"
       },
       {
-        "p": "Listeleme başkası adına sahiplenilmişse profildeki üç nokta menüsünden \"Dispute ownership\" ile itiraz başlatılır. İtiraz süreci görünürlüğü kendiliğinden değiştirmez; yalnızca sahipliği düzeltir. OpenAI bunu açıkça söylüyor: sahiplenme ya da itiraz görünürlüğü değiştirmiyor."
+        "p": "Listeleme başkası adına sahiplenilmişse profildeki üç nokta menüsünden \"Dispute ownership\" ile itiraz başlatılır. İtiraz süreci görünürlüğü kendiliğinden değiştirmez. Yalnızca sahipliği düzeltir. OpenAI bunu açıkça söylüyor: sahiplenme ya da itiraz görünürlüğü değiştirmiyor."
       },
       {
         "p": "Bunun pratik karşılığı: itirazı yalnızca **bilgi güncellemek için** yapın. \"Görünmüyorum, itiraz edeyim de düzelir\" diye düşünüyorsanız, boşuna bekliyorsunuz demektir."
@@ -1808,29 +1808,29 @@ export const posts = [
       },
       {
         "ol": [
-          "**Bir soru seti belirleyin.** İşletmenizle ilgili 8–10 soru yazın. Üç tür soru karışsın: marka soruları (\"X nasıl bir firma\"), kategori soruları (\"[şehir]\" + hizmet) ve karar soruları (\"X mi Y mi\").",
+          "**Bir soru seti belirleyin.** İşletmenizle ilgili 8-10 soru yazın. Üç tür soru karışsın: marka soruları (\"X nasıl bir firma\"), kategori soruları (\"[şehir]\" + hizmet) ve karar soruları (\"X mi Y mi\").",
           "**Aynı soruları sabit aralıkla sorun.** Haftada bir, aynı gün, aynı dilde.",
           "**Cevabı kopyalayıp bir tabloya yazın.** Anıldınız mı, hangi cümleyle anıldınız, kaynak olarak hangi siteyi gösterdi.",
-          "**Sadece sonucu değil kaynağı da izleyin.** Anılmadığınızda \"kaynak olarak kim gösterildi\" bilgisi, ne yapmanız gerektiğini söyler."
+          "**Sonucu ve kaynağı birlikte izleyin.** Anılmadığınızda \"kaynak olarak kim gösterildi\" bilgisi, ne yapmanız gerektiğini söyler."
         ]
       },
       {
-        "p": "Bu kadar basit bir tablo, \"görünmüyorum\" hissini ölçülebilir bir duruma çeviriyor. Dört hafta sonra elinizde tahmin değil, karşılaştırılabilir veri olur."
+        "p": "Bu kadar basit bir tablo, \"görünmüyorum\" hissini ölçülebilir bir duruma çeviriyor. Dört hafta sonra elinizde karşılaştırılabilir veri olur."
       },
       {
         "h": "Tipik beklenti ne olmalı?"
       },
       {
-        "p": "Dürüst cevap: bu alan henüz erken ve oynak. Bugün anılırsınız, yarın aynı soruda anılmazsınız. Bu bir hata değil, sistemin doğası."
+        "p": "Dürüst cevap: bu alan henüz erken ve oynak. Bugün anılırsınız, yarın aynı soruda anılmazsınız. Bu, sistemin doğası."
       },
       {
-        "p": "Yapılabilir beklenti şu: **anılma oranının zamanla artması**, tek tek cevapların değil. Sitenin okunabilir, bilgilerin tutarlı ve içeriğin sorulara cevap verir olması bu oranı besliyor; ama tek bir haftada sıçrama beklemeyin."
+        "p": "Yapılabilir beklenti şu: **anılma oranının zamanla artması**. Sitenin okunabilir, bilgilerin tutarlı ve içeriğin sorulara cevap verir olması bu oranı besliyor; ama tek bir haftada sıçrama beklemeyin."
       },
       {
         "h": "Sık sorulan sorular"
       },
       {
-        "p": "**Ne kadar beklemeliyim?** Profil bilgileri tamamsa ilk ölçüm için 4 hafta makul bir süre. İçerik ve site tarafındaki düzeltmeler için 6–8 hafta gerçekçi."
+        "p": "**Ne kadar beklemeliyim?** Profil bilgileri tamamsa ilk ölçüm için 4 hafta makul bir süre. İçerik ve site tarafındaki düzeltmeler için 6-8 hafta gerçekçi."
       },
       {
         "p": "**Profilim reddedildi, tekrar başvurabilir miyim?** Ret gerekçesini okuyup eksik olanı tamamladıktan sonra evet. Aynı bilgiyle tekrar başvurmak süreci uzatıyor."
@@ -1839,10 +1839,10 @@ export const posts = [
         "p": "**Sitemde AI botlarını engelledim, bu görünürlüğü etkiler mi?** Evet, etkileyebilir. `robots.txt` içinde GPTBot, OAI-SearchBot gibi botlar kapalıysa, sitenizin içeriği yanıt üretiminde kullanılamaz."
       },
       {
-        "p": "**Reklam vermek görünürlüğü artırır mı?** Bu kanallar reklam modeliyle çalışmıyor; ödeme ya da sponsorlukla anılma satın alınamıyor. Aynı durum yerel aramada da geçerli: Google, daha iyi yerel sıralama için ödeme yapılamayacağını açıkça yazıyor."
+        "p": "**Reklam vermek görünürlüğü artırır mı?** Bu kanallar reklam modeliyle çalışmıyor. Ödeme ya da sponsorlukla anılma satın alınamıyor. Aynı durum yerel aramada da geçerli: Google, daha iyi yerel sıralama için ödeme yapılamayacağını açıkça yazıyor."
       },
       {
-        "p": "**Sadece Business Hub'a odaklanmam yeterli mi?** Hayır. Siteniz, diğer rehberler ve tutarlı işletme bilgisi de yanıt üretiminde kullanılıyor. Profil bir giriş kapısı; görünürlük daha geniş bir kaynak kümesinden geliyor."
+        "p": "**Sadece Business Hub'a odaklanmam yeterli mi?** Hayır. Siteniz, diğer rehberler ve tutarlı işletme bilgisi de yanıt üretiminde kullanılıyor. Profil bir giriş kapısı. Görünürlük daha geniş bir kaynak kümesinden geliyor."
       },
       {
         "p": "---"
@@ -1851,7 +1851,7 @@ export const posts = [
         "p": "Kurulum adımları için [Business Hub kurulumu](/blog/chatgpt-business-hub-kurulumu/), alan adı doğrulaması için [DNS TXT rehberi](/blog/chatgpt-business-hub-domain-dogrulama/) yazılarına bakabilirsiniz."
       },
       {
-        "p": "ai-ulu'da: Sitenizi bu maddelere göre ölçüyoruz: içerik sunucudan geliyor mu, hizmetler açık yazılmış mı, yapılandırılmış veri doğru mu, AI tarayıcıları engellenmiş mi. Sonuç bir puan değil, sırayla düzeltilecek maddeler listesi. Belirli bir platformda görünürlük garantisi vermiyoruz."
+        "p": "ai-ulu'da: Sitenizi bu maddelere göre ölçüyoruz: içerik sunucudan geliyor mu, hizmetler açık yazılmış mı, yapılandırılmış veri doğru mu, AI tarayıcıları engellenmiş mi. Sonuç, sırayla düzeltilecek maddeler listesi. Belirli bir platformda görünürlük garantisi vermiyoruz."
       },
       {
         "links": [
@@ -1959,10 +1959,10 @@ export const posts = [
         "h": "İşletme profilim ne durumda? Hızlı bakış"
       },
       {
-        "p": "Karıştırılmasın: Google'ın 2026'da açtığı Arama Profili (Search profiles) ayrı bir üründür; en az 10.000 takipçili içerik üreticileri ve markalar içindir, haritada görünmeyi sağlamaz. Ayrıntılar [Google Arama Profili](/blog/google-arama-profili/) yazısında."
+        "p": "Karıştırılmasın: Google'ın 2026'da açtığı Arama Profili (Search profiles) ayrı bir üründür. En az 10.000 takipçili içerik üreticileri ve markalar içindir, haritada görünmeyi sağlamaz. Ayrıntılar [Google Arama Profili](/blog/google-arama-profili/) yazısında."
       },
       {
-        "p": "Kendi profilinizi görmek için Google'da işletme adınızı arayın; profili yönettiğiniz hesapla giriş yapmışsanız sonuçta düzenleme seçenekleri de görünür. Profil doğrulanmamışsa bilgilerini düzenleyemezsiniz; adımlar yukarıda ve [doğrulama sorunları yazısında](/blog/google-isletme-profili-dogrulama/)."
+        "p": "Kendi profilinizi görmek için Google'da işletme adınızı arayın. Profili yönettiğiniz hesapla giriş yapmışsanız sonuçta düzenleme seçenekleri de görünür. Profil doğrulanmamışsa bilgilerini düzenleyemezsiniz; adımlar yukarıda ve [doğrulama sorunları yazısında](/blog/google-isletme-profili-dogrulama/)."
       },
       {
         "h": "Bir akşamlık kontrol listesi"
@@ -2041,13 +2041,13 @@ export const posts = [
         "h": "Kısa cevap"
       },
       {
-        "p": "Doğrulama, işletmeyi temsil etme yetkinizin Google'a bildirilmesidir. Profil yönetimi için zorunludur. Yöntemleri Google otomatik belirler; seçen siz değilsiniz."
+        "p": "Doğrulama, işletmeyi temsil etme yetkinizin Google'a bildirilmesidir. Profil yönetimi için zorunludur. Yöntemleri Google otomatik belirler. Seçen siz değilsiniz."
       },
       {
         "p": "Kod gelmiyorsa aranacak numarayı ve erişilebilirliğini kontrol edin. Video isteniyorsa canlı kaydetme kurallarına bakın. Profil askıya alındıysa itiraz aracına ve kabul edilen kanıt türlerine bakın."
       },
       {
-        "p": "Bu yazı üç sorunu üç ayrı bölümde ele alıyor. Ama önce, doğrulamaya girmeden önce yapılması gereken üç dakikalık hazırlık var; o hazırlık yapılmadığında sonraki her adım tıkanıyor."
+        "p": "Doğrulamaya girmeden önce yapılması gereken üç dakikalık hazırlık var. O hazırlık yapılmadığında sonraki her adım tıkanıyor."
       },
       {
         "h": "Doğrulamadan önce üç dakikalık hazırlık"
@@ -2058,12 +2058,12 @@ export const posts = [
       {
         "ol": [
           "**İşletme adı, gerçek dünyadaki tabelayla aynı olsun.** Google, profildeki adın işletmenin gerçek adı olmasını istiyor; anahtar kelime eklenmiş adlar (\"İstanbul En İyi Tesisat 7/24\") politika ihlali sayılıyor ve hem doğrulamayı hem de profilin açık kalmasını riske atıyor.",
-          "**Adres ve hizmet bölgesi tutarlı olsun.** Fiziksel adresiniz varsa adres; müşteriye siz gidiyorsanız hizmet bölgesi. İkisini aynı anda doldurup çelişki yaratmayın.",
+          "**Adres ve hizmet bölgesi tutarlı olsun.** Fiziksel adresiniz varsa adres. Müşteriye siz gidiyorsanız hizmet bölgesi. İkisini aynı anda doldurup çelişki yaratmayın.",
           "**Telefon ve web sitesi çalışıyor olsun.** Doğrulama sırasında Google bu bilgileri kontrol edebiliyor. Cevap vermeyen bir numara, geçici olarak kapalı bir site, doğrulamayı geciktiriyor."
         ]
       },
       {
-        "p": "Küçük görünen bir ayrıntı daha: profili bir Google hesabıyla açın ve o hesabın kurtarma bilgileri güncel olsun. Doğrulama bildirimleri o hesaba gidiyor; erişim kaybedilirse profil de erişilemez hale geliyor."
+        "p": "Küçük görünen bir ayrıntı daha: profili bir Google hesabıyla açın ve o hesabın kurtarma bilgileri güncel olsun. Doğrulama bildirimleri o hesaba gidiyor. Erişim kaybedilirse profil de erişilemez hâle geliyor."
       },
       {
         "h": "Doğrulama yöntemleri ve kod neden gelmez"
@@ -2118,7 +2118,7 @@ export const posts = [
         "h3": "Video çekim planı: 60-90 saniye"
       },
       {
-        "p": "Bu, en çok reddedilen adım. Sebep genelde kötü niyet değil, plansızlık. Şöyle bir sıra işe yarıyor:"
+        "p": "Bu, en çok reddedilen adım. Sebep genelde plansızlık. Şöyle bir sıra işe yarıyor:"
       },
       {
         "ul": [
@@ -2126,11 +2126,11 @@ export const posts = [
           "**10-25 sn:** Kapıdan giriyorsunuz. İç mekân görünüyor.",
           "**25-45 sn:** İşin yapıldığı yer: tezgâh, atölye, muayene odası, mutfak. Ekipman, malzeme, ürün.",
           "**45-60 sn:** Sizi temsil eden bir ayrıntı: araç üzerindeki kaplama, raf etiketi, iş önlüğü.",
-          "**60-90 sn:** İsterseniz kısa bir kapanış; işletme adını söylemek yeterli."
+          "**60-90 sn:** İsterseniz kısa bir kapanış. İşletme adını söylemek yeterli."
         ]
       },
       {
-        "p": "Üç kural: düzenleme yapmayın, kesinti olmasın, tek çekimde ilerleyin. Karanlıkta çekim yapmayın; aydınlatma yetersizse video anlaşılmıyor."
+        "p": "Üç kural: düzenleme yapmayın, kesinti olmasın, tek çekimde ilerleyin. Karanlıkta çekim yapmayın. Aydınlatma yetersizse video anlaşılmıyor."
       },
       {
         "h": "Profil askıya alındıysa: itiraz"
@@ -2143,12 +2143,12 @@ export const posts = [
           "**Kabul edilen kanıt türleri:** resmî işletme tescili, işletme ruhsatı, vergi sertifikası ve altyapı hizmeti faturaları (elektrik, telefon, su, internet).",
           "**Belgelerdeki işletme adı ve adresinin** itiraz ettiğiniz profille eşleştiğinden emin olun.",
           "**İtiraz yalnızca bir kez gönderilebilir.** Kanıtları topladıktan sonra gönderin.",
-          "**Aynı işletme için yeni bir profil oluşturmayın.** Bu çözüm değil, yeni bir sorundur.",
+          "**Aynı işletme için yeni bir profil oluşturmayın.** Bu yeni bir sorundur.",
           "**Hesabınız kısıtlandıysa** sıra belli: önce Hesaplar sayfasından hesap için itiraz edin, sonra profil için itiraz edin."
         ]
       },
       {
-        "p": "İtiraz gönderildikten sonra Google kararı inceleyip e-posta ile bildiriyor. İtiraz, kararın otomatik değişeceği anlamına gelmez. Sadece dosyanız incelenir."
+        "p": "İtiraz gönderildikten sonra Google kararı inceleyip e-posta ile bildiriyor. İtiraz kararı otomatik değiştirmez. Sadece dosyanız incelenir."
       },
       {
         "h3": "Askıya almanın yaygın sebepleri"
@@ -2180,11 +2180,11 @@ export const posts = [
           "**İşletme tescili:** vergi levhası ya da ticaret sicil gazetesi.",
           "**Adres kanıtı:** itiraz ettiğiniz adrese ait elektrik, su, internet ya da telefon faturası. Fatura adı işletme adıyla eşleşmeli.",
           "**Faaliyet kanıtı:** ruhsat, izin belgesi, varsa tabelanın fotoğrafı.",
-          "**Kısa açıklama:** işletmenin ne yaptığı, adresin gerçek olduğu, profilin neden kurallara uyduğu. Uzun yazmayın; belgeye bakılacak."
+          "**Kısa açıklama:** işletmenin ne yaptığı, adresin gerçek olduğu, profilin neden kurallara uyduğu. Uzun yazmayın. Belgeye bakılacak."
         ]
       },
       {
-        "p": "Kanıtlar İngilizce ya da Türkçe olabilir. Okunaksız fotoğraf göndermeyin; PDF tercih edin."
+        "p": "Kanıtlar İngilizce ya da Türkçe olabilir. Okunaksız fotoğraf göndermeyin. PDF tercih edin."
       },
       {
         "h": "Askıya alındıktan sonra yapılmaması gerekenler"
@@ -2196,7 +2196,7 @@ export const posts = [
         "ul": [
           "**Yeni profil açmak.** Aynı işletme için ikinci profil, mevcut sorunu çözmüyor; iki kat sorun yaratıyor.",
           "**Başka bir adresle yeniden başvurmak.** Adres uydurma şüphesi doğuruyor.",
-          "**Aynı itirazı tekrar tekrar göndermek.** Hak bir kez kullanılıyor; sonraki denemeler incelenmiyor.",
+          "**Aynı itirazı tekrar tekrar göndermek.** Hak bir kez kullanılıyor. Sonraki denemeler incelenmiyor.",
           "**Profili silmek.** Silinen profil, itiraz dayanağını da siler. Bekleyin.",
           "**Üçüncü parti \"itiraz hizmeti\" satın almak.** Google'ın bu tür aracıları için özel bir kanalı yok."
         ]
@@ -2225,7 +2225,7 @@ export const posts = [
         "h": "Çok şubeli işletmeler için not"
       },
       {
-        "p": "Her şube kendi profilini ister; tek bir profil altında birden fazla şube gösterilmiyor. Her şube için ayrı doğrulama yapılıyor ve her birinin kendi telefonu, kendi saatleri, kendi fotoğrafları olması gerekiyor."
+        "p": "Her şube kendi profilini ister. Tek bir profil altında birden fazla şube gösterilmiyor. Her şube için ayrı doğrulama yapılıyor ve her birinin kendi telefonu, kendi saatleri, kendi fotoğrafları olması gerekiyor."
       },
       {
         "p": "En sık yapılan hata: merkez ofisi doğrulayıp şubeleri onun bilgileriyle açmak. Bu, şubelerin haritada yanlış yerde görünmesine ve bir süre sonra askıya alınmasına yol açıyor."
@@ -2234,7 +2234,7 @@ export const posts = [
         "h": "Sık sorulan sorular"
       },
       {
-        "p": "**Doğrulama ne kadar sürer?** Yönteme göre değişiyor. Telefon ve e-posta genellikle dakikalar içinde; video ve itiraz incelemesi günler alabiliyor. Google süre taahhüdü vermiyor."
+        "p": "**Doğrulama ne kadar sürer?** Yönteme göre değişiyor. Telefon ve e-posta genellikle dakikalar içinde. Video ve itiraz incelemesi günler alabiliyor. Google süre taahhüdü vermiyor."
       },
       {
         "p": "**Numaramı değiştirdim, yeniden doğrulama ister mi?** İsteyebilir. Telefon değişikliği, profilin temel bilgilerini değiştirdiği için yeniden doğrulama tetiklenebiliyor. Yeni numarayı doğrulamaya hazır tutun."
@@ -2243,10 +2243,10 @@ export const posts = [
         "p": "**Doğrulama yapmadan profili kullanabilir miyim?** Profil görünür olabilir ama yönetemezsiniz: bilgi güncelleme, yorum yanıtı, fotoğraf ekleme sınırlı kalıyor. Doğrulama olmadan profil kalıcı olarak \"sizin\" sayılmıyor."
       },
       {
-        "p": "**İtirazım reddedildi, ne yapabilirim?** İkinci itiraz hakkı çoğu durumda yok. Bu noktada yapılabilecek şey profili silmeden beklemek ve varsa yeni kanıtla farklı bir yoldan (destek kanalı) ilerlemek. Bu noktada profesyonel destek almak mantıklı olabilir."
+        "p": "**İtirazım reddedildi, ne yapabilirim?** İkinci itiraz hakkı çoğu durumda yok. Bu noktada yapılabilecek şey profili silmeden beklemek ve varsa yeni kanıtla farklı bir yoldan (destek kanalı) ilerlemek. Profesyonel destek almak mantıklı olabilir."
       },
       {
-        "p": "**Aynı adreste iki işletme varsa?** Farklı işletmelerse (ör. aynı binada iki farklı dükkân) her biri kendi profilini alabilir; adresleri bina/kat ayrıntısıyla farklılaştırmak gerekiyor. Aynı işletmenin iki profilini açmak ise kural ihlali."
+        "p": "**Aynı adreste iki işletme varsa?** Farklı işletmelerse (ör. aynı binada iki farklı dükkân) her biri kendi profilini alabilir. Adresleri bina/kat ayrıntısıyla farklılaştırmak gerekiyor. Aynı işletmenin iki profilini açmak ise kural ihlali."
       },
       {
         "h": "Resmî kaynaklar"
@@ -2285,7 +2285,7 @@ export const posts = [
     "slug": "haritada-gorunmuyor",
     "title": "İşletmeniz Google Haritalarda çıkmıyor: 8 neden ve çözümü",
     "metaTitle": "Haritalarda çıkmama nedenleri: 8 madde",
-    "description": "İşletmeniz Google Haritalar'da neden görünmüyor? Doğrulama, kategori, eksik profil ve düşük belirginlik dahil 8 neden ve çözümü.",
+    "description": "İşletmeniz Google Haritalar'da neden görünmüyor? Doğrulama, kategori, eksik profil ve düşük belirginlik dâhil 8 neden ve çözümü.",
     "targetQuery": "google haritalarda çıkmıyor, google maps işletme görünmüyor, google aramada işletme çıkmıyor",
     "published": "2026-11-30",
     "updated": "2026-12-08",
@@ -2306,7 +2306,7 @@ export const posts = [
         "p": "Google Arama'da tam işletme adınızı ve şehrinizi yazın. Harita kutusu ve işletme kaydı çıkıyor mu? Çıkmıyorsa şu kontrolleri yapın: farklı bir cihazdan arayın, konumunuzu kapatıp tekrar deneyin, giriş yapmadığınız bir sekmeden bakın."
       },
       {
-        "p": "Google, `site:` sorgularının eksik sonuç verebileceğini ve kesin cevabın Search Console'dan alındığını söylüyor. Kayıt çıkıyorsa sorun görünürlük değil, sıralama olabilir. O zaman [yerel SEO yazısı](/blog/yerel-seo-nedir/) devreye girer."
+        "p": "Google, `site:` sorgularının eksik sonuç verebileceğini ve kesin cevabın Search Console'dan alındığını söylüyor. Kayıt çıkıyorsa sorun sıralamada olabilir. O zaman [yerel SEO yazısı](/blog/yerel-seo-nedir/) devreye girer."
       },
       {
         "h": "Konum çıkmıyor derken neyi kastediyorsunuz?"
@@ -2378,7 +2378,7 @@ export const posts = [
         "h": "Dürüst uyarı"
       },
       {
-        "p": "Google, daha iyi yerel sıralama için istekte bulunulamayacağını veya ödeme yapılamayacağını yazıyor. \"Ücretle haritada üst sıraya çıkarım\" vaadi bu yüzden bir yöntem değil, dolandırıcılık emaresidir. Yapılabilir olan şu: bilgiyi düzeltmek, doğrulamayı geçmek, yorumları yönetmek."
+        "p": "Google, daha iyi yerel sıralama için istekte bulunulamayacağını veya ödeme yapılamayacağını yazıyor. \"Ücretle haritada üst sıraya çıkarım\" vaadi bu yüzden dolandırıcılık emaresidir. Yapılabilir olan şu: bilgiyi düzeltmek, doğrulamayı geçmek, yorumları yönetmek."
       },
       {
         "h": "Resmî kaynaklar"
@@ -2408,7 +2408,7 @@ export const posts = [
         ]
       },
       {
-        "note": "**ai-ulu'da:** Sorunu tarif etmek yerine ölçüyoruz: profil durumu, kategori eşleşmesi, tutarlılık ve site tarafı ayrı ayrı bakılıyor. Hangi maddenin gerçekten engel olduğunu birlikte görüyoruz."
+        "note": "**ai-ulu'da:** Sorunu tarif etmek yerine ölçüyoruz: profil durumuna, kategori eşleşmesine, tutarlılığa ve site tarafına ayrı ayrı bakılıyor. Hangi maddenin gerçekten engel olduğunu birlikte görüyoruz."
       }
     ],
     "cta": {
@@ -2424,7 +2424,7 @@ export const posts = [
     "targetQuery": "yerel seo nedir, yakınımda arama, google haritalarda üst sıralara çıkma",
     "published": "2026-11-30",
     "updated": "2026-12-14",
-    "image": { "alt": "Şehir sokağında yer alan bağımsız yerel mağazalar", "width": 480, "height": 270 },
+    "image": { "alt": "Şehir sokağındaki bağımsız yerel mağazalar", "width": 480, "height": 270 },
     "related": [
       "google-isletme-profili-nedir",
       "haritada-gorunmuyor",
@@ -2432,10 +2432,10 @@ export const posts = [
     ],
         "body": [
       {
-        "p": "Yerel SEO, işletmenizin bulunduğunuz bölgede yapılan aramalarda çıkmanız için yaptığınız iştir. Müşteri \"yakınımda fırın\", \"Bornova diş kliniği\" ya da haritada \"kahveci\" diye arar. Çıkan sonuçlar bu çalışmanın ürünü. Fark şu: arama coğrafi. Aynı sorgu başka semtte başka sonuç verir."
+        "p": "Yerel SEO, işletmenizin bulunduğu bölgede yapılan aramalarda çıkmanız için yaptığınız iştir. Müşteri \"yakınımda fırın\", \"Bornova diş kliniği\" ya da haritada \"kahveci\" diye arar. Çıkan sonuçlar bu çalışmanın ürünü. Fark şu: arama coğrafi. Aynı sorgu başka semtte başka sonuç verir."
       },
       {
-        "p": "Bunu şöyle düşünün: normal SEO'da \"en iyi kim\" sorusuna cevap arıyorsunuz. Yerel SEO'da soru \"bana en yakın kim\" oluyor. Bu yüzden aynı sektörde, aynı kalitede iki işletmeden biri İstanbul'da birinci, diğeri İzmir'de birinci olabiliyor. İstanbul gibi büyük bir şehirde rekabet ilçe ilçe değişir; bunun siteye nasıl yansıdığını [İstanbul web tasarım rehberimizde](/istanbul-web-tasarim/) anlattık. Rekabet ülke çapında değil, sokak ölçeğinde."
+        "p": "Bunu şöyle düşünün: normal SEO'da \"en iyi kim\" sorusuna cevap arıyorsunuz. Yerel SEO'da soru \"bana en yakın kim\" oluyor. Bu yüzden aynı sektörde, aynı kalitede iki işletmeden biri İstanbul'da birinci, diğeri İzmir'de birinci olabiliyor. İstanbul gibi büyük bir şehirde rekabet ilçe ilçe değişir; bunun siteye nasıl yansıdığını [İstanbul web tasarım rehberimizde](/istanbul-web-tasarim/) anlattık. Rekabet sokak ölçeğinde."
       },
       {
         "p": "Yerel arama ve harita görünürlüğü kadar sitenizin taranma, indekslenme ve sayfa içi sorunları da önemlidir. Bu alanları birlikte değerlendirmek için [SEO hizmetinin kapsamını](/seo-hizmeti/) inceleyebilirsiniz."
@@ -2448,13 +2448,13 @@ export const posts = [
       },
       {
         "ul": [
-          "**Alaka düzeyi — değiştirilebilir:** profilinizin aramayla eşleşmesi. Eksiksiz bilgi, doğru ana kategori, açıkça yazılmış hizmetler.",
-          "**Mesafe — değiştirilemez:** müşterinin sizden uzaklığı. Hizmet bölgenizi doğru tanımlayarak yalnızca yanlış eşleşmeleri önlersiniz.",
-          "**Belirginlik — zamanla büyür:** ne kadar iyi bilindiğiniz. Paylaşılabilir siteler, yorumlar ve olumlu puanlar bu faktörü besler."
+          "**Alaka düzeyi (değiştirilebilir):** profilinizin aramayla eşleşmesi. Eksiksiz bilgi, doğru ana kategori, açıkça yazılmış hizmetler.",
+          "**Mesafe (değiştirilemez):** müşterinin sizden uzaklığı. Hizmet bölgenizi doğru tanımlayarak yalnızca yanlış eşleşmeleri önlersiniz.",
+          "**Belirginlik (zamanla büyür):** ne kadar iyi bilindiğiniz. Paylaşılabilir siteler, yorumlar ve olumlu puanlar bu faktörü besler."
         ]
       },
       {
-        "p": "Google açıkça yazıyor: daha iyi yerel sıralama için istekte bulunamazsınız, ödeme yapamazsınız. Yerel SEO bu yüzden reklam satın almak değil, bilgi tutarlılığı ve itibar işidir."
+        "p": "Google açıkça yazıyor: daha iyi yerel sıralama için istekte bulunamazsınız, ödeme yapamazsınız. Yerel SEO bu yüzden bilgi tutarlılığı ve itibar işidir."
       },
       {
         "p": "Üç faktörün pratik anlamı şu: **mesafe dışında her şey sizin elinizde, ama hiçbiri tek başına yeterli değil.** Sadece profil doldurmak, sadece site yazmak ya da sadece yorum toplamak yetmiyor; üçü birlikte çalışıyor."
@@ -2471,7 +2471,7 @@ export const posts = [
           "Ana kategori doğru olmalı.",
           "Adres ya da hizmet bölgesi gerçekçi olmalı.",
           "Çalışma saatleri özel günlerle birlikte girilmeli.",
-          "Birkaç gerçek fotoğraf koyulmalı.",
+          "Birkaç gerçek fotoğraf konmalı.",
           "Yorumlara zamanında yanıt verilmeli."
         ]
       },
@@ -2485,7 +2485,7 @@ export const posts = [
         "p": "Ana kategori, profilin en belirleyici alanı. \"Restoran\" ile \"Kafe\" arasındaki fark, hangi aramada çıkacağınızı belirliyor. Doğru kategoriyi bulmanın pratik yolu: hedef aramayı yapın ve haritada çıkan ilk üç işletmenin kategorisine bakın. Onlar hangi kategorideyse, o arama o kategoriye hizmet ediyor."
       },
       {
-        "p": "Ana kategori bir tane; ek kategoriler eklenebiliyor ama ekledikçe odak dağılıyor. İki-üç kategori çoğu işletme için yeterli."
+        "p": "Ana kategori bir tane. Ek kategoriler eklenebiliyor ama ekledikçe odak dağılıyor. İki-üç kategori çoğu işletme için yeterli."
       },
       {
         "h3": "Hizmet listesi"
@@ -2506,7 +2506,7 @@ export const posts = [
         "h3": "Fotoğraflar"
       },
       {
-        "p": "Gerçek fotoğraf istiyor; stok görsel değil. Dış görünüm, iç mekân, ekip, ürün ya da yapılan iş. Birkaç tane yeterli, ama düzenli eklemek daha iyi. Fotoğrafların tarih ve konum bilgisi taşıması, gerçekliği destekliyor."
+        "p": "Gerçek fotoğraf istiyor. Stok görsel değil. Dış görünüm, iç mekân, ekip, ürün ya da yapılan iş. Birkaç tane yeterli, ama düzenli eklemek daha iyi. Fotoğrafların tarih ve konum bilgisi taşıması, gerçekliği destekliyor."
       },
       {
         "h": "Site tarafı: tutarlılık ve yapı"
@@ -2514,9 +2514,9 @@ export const posts = [
       {
         "ul": [
           "**Ad, adres, telefon birebir aynı olsun:** siteniz, [İşletme Profiliniz](/blog/google-isletme-profili-nedir/), Instagram ve rehber siteler. \"Ltd. Şti.\" bir yerde var, bir yerde yoksa tutarsızlıktır; düzeltmesi ücretsiz.",
-          "**Her hizmetin kendi sayfası olsun:** \"Tesisat\" tek başlık değil; müşteri sorduğu soruların cevapları sayfada dursun.",
-          "**Gerçekten hizmet verdiğiniz yerler için içerik yazın:** aynı metni şehir adı değiştirip kopyalamak işe yaramaz; Google ve kullanıcılar kopyayı ayırt eder.",
-          "**LocalBusiness işaretlemesi ekleyin:** ad, adres ve telefonun makine tarafından doğru okunmasını kolaylaştırır. İşaretleme bir sıralama hilesi değil, düzendir."
+          "**Her hizmetin kendi sayfası olsun:** \"Tesisat\" tek başlık değil. Müşteri sorduğu soruların cevapları sayfada dursun.",
+          "**Gerçekten hizmet verdiğiniz yerler için içerik yazın:** aynı metni şehir adı değiştirip kopyalamak işe yaramaz. Google ve kullanıcılar kopyayı ayırt eder.",
+          "**LocalBusiness işaretlemesi ekleyin:** ad, adres ve telefonun makine tarafından doğru okunmasını kolaylaştırır."
         ]
       },
       {
@@ -2568,7 +2568,7 @@ export const posts = [
         "p": "**Yapılmaması gerekenler.** Para ya da indirim karşılığı yorum istemek, akraba ve çalışan yorumları toplamak, aynı kişiden birden fazla yorum almak. Bunlar politika ihlali ve profil cezası riski taşıyor."
       },
       {
-        "p": "**Yanıtlamak.** Olumlu yoruma kısa bir teşekkür, olumsuza somut bir cevap. Olumsuz yoruma savunmaya geçen uzun cevaplar, okuyan müşteriyi daha çok ikna ediyor ki bu iyi bir şey değil. Kısa, sakin, çözüm odaklı yazın."
+        "p": "**Yanıtlamak.** Olumlu yoruma kısa bir teşekkür, olumsuza somut bir cevap. Olumsuz yoruma savunmaya geçen uzun cevaplar, okuyan müşteriyi daha çok ikna ediyor. Bu iyi bir şey değil. Kısa, sakin, çözüm odaklı yazın."
       },
       {
         "p": "**Yanıt süresi.** Google yanıtlama beklentisini açıkça yazıyor. Bir hafta içinde yanıtlamak iyi bir hedef."
@@ -2605,13 +2605,13 @@ export const posts = [
         ]
       },
       {
-        "p": "Dördüncü maddeyi ayırıyorum: yerel SEO'nun nihai ölçüsü sıralama değil, **gelen telefon**. Sıralama bir araç."
+        "p": "Dördüncü maddeyi ayırıyorum: yerel SEO'nun nihai ölçüsü **gelen telefon**."
       },
       {
         "h": "Yerel SEO'nun sınırı"
       },
       {
-        "p": "Dürüst olmak gerekirse yerel SEO her sorunu çözmüyor:"
+        "p": "Yerel SEO her sorunu çözmüyor:"
       },
       {
         "ul": [
@@ -2666,7 +2666,7 @@ export const posts = [
         "p": "**Yerel SEO ile normal SEO farklı mı?** Aynı temelin üstünde çalışıyor ama ağırlık farklı. Normal SEO'da içerik ve otorite; yerel SEO'da profil bilgisi, mesafe ve yorumlar daha belirleyici."
       },
       {
-        "p": "**Yerel sıralama için ödeme yapılabilir mi?** Hayır. Google, daha iyi yerel sıralama için istek ya da ödeme kabul edilmediğini açıkça yazıyor. Reklam ayrı bir yer; organik sonuçları etkilemiyor."
+        "p": "**Yerel sıralama için ödeme yapılabilir mi?** Hayır. Google, daha iyi yerel sıralama için istek ya da ödeme kabul edilmediğini açıkça yazıyor. Reklam ayrı bir yer. Organik sonuçları etkilemiyor."
       },
       {
         "p": "**Kaç yorum gerekli?** Belirli bir sayı yok. Sektöre ve bölgeye göre değişiyor. Önemli olan sayıdan çok düzenlilik ve yanıt verilmesi."
@@ -2675,13 +2675,13 @@ export const posts = [
         "p": "**Hizmet bölgem 40 km ise ne yapmalıyım?** Bölgeyi gerçekçi tanımlayın. Çok geniş bir bölge yazmak, hiçbir yerde güçlü görünmemenize yol açıyor. Gerçekten gittiğiniz ilçeleri yazın."
       },
       {
-        "p": "**Ne kadar sürede sonuç görürüm?** Profil düzeltmeleri birkaç hafta içinde etkisini gösterebiliyor; içerik ve yorum birikimi daha uzun zaman alıyor. Garanti yok, ölçüm şart."
+        "p": "**Ne kadar sürede sonuç görürüm?** Profil düzeltmeleri birkaç hafta içinde etkisini gösterebiliyor. İçerik ve yorum birikimi daha uzun zaman alıyor. Garanti yok, ölçüm şart."
       },
       {
         "p": "---"
       },
       {
-        "p": "ai-ulu'da: Yerel görünürlük için profili, siteyi ve içeriği birlikte ele alıyoruz. Sıralama garantisi vermiyoruz; hangi adımın ne zaman etki edeceğini ölçümle gösteriyoruz."
+        "p": "ai-ulu'da: Yerel görünürlük için profili, siteyi ve içeriği birlikte ele alıyoruz. Sıralama garantisi vermiyoruz. Hangi adımın ne zaman etki edeceğini ölçümle gösteriyoruz."
       },
       {
         "links": [
@@ -2726,7 +2726,7 @@ export const posts = [
           "**Beni arasın:** telefon numarası ve tek dokunuşla arama butonu öne çıkar. Çilingir, tesisatçı, servis işleri.",
           "**WhatsApp'tan yazsın:** hazır mesajlı bir WhatsApp butonu. Soru sorup fiyat öğrenmek isteyen müşteriler için.",
           "**Randevu alsın:** form ya da takvim. Klinik, berber, danışmanlık.",
-          "**Kataloğa baksın:** ürün ya da hizmet listesi, fotoğraflar, fiyat bilgisi. Satış yine telefonla ya da dükkanda kapanır."
+          "**Kataloğa baksın:** ürün ya da hizmet listesi, fotoğraflar, fiyat bilgisi. Satış yine telefonla ya da dükkânda kapanır."
         ]
       },
       {
@@ -2736,13 +2736,13 @@ export const posts = [
         "p": "Bir örnekle düşünün. Bir diş kliniği için ana iş randevu almaktır. Bu durumda ana sayfada hizmet listesinden önce randevu butonu görünür. Aynı klinik tüm tedavileri anlatmaya çalışırsa ziyaretçi ne yapacağını bulamadan çıkar."
       },
       {
-        "p": "Henüz elinizde Instagram'dan başka bir şey yoksa ve siteye gerçekten ihtiyacınız var mı emin değilseniz, önce bu soruyu netleştirmek de bir seçenek. Karar sizin; acele etmek zorunda değilsiniz."
+        "p": "Henüz elinizde Instagram'dan başka bir şey yoksa ve siteye gerçekten ihtiyacınız var mı emin değilseniz, önce bu soruyu netleştirmek de bir seçenek. Karar sizin. Acele etmek zorunda değilsiniz."
       },
       {
         "h": "2. Hazırlanacaklar"
       },
       {
-        "p": "Teslim tarihini en çok geciktiren şey müşterinin malzemeyi göndermemesi. Siteyi yaptırmadan önce şunları toplayın:"
+        "p": "Teslim tarihini en çok müşterinin malzemeyi göndermemesi geciktiriyor. Siteyi yaptırmadan önce şunları toplayın:"
       },
       {
         "ul": [
@@ -2757,10 +2757,10 @@ export const posts = [
         "h": "Alan adı ve .com.tr kuralları"
       },
       {
-        "p": "Alan adını yetkili bir kayıt kuruluşundan kendi adınıza alın. .tr uzantılı adların yönetimi 2022'den beri BTK'nın TRABİS sisteminde. Önceden nic.tr üzerinden istenen belgeler com.tr gibi uzantılar için bugün aranmıyor; başvurular ilk gelen alır esasıyla işliyor."
+        "p": "Alan adını yetkili bir kayıt kuruluşundan kendi adınıza alın. .tr uzantılı adların yönetimi 2022'den beri BTK'nın TRABİS sisteminde. Önceden nic.tr üzerinden istenen belgeler com.tr gibi uzantılar için bugün aranmıyor. Başvurular ilk gelen alır esasıyla işliyor."
       },
       {
-        "p": "Kurallar değişebilir. Tahsis koşullarını ve ücretleri başvuru öncesinde resmî kaynaktan kontrol edin. Kayıt sırasında kimin adına işlem yapıldığına dikkat edin; adres sahibi kayıtta görünen kişidir."
+        "p": "Kurallar değişebilir. Tahsis koşullarını ve ücretleri başvuru öncesinde resmî kaynaktan kontrol edin. Kayıt sırasında kimin adına işlem yapıldığına dikkat edin. Adres sahibi kayıtta görünen kişidir."
       },
       {
         "links": [
@@ -2778,20 +2778,20 @@ export const posts = [
         "h": "3. Kime yaptırılır?"
       },
       {
-        "p": "Üç yol var. Hiçbiri her işletme için doğru değildir; hepsinin bedeli ayrı yerden ödenir."
+        "p": "Üç yol var. Hiçbiri her işletme için doğru değildir. Hepsinin bedeli ayrı yerden ödenir."
       },
       {
         "ul": [
           "**Hazır site kurucusu:** kendiniz kurarsınız. Başlangıç ucuz ve hızlıdır. Bedeli: zaman, sınırlı tasarım ve çoğu zaman sitenin o platforma bağlı kalması.",
           "**Freelancer:** tek kişiyle çalışırsınız. Fiyat genelde makul, muhatap net. Bedeli: kişi bir ay sonra ulaşılamaz olursa destek de biter.",
-          "**Ajans:** tasarımcı, yazılımcı ve proje yönetimi bir arada gelir. Büyük ve özel işlerde mantıklıdır. Bedeli: fiyat ve süre yüksek; küçük işte gereğinden ağır kalabilir."
+          "**Ajans:** tasarımcı, yazılımcı ve proje yönetimi bir arada gelir. Büyük ve özel işlerde mantıklıdır. Bedeli: fiyat ve süre yüksek. Küçük işte gereğinden ağır kalabilir."
         ]
       },
       {
         "p": "İkinci ve üçüncü yol arasında kalıyorsanız [freelance mi ajans mı](/blog/freelance-mi-ajans-mi/) yazısındaki karşılaştırma işinizi görür."
       },
       {
-        "p": "Pratik bir yöntem: en az iki kaynaktan, aynı kapsam için teklif isteyin. Sayfa sayısını, metni kimin yazacağını ve hangi özelliklerin dahil olacağını ikisine de aynı şekilde anlatın. Böylece rakamlar gerçekten karşılaştırılabilir hale gelir."
+        "p": "Pratik bir yöntem: en az iki kaynaktan, aynı kapsam için teklif isteyin. Sayfa sayısını, metni kimin yazacağını ve hangi özelliklerin dâhil olacağını ikisine de aynı şekilde anlatın. Böylece rakamlar gerçekten karşılaştırılabilir hâle gelir."
       },
       {
         "p": "Referans da isteyin. Daha önce yapılmış sitelerin adresine bakın, telefonunuzdan açın. Hızlı açılıyor mu, butonlar çalışıyor mu, bilgiler güncel mi? Bu üç kontrol bir sunum dosyasından daha çok şey anlatır."
@@ -2808,8 +2808,8 @@ export const posts = [
           "**Kod ve dosyalar bana teslim edilecek mi?** Başka biriyle devam etmek isterseniz siteyi alıp gidebilmelisiniz.",
           "**Yıllık yenileme ücretleri neler?** Alan adı, hosting ve varsa bakım için ikinci yılın toplamını sorun.",
           "**Kaç revizyon hakkım var?** Tur sayısı ve takvim yazılı olsun.",
-          "**Telefonda düzgün görünecek mi?** Müşterilerinizin çoğu siteye telefondan girer; test edilmiş olmalı.",
-          "**KVKK metni ve çerez bildirimi dahil mi?** Form ya da ölçüm kullanıyorsanız gerekir; metni kimin hazırlayacağı belli olsun.",
+          "**Telefonda düzgün görünecek mi?** Müşterilerinizin çoğu siteye telefondan girer. Test edilmiş olmalı.",
+          "**KVKK metni ve çerez bildirimi dâhil mi?** Form ya da ölçüm kullanıyorsanız gerekir. Metni kimin hazırlayacağı belli olsun.",
           "**Yayından sonra değişiklik yaptırmak ücretli mi?** Fiyat güncellemesi gibi küçük işlerin nasıl ücretlendiğini baştan öğrenin."
         ]
       },
@@ -2820,7 +2820,7 @@ export const posts = [
         "h": "5. Ne kadar sürer?"
       },
       {
-        "p": "Kesin süre vermek doğru olmaz; kapsama ve sizin dönüş hızınıza bağlı. Genel çerçeve şöyle:"
+        "p": "Kesin süre vermek doğru olmaz. Kapsama ve sizin dönüş hızınıza bağlı. Genel çerçeve şöyle:"
       },
       {
         "ul": [
@@ -2839,13 +2839,13 @@ export const posts = [
         "h": "6. Ne kadar tutar?"
       },
       {
-        "p": "Rakamları burada tekrarlamıyoruz; kapsama göre çok değişir. Site türüne göre aralıkları ve fiyatı neyin değiştirdiğini [web sitesi fiyatları 2026](/blog/web-sitesi-fiyatlari-2026/) yazısında bulabilirsiniz. Teklifleri karşılaştırırken yalnızca ilk yıla değil, ikinci yıl toplam maliyetine bakın."
+        "p": "Rakamları burada tekrarlamıyoruz. Kapsama göre çok değişir. Site türüne göre aralıkları ve fiyatı neyin değiştirdiğini [web sitesi fiyatları 2026](/blog/web-sitesi-fiyatlari-2026/) yazısında bulabilirsiniz. Teklifleri karşılaştırırken hem ilk yıla hem ikinci yıl toplam maliyetine bakın."
       },
       {
         "h": "7. Yayından sonra ne yapılır?"
       },
       {
-        "p": "Site yayına girdiğinde iş bitmez; insanların sizi bulması gerekir. İki şeyi hemen yapın."
+        "p": "Site yayına girdiğinde iş bitmez. İnsanların sizi bulması gerekir. İki şeyi hemen yapın."
       },
       {
         "ul": [
@@ -2916,7 +2916,7 @@ export const posts = [
         "p": "İhtiyaç hazır sistemlerin ötesinde panel, portal veya entegrasyon gerektiriyorsa [özel web yazılımı hizmetinin kapsamını](/ozel-web-yazilimi/) ayrıca inceleyin."
       },
       {
-        "note": "Bu yazıyı yazan da tek kişilik bir stüdyo. Bunu göz önünde tutun. Ajansları kötülemek ya da freelancer'ı övmek amacım değil; aşağıdaki karşılaştırmayı iki tarafın da zayıf noktalarını yazarak kurdum."
+        "note": "Bu yazıyı yazan da tek kişilik bir stüdyo. Bunu göz önünde tutun. Ajansları kötülemek ya da freelancer'ı övmek amacım değil. Aşağıdaki karşılaştırmayı iki tarafın da zayıf noktalarını yazarak kurdum."
       },
       {
         "h": "Fark ne: kim yapar, kim muhatap?"
@@ -2937,14 +2937,14 @@ export const posts = [
         "ul": [
           "**Armut:** web tasarım kategorisinde ortalama fiyat aralığı 3.500-120.000 ₺ olarak gösteriliyor. Sayfa, kullanıcıların açtığı taleplere dayanıyor; doğrulanmış teklif değil.",
           "**Karekod (Mayıs 2026):** tek sayfa landing page için 10.000-22.000 ₺, kurumsal site için yaklaşık 17.000-122.000 ₺ aralığı veriliyor.",
-          "**Bravery Technology (ajans):** bir ajansın kendi yayınladığı 2026 fiyat tablosu. Satıcı kaynağı olduğu için rakamı yön göstergesi olarak okuyun; ajans tekliflerinin kurumsal sitede genelde daha yukarıda durduğu görülüyor."
+          "**Bravery Technology (ajans):** bir ajansın kendi yayınladığı 2026 fiyat tablosu. Satıcı kaynağı olduğu için rakamı yön göstergesi olarak okuyun. Ajans tekliflerinin kurumsal sitede genelde daha yukarıda durduğu görülüyor."
         ]
       },
       {
         "note": "Bionluk için güvenilir, güncel bir rakam bulamadık; o yüzden burada sayı yazmıyoruz. Platformdaki ilanlar satıcıdan satıcıya çok değişiyor. Tüm aralıklar tahminidir ve kapsama göre değişir."
       },
       {
-        "p": "Genel eğilim: freelancer teklifleri çoğu zaman ajans tekliflerinin altında kalıyor. Ama ucuz teklif aynı kapsamı vermeyebilir. Önce neyin dahil olduğunu eşitleyin. Kalemler [web sitesi fiyatları 2026](/blog/web-sitesi-fiyatlari-2026/) yazısında."
+        "p": "Genel eğilim: freelancer teklifleri çoğu zaman ajans tekliflerinin altında kalıyor. Ama ucuz teklif aynı kapsamı vermeyebilir. Önce neyin dâhil olduğunu eşitleyin. Kalemler [web sitesi fiyatları 2026](/blog/web-sitesi-fiyatlari-2026/) yazısında."
       },
       {
         "h": "Hız ve iletişim"
@@ -2962,7 +2962,7 @@ export const posts = [
         "h": "Freelancer riski: kaybolursa ne olur?"
       },
       {
-        "p": "Asıl risk fiyat değil, sahiplik. Freelancer ulaşılamaz hale gelirse sitenin kodu, alan adı ve hosting hesabı kimde, bu belirleyici olur. Üçü de onun adınaysa siteyi alıp gitmeniz zorlaşır."
+        "p": "Asıl risk sahiplik. Freelancer ulaşılamaz hâle gelirse sitenin kodu, alan adı ve hosting hesabı kimde, bu belirleyici olur. Üçü de onun adınaysa siteyi alıp gitmeniz zorlaşır."
       },
       {
         "p": "Çözüm basit ve her iki taraf için de geçerli: her şey sizin adınıza olsun."
@@ -2971,7 +2971,7 @@ export const posts = [
         "ul": [
           "Alan adı sizin adınıza, sizin hesabınızda kayıtlı olsun.",
           "Hosting hesabını siz açın ya da yönetici erişimi alın.",
-          "Kod ve tasarım dosyaları yayında size teslim edilsin; bu yazılı olsun.",
+          "Kod ve tasarım dosyaları yayında size teslim edilsin. Bu yazılı olsun.",
           "Şifreler ve paneller teslim listesinde tek tek yazsın."
         ]
       },
@@ -3014,14 +3014,14 @@ export const posts = [
         "h": "Bionluk, Armut gibi platformlarda dikkat edilecekler"
       },
       {
-        "p": "Platformlar tanışmayı kolaylaştırır; ödeme ve yorum sistemi bir güvence katmanı ekler. Ama sitenin kimin adına kurulacağını platform sizin yerinize çözmez."
+        "p": "Platformlar tanışmayı kolaylaştırır. Ödeme ve yorum sistemi bir güvence katmanı ekler. Ama sitenin kimin adına kurulacağını platform sizin yerinize çözmez."
       },
       {
         "ul": [
-          "Kapsamı platformun mesaj ekranında bırakmayın; teklife ve sipariş açıklamasına yazın.",
+          "Kapsamı platformun mesaj ekranında bırakmayın. Teklife ve sipariş açıklamasına yazın.",
           "Alan adı ve hosting için kendi hesabınızı açın, satıcıdan yalnızca kurulum isteyin.",
-          "Çok düşük fiyatlı ilanlarda neyin dahil olmadığını sorun: metin, fotoğraf, revizyon, yayın sonrası destek.",
-          "Ödemeyi aşamalara bölün; teslimden önce tamamını ödemeyin.",
+          "Çok düşük fiyatlı ilanlarda neyin dâhil olmadığını sorun: metin, fotoğraf, revizyon, yayın sonrası destek.",
+          "Ödemeyi aşamalara bölün. Teslimden önce tamamını ödemeyin.",
           "Yorum sayısına değil, yorumların içeriğine bakın. Benzer bir işi yapıp yapmadığını arayın."
         ]
       },
@@ -3089,7 +3089,7 @@ export const posts = [
       {
         "ul": [
           "**Şahıs şirketi:** Gerçek kişi adına kurulur ve kurulumu daha basittir. İşletmenin borçlarından kişinin kendisi sorumlu olur.",
-          "**Limited şirket:** Ayrı bir tüzel kişiliktir. Kuruluş süreci ve masrafı daha fazladır; ortakların sorumluluğu genel olarak sermaye payıyla sınırlıdır (doğrulanmadı)."
+          "**Limited şirket:** Ayrı bir tüzel kişiliktir. Kuruluş süreci ve masrafı daha fazladır. Ortakların sorumluluğu genel olarak sermaye payıyla sınırlıdır (doğrulanmadı)."
         ]
       },
       {
@@ -3101,7 +3101,7 @@ export const posts = [
       {
         "ul": [
           "**GVK 9/1-(6):** İnternet satışı için sınır 396.360 TL. Sınır yalnızca internet satışına uygulanır, uygun diğer satışlar bu tutara eklenmez.",
-          "**GVK 9/1-(10):** Ürünler yalnızca internet ve benzeri elektronik ortamda satılır. Yıllık sınır 1.900.000 TL. Esnaf Vergi Muafiyeti Belgesi ve yalnızca bu satışlara özgü bir ticari banka hesabı gerekir. Bankalar bu hesaba giren tutardan yüzde 4 gelir vergisi keser; çalışan varsa oran yüzde 2 olur."
+          "**GVK 9/1-(10):** Ürünler yalnızca internet ve benzeri elektronik ortamda satılır. Yıllık sınır 1.900.000 TL. Esnaf Vergi Muafiyeti Belgesi ve yalnızca bu satışlara özgü bir ticari banka hesabı gerekir. Bankalar bu hesaba giren tutardan yüzde 4 gelir vergisi keser. Çalışan varsa oran yüzde 2 olur."
         ]
       },
       {
@@ -3123,13 +3123,13 @@ export const posts = [
         "h": "4. ETBİS kaydı"
       },
       {
-        "p": "Ticaret Bakanlığı'na göre kendi satış ortamını işleten e-ticaret hizmet sağlayıcıları, faaliyete başlamadan önce ETBİS'e kayıt olmalıdır. Kayıt e-Devlet üzerinden yapılır; esnaf için T.C. kimlik ve vergi kimlik numarası, ayrıca alan adı bilgisi girilir."
+        "p": "Ticaret Bakanlığına göre kendi satış ortamını işleten e-ticaret hizmet sağlayıcıları, faaliyete başlamadan önce ETBİS'e kayıt olmalıdır. Kayıt e-Devlet üzerinden yapılır. Esnaf için T.C. kimlik ve vergi kimlik numarası, ayrıca alan adı bilgisi girilir."
       },
       {
         "ul": [
           "Bakanlığın sayfasına göre kayıt için evrak sunmak ya da ücret ödemek gerekmez.",
           "Yurt içindeki bir pazaryeri üzerinden satan satıcının ETBİS kayıt ve bildirim yükümlülüğü yoktur.",
-          "Yurt dışı bir aracı platform kullanıyorsanız durum farklıdır; Bakanlık sayfasına bakın."
+          "Yurt dışı bir aracı platform kullanıyorsanız durum farklıdır. Bakanlık sayfasına bakın."
         ]
       },
       {
@@ -3145,13 +3145,13 @@ export const posts = [
         "ul": [
           "**Ön bilgilendirme formu ve mesafeli satış sözleşmesi:** Ürünün nitelikleri, toplam fiyat, satıcı bilgileri ve cayma şartları sipariş öncesinde açıkça gösterilir.",
           "**Cayma hakkı:** 6502 sayılı Kanun'un 48. maddesine göre tüketici 14 gün içinde gerekçe göstermeden cayabilir. Satıcı, cayma bildirimi kendisine ulaştıktan sonra 14 gün içinde ödemeyi iade eder.",
-          "**Bilgilendirmeyi ispat:** Cayma hakkı konusunda bilgilendirmeyi ispat yükü satıcıdadır. Bilgilendirme yapılmazsa 14 günlük süre işlemez; hak en fazla bir yıl sonra sona erer.",
+          "**Bilgilendirmeyi ispat:** Cayma hakkı konusunda bilgilendirmeyi ispat yükü satıcıdadır. Bilgilendirme yapılmazsa 14 günlük süre işlemez. Hak en fazla bir yıl sonra sona erer.",
           "**KVKK aydınlatma metni:** Kişisel veri toplandığı anda ya da öncesinde aydınlatma yapılmalıdır. Çerez kullanıyorsanız KVKK'nın çerez rehberine göre bilgilendirme, sayfa açıldığı anda yapılmalıdır.",
           "**İade ve teslimat koşulları:** Kargo süresi ve iade adımları sitede açık yazılı olmalıdır."
         ]
       },
       {
-        "p": "Cayma hakkının bazı ürünlerde istisnaları vardır; hangi ürünün kapsama girdiğini Mesafeli Sözleşmeler Yönetmeliği'nden kontrol edin."
+        "p": "Cayma hakkının bazı ürünlerde istisnaları vardır. Hangi ürünün kapsama girdiğini Mesafeli Sözleşmeler Yönetmeliği'nden kontrol edin."
       },
       {
         "h": "6. Sanal POS başvurusu için istenenler"
@@ -3164,11 +3164,11 @@ export const posts = [
           "İmza sirküleri",
           "Vergi levhası",
           "Ortakların kimlik fotokopileri",
-          "IBAN doğrulaması; doğrulama başarısız olursa hesap sahibinin adının göründüğü banka belgesi"
+          "IBAN doğrulaması. Doğrulama başarısız olursa hesap sahibinin adının göründüğü banka belgesi"
         ]
       },
       {
-        "p": "Vergi levhasındaki ad ile ödemelerin yatacağı hesabın adı eşleşmelidir; eşleşmezse ödemeler askıda kalabilir. Banka sanal POS'u ve diğer ödeme kuruluşları farklı belge isteyebilir."
+        "p": "Vergi levhasındaki ad ile ödemelerin yatacağı hesabın adı eşleşmelidir. Eşleşmezse ödemeler askıda kalabilir. Banka sanal POS'u ve diğer ödeme kuruluşları farklı belge isteyebilir."
       },
       {
         "h": "7. Maliyet kalemleri"
@@ -3181,33 +3181,33 @@ export const posts = [
       },
       {
         "ul": [
-          "**Shopify:** Basic aylık 27 dolar, yıllık ödemede ayda 19 dolar. Grow 72 dolar, yıllık ödemede 54 dolar. Advanced 399 dolar, yıllık ödemede 299 dolar. Fiyatlar dolar cinsindendir; Türkiye'deki vergi durumu sayfada belirtilmemiş. Shopify'ın kendi ödeme sistemi dışında üçüncü taraf ödeme sağlayıcısı kullanırsanız işlem başına ek ücret alınır: Basic'te yüzde 2, Grow'da yüzde 1, Advanced'te yüzde 0,6.",
+          "**Shopify:** Basic aylık 27 dolar, yıllık ödemede ayda 19 dolar. Grow 72 dolar, yıllık ödemede 54 dolar. Advanced 399 dolar, yıllık ödemede 299 dolar. Fiyatlar dolar cinsindendir. Türkiye'deki vergi durumu sayfada belirtilmemiş. Shopify'ın kendi ödeme sistemi dışında üçüncü taraf ödeme sağlayıcısı kullanırsanız işlem başına ek ücret alınır: Basic'te yüzde 2, Grow'da yüzde 1, Advanced'te yüzde 0,6.",
           "**ikas:** Ücretsiz Start paketinde sabit abonelik yok, sanal POS oranı sayfada yüzde 3,99 olarak geçiyor. Ücretli paketlerde Lift ayda 4.660 TL, Scale 6.998 TL, Scale Plus 11.618 TL. Sayfada KDV durumu belirtilmemiş.",
           "**Ticimax:** Advantage ayda 3.833 TL (yıllık 46.000 TL), Premier 7.416 TL, Advance 8.250 TL, Advance Plus 9.991 TL. KDV durumu belirtilmemiş.",
-          "**IdeaSoft:** Starter ayda 3.119 TL (yıllık 37.425 TL), Booster 5.619 TL, Master 6.869 TL, Master+ 8.119 TL. Sayfada fiyatlara KDV dahildir yazıyor."
+          "**IdeaSoft:** Starter ayda 3.119 TL (yıllık 37.425 TL), Booster 5.619 TL, Master 6.869 TL, Master+ 8.119 TL. Sayfada fiyatlara KDV dâhildir yazıyor."
         ]
       },
       {
-        "p": "Yıllık ödeme seçeneği genelde aylık rakamı düşürür; sözleşme süresini ve yenileme fiyatını sorun. Kampanyalı fiyatlar zamanla değişir."
+        "p": "Yıllık ödeme seçeneği genelde aylık rakamı düşürür. Sözleşme süresini ve yenileme fiyatını sorun. Kampanyalı fiyatlar zamanla değişir."
       },
       {
         "p": "**Özel yazılım.** Ajansa ya da yazılımcıya yaptırılan e-ticaret sitesi için 2026 rehberlerinden derlenen aralık 40.000-450.000 TL. Ayrıntısı [web sitesi fiyatları 2026](/blog/web-sitesi-fiyatlari-2026/) yazısında. Özel yazılım, hazır altyapının yetmediği durumlarda mantıklıdır."
       },
       {
-        "p": "**Sanal POS komisyonu.** iyzico'nun yardım sayfasında her başarılı işlem için yüzde 4,29 ve 0,25 TL ücret (BSMV dahil) yazıyor, başlangıç ya da sabit ücret yok. Sayfada tarih bulunmadığından güncel oranı paneliniz ya da satış temsilcinizden teyit edin. Taksit için bankaya göre vade farkı ayrıca uygulanır."
+        "p": "**Sanal POS komisyonu.** iyzico'nun yardım sayfasında her başarılı işlem için yüzde 4,29 ve 0,25 TL ücret (BSMV dâhil) yazıyor, başlangıç ya da sabit ücret yok. Sayfada tarih bulunmadığından güncel oranı paneliniz ya da satış temsilcinizden teyit edin. Taksit için bankaya göre vade farkı ayrıca uygulanır."
       },
       {
-        "p": "**Kargo, alan adı, fotoğraf.** Kargo anlaşması fiyatları firmaya ve hacme göre değişir; alan adı yıllık yenilenir. Bu kalemler için güvenilir bir ortalama rakam bulamadık, bu yüzden vermiyoruz. Önce teklif alın."
+        "p": "**Kargo, alan adı, fotoğraf.** Kargo anlaşması fiyatları firmaya ve hacme göre değişir. Alan adı yıllık yenilenir. Bu kalemler için güvenilir bir ortalama rakam bulamadık, bu yüzden vermiyoruz. Önce teklif alın."
       },
       {
         "h": "8. Pazaryeri mi, kendi site mi?"
       },
       {
-        "p": "İkisi rakip değildir. Pazaryeri trafik getirir ama komisyon alır; kendi siteniz marka ve müşteri verisi sizde kalır ama trafiği siz getirirsiniz."
+        "p": "İkisi rakip değildir. Pazaryeri trafik getirir ama komisyon alır. Kendi siteniz marka ve müşteri verisi sizde kalır ama trafiği siz getirirsiniz."
       },
       {
         "ul": [
-          "**Trendyol:** Satıcı Bilgi Merkezi'ne göre komisyon kategoriye ve satıcının ticari seviyesine göre değişir. Oranlar KDV dahildir ve satıcı panelindeki Komisyon ve Vade tablosunda görülür. Genel bir yüzde aralığı veremiyoruz (doğrulanmadı).",
+          "**Trendyol:** Satıcı Bilgi Merkezi'ne göre komisyon kategoriye ve satıcının ticari seviyesine göre değişir. Oranlar KDV dâhildir ve satıcı panelindeki Komisyon ve Vade tablosunda görülür. Genel bir yüzde aralığı veremiyoruz (doğrulanmadı).",
           "**Hepsiburada:** Komisyon oranlarını resmî sayfadan doğrulayamadık (doğrulanmadı). Başvuru sırasında kategoriniz için oranı sorun.",
           "**Kendi site:** Abonelik, ödeme komisyonu ve reklam gideri sizindir. Ziyaretçiyi Google, Instagram ya da reklamla siz getirirsiniz."
         ]
@@ -3221,14 +3221,14 @@ export const posts = [
       {
         "ul": [
           "Ne satacağınızı ve ürünü kimin ürettiğini netleştirin: evde üretim mi, alıp satma mı?",
-          "Mali müşavirle vergi türünü ve şirket tipini belirleyin; gerekirse şirketi kurun.",
-          "Vergi levhasını ve imza sirkülerini hazırlayın; banka hesabını işletme adına açın.",
+          "Mali müşavirle vergi türünü ve şirket tipini belirleyin. Gerekirse şirketi kurun.",
+          "Vergi levhasını ve imza sirkülerini hazırlayın. Banka hesabını işletme adına açın.",
           "Platformu seçin: hazır altyapı mı, özel yazılım mı? İlk yıl ve ikinci yıl toplam maliyeti yazdırın.",
           "Alan adını kendi adınıza alın.",
           "Sanal POS ya da ödeme kuruluşu başvurusunu yapın.",
           "Kendi sitenizde satacaksanız e-Devlet'ten ETBİS kaydını yapın.",
           "Mesafeli satış sözleşmesi, ön bilgilendirme formu, iade ve KVKK metinlerini siteye ekleyin.",
-          "Kargo anlaşması yapın ve iade sürecini yazılı hale getirin.",
+          "Kargo anlaşması yapın ve iade sürecini yazılı hâle getirin.",
           "Fatura düzenini (e-Arşiv ya da muafiyet) mali müşavirle kurun.",
           "Sipariş verip ödemeyi, faturayı, kargoyu ve iadeyi baştan sona deneyin; sonra yayına alın."
         ]
@@ -3352,17 +3352,17 @@ export const posts = [
         "h": "Hangi belgeler istenir?"
       },
       {
-        "p": "OpenAI'nin yardım sayfasında üç tür belgeden söz ediliyor: devlet tarafından verilmiş fotoğraflı kimlik, işletme kayıt bilgileri ve işletmeyi temsil yetkinizi gösteren belge. Ülkeye ve işletme türüne göre istenilenler değişir; ekranda size gösterilen listeyi esas alın."
+        "p": "OpenAI'nin yardım sayfasında üç tür belgeden söz ediliyor: devlet tarafından verilmiş fotoğraflı kimlik, işletme kayıt bilgileri ve işletmeyi temsil yetkinizi gösteren belge. Ülkeye ve işletme türüne göre istenilenler değişir. Ekranda size gösterilen listeyi esas alın."
       },
       {
         "ul": [
           "**Kimlik:** Nüfus cüzdanı/kimlik kartı, pasaport, sürücü belgesi veya oturma izni. Belge geçerli ve süresi dolmamış olmalı.",
-          "**İşletme kaydı:** Vergi levhası, ticaret sicil kaydı veya şirketin vergi numarası ve ünvanı.",
-          "**Temsil yetkisi:** İmza sirküsü, vekalet ya da yetki belgesi. Şirket sahibiyseniz bu genellikle tek başınıza hallolur; ortak/müdürseniz imza yetkinizi gösteren belge gerekir."
+          "**İşletme kaydı:** Vergi levhası, ticaret sicil kaydı veya şirketin vergi numarası ve unvanı.",
+          "**Temsil yetkisi:** İmza sirküsü, vekâlet ya da yetki belgesi. Şirket sahibiyseniz bu genellikle tek başınıza hallolur. Ortak/müdürseniz imza yetkinizi gösteren belge gerekir."
         ]
       },
       {
-        "p": "Türkiye'den başvuranlar için pratik sıra: vergi levhanız ve ticaret sicil gazetesi elinizde olsun, kimliğiniz güncel olsun. Şahıs işletmesiyseniz süreç genellikle daha kısadır; şirketseniz imza sirküsü eksikse başvuru orada bekler."
+        "p": "Türkiye'den başvuranlar için pratik sıra: vergi levhanız ve ticaret sicil gazetesi elinizde olsun, kimliğiniz güncel olsun. Şahıs işletmesiyseniz süreç genellikle daha kısadır. Şirketseniz imza sirküsü eksikse başvuru orada bekler."
       },
       {
         "h3": "Şahıs işletmesi ile şirket arasındaki fark"
@@ -3376,7 +3376,7 @@ export const posts = [
           "rows": [
             ["Kimlik", "Sahibin kimliği", "Yetkili kişinin kimliği"],
             ["İşletme kaydı", "Vergi levhası", "Ticaret sicil gazetesi + vergi levhası"],
-            ["Yetki belgesi", "Genelde gerekmez", "İmza sirküsü ya da vekalet"],
+            ["Yetki belgesi", "Genelde gerekmez", "İmza sirküsü ya da vekâlet"],
             ["Sık ret sebebi", "İsim uyumsuzluğu", "Yetki belgelenmemesi"]
           ]
         }
@@ -3389,12 +3389,12 @@ export const posts = [
       },
       {
         "ol": [
-          "Claim e-postasını alın ya da Business Hub'da profilinizi açın; Persona doğrulama adımı orada görünür.",
-          "Kimliğinizdeki adı, işletme kaydındaki ünvanı ve profilde görünen adı karşılaştırın. Üçü tutmuyorsa Persona başlamadan düzeltin.",
+          "Claim e-postasını alın ya da Business Hub'da profilinizi açın. Persona doğrulama adımı orada görünür.",
+          "Kimliğinizdeki adı, işletme kaydındaki unvanı ve profilde görünen adı karşılaştırın. Üçü tutmuyorsa Persona başlamadan düzeltin.",
           "Fotoğraflı kimliğinizin fotoğrafını çekin. Işık iyi olsun, dört köşe görünsün, yansıma olmasın.",
           "Selfie adımı: telefonunuzun kamerasıyla canlı çekilir, ekran görüntüsü kabul edilmez.",
           "İşletme belgelerini yükleyin (PDF ya da fotoğraf; tek belgede birden fazla sayfa tek dosya olabilir).",
-          "Gönderin ve e-postayı bekleyin. Sonuç e-postayla gelir; Business Hub içinde de durum görünür."
+          "Gönderin ve e-postayı bekleyin. Sonuç e-postayla gelir. Business Hub içinde de durum görünür."
         ]
       },
       {
@@ -3411,10 +3411,10 @@ export const posts = [
         ]
       },
       {
-        "p": "Bu üçünün birebir aynı olması gerekmiyor; ama aralarındaki bağı insan gözüyle kurulabilir olması gerekiyor. Profildeki ad, işletme kaydındaki ünvanla aynı işletmeyi gösteriyorsa sorun çıkmıyor. Profilde takma bir marka adı, kayıtta tamamen farklı bir ünvan varsa, doğrulayıcı hangi işletme olduğunu çözemiyor."
+        "p": "Bu üçünün birebir aynı olması gerekmiyor; ama aralarındaki bağın insan gözüyle kurulabilir olması gerekiyor. Profildeki ad, işletme kaydındaki unvanla aynı işletmeyi gösteriyorsa sorun çıkmıyor. Profilde takma bir marka adı, kayıtta tamamen farklı bir unvan varsa, doğrulayıcı hangi işletme olduğunu çözemiyor."
       },
       {
-        "p": "Çözüm basit: profil adını ticaret unvanıyla uyumlu hale getirin ya da marka adını kullanıyorsanız işletme kaydında o markanın geçtiğini gösterin (marka tescil belgesi işe yarar)."
+        "p": "Çözüm basit: profil adını ticaret unvanıyla uyumlu hâle getirin ya da marka adını kullanıyorsanız işletme kaydında o markanın geçtiğini gösterin (marka tescil belgesi işe yarar)."
       },
       {
         "h": "Neden reddedilir?"
@@ -3448,7 +3448,7 @@ export const posts = [
         "h": "Ne kadar sürer?"
       },
       {
-        "p": "OpenAI süre taahhüdü vermiyor. Uygulamada bazı işletmeler aynı gün, bazıları birkaç gün içinde sonuç alıyor. Belgeler tamsa süreç hızlı ilerliyor; eksikse e-posta ile ek belge isteniyor. Garanti yok; sabır ve doğru belge seti en iyi strateji."
+        "p": "OpenAI süre taahhüdü vermiyor. Uygulamada bazı işletmeler aynı gün, bazıları birkaç gün içinde sonuç alıyor. Belgeler tamsa süreç hızlı ilerliyor. Eksikse e-posta ile ek belge isteniyor. Garanti yok. Sabır ve doğru belge seti en iyi strateji."
       },
       {
         "p": "Süreci hızlandırmak için yapılabilecek şeyler var, ama büyülü bir yöntem yok:"
@@ -3456,9 +3456,9 @@ export const posts = [
       {
         "ul": [
           "Belge setini tek seferde tam gönderin.",
-          "Belgeleri PDF olarak birleştirin; birden fazla dosya yerine tek dosya karışıklığı azaltıyor.",
+          "Belgeleri PDF olarak birleştirin. Birden fazla dosya yerine tek dosya karışıklığı azaltıyor.",
           "Başvuruyu işletmenin yetkilisi adına yapın.",
-          "Gönderdikten sonra tekrar tekrar denemeyin; her yeni deneme kuyruğun sonuna atıyor."
+          "Gönderdikten sonra tekrar tekrar denemeyin. Her yeni deneme kuyruğun sonuna atıyor."
         ]
       },
       {
@@ -3472,11 +3472,11 @@ export const posts = [
           "Yükleme, hizmetin doğrulama amacı için yapılıyor; başka bir amaçla kullanılmaması gerekir.",
           "İşletmeniz adına bir çalışan başvuruyorsa, o çalışanın bu aktarım konusunda bilgilendirilmesi gerekir.",
           "Şirket olarak veri işleme envanteriniz varsa, bu aktarımı oraya eklemek doğru olur.",
-          "Belgeleri kalıcı olarak bir klasörde tutmayın; süreç bittikten sonra silin."
+          "Belgeleri kalıcı olarak bir klasörde tutmayın. Süreç bittikten sonra silin."
         ]
       },
       {
-        "p": "Bu yazı hukuki tavsiye değil; veri işleme yükümlülükleriniz için mali müşavirinize ya da hukuk danışmanınıza danışın."
+        "p": "Bu yazı hukuki tavsiye değil. Veri işleme yükümlülükleriniz için mali müşavirinize ya da hukuk danışmanınıza danışın."
       },
       {
         "h": "Doğrulandıktan sonra"
@@ -3494,7 +3494,7 @@ export const posts = [
         "p": "**Persona adımını atlayabilir miyim?** Hayır. Mavi tik, içgörüler ve bilgi yayınlama bu adıma bağlı. Atlatmanın bir yolu yok."
       },
       {
-        "p": "**Selfie yerine fotoğraf yükleyebilir miyim?** Kabul edilmiyor; selfie canlı çekiliyor. Bu, doğrulamanın temel şartı."
+        "p": "**Selfie yerine fotoğraf yükleyebilir miyim?** Kabul edilmiyor. Selfie canlı çekiliyor. Bu, doğrulamanın temel şartı."
       },
       {
         "p": "**Başka biri benim adıma başvurabilir mi?** Kimlik ve selfie adımı kişinin kendisinde olduğu için hayır. Şirket adına başvuruyorsanız, başvuran kişi yetkili olmalı ve yetkisini belgelemeli."
@@ -3503,13 +3503,13 @@ export const posts = [
         "p": "**Ret sonrası kaç kez deneyebilirim?** Belirli bir sayı yok, ama aynı belgeyle tekrar denemek sonucu değiştirmiyor. Ret gerekçesini okuyup eksik olanı düzeltmek gerekiyor."
       },
       {
-        "p": "**Belgelerim yabancı dilde, sorun olur mu?** İşletme kaydı belgelerinin anlaşılır olması gerekiyor. Türkçe belgeler için sorun yok; yabancı ortaklı bir şirkette belgenin okunabilir olması önemli."
+        "p": "**Belgelerim yabancı dilde, sorun olur mu?** İşletme kaydı belgelerinin anlaşılır olması gerekiyor. Türkçe belgeler için sorun yok. Yabancı ortaklı bir şirkette belgenin okunabilir olması önemli."
       },
       {
         "p": "---"
       },
       {
-        "p": "Ekranlar OpenAI tarafından değiştirilebilir ve belge listesi ülkeye göre farklılaşabilir. Resmî yardım sayfasındaki güncel metni esas alın. Bu yazı hukuki tavsiye değildir; yetki belgenizde tereddüt varsa mali müşavirinize danışın."
+        "p": "Ekranlar OpenAI tarafından değiştirilebilir ve belge listesi ülkeye göre farklılaşabilir. Resmî yardım sayfasındaki güncel metni esas alın. Bu yazı hukuki tavsiye değildir. Yetki belgenizde tereddüt varsa mali müşavirinize danışın."
       },
       {
         "p": "Persona adımında takılırsanız WhatsApp'tan yazın."
@@ -3544,10 +3544,10 @@ export const posts = [
   ],
       "body": [
       {
-        "p": "Business Hub'da claim sırasında size doğrulama yöntemi sorulur: telefon, iş e-postası, alan adı veya Shopify. İşletmenizin sitesi varsa ve DNS'e erişiminiz varsa alan adı yöntemi en sağlamı; Shopify mağazanız varsa Shopify bağlantısı daha da kısa."
+        "p": "Business Hub'da claim sırasında size doğrulama yöntemi sorulur: telefon, iş e-postası, alan adı veya Shopify. İşletmenizin sitesi varsa ve DNS'e erişiminiz varsa alan adı yöntemi en sağlamı. Shopify mağazanız varsa Shopify bağlantısı daha da kısa."
       },
       {
-        "p": "Bu yazı, DNS TXT kaydı ile alan adı doğrulamanın adım adım nasıl yapılacağını anlatıyor. Ekranda gördüğünüz tam değerleri kullanmak şart; aşağıdaki örnek değerler sizin kaydınız değildir."
+        "p": "Ekranda gördüğünüz tam değerleri kullanmak şart. Aşağıdaki örnek değerler sizin kaydınız değildir."
       },
       {
         "h": "Önce iki şeyi netleştirin"
@@ -3568,9 +3568,9 @@ export const posts = [
         "table": {
           "head": ["Yöntem", "Ne zaman iyi", "Zayıf yanı"],
           "rows": [
-            ["Alan adı (DNS TXT)", "Siteniz var, DNS erişiminiz var", "Yanlış yere girilen kayıt hiç görünmez; yayılma bekleme ister"],
-            ["İş e-postası", "Alan adınıza bağlı kurumsal e-posta var", "Adrese erişim gerekir; kişisel adresler kabul edilmeyebilir"],
-            ["Telefon", "Kayıtlı bir numaraya erişim var", "Numaraya gelen arama/SMS yakalanmalı; santralde kod okunamıyor"],
+            ["Alan adı (DNS TXT)", "Siteniz var, DNS erişiminiz var", "Yanlış yere girilen kayıt hiç görünmez. Yayılma bekleme ister"],
+            ["İş e-postası", "Alan adınıza bağlı kurumsal e-posta var", "Adrese erişim gerekir. Kişisel adresler kabul edilmeyebilir"],
+            ["Telefon", "Kayıtlı bir numaraya erişim var", "Numaraya gelen arama/SMS yakalanmalı. Santralde kod okunamıyor"],
             ["Shopify bağlantısı", "Mağaza Shopify'da", "Yalnızca Shopify mağazaları için"]
           ]
         }
@@ -3597,7 +3597,7 @@ export const posts = [
         "h": "2. Kaydı Hub'dan kopyalayın"
       },
       {
-        "p": "Business Hub'da alan adı seçeneğini seçin; size bir tür (TXT), bir ad/host ve bir değer (value) gösterir. Üçünü de olduğu gibi kopyalayın. Değer genellikle size özel bir koddur; başka kimseyle paylaşmayın ve ekranı kapattıktan sonra kaybolabileceğini bilerek bir yere kaydedin."
+        "p": "Business Hub'da alan adı seçeneğini seçin; size bir tür (TXT), bir ad/host ve bir değer (value) gösterir. Üçünü de olduğu gibi kopyalayın. Değer genellikle size özel bir koddur. Başka kimseyle paylaşmayın ve ekranı kapattıktan sonra kaybolabileceğini bilerek bir yere kaydedin."
       },
       {
         "p": "Süre sınırı: bu tür doğrulama kodları kalıcı değildir. Kaydı girmeden araya günler girerse Hub'a dönüp yeni değer almanız gerekebilir."
@@ -3611,9 +3611,9 @@ export const posts = [
       {
         "ul": [
           "**Tür:** TXT.",
-          "**Ad / Host:** Hub'da gösterilen adın aynısı. Sağlayıcınız domaini otomatik ekliyorsa **sadece öneki** yazın; tam adı yazarsanız kayıt `ad.siteniz.com.siteniz.com` gibi bozulur.",
-          "**Değer:** Hub'daki kodun tamamı, baştaki ve sondaki boşluklar olmadan. Uzun değerlerde kopyala-yapıştır kullanın; satır sonu karakteri bile kaydı bozabilir.",
-          "**TTL:** varsayılanı bırakın (300–3600 arası)."
+          "**Ad / Host:** Hub'da gösterilen adın aynısı. Sağlayıcınız domaini otomatik ekliyorsa **sadece öneki** yazın. Tam adı yazarsanız kayıt `ad.siteniz.com.siteniz.com` gibi bozulur.",
+          "**Değer:** Hub'daki kodun tamamı, baştaki ve sondaki boşluklar olmadan. Uzun değerlerde kopyala-yapıştır kullanın. Satır sonu karakteri bile kaydı bozabilir.",
+          "**TTL:** varsayılanı bırakın (300-3600 arası)."
         ]
       },
       {
@@ -3623,7 +3623,7 @@ export const posts = [
         "h": "4. Yayılmasını bekleyin"
       },
       {
-        "p": "Kaydın görünmesi birkaç dakika da sürebilir, bazı sağlayıcılarda birkaç saat (nadiren 24–48 saate kadar) sürebilir. Bunun sebebi DNS'in kendisi değil, kaydı önbelleğe alan sunucuların TTL süresini bitirmesi."
+        "p": "Kaydın görünmesi birkaç dakika da sürebilir, bazı sağlayıcılarda birkaç saat (nadiren 24-48 saate kadar) sürebilir. Bunun sebebi, kaydı önbelleğe alan sunucuların TTL süresini bitirmesi."
       },
       {
         "p": "Kontrol için:"
@@ -3635,7 +3635,7 @@ export const posts = [
         "p": "Komut satırı sevmiyorsanız herhangi bir \"DNS lookup\" sitesinden TXT kaydınızı sorgulayabilirsiniz. Aradığınız değer, Hub'da gördüğünüz kodla **birebir** aynı olmalı. Bir parçası kesikse kopyalama hatası vardır."
       },
       {
-        "p": "Aynı alan adına birden fazla TXT kaydı olabilir; bu normaldir ve sorun çıkarmaz. Doğrulanan kaydı bulmak için listede kodunuzu aramanız yeterli."
+        "p": "Aynı alan adına birden fazla TXT kaydı olabilir. Bu normaldir ve sorun çıkarmaz. Doğrulanan kaydı bulmak için listede kodunuzu aramanız yeterli."
       },
       {
         "h": "5. Doğrulayın"
@@ -3665,7 +3665,7 @@ export const posts = [
             ["Host alanına tam domain yazmak", "Kayıt `ad.domain.com.domain.com` olarak görünür", "Yalnızca öneki yazın"],
             ["Değeri eksik kopyalamak", "Doğrulama \"bulunamadı\" der", "Kopyala-yapıştır; satır sonunu silmeyin"],
             ["Yanlış panelde kayıt açmak", "Kayıt hiç görünmüyor", "`dig NS` ile nameserver'a bakıp doğru panele girin"],
-            ["Erken doğrulamak", "\"Kayıt bulunamadı\" hatası", "10–15 dakika bekleyip tekrar deneyin"],
+            ["Erken doğrulamak", "\"Kayıt bulunamadı\" hatası", "10-15 dakika bekleyip tekrar deneyin"],
             ["Kodun süresi dolduktan sonra doğrulamak", "Sürekli aynı hata", "Hub'dan yeni değer alıp kaydı güncelleyin"],
             ["Aynı host'a çakışan kayıt", "İki farklı değer görünüyor", "Eski deneme kaydını silin, tek değer bırakın"],
             ["www ile apex'i karıştırmak", "Doğrulama geçmiyor", "Kaydı, başvuruda kullandığınız alan adının köküne ekleyin"]
@@ -3679,7 +3679,7 @@ export const posts = [
         "p": "Bu ayrıntı kafa karıştırıyor. `siteniz.com` ve `www.siteniz.com` teknik olarak iki farklı adres. Hub'da başvururken hangisini yazdıysanız, DNS kaydını o adın altına eklemelisiniz."
       },
       {
-        "p": "Pratik kural: **kök alan adını (`siteniz.com`) doğrulayın.** Çünkü `www` alt alanı köke bağlıdır; kök doğrulanınca işletme sahipliği netleşir. Ayrıca e-posta kayıtları da kökte durur, tek bir yerden yönetilir."
+        "p": "Pratik kural: **kök alan adını (`siteniz.com`) doğrulayın.** Çünkü `www` alt alanı köke bağlıdır. Kök doğrulanınca işletme sahipliği netleşir. Ayrıca e-posta kayıtları da kökte durur, tek bir yerden yönetilir."
       },
       {
         "h": "Kurumsal e-posta yöntemi ne zaman daha iyi?"
@@ -3694,7 +3694,7 @@ export const posts = [
         "h": "Shopify kullanıyorsanız"
       },
       {
-        "p": "Shopify mağazanızı Business Hub'a bağlamak, DNS kaydıyla uğraşmadan doğrulama sağlıyor; mağaza zaten sizin hesabınızda olduğu için sahiplik doğrudan kuruluyor. Mağazanız varsa önce bu yolu deneyin."
+        "p": "Shopify mağazanızı Business Hub'a bağlarsanız doğrulamayı DNS kaydıyla uğraşmadan tamamlarsınız. Mağaza zaten sizin hesabınızda olduğu için sahiplik doğrudan kuruluyor. Mağazanız varsa önce bu yolu deneyin."
       },
       {
         "h": "Sahiplik doğrulandı, görünürlük arttı mı?"
@@ -3712,10 +3712,10 @@ export const posts = [
         "p": "**Kaç TXT kaydı olabilir?** Birden fazla olabilir. Her hizmet kendi kaydını ister (Google, Microsoft, e-posta doğrulama, sahiplik doğrulaması). Çakışma yalnızca aynı host'a iki farklı doğrulama değeri yazıldığında ortaya çıkar."
       },
       {
-        "p": "**Kaydı ajansım eklerse sorun olur mu?** Teknik olarak olmaz. Ama kaydın sizin alan adınıza ait olduğunu ve sonradan silinmeyeceğini bilmeniz iyi olur; aksi hâlde ileride yeniden doğrulama gerekirse aynı işi tekrar yaparsınız."
+        "p": "**Kaydı ajansım eklerse sorun olur mu?** Teknik olarak olmaz. Ama kaydın sizin alan adınıza ait olduğunu ve sonradan silinmeyeceğini bilmeniz iyi olur. Aksi hâlde ileride yeniden doğrulama gerekirse aynı işi tekrar yaparsınız."
       },
       {
-        "p": "**48 saat geçti, hâlâ görünmüyor. Ne yapmalıyım?** Üç şeyi kontrol edin: kayıt doğru panelde mi, host alanında tam domain tekrarı var mı, değer eksiksiz mi. Üçü de doğruysa sağlayıcının desteğine yazın; nadiren kayıt panelde görünüp dışarıya yayınlanmaz."
+        "p": "**48 saat geçti, hâlâ görünmüyor. Ne yapmalıyım?** Üç şeyi kontrol edin: kayıt doğru panelde mi, host alanında tam domain tekrarı var mı, değer eksiksiz mi. Üçü de doğruysa sağlayıcının desteğine yazın. Nadiren kayıt panelde görünüp dışarıya yayınlanmaz."
       },
       {
         "p": "**Doğrulama reddedildi, tekrar deneyebilir miyim?** Evet. Yeni değer alıp kaydı güncelleyin ve yeniden deneyin. Aynı eski kodla tekrar denemek aynı sonucu verir."
@@ -3724,7 +3724,7 @@ export const posts = [
         "p": "---"
       },
       {
-        "p": "Ekranlar OpenAI tarafından değiştirilebilir; adım adları ve alan isimleri sürümden sürüme farklılaşabilir. Resmî yardım sayfasındaki güncel metni esas alın."
+        "p": "Ekranlar OpenAI tarafından değiştirilebilir. Adım adları ve alan isimleri sürümden sürüme farklılaşabilir. Resmî yardım sayfasındaki güncel metni esas alın."
       },
       {
         "p": "Takıldığınız adımı WhatsApp'tan yazın, birlikte bakalım."
@@ -3763,64 +3763,64 @@ export const posts = [
       "h": "1. Sıvı imleç"
     },
     {
-      "note": "Benim siteme sıvı imleç efekti ekle. Fare hareket ettikçe imlecin ardında jöle gibi akan bir leke (metaball) oluşsun; leke ilk görselin üstünü açıp altındaki ikinci görseli göstersin, iz yavaşça kapanıp eski haline dönsün. Three.js ile tam ekran bir düzlem üzerinde fragment shader yaz; son 40 fare konumunu uniform dizisi olarak ver, kenarı sin ile dalgalandır. Leke yarıçapı yaklaşık 90 px, iz süresi 1 saniye olsun. Pixel ratio en fazla 2, dokunmatikte parmak imlecin yerini alsın, prefers-reduced-motion açıksa efekti kapat. Tek HTML+JS dosyasında çalışan örnek ver; iki görsel için yer tutucu URL kullan."
+      "note": "Siteme sıvı imleç efekti ekle. Fare hareket ettikçe imlecin ardında jöle gibi akan bir leke (metaball) oluşsun; leke ilk görselin üstünü açıp altındaki ikinci görseli göstersin, iz yavaşça kapanıp eski hâline dönsün. Three.js ile tam ekran bir düzlem üzerinde fragment shader yaz; son 40 fare konumunu uniform dizisi olarak ver, kenarı sin ile dalgalandır. Leke yarıçapı yaklaşık 90 px, iz süresi 1 saniye olsun. Pixel ratio en fazla 2, dokunmatikte parmak imlecin yerini alsın, prefers-reduced-motion açıksa efekti kapat. Tek HTML+JS dosyasında çalışan örnek ver; iki görsel için yer tutucu URL kullan."
     },
     {
       "h": "2. 3D sayfa uçuşu"
     },
     {
-      "note": "Benim siteme 3D sayfa uçuşu efekti ekle. Sitemin ekran görüntüsü yere yatık bir düzlem olarak yukarıdan görünsün; kullanıcı scroll ettikçe kamera yavaşça yatsın ve sayfanın üstünden süzülsün, yanlarda diğer sayfalar şehir gibi dikey duran paneller olarak dizilsin. Three.js kullan, scroll ilerlemesini 0-1 değerine çevirip kameranın konumuna ve eğimine bağla (GSAP ScrollTrigger, scrub: 1). Arka plan #07080c, sis 12-46 birim, görüş açısı 68 olsun. Mobilde panel sayısını azalt, pixel ratio en fazla 2, reduced-motion açıksa düz sayfayı göster. Tek HTML+JS örnek ver, görseller için yer tutucu kullan."
+      "note": "Siteme 3D sayfa uçuşu efekti ekle. Sitemin ekran görüntüsü yere yatık bir düzlem olarak yukarıdan görünsün; kullanıcı scroll ettikçe kamera yavaşça yatsın ve sayfanın üstünden süzülsün, yanlarda diğer sayfalar şehir gibi dikey duran paneller olarak dizilsin. Three.js kullan, scroll ilerlemesini 0-1 değerine çevirip kameranın konumuna ve eğimine bağla (GSAP ScrollTrigger, scrub: 1). Arka plan #07080c, sis 12-46 birim, görüş açısı 68 olsun. Mobilde panel sayısını azalt, pixel ratio en fazla 2, reduced-motion açıksa düz sayfayı göster. Tek HTML+JS örnek ver, görseller için yer tutucu kullan."
     },
     {
       "h": "3. Fizikli nesneler"
     },
     {
-      "note": "Benim siteme fizikli nesneler efekti ekle. Koyu bir zeminde 25 parlak, kalın artı şekli yığın halinde dursun; imleç aralarından geçtikçe parçalar ağırlıklı biçimde itilsin, sallansın, hafifçe zıplasın; tıklayınca renk dalgası halkası yayılsın. Three.js ile kur, basit bir fizik döngüsü yaz (sabit 1/60 adım, sürtünme, çarpışma yarıçapı 0.68), yansıma için RoomEnvironment kullan. Renkler turuncu-kırmızı olsun (#e0451f, #ff7a3a), birkaç parçada krem vurgu. Dokunmatikte parmak imleç yerine geçsin, pixel ratio en fazla 2, reduced-motion açıksa nesneler sabit kalsın. Tek HTML+JS çalışan örnek ver."
+      "note": "Siteme fizikli nesneler efekti ekle. Koyu bir zeminde 25 parlak, kalın artı şekli yığın hâlinde dursun; imleç aralarından geçtikçe parçalar ağırlıklı biçimde itilsin, sallansın, hafifçe zıplasın; tıklayınca renk dalgası halkası yayılsın. Three.js ile kur, basit bir fizik döngüsü yaz (sabit 1/60 adım, sürtünme, çarpışma yarıçapı 0.68), yansıma için RoomEnvironment kullan. Renkler turuncu-kırmızı olsun (#e0451f, #ff7a3a), birkaç parçada krem vurgu. Dokunmatikte parmak imleç yerine geçsin, pixel ratio en fazla 2, reduced-motion açıksa nesneler sabit kalsın. Tek HTML+JS çalışan örnek ver."
     },
     {
       "h": "4. Parçacık dağılması"
     },
     {
-      "note": "Benim siteme parçacık dağılması efekti ekle. Yaklaşık 100 bin parlak nokta bir kelimeyi (örneğin markamın adını) oluştursun; imleç üstünden geçince yakındaki noktalar girdap gibi savrulsun, sonra yaylanarak yerine dönsün. Kelimeyi gizli bir canvas 2D'ye çizip piksellerinden nokta konumlarını örnekle; Three.js Points ve vertex shader ile imleç etkisini GPU'da hesapla. Etki yarıçapı yaklaşık 1.2 birim, geri dönüş 1.5 saniye, zemin #050406 olsun. Mobilde nokta sayısını 30 bine indir, pixel ratio en fazla 2, reduced-motion açıksa noktalar sabit dursun. Tek HTML+JS örnek ver."
+      "note": "Siteme parçacık dağılması efekti ekle. Yaklaşık 100 bin parlak nokta bir kelimeyi (örneğin markamın adını) oluştursun; imleç üstünden geçince yakındaki noktalar girdap gibi savrulsun, sonra yaylanarak yerine dönsün. Kelimeyi gizli bir canvas 2D'ye çizip piksellerinden nokta konumlarını örnekle; Three.js Points ve vertex shader ile imleç etkisini GPU'da hesapla. Etki yarıçapı yaklaşık 1.2 birim, geri dönüş 1.5 saniye, zemin #050406 olsun. Mobilde nokta sayısını 30 bine indir, pixel ratio en fazla 2, reduced-motion açıksa noktalar sabit dursun. Tek HTML+JS örnek ver."
     },
     {
       "h": "5. Genie kaydırma"
     },
     {
-      "note": "Benim siteme Genie kaydırma efekti ekle. Kullanıcı bir bölümden diğerine geçerken eski bölüm, alttaki bir dock simgesine doğru daralarak emilsin, sonra yeni bölüm aynı noktadan genişleyip yerine otursun. Bölümü canvas 2D'ye çiz ve 3 piksellik yatay şeritlere böl; her şeridin genişliğini ve x konumunu easing ile dock noktasına doğru küçült. Geçiş yaklaşık 0.5 saniye, easeInOut olsun. Tetikleyici scroll ya da tıklama olabilir, ilerlemeyi GSAP ile sür. Mobilde şerit kalınlığını 4 px yap, reduced-motion açıksa şeritler yerine düz opacity geçişi kullan. Tek HTML+JS örnek ver."
+      "note": "Siteme Genie kaydırma efekti ekle. Kullanıcı bir bölümden diğerine geçerken eski bölüm, alttaki bir dock simgesine doğru daralarak emilsin, sonra yeni bölüm aynı noktadan genişleyip yerine otursun. Bölümü canvas 2D'ye çiz ve 3 piksellik yatay şeritlere böl; her şeridin genişliğini ve x konumunu easing ile dock noktasına doğru küçült. Geçiş yaklaşık 0.5 saniye, easeInOut olsun. Tetikleyici scroll ya da tıklama olabilir, ilerlemeyi GSAP ile sür. Mobilde şerit kalınlığını 4 px yap, reduced-motion açıksa şeritler yerine düz opacity geçişi kullan. Tek HTML+JS örnek ver."
     },
     {
       "h": "6. 3D ürün çevirme"
     },
     {
-      "note": "Benim siteme 3D ürün çevirme efekti ekle. Koyu kaide üzerinde köşeli, yassı, fasetli bir cam parfüm şişesi ve altın kapak dursun; kullanıcı imleçle sürükleyince şişe 360° dönsün, yarım turda ön etiket (NOIR) başka bir etikete (ATELIER) geçsin. Three.js ile kur: cam için MeshPhysicalMaterial (transmission 1, ior 1.5, thickness 0.5), kapak için metalik altın, sıcak tek anahtar ışık (#ffb15e SpotLight) ve RoomEnvironment yansıması. Bırakınca dönüş ataletle yavaşlasın. Pixel ratio en fazla 2, dokunmatikte parmak sürüklesin, reduced-motion açıksa otomatik dönme olmasın. Tek HTML+JS örnek ver."
+      "note": "Siteme 3D ürün çevirme efekti ekle. Koyu kaide üzerinde köşeli, yassı, fasetli bir cam parfüm şişesi ve altın kapak dursun; kullanıcı imleçle sürükleyince şişe 360° dönsün, yarım turda ön etiket (NOIR) başka bir etikete (ATELIER) geçsin. Three.js ile kur: cam için MeshPhysicalMaterial (transmission 1, ior 1.5, thickness 0.5), kapak için metalik altın, sıcak tek anahtar ışık (#ffb15e SpotLight) ve RoomEnvironment yansıması. Bırakınca dönüş ataletle yavaşlasın. Pixel ratio en fazla 2, dokunmatikte parmak sürüklesin, reduced-motion açıksa otomatik dönme olmasın. Tek HTML+JS örnek ver."
     },
     {
       "h": "7. Işık hızı tüneli"
     },
     {
-      "note": "Benim siteme ışık hızı tüneli efekti ekle. Kullanıcı scroll ettikçe kare kesitli bir tünelde ileri uçsun; dört duvar sitemin sayfa görüntüleriyle kaplı olsun, hız arttıkça duvarlar çizgiye dönüşüp bulanıklaşsın. Three.js kullan, scroll ilerlemesini kameranın z konumuna bağla (GSAP ScrollTrigger, scrub), 26 halka, halka aralığı 2.1, görüş açısı 62'den 90'a çıksın, sis #05060a olsun. Bulanıklık için hıza göre hafif radial blur ya da birkaç kareyi ortalama yöntemini kullan. Mobilde halka sayısını 14'e düşür, pixel ratio en fazla 2, reduced-motion açıksa tüneli sabit göster. Tek HTML+JS örnek ver."
+      "note": "Siteme ışık hızı tüneli efekti ekle. Kullanıcı scroll ettikçe kare kesitli bir tünelde ileri uçsun; dört duvar sitemin sayfa görüntüleriyle kaplı olsun, hız arttıkça duvarlar çizgiye dönüşüp bulanıklaşsın. Three.js kullan, scroll ilerlemesini kameranın z konumuna bağla (GSAP ScrollTrigger, scrub), 26 halka, halka aralığı 2.1, görüş açısı 62'den 90'a çıksın, sis #05060a olsun. Bulanıklık için hıza göre hafif radial blur ya da birkaç kareyi ortalama yöntemini kullan. Mobilde halka sayısını 14'e düşür, pixel ratio en fazla 2, reduced-motion açıksa tüneli sabit göster. Tek HTML+JS örnek ver."
     },
     {
       "h": "8. Çizgiden açılış"
     },
     {
-      "note": "Benim siteme çizgiden açılış efekti ekle. Sayfa açılırken koyu ekranda ortada ince, ışıklı bir çizgi iki yana doğru çizilsin, sonra çizgi dikeyde açılarak kapak görselini ortaya çıkarsın; görsel açılırken %115'ten %100'e yavaşça küçülsün. CSS clip-path ya da canvas 2D ile GSAP timeline kullan: çizgi 0.6 saniye, açılış yaklaşık 1.2 saniye, easing power3.out. Çizgi rengi #fff6e6, hafif sıcak parıltı (blur 24 px) olsun. Sayfa yüklenince bir kez çalışsın, bitince içerik tıklanabilir kalsın. Reduced-motion açıksa görseli doğrudan göster; mobilde tam genişlikte çalışsın. Tek HTML+JS örnek ver."
+      "note": "Siteme çizgiden açılış efekti ekle. Sayfa açılırken koyu ekranda ortada ince, ışıklı bir çizgi iki yana doğru çizilsin, sonra çizgi dikeyde açılarak kapak görselini ortaya çıkarsın; görsel açılırken %115'ten %100'e yavaşça küçülsün. CSS clip-path ya da canvas 2D ile GSAP timeline kullan: çizgi 0.6 saniye, açılış yaklaşık 1.2 saniye, easing power3.out. Çizgi rengi #fff6e6, hafif sıcak parıltı (blur 24 px) olsun. Sayfa yüklenince bir kez çalışsın, bitince içerik tıklanabilir kalsın. Reduced-motion açıksa görseli doğrudan göster; mobilde tam genişlikte çalışsın. Tek HTML+JS örnek ver."
     },
     {
       "h": "9. Silindir karusel"
     },
     {
-      "note": "Benim siteme silindir karusel efekti ekle. 14 sayfa kartı, hafif yana yatık bir silindirin dış yüzeyine iki sıra halinde sarılsın; kullanıcı scroll ya da sürükleme yaptıkça silindir hızlanıp dönsün, sonra yavaşlayarak dursun. Three.js ile CylinderGeometry parçalarına kart dokusu ver; yarıçap 2.5, eğim yaklaşık 0.3 rad, kamera yakın, görüş açısı 58 olsun. Dönüş hızını ataletle yumuşat (lerp 0.08). Karta tıklayınca ilgili bağlantıya gitsin. Mobilde kart sayısını 8'e düşür, pixel ratio en fazla 2, reduced-motion açıksa silindir dönmesin. Tek HTML+JS örnek ver, görseller için yer tutucu kullan."
+      "note": "Siteme silindir karusel efekti ekle. 14 sayfa kartı, hafif yana yatık bir silindirin dış yüzeyine iki sıra hâlinde sarılsın; kullanıcı scroll ya da sürükleme yaptıkça silindir hızlanıp dönsün, sonra yavaşlayarak dursun. Three.js ile CylinderGeometry parçalarına kart dokusu ver; yarıçap 2.5, eğim yaklaşık 0.3 rad, kamera yakın, görüş açısı 58 olsun. Dönüş hızını ataletle yumuşat (lerp 0.08). Karta tıklayınca ilgili bağlantıya gitsin. Mobilde kart sayısını 8'e düşür, pixel ratio en fazla 2, reduced-motion açıksa silindir dönmesin. Tek HTML+JS örnek ver, görseller için yer tutucu kullan."
     },
     {
       "h": "10. İmleç sürüsü"
     },
     {
-      "note": "Benim siteme imleç sürüsü efekti ekle. Altı farklı renkte, üstünde isim etiketi olan sahte imleç sayfada dolaşsın ve bir otel sayfasını sıfırdan kursun: biri başlığı yazsın, biri görseli yerleştirsin, biri kartları yerine sürüklesin; her şey yaklaşık 2.5 saniyede bitsin. DOM ya da canvas 2D ile yaz; her imlecin rotası [zaman, x, y] noktalarından oluşsun, aralarda easeInOut kullan. Etiketler yuvarlak köşeli renkli kapsül, imleç SVG ok olsun. Sayfa görününce bir kez çalışsın (IntersectionObserver). Mobilde imleç sayısını 3'e indir, reduced-motion açıksa son hali doğrudan göster. Tek HTML+JS örnek ver."
+      "note": "Siteme imleç sürüsü efekti ekle. Altı farklı renkte, üstünde isim etiketi olan sahte imleç sayfada dolaşsın ve bir otel sayfasını sıfırdan kursun: biri başlığı yazsın, biri görseli yerleştirsin, biri kartları yerine sürüklesin; her şey yaklaşık 2.5 saniyede bitsin. DOM ya da canvas 2D ile yaz; her imlecin rotası [zaman, x, y] noktalarından oluşsun, aralarda easeInOut kullan. Etiketler yuvarlak köşeli renkli kapsül, imleç SVG ok olsun. Sayfa görününce bir kez çalışsın (IntersectionObserver). Mobilde imleç sayısını 3'e indir, reduced-motion açıksa son hâli doğrudan göster. Tek HTML+JS örnek ver."
     },
     {
-      "p": "Efekti kurarken takılırsan ya da siteni baştan bizim yapmamızı istersen aşağıdan yaz."
+      "p": "Efekti kurarken takılırsanız ya da sitenizi baştan bizim yapmamızı isterseniz aşağıdan yazın."
     }
   ],
   "cta": {
@@ -3872,7 +3872,7 @@ export const posts = [
         "**Takipçi:** desteklenen dört platformdan en az birinde 10.000 abone veya takipçi. Diğer platformları isteğe bağlı eklersiniz.",
         "**Yaş:** 18 yaş ve üstü. 18 yaşından küçük bir üreticinin profilini 18 yaşından büyük birinin Google hesabı yönetebilir.",
         "**İçerik:** Google'ın politika yönergelerine uygun olmalı.",
-        "**Hesap sınırı:** bir Google hesabı en fazla 10 profil yönetebilir. Bir profili yalnızca tek hesap sahiplenir; birden fazla yönetici rolü yok.",
+        "**Hesap sınırı:** bir Google hesabı en fazla 10 profil yönetebilir. Bir profili yalnızca tek hesap sahiplenir. Birden fazla yönetici rolü yok.",
         "**Doğrulama:** Google gerekli görürse kimlik doğrulaması (örneğin kimlikle selfie) isteyebilir."
       ]
     },
@@ -3896,8 +3896,8 @@ export const posts = [
     },
     {
       "ul": [
-        "**Ad ve tanıtım:** değişiklikler Google incelemesinden geçer; onaylanana kadar bekliyor simgesi görünür.",
-        "**Platformlar:** eklemek Google onayına bağlı; kaldırma ve sıralama hemen uygulanır.",
+        "**Ad ve tanıtım:** değişiklikler Google incelemesinden geçer. Onaylanana kadar bekliyor simgesi görünür.",
+        "**Platformlar:** eklemek Google onayına bağlı. Kaldırma ve sıralama hemen uygulanır.",
         "**Görseller:** profil görseli için en az 256 × 256 piksel, kapak için 1080 × 1350 piksel öneriliyor. Kırpma önizlemesini mutlaka kontrol edin.",
         "**Sabit gönderiler:** en fazla 8. Yalnızca son 365 günün en yeni 100 gönderisi arasından seçilebiliyor.",
         "**Web bağlantıları:** en fazla 8, yalnızca `http` ve `https` adresleri. İşletmeniz varsa bunlardan biri kendi siteniz olmalı.",
@@ -3914,7 +3914,7 @@ export const posts = [
       "ul": [
         "**\"Takip et butonu var\":** Google'ın belgelerinde düğmenin adı \"Favorilere ekle\". Ziyaretçi sizi favorilerine eklerse içeriğinizi Discover'da ve Arama'da daha sık görebilir. Bu bir sosyal medya takibi değil.",
         "**\"Sıralamayı yükseltir\":** Google, profil değişikliklerinin arama sıralamasını etkilemediğini yazıyor. Profil, adınız aratıldığında derli toplu görünmenizi sağlar; \"web tasarım\" gibi genel bir aramada sizi öne çıkarmaz.",
-        "**\"10 bini geçince hemen açılır\":** Google'ın takipçi sayısını ne sıklıkla güncellediğine dair resmî bir açıklama yok. Destek forumunda sayının geç güncellendiğini yazan kullanıcılar var; bekleme süresi belirsiz.",
+        "**\"10 bini geçince hemen açılır\":** Google'ın takipçi sayısını ne sıklıkla güncellediğine dair resmî bir açıklama yok. Destek forumunda sayının geç güncellendiğini yazan kullanıcılar var. Bekleme süresi belirsiz.",
         "**\"İşletme profilinin yerine geçer\":** geçmez. Fiziksel mekânı ya da hizmet bölgesi olan işletmenin haritada görünmesi [Google İşletme Profili](/blog/google-isletme-profili-nedir/) ile olur. Google'ın yardım sayfasına göre markaların mevcut bilgi paneli de değişmiyor."
       ]
     },
@@ -3922,7 +3922,7 @@ export const posts = [
       "h": "10.000 takipçiniz yoksa ne yapmalı?"
     },
     {
-      "p": "Çoğu küçük işletmenin bu eşiğe ihtiyacı yok. Müşteri sizi adınızla, ilçenizle ya da hizmetinizle arıyor ve karşısına üç şey çıkıyor: Google İşletme Profili, web siteniz ve sosyal hesaplarınız. Bu üçünde ad, adres ve telefon aynı olmalı. Arama Profili bunların üstüne eklenen bir vitrin; temeli yoksa boş kalır."
+      "p": "Çoğu küçük işletmenin bu eşiğe ihtiyacı yok. Müşteri sizi adınızla, ilçenizle ya da hizmetinizle arıyor ve karşısına üç şey çıkıyor: Google İşletme Profili, web siteniz ve sosyal hesaplarınız. Bu üçünde ad, adres ve telefon aynı olmalı. Arama Profili bunların üstüne eklenen bir vitrin. Temeli yoksa boş kalır."
     },
     {
       "ul": [
@@ -3969,7 +3969,7 @@ export const posts = [
       ]
     },
     {
-      "note": "Tarihler ve eşikler 9 Aralık 2026 itibarıyla Google'ın yardım sayfalarından ve duyurularından alındı. Google şartları bu yıl iki kez değiştirdi; başvurmadan önce yardım sayfasını kontrol edin."
+      "note": "Tarihler ve eşikler 9 Aralık 2026 itibarıyla Google'ın yardım sayfalarından ve duyurularından alındı. Google şartları bu yıl iki kez değiştirdi. Başvurmadan önce yardım sayfasını kontrol edin."
     }
   ],
   "cta": {
@@ -3988,7 +3988,7 @@ export const posts = [
   "image": { "alt": "Tasarım örnekleri üzerinde birlikte çalışan dijital ajans ekibi", "width": 480, "height": 270 },
   "body": [
     {
-      "p": "Kısa cevap: web tasarım ajansı, bir web sitesinin tasarımını, kodunu ve yayına alınmasını birlikte yürüten ekiptir. Ama bu tanım işin yarısı. Asıl fark, o ekibin hangi işleri üstlendiği ve hangi işleri üstlenmediğinde ortaya çıkıyor."
+      "p": "Kısa cevap: web tasarım ajansı, bir web sitesinin tasarımını, kodunu ve yayına alınmasını birlikte yürüten ekiptir. Ama bu tanım işin yarısı. Diğer yarısı, o ekibin hangi işleri üstlenip hangilerini üstlenmediği."
     },
     {
       "h": "Ajans ne yapar?"
@@ -3998,7 +3998,7 @@ export const posts = [
         "**İhtiyacı tanımlar:** siteyi kimin, hangi cihazda ve hangi soruyu sorarak açacağını belirler. Bu yapılmazsa gerisi süs olur.",
         "**Bilgi mimarisini kurar:** hangi sayfa, hangi sırayla ve birbirine nasıl bağlanacak. Menü, başlıklar ve iç bağlantılar buradan çıkar.",
         "**Arayüzü tasarlar:** marka dili, tipografi, renk, fotoğraf ve mobil görünüm.",
-        "**Kodu yazar:** HTML, CSS, JavaScript ya da bir içerik yönetim sistemi; hız, erişilebilirlik ve arama motoruna okunabilirlik dahil.",
+        "**Kodu yazar:** HTML, CSS, JavaScript ya da bir içerik yönetim sistemi; hız, erişilebilirlik ve arama motoruna okunabilirlik dâhil.",
         "**Test eder:** formun gerçekten e-posta gönderdiği, sitenin telefonda açıldığı ve hiçbir bağlantının kırık olmadığı denenmeden site yayına alınmaz.",
         "**Yayına alır:** alan adı, SSL, yönlendirmeler ve site haritası. Sonrasında bakım ve değişiklik kimde, bu baştan yazılı olmalı."
       ]
@@ -4033,7 +4033,7 @@ export const posts = [
       ]
     },
     {
-      "p": "Hangi türün size uyduğu bütçeden çok, işin karmaşıklığına bağlı. Tek hizmet sayfası için büyük ajans gereksiz; çok dilli katalog ya da e-ticaret için tek kişi riskli olabilir."
+      "p": "Hangi türün size uyduğu bütçeden çok, işin karmaşıklığına bağlı. Tek hizmet sayfası için büyük ajans gereksiz. Çok dilli katalog ya da e-ticaret için tek kişi riskli olabilir."
     },
     {
       "h": "Bir site kaç aşamada çıkar?"
@@ -4046,7 +4046,7 @@ export const posts = [
         "**Brief:** ne satıyorsunuz, kime satıyorsunuz ve hangi soruyu soran kişi siteye geliyor. Bu aşamada verilen bilgi sitenin tamamını belirler.",
         "**Yapı:** hangi sayfalar olacak, hangisi hangisine bağlanacak. Menü ve başlıklar burada netleşir.",
         "**Metin ve görsel:** sizden gelir ya da ayrıca yazılır. Gecikmelerin çoğu bu adımda çıkar.",
-        "**Tasarım:** önce ana sayfa ve bir iç sayfa çizilir; onaylanınca diğerleri aynı dille üretilir.",
+        "**Tasarım:** önce ana sayfa ve bir iç sayfa çizilir. Onaylanınca diğerleri aynı dille üretilir.",
         "**Kod ve test:** telefon, tablet ve masaüstünde denenir. Form gerçekten e-posta gönderiyor mu, bağlantıların hepsi çalışıyor mu, bakılır.",
         "**Yayın:** alan adı, SSL, yönlendirmeler ve site haritası. Ardından arama motoruna bildirim."
       ]
@@ -4055,14 +4055,14 @@ export const posts = [
       "h": "Süre neye bağlı?"
     },
     {
-      "p": "Süreyi teknoloji değil iki şey belirliyor: kapsam ve içeriğin hazır olması."
+      "p": "Süreyi iki şey belirliyor: kapsam ve içeriğin hazır olması."
     },
     {
       "ul": [
-        "Tanıtım sitesi en fazla 3 günde yayında; bu söz yalnızca o kapsam için geçerli.",
+        "Tanıtım sitesi en fazla 3 günde yayında. Bu söz yalnızca o kapsam için geçerli.",
         "Kurumsal sitede süre sayfa sayısına ve metinlerin hazır olmasına bağlı, takvim teklifte yazılı gelir.",
         "Katalog ve e-ticarette ürün sayısı, ödeme ve kargo entegrasyonu süreyi doğrudan uzatır.",
-        "En sık gecikme nedeni ajans değil, müşteri tarafında bekleyen metin ve fotoğraftır. Bunları baştan toplamak takvimi kısaltır."
+        "En sık gecikme nedeni müşteri tarafında bekleyen metin ve fotoğraftır. Bunları baştan toplamak takvimi kısaltır."
       ]
     },
     {
@@ -4074,7 +4074,7 @@ export const posts = [
     {
       "ul": [
         "**Telefonda açılış:** bağlantıyı kendi telefonunuzda, mobil veriyle açın. İki saniyede gelmiyorsa o site ziyaretçi kaybediyor.",
-        "**Hâlâ yayında mı:** iş bitmiş ve site kapanmışsa bu bir referans değil, anıdır. Yayındaki işleri sorun.",
+        "**Hâlâ yayında mı:** iş bitmiş ve site kapanmışsa referans sayılmaz. Yayındaki işleri sorun.",
         "**İçerik kimden çıkmış:** metinleri ajans mı yazmış, müşteri mi? Sizin için de aynı kaliteyi bekleyin.",
         "**Yapı tutarlı mı:** menü, başlık düzeni ve sayfa sayısı. Rastgele eklenmiş bölümler ileride bakım maliyeti demektir.",
         "**Sahipliği sorun:** o sitenin alan adı kimin adına kayıtlı? Cevap \"bizim\" ise, sizin siteniz de öyle olacak demektir."
@@ -4084,7 +4084,7 @@ export const posts = [
       "h": "Fiyatı ne belirler?"
     },
     {
-      "p": "Aynı işe 8.000 lira da denir, 180.000 lira da. Fark keyfi değil; şu yedi kalem belirler:"
+      "p": "Aynı işe 8.000 lira da denir, 180.000 lira da. Farkı şu yedi kalem belirler:"
     },
     {
       "ul": [
@@ -4098,7 +4098,7 @@ export const posts = [
       ]
     },
     {
-      "p": "Teklifleri bu yedi başlıkla karşılaştırın; fark kendiliğinden görünür. Aralıkların piyasadaki karşılığı [2026 fiyat rehberinde](/blog/web-sitesi-fiyatlari-2026/), kalem kalem açıklaması [fiyatı ne belirler](/blog/web-sitesi-fiyatini-ne-belirler/) yazısında."
+      "p": "Teklifleri bu yedi başlıkla karşılaştırın. Fark kendiliğinden görünür. Aralıkların piyasadaki karşılığı [2026 fiyat rehberinde](/blog/web-sitesi-fiyatlari-2026/), kalem kalem açıklaması [fiyatı ne belirler](/blog/web-sitesi-fiyatini-ne-belirler/) yazısında."
     },
     {
       "h": "Firma seçerken sorulacak 8 soru"
@@ -4119,7 +4119,7 @@ export const posts = [
       "h": "Freelance mı, ajans mı?"
     },
     {
-      "p": "Ajansın avantajı ekip ve süreç; dezavantajı araya giren proje yöneticisi ve ofis giderinin fiyata yansıması. Freelance'ın avantajı tek muhatap ve daha düşük fiyat; riski, kişinin bir ay sonra ulaşılabilir olup olmaması. Hangi işin hangisine uyduğunu [freelance mi ajans mı](/blog/freelance-mi-ajans-mi/) yazısında ayırdım."
+      "p": "Ajansın avantajı ekip ve süreç. Dezavantajı araya giren proje yöneticisi ve ofis giderinin fiyata yansıması. Freelance'ın avantajı tek muhatap ve daha düşük fiyat; riski, kişinin bir ay sonra ulaşılabilir olup olmaması. Hangi işin hangisine uyduğunu [freelance mi ajans mı](/blog/freelance-mi-ajans-mi/) yazısında ayırdım."
     },
     {
       "h": "Sözleşmede ne olmalı?"
@@ -4134,7 +4134,7 @@ export const posts = [
       "ul": [
         "**Hata düzeltme:** kırık bağlantı, form hatası ve yazım düzeltmeleri genelde bu dönemde çıkar. Kimin ücretsiz düzelteceği sözleşmede yazılı olmalı.",
         "**Ölçüm:** Search Console ve analitik kurulumu. Hangi sayfaya kaç kişi geldiğini görmeden hiçbir şeyi iyileştiremezsiniz.",
-        "**Dizinlenme:** Google siteyi tarayıp dizine alana kadar birkaç hafta geçer; site haritası ve robots ayarı bunu hızlandırır.",
+        "**Dizinlenme:** Google siteyi tarayıp dizine alana kadar birkaç hafta geçer. Site haritası ve robots ayarı bunu hızlandırır.",
         "**Devir:** yönetim paneli, alan adı ve e-posta erişimi size teslim edilmeli. Teslim edilmiyorsa site sizin değildir."
       ]
     },

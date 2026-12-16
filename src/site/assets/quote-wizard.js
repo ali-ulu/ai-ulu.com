@@ -123,7 +123,7 @@
     );
     if (checkup.findings.length) {
       checkupBanner.append(
-        document.createTextNode(` — Öne çıkan bulgular: ${checkup.findings.join(", ")}.`),
+        document.createTextNode(`. Öne çıkan bulgular: ${checkup.findings.join(", ")}.`),
       );
     }
     checkupBanner.hidden = false;
@@ -273,7 +273,7 @@
     const fs = el("fieldset", "qw-fieldset");
     fs.append(
       el("legend", "qw-legend", `${svc.label}: hangi sonuçları elde etmek istiyorsunuz?`),
-      el("p", "qw-why", "Birden fazla hedef seçebilirsiniz. Neden soruyoruz? Aynı hizmetin kurulumu hedeflerinize göre değişir; emin değilseniz 'Bilmiyorum' seçeneğiyle devam edebilirsiniz."),
+      el("p", "qw-why", "Birden fazla hedef seçebilirsiniz. Neden soruyoruz? Aynı hizmetin kurulumu hedeflerinize göre değişir. Emin değilseniz 'Bilmiyorum' seçeneğiyle devam edebilirsiniz."),
     );
     const list = el("div", "qw-options");
     for (const g of svc.goals) {
@@ -619,7 +619,7 @@
       form.hidden = true;
       doneBox.hidden = false;
       if (body.mail === "failed") {
-        doneMsg.textContent = "Talebiniz kaydedildi; e-posta bildirimi şu an iletilemedi. İsterseniz aşağıdaki düğmeden özetinizi WhatsApp'tan da paylaşabilirsiniz.";
+        doneMsg.textContent = "Talebiniz kaydedildi. E-posta bildirimi şu an iletilemedi. İsterseniz aşağıdaki düğmeden özetinizi WhatsApp'tan da paylaşabilirsiniz.";
       }
       renderSummaryBox(doneSummary, "Gönderilen kapsam özeti");
       const waText = `Merhaba, teklif sihirbazı üzerinden talep oluşturdum.\n${scopeSummary}`;
