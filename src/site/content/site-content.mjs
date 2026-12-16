@@ -167,5 +167,6 @@ export const moreCities = [
   { name: "Adana", href: "/adana-web-tasarim/" },
   { name: "Eskişehir", href: "/eskisehir-web-tasarim/" },
   { name: "Denizli", href: "/denizli-web-tasarim/" },
+  { name: "Diyarbakır", href: "/diyarbakir-web-tasarim/" },
   { name: "Alanya", href: "/alanya-web-tasarim/" },
 ];

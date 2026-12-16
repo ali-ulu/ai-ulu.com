@@ -20,7 +20,7 @@ export const site = {
   // Service-area business: no shopfront, so no address to publish. Each place
   // listed here becomes areaServed in the JSON-LD, and links to its own page on
   // the home page once that page exists.
-  serviceAreas: ["Afyonkarahisar", "İstanbul", "Ankara", "İzmir", "Mersin", "Bursa", "Antalya", "Gaziantep", "Konya", "Kayseri", "Adana", "Eskişehir", "Denizli", "Alanya", "Türkiye"],
+  serviceAreas: ["Afyonkarahisar", "İstanbul", "Ankara", "İzmir", "Mersin", "Bursa", "Antalya", "Gaziantep", "Konya", "Kayseri", "Adana", "Eskişehir", "Denizli", "Diyarbakır", "Alanya", "Türkiye"],
   // Google İşletme Profili (Maps) bağlantısı. Profil onaylanana kadar boş: hiçbir
   // yere gitmeyen bir bağlantı, bağlantı olmamasından kötüdür. Dolu olduğunda
   // ProfessionalService JSON-LD'sine hasMap olarak girer.
