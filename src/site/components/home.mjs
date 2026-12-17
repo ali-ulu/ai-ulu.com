@@ -5,7 +5,7 @@ import { contactSection } from "./contact-form.mjs";
 
 // One primary action: a free call on WhatsApp. Each block that offers it uses
 // its own message so no two buttons on one screen are the same link.
-const waTalk = waLink("Merhaba, web sitem için ücretsiz görüşme istiyorum.");
+export const waTalk = waLink("Merhaba, web sitem için ücretsiz görüşme istiyorum.");
 const waQuote = waLink("Merhaba, web sitesi için teklif almak istiyorum.");
 
 // Kept for compatibility; the home page no longer covers the hero with a
@@ -146,7 +146,7 @@ const packages = `<section class="s" id="paketler" aria-labelledby="paketler-tit
 </section>`;
 
 
-const trContactCopy = {
+export const trContactCopy = {
   id: "iletisim",
   titleId: "iletisim-title",
   title: "Siteniz için <em>ilk adım.</em>",

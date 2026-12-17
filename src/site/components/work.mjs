@@ -20,7 +20,7 @@ function productCard(p) {
     <p class="wk-summary">${escapeHtml(p.summary)}</p>
     <p class="wk-detail">${escapeHtml(p.detail)}</p>
     <div class="wk-transfer">
-      <h3>Bu deneyim hangi işlerde işe yarar?</h3>
+      <h3>${escapeHtml(p.name)} hangi işlerde işe yarar?</h3>
       <p>${escapeHtml(p.businessFit)}</p>
       <a href="${p.serviceHref}">${escapeHtml(p.serviceLabel)} hakkında bilgi alın →</a>
     </div>
@@ -48,6 +48,7 @@ export const workBody = () => {
       <p class="eyebrow">Çalışmalar</p>
       <h1>Fikirden çalışan <em>yazılıma</em></h1>
       <p class="lead">${lead}</p>
+      <p class="answer"><strong>Kısa cevap:</strong> Aşağıdaki ürünler kendi geliştirdiğim, çalışan yazılımlardır; müşteri işi veya referans değildir. Her kartta ürünün hangi sorunu çözdüğü ve hangi işe taşındığı yazılı.</p>
     </header>
 
     <section class="wk-proof" aria-label="Çalışma yaklaşımı">
@@ -79,7 +80,7 @@ export const workBody = () => {
     <nav class="bl-back" aria-label="Sayfalar">
       <a href="/">← Ana sayfa</a>
       <a href="/blog/">Blog</a>
-      <a href="/#iletisim">İletişim</a>
+      <a href="/iletisim/">İletişim</a>
     </nav>
   </div>
 </section>`;

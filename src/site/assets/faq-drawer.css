@@ -266,6 +266,9 @@
   padding-inline: 4px;
 }
 .fq-note { font-size: 14.5px; color: var(--soft); max-width: 44ch; }
+/* The "ask" line is an h2 so the page has a heading under its h1; the type
+   stays at the note's size instead of the section's display serif. */
+h2.fq-note { margin: 0; font: 400 14.5px/1.5 var(--sans); letter-spacing: normal; }
 /* The one contrast key on the section: the site's amber. */
 .fq-key {
   display: inline-flex;

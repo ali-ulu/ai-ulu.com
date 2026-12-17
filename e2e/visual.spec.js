@@ -27,6 +27,18 @@ test.describe("visual regression", () => {
       await page.goto(path);
       // Let fonts settle so the text raster is identical between runs.
       await page.evaluate(() => document.fonts.ready);
+      // Card covers are lazy-loaded: walk the page so every image starts, then
+      // wait for decode. Without this the full-page shot catches some covers
+      // half-painted and others still placeholders, which flaps the diff.
+      await page.evaluate(async () => {
+        for (let y = 0; y < document.body.scrollHeight; y += window.innerHeight) {
+          window.scrollTo(0, y);
+          await new Promise((resolve) => setTimeout(resolve, 120));
+        }
+        window.scrollTo(0, 0);
+        await Promise.all([...document.images].map((img) => img.decode().catch(() => {})));
+      });
+      await page.waitForLoadState("networkidle");
       await expect(page).toHaveScreenshot(`${name}.png`, {
         fullPage: true,
         animations: "disabled",

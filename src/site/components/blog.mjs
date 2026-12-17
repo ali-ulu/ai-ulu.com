@@ -132,6 +132,13 @@ export function postBody(slug) {
     ? ` · <span class="bl-updated">Güncellendi: <time datetime="${post.updated}">${trDate(post.updated)}</time></span>`
     : "";
   const cover = coverMarkup(post, { eager: true });
+  // The byline at the top names the author; this box proves the name belongs to
+  // a person with a profile, and points at the rules the text was held to.
+  const authorBox = `<aside class="bl-authorbox" aria-labelledby="bl-author-title">
+        <h2 id="bl-author-title">Yazar hakkında</h2>
+        <p><strong>${escapeHtml(site.owner)}</strong>, ${escapeHtml(site.ownerTitle)}. Lara (${escapeHtml(site.company)}) tek kişilik bir stüdyo: tasarım, kod ve metin aynı kişiden çıkar. Bu sitedeki yazılar resmî dokümana, kendi ölçümüne veya canlı testine dayanır; kaynağı olmayan sayı yayımlanmaz.</p>
+        <p><a href="/hakkimizda/">Tam profil ve ölçümler</a> · <a href="/editoryal-politika/">Yazılar nasıl hazırlanıyor?</a> · <a href="/iletisim/">Hata bildir</a></p>
+      </aside>`;
   return `<section class="s bl">
     <div class="bl-wrap">
       <header class="bl-head">
@@ -144,10 +151,10 @@ export function postBody(slug) {
       <article class="prose bl-post">
         ${post.body.map(block).join("\n        ")}${serviceLink ? `\n        ${serviceLink}` : ""}
         <p class="bl-cta"><a class="btn" href="${waLink(cta.message)}" rel="noopener">${escapeHtml(cta.text)}</a></p>
-      </article>${relatedNav ? `\n      ${relatedNav}` : ""}
+      </article>${authorBox}${relatedNav ? `\n      ${relatedNav}` : ""}
       <nav class="bl-back" aria-label="Blog">
         <a href="/blog/">← Tüm yazılar</a>
-        <a href="/#iletisim">İletişim</a>
+        <a href="/iletisim/">İletişim</a>
       </nav>
     </div>
   </section>`;
@@ -173,7 +180,7 @@ export const blogIndexBody = () => `<section class="s bl">
     </ul>
     <nav class="bl-back" aria-label="Blog">
       <a href="/">← Ana sayfa</a>
-      <a href="/#iletisim">İletişim</a>
+      <a href="/iletisim/">İletişim</a>
     </nav>
   </div>
 </section>`;

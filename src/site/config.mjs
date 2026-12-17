@@ -64,7 +64,7 @@ export const site = {
   gtmId: "GTM-M9Q6T6RF",
   // Bump when the site content changes; feeds dateModified in JSON-LD, the
   // og:updated_time meta tag and sitemap lastmod.
-  updated: "2026-12-02",
+  updated: "2026-12-17",
   // IndexNow key: the build writes /<key>.txt so Bing and Yandex accept our
   // submissions. Rotate by replacing this value.
   indexNowKey: "bec0a65e610429c17aa2c0cce8902c60",

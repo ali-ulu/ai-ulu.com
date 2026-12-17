@@ -47,7 +47,7 @@ export const posts = [
         }
       },
       {
-        "note": "Aralıklar 2026'da yayımlanan sektör rehberlerinden derlendi (Kod16, Tasarlab, Comsuite, İşinn, Piksel & Co). Bunlar tahmini bantlar. Her proje kendi kapsamıyla fiyatlanır. Sizin teklifiniz bu bandın neresine düşer, kapsam konuşulunca netleşir."
+        "note": "Aralıklar 2026'da yayımlanan sektör rehberlerinden derlendi (Kod16, Tasarlab, Comsuite, İşinn, Piksel & Co). Bunlar tahmini bantlar; her satır için tek bir doğru fiyat yoktur ve resmî bir tarife bulunmaz. Her proje kendi kapsamıyla fiyatlanır. Yenilenen giderlerin (alan adı, barındırma, sertifika) resmî fiyatları yazının sonundaki bağlantılarda. Sizin teklifiniz bu bandın neresine düşer, kapsam konuşulunca netleşir."
       },
       {
         "p": "İstanbul'daki bir işletme için tanıtım sitesinin kapsamını ve başlangıç fiyatını [İstanbul'da web sitesi fiyatı](/istanbul-web-tasarim/) sayfasında bulabilirsiniz."
@@ -152,6 +152,14 @@ export const posts = [
       },
       {
         "note": "**ai-ulu'da:** İlk görüşme ücretsiz. Kapsam, takvim ve teslim edilecekler teklifte yazılıdır. Belirli bir sıralama garanti edilmez."
+      },
+      {
+        "links": [
+          { "label": "Cloudflare Registrar: alan adı kaydı ve fiyatlandırma", "href": "https://developers.cloudflare.com/registrar/" },
+          { "label": "Cloudflare planları: barındırma ve ücretsiz katman", "href": "https://www.cloudflare.com/plans/" },
+          { "label": "Let's Encrypt: ücretsiz TLS sertifikası", "href": "https://letsencrypt.org/" },
+          { "label": "Google Search Central: Arama Temelleri", "href": "https://developers.google.com/search/docs/essentials" }
+        ]
       }
     ],
     "cta": {
@@ -409,7 +417,14 @@ export const posts = [
       {
         "p": "ai-ulu'da: İlk görüşme ücretsiz. Kapsam, takvim ve teslim edilecekler yazılı teklifte netleşir; tasarım, kod ve içerik yayında size teslim edilir. Belirli bir sıralama garanti edilmez."
       },
-      { "p": "Siteyi kendiniz kurmak yerine yaptırmak isterseniz ve Afyonkarahisar'daysanız [Afyon web tasarım](/afyon-web-tasarim/) sayfasına bakın." }
+      { "p": "Siteyi kendiniz kurmak yerine yaptırmak isterseniz ve Afyonkarahisar'daysanız [Afyon web tasarım](/afyon-web-tasarim/) sayfasına bakın." },
+      {
+        "links": [
+          { "label": "Google Search Central: Yapay zekâ içeriği hakkında", "href": "https://developers.google.com/search/blog/2023/02/google-search-and-ai-content" },
+          { "label": "Google Search Central: İnsan odaklı içerik oluşturma", "href": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content" },
+          { "label": "Google Search Central: Arama Temelleri", "href": "https://developers.google.com/search/docs/essentials" }
+        ]
+      }
     ],
     "cta": {
       "text": "İşiniz için hangisi doğru, birlikte bakalım →",
@@ -546,6 +561,13 @@ export const posts = [
       },
       {
         "note": "**ai-ulu'da nasıl çalışıyoruz:** 30 dakikalık ücretsiz görüşmeden sonra 24 saat içinde yazılı teklif gönderiyoruz. Kapsam, takvim ve teslim edilecekler teklifte yazılıdır; tasarım, kod ve içerik yayında size teslim edilir."
+      },
+      {
+        "links": [
+          { "label": "Cloudflare planları: barındırma ve ücretsiz katman", "href": "https://www.cloudflare.com/plans/" },
+          { "label": "Cloudflare Registrar: alan adı kaydı ve fiyatlandırma", "href": "https://developers.cloudflare.com/registrar/" },
+          { "label": "Google Search Central: Arama Temelleri", "href": "https://developers.google.com/search/docs/essentials" }
+        ]
       }
     ],
     "cta": {
@@ -1858,6 +1880,8 @@ export const posts = [
       {
         "links": [
           { "label": "OpenAI Yardım: İşletmenizi ChatGPT'de kurma", "href": "https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt" },
+          { "label": "Cloudflare DNS: TXT kaydı oluşturma", "href": "https://developers.cloudflare.com/dns/manage-dns-records/how-to/create-dns-records/" },
+          { "label": "Persona: kimlik doğrulama dokümantasyonu", "href": "https://docs.withpersona.com/" },
           { "label": "OpenAI: Businesses in ChatGPT politikası", "href": "https://openai.com/policies/businesses-in-chatgpt/" }
         ]
       }
@@ -3523,7 +3547,9 @@ export const posts = [
       },
       {
         "links": [
-          { "label": "OpenAI Yardım: İşletmenizi ChatGPT'de kurma", "href": "https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt" }
+          { "label": "OpenAI Yardım: İşletmenizi ChatGPT'de kurma", "href": "https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt" },
+          { "label": "Cloudflare DNS: TXT kaydı oluşturma", "href": "https://developers.cloudflare.com/dns/manage-dns-records/how-to/create-dns-records/" },
+          { "label": "Persona: kimlik doğrulama dokümantasyonu", "href": "https://docs.withpersona.com/" }
         ]
       }
     ],
@@ -3738,7 +3764,9 @@ export const posts = [
       },
       {
         "links": [
-          { "label": "OpenAI Yardım: İşletmenizi ChatGPT'de kurma", "href": "https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt" }
+          { "label": "OpenAI Yardım: İşletmenizi ChatGPT'de kurma", "href": "https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt" },
+          { "label": "Cloudflare DNS: TXT kaydı oluşturma", "href": "https://developers.cloudflare.com/dns/manage-dns-records/how-to/create-dns-records/" },
+          { "label": "Persona: kimlik doğrulama dokümantasyonu", "href": "https://docs.withpersona.com/" }
         ]
       }
     ],
@@ -3825,6 +3853,12 @@ export const posts = [
     },
     {
       "p": "Efekti kurarken takılırsanız ya da sitenizi baştan bizim yapmamızı isterseniz aşağıdan yazın."
+    },
+    {
+      "links": [
+        { "label": "MDN: CSS kaydırmaya bağlı animasyonlar", "href": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll-driven_animations" },
+        { "label": "MDN: CSS transform", "href": "https://developer.mozilla.org/en-US/docs/Web/CSS/transform" }
+      ]
     }
   ],
   "cta": {
@@ -4147,6 +4181,12 @@ export const posts = [
     },
     {
       "p": "Siteyi yapan kişiyi görün, alan adının kimin adına kayıtlı olduğunu sorun ve teklifte yazmayan hiçbir işi kapsam sanmayın. Bu üçü netse, gerisi fiyat ve zevk meselesi."
+    },
+    {
+      "links": [
+        { "label": "Google Search Central: Arama Temelleri", "href": "https://developers.google.com/search/docs/essentials" },
+        { "label": "ICANN Lookup: alan adının kimin adına kayıtlı olduğunu sorgulama", "href": "https://lookup.icann.org/" }
+      ]
     }
   ],
   "related": [

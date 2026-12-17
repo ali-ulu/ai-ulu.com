@@ -4,6 +4,12 @@ import { escapeHtml } from "../lib/html.mjs";
 export const services = [
   {
     slug: "hizmetler",
+    answer: "Tek bir ihtiyaç varsa o hizmeti tek başına alın; birkaç iş birbirine bağlıysa tek kapsamda planlanır. Kapsam, teslim ölçütleri ve ücret yazılı teklifte kalem kalem yazılır.",
+    notFor: [
+      "Hazır bir paketi tek tıkla satın almak istiyorsanız: burada her iş ayrı kapsamla fiyatlanır, önce kısa bir görüşme gerekir.",
+      "Sıralama, trafik veya satış garantisi arıyorsanız: bu garantiyi kimse ölçemez, bu yüzden verilmez.",
+      "Sitenizi kendiniz kurabilecek teknik bilginiz varsa ve yalnızca küçük bir düzeltme arıyorsanız: saatlik destek yerine ücretsiz checkup ile başlamak daha doğru olur.",
+    ],
     title: "Web, SEO ve yazılım hizmetleri",
     description: "Lara'nın web tasarım, SEO, GEO, e-ticaret, özel web yazılımı ve bakım hizmetleri. Kapsamı inceleyin, doğru hizmeti seçin.",
     name: "Tüm hizmetler",
@@ -25,6 +31,13 @@ export const services = [
   },
   {
     slug: "seo-hizmeti",
+    answer: "Önce mevcut durum ölçülür, etkiye göre sıralanmış düzeltme listesi çıkar, onaylanan kalemler uygulanır ve aynı ölçütlerle tekrar ölçülür. Sıralama garantisi verilmez.",
+    notFor: [
+      "Google'da ilk sıra garantisi arıyorsanız: sıralama üçüncü taraf sistemlere ve rekabete bağlıdır, garanti edilemez.",
+      "Siteniz henüz yayında değilse: önce site kurulumu gerekir, SEO çalışması ondan sonra anlamlı olur.",
+      "Yalnızca aylık içerik üretimi arıyorsanız: bu hizmet teknik ve yapısal düzeltmeye odaklanır; içerik üretimi ayrı kapsamdır.",
+      "Sitenin kodu ve sunucusu sizin kontrolünüzde değilse ve erişim veremiyorsanız: düzeltmeler uygulanamaz.",
+    ],
     title: "SEO hizmeti: teknik ölçüm ve iyileştirme",
     description: "Teknik SEO, indekslenme, site mimarisi ve dönüşüm sorunlarını ölçün. Önceliklendirilmiş düzeltme, uygulama ve tekrar ölçüm.",
     name: "SEO hizmeti",
@@ -54,6 +67,12 @@ export const services = [
   },
   {
     slug: "geo-hizmeti",
+    answer: "Yapay zekâ tarayıcılarının erişimi, sayfanın okunabilirliği ve marka bilgisinin tutarlılığı ölçülür; eksikler düzeltilir ve aynı soru setiyle tekrar ölçülür. Belirli bir yanıtta çıkma garantisi yoktur.",
+    notFor: [
+      "ChatGPT'de veya Perplexity'de belirli bir yerde çıkma garantisi arıyorsanız: üretken sistemlerin kaynak seçimi kontrol edilemez.",
+      "Sitenizde yayımlanmış, doğrulanabilir içerik yoksa: yapay zekâ yanıtlarına kaynak olacak metin olmadan GEO çalışması boşta kalır.",
+      "Tek seferlik bir “hile” veya eklenti arıyorsanız: llms.txt gibi dosyalar tek başına görünürlük getirmez.",
+    ],
     title: "GEO ve AEO hizmeti: yapay zekâ aramalarına hazırlık",
     description: "GEO/AEO incelemesi: yapay zekâ tarayıcı erişimi, kaynak kalitesi, içerik yapısı ve varlık bilgilerinin tutarlılığı. Ölçüm ve öncelikli düzeltme.",
     name: "GEO / AEO hizmeti",
@@ -82,6 +101,12 @@ export const services = [
   },
   {
     slug: "e-ticaret-sitesi",
+    answer: "Ürün kataloğu, sepet, ödeme, kargo ve sipariş bildirimi birlikte kurulur. Hazır platform yeterliyse özel yazılım önerilmez; kapsam ve ücret yazılı teklifte yazılır.",
+    notFor: [
+      "Ödeme kuruluşu hesabınız yoksa ve başvuruyu bizim yapmamızı bekliyorsanız: hesap işletme adına açılır.",
+      "Ürün fotoğrafı, açıklaması ve fiyatı hazır değilse: mağaza boş açılır, bu iş ayrı bir kapsamdır.",
+      "Aynı gün açılış bekliyorsanız: ürün sayısı ve entegrasyonlara göre takvim teklifte yazılır; e-ticaret 3 günlük tanıtım süresine sığmaz.",
+    ],
     title: "E-ticaret sitesi kurulumu ve geliştirme",
     description: "İşletmeniz için ürün kataloğu, sepet, ödeme, kargo ve sipariş yönetimi içeren e-ticaret sitesi. Ürün ve operasyon modeline göre kapsam yazılı teklifte.",
     name: "E-ticaret sitesi",
@@ -104,6 +129,13 @@ export const services = [
   },
   {
     slug: "ozel-web-yazilimi",
+    answer: "Hazır araçlar iş kuralınızı karşılamıyorsa özel uygulama geliştirilir; kullanıcı rolleri, onay adımları, entegrasyonlar ve teslim ölçütleri yazılı kapsamda netleşir.",
+    notFor: [
+      "İhtiyacınız standart bir form, takvim veya basit CRM ise: hazır araç daha hızlı ve daha ekonomik olur, özel yazılım önermem.",
+      "Kapsamı yazılı vermeden “bir bakın, siz bilirsiniz” denmesini istiyorsanız: roller ve iş kuralları netleşmeden geliştirme başlamaz.",
+      "Native mobil uygulama arıyorsanız: bu hizmet mobil uyumlu web uygulamasına odaklanır.",
+      "Bakım ve barındırma sorumluluğunu tamamen devretmek istiyorsanız: bu ayrı bir bakım kapsamıdır.",
+    ],
     title: "Özel web yazılımı: panel, portal ve otomasyon",
     description: "İş akışınıza göre özel web uygulaması: kullanıcı rolleri, yönetim paneli, onay süreçleri ve entegrasyonlar. Kapsam yazılı teklifte.",
     name: "Özel web yazılımı",
@@ -143,6 +175,12 @@ export const services = [
   },
   {
     slug: "web-sitesi-bakim",
+    answer: "Erişim, formlar, bağlantılar, sertifika ve yedekler aylık kontrol edilir; bulunan sorunlar ve yapılan işlemler kısa raporla bildirilir. Bakım isteğe bağlıdır.",
+    notFor: [
+      "Yeni tasarım, yeni modül veya kapsamlı içerik üretimi bekliyorsanız: bunlar bakımın dışındadır, ayrı teklif edilir.",
+      "Sunucu, alan adı ve yönetim erişimlerini paylaşamıyorsanız: kontrol yapılamaz, işe başlanmaz.",
+      "Kesintisiz 7/24 destek arıyorsanız: bu hizmet planlı kontrol ve iş günü içinde müdahale kapsamındadır.",
+    ],
     title: "Web sitesi bakımı ve teknik destek",
     description: "Web sitesi bakımında erişim, form, bağlantı, yedek ve teknik kontroller. Kapsamı belirli, isteğe bağlı destek. Aylık kontrol listesi.",
     name: "Web sitesi bakımı",
@@ -207,12 +245,16 @@ const renderBody = (service) => () => {
       ? `<h2>Teslimatlar</h2>\n    <ul>${service.deliverables.map(([name, detail]) => `<li><strong>${escapeHtml(name)}:</strong> ${escapeHtml(detail)}</li>`).join("\n")}</ul>`
       : "",
     service.limits ? `<h2>Ölçümün sınırları</h2>\n    <p>${escapeHtml(service.limits)}</p>` : "",
+    service.notFor?.length
+      ? `<h2>Kime uygun değil?</h2>\n    <p>Her hizmet her işe uymaz. Aşağıdaki durumlarda daha doğru bir yol vardır; gerekirse onu öneririm.</p>\n    <ul>${service.notFor.map((item) => `<li>${escapeHtml(item)}</li>`).join("\n")}</ul>`
+      : "",
   ].filter(Boolean);
   const extrasHtml = extras.length ? `\n    ${extras.join("\n    ")}` : "";
   return `<section class="s">
   <span class="eyebrow">Lara · Hizmet</span>
   <h1>${service.h1}</h1>
   <p class="lead">${service.lead}</p>
+  ${service.answer ? `<p class="answer"><strong>Kısa cevap:</strong> ${escapeHtml(service.answer)}</p>` : ""}
   <p><a class="btn" href="${waLink(inquiry)}" rel="noopener">${service.slug === "ozel-web-yazilimi" ? "Özel yazılım için teklif isteyin" : "Kapsamı konuşalım"} <span class="dot" aria-hidden="true"></span></a> <a class="btn ghost" href="${wizardHref}">Adım adım teklif iste</a> <a class="btn ghost" href="/checkup/">Ücretsiz site checkup</a></p>
   <div class="prose">
     <p>${service.intro}</p>
@@ -224,7 +266,7 @@ const renderBody = (service) => () => {
     <ul>${service.delivery.map(([name, detail]) => `<li><strong>${escapeHtml(name)}:</strong> ${escapeHtml(detail)}</li>`).join("\n")}</ul>
     <p>Bu yaklaşımın teknik örneklerini müşteri referansı olarak değil, kendi geliştirdiğim ürünler olarak <a href="/calismalar/">Çalışmalar</a> sayfasında inceleyebilirsiniz.</p>` : ""}    <h2>Hizmet kapsamı</h2>
     ${service.slug === "hizmetler"
-      ? `<div class="svc-table-wrap"><table class="svc-table">
+      ? `<div class="svc-table-wrap" tabindex="0" role="region" aria-label="Hizmet kapsamı tablosu"><table class="svc-table">
       <thead><tr><th scope="col">Hizmet</th><th scope="col">Ne çözer</th><th scope="col">Sayfa</th></tr></thead>
       <tbody>${service.scope.map(([name, detail, href]) => `<tr><th scope="row">${escapeHtml(name)}</th><td>${escapeHtml(detail)}</td><td>${href ? `<a href="${href}">İncele</a>` : ""}</td></tr>`).join("\n      ")}</tbody>
     </table></div>`
