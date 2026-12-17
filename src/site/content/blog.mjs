@@ -1203,10 +1203,10 @@ export const posts = [
   },
   {
     "slug": "chatgpt-business-hub-nedir",
-    "title": "ChatGPT Business Hub nedir, nasıl kayıt olunur? İşletme rehberi",
-    "metaTitle": "ChatGPT Business Hub nedir, ücretsiz mi? (2026)",
-    "description": "ChatGPT Business Hub ücretsiz mi, Türkiye'den kaydolunur mu? Kimler kullanabilir, Persona doğrulaması ve profil talebi tek sayfada.",
-    "targetQuery": "ChatGPT Business Hub, ChatGPT Business Hub nedir, ChatGPT işletme profili, ChatGPT işletme kaydı, Google İşletme Profili alternatifi",
+    "title": "ChatGPT Business Hub nedir, ne işe yarar? İşletme rehberi",
+    "metaTitle": "ChatGPT Business Hub nedir, ne işe yarar? (2026)",
+    "description": "ChatGPT Business Hub, işletmenin ChatGPT'deki profilini yönettiği arayüz. Türkiye'den kim kullanabilir, ChatGPT Business'tan farkı ne, neyi garanti etmez?",
+    "targetQuery": "ChatGPT Business Hub, ChatGPT Business Hub nedir, ChatGPT işletme profili, Google İşletme Profili alternatifi",
     "published": "2026-11-12",
     "updated": "2026-11-29",
     "image": { "alt": "Mağaza tezgâhındaki bilgisayarda işletme işlemlerini yürüten esnaf", "width": 960, "height": 540 },
@@ -1290,7 +1290,7 @@ export const posts = [
         "p": "Türkiye'de faaliyet gösteren ve web sitesi bulunan çevrimiçi hizmet işletmeleri Business Hub üzerinden uygunluk kontrolü yapabilir. Başvurunun kabulü veya tüm yönetim özelliklerine erişim garanti değildir."
       },
       {
-        "h": "İşletme profili nasıl talep edilir ve doğrulanır?"
+        "h": "Profil talebi ve doğrulama: kısa özet"
       },
       {
         "p": "İlk adım, ChatGPT web arayüzündeki Business Hub bölümünde işletme adını aramak. İşletmeyle eşleşen mevcut bir listeleme varsa onu seçerek talep başlatılır. Yeni profil ekleme seçeneği yalnızca uygun işletmelerde görünür. Adımların tamamı, doğrulama yöntemlerinin ayrıntısı ve sık takılınan hatalar [kurulum rehberinde](/blog/chatgpt-business-hub-kurulumu/) tek tek anlatılıyor."
@@ -1389,10 +1389,10 @@ export const posts = [
   },
   {
     "slug": "chatgpt-business-hub-kurulumu",
-    "title": "ChatGPT Business Hub kurulumu: adım adım işletme profili talebi",
-    "metaTitle": "ChatGPT Business Hub kurulumu: adım adım (2026)",
-    "description": "ChatGPT Business Hub kurulumu nasıl yapılır? Profil talebi, alan adı ve Persona doğrulaması ile onay sonrası yapılacaklar.",
-    "targetQuery": "ChatGPT Business Hub kurulumu, ChatGPT işletme profili nasıl oluşturulur, ChatGPT business hub kayıt",
+    "title": "ChatGPT Business Hub kurulumu: adım adım kayıt ve profil talebi",
+    "metaTitle": "ChatGPT Business Hub kaydı ve kurulumu (2026)",
+    "description": "ChatGPT Business Hub'a nasıl kayıt olunur? Profil talebi, alan adı ve Persona doğrulaması ile onay sonrası yapılacaklar adım adım.",
+    "targetQuery": "ChatGPT Business Hub kurulumu, ChatGPT işletme profili nasıl oluşturulur, ChatGPT business hub kayıt, ChatGPT işletme kaydı",
     "published": "2026-11-29",
     "updated": "2026-11-29",
     "image": { "alt": "Not defteri ve dizüstü bilgisayarla işletme profilini hazırlayan girişimci", "width": 960, "height": 540 },
