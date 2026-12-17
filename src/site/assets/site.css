@@ -248,7 +248,7 @@ section.s{padding:clamp(6rem,16vh,11rem) var(--pad) clamp(4rem,10vh,7rem);max-wi
 .ck-form label{display:block;margin:1.6rem 0 .5rem;color:var(--soft)}
 .ck-row{display:flex;flex-wrap:wrap;gap:.6rem}
 .ck-opt{font-size:.85rem}
-.ck-row input,.ck-lead input{flex:1 1 14rem;min-height:44px;padding:.8rem 1rem;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--bone);font:inherit}
+.ck-row input{flex:1 1 14rem;min-height:44px;padding:.8rem 1rem;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--bone);font:inherit}
 .ck-status{min-height:1.5em;margin-top:1rem}
 .ck-list{margin:1rem 0;padding:0;list-style:none}
 .ck-item{display:grid;gap:.25rem;padding:.9rem 0 .9rem 1.1rem;border-bottom:1px solid var(--line);position:relative;line-height:1.45}
@@ -277,12 +277,7 @@ section.s{padding:clamp(6rem,16vh,11rem) var(--pad) clamp(4rem,10vh,7rem);max-wi
 .ck-h{font:400 1.6rem/1.2 var(--serif);margin:2rem 0 0}
 .ck-passed{margin:1rem 0 2rem}.ck-passed summary{cursor:pointer;color:var(--soft);min-height:44px;display:flex;align-items:center}
 .ck-cta{margin-top:2rem}
-.ck-more,.ck-kvkk{color:var(--soft);font-size:.9rem}
-.ck-lead{display:grid;gap:.7rem;margin-top:2rem;max-width:30rem}
-.ck-consent{display:block;position:relative;padding-left:1.8rem;line-height:1.45}
-.ck-consent input[type="checkbox"]{position:absolute;left:0;top:.25rem;width:1.15rem;height:1.15rem;min-height:0;margin:0;padding:0;border-radius:4px;accent-color:var(--amber)}
-.ck-cta-alt{margin:1rem 0 0;color:var(--soft)}
-.ck-cta-alt a{color:var(--bone)}
+.ck-more{color:var(--soft);font-size:.9rem}
 
 /* Phone call bar: only where the 3D film is off, with room left for it. It
    appears after the visitor scrolls past the first screen (body.callbar-on, set

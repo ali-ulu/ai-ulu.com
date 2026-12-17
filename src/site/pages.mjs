@@ -520,7 +520,6 @@ const checkupBody = () => `<section class="s ck">
       <p class="ck-row">
         <a class="btn" id="ck-quote" data-base="${site.whatsapp}" href="${waLink("Merhaba, web sitem için teklif almak istiyorum.")}" target="_blank" rel="noopener">WhatsApp’tan teklif iste</a>
         <a class="btn ghost" id="ck-wizard" href="/teklif-hesapla/">Kapsamı adım adım belirle</a>
-        <a class="btn ghost" href="#ck-lead">Ücretsiz raporu iste</a>
       </p>
       <ul id="ck-cats" class="ck-cats"></ul>
       <p id="ck-speed" class="ck-more" hidden></p>
@@ -544,19 +543,9 @@ const checkupBody = () => `<section class="s ck">
       <ol id="ck-fix" class="ck-list"></ol>
       <details class="ck-passed"><summary id="ck-pass-sum"></summary><ul id="ck-ok" class="ck-list"></ul></details>
       <div class="ck-cta">
-        <p><strong>Raporu e-postanıza gönderiyorum.</strong> Otomatik testin görmediği üç şeye de elle bakıyorum: Google Haritalar puanınız, ChatGPT'de adınızın geçip geçmediği ve WhatsApp cevap hızınız. Aynı gün yazıyorum.</p>
+        <p><strong>Rapor yukarıda, e-posta beklemeniz gerekmiyor.</strong> Otomatik testin görmediği üç şeye de elle bakıyorum: Google Haritalar puanınız, ChatGPT'de adınızın geçip geçmediği ve WhatsApp cevap hızınız. WhatsApp'tan yazın, bu rapordaki ilk maddelerle başlayalım.</p>
+        <p class="ck-row"><a class="btn" id="ck-wa" data-base="${site.whatsapp}" href="${waLink("Merhaba, sitem hakkında 30 dakikalık görüşme yapmak istiyorum.")}" target="_blank" rel="noopener">WhatsApp’tan yazın: 30 dakika konuşalım</a></p>
       </div>
-      <form id="ck-lead" class="ck-lead" novalidate>
-        <p>Raporu e-postanıza göndereyim:</p>
-        <input name="name" type="text" autocomplete="name" required minlength="2" maxlength="120" placeholder="Ad / Firma" aria-label="Ad veya firma adı">
-        <input name="email" type="email" autocomplete="email" required maxlength="160" placeholder="E-posta adresiniz" aria-label="E-posta adresiniz">
-        <input name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="WhatsApp (isteğe bağlı)" aria-label="WhatsApp numarası, isteğe bağlı">
-        <div class="field--hp" aria-hidden="true"><input name="company" type="text" tabindex="-1" autocomplete="off"></div>
-        <label class="ck-kvkk ck-consent"><input name="consent" type="checkbox" required> Raporu bana e-posta ile göndermeniz için iletişim bilgimin kullanılmasına izin veriyorum. <a href="/gizlilik/">KVKK bilgilendirmesi</a>.</label>
-        <button class="btn" type="submit">Raporu e-postama gönder</button>
-        <p id="ck-lead-status" role="status" aria-live="polite"></p>
-      </form>
-      <p class="ck-cta-alt">Raporu beklemeden konuşmak isterseniz: <a id="ck-wa" data-base="${site.whatsapp}" href="${waLink("Merhaba, sitem hakkında 30 dakikalık görüşme yapmak istiyorum.")}" target="_blank" rel="noopener">30 dakika konuşalım</a></p>
     </div>
   </div>
 </section>
