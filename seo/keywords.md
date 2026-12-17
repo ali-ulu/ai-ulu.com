@@ -53,6 +53,7 @@ Kaynak: OR = OpenRush (Türkiye, Türkçe), US = Ubersuggest (locId 2792, tr). Z
 | 2026-12-16 | US | samsun web tasarım | 480 | SD 15, CPC $2,88 | — | Aday |
 | 2026-12-16 | US | trabzon web tasarım | 320 | SD 7, CPC $3,32 | — | Aday |
 | 2026-12-16 | US | tekirdağ web tasarım | 210 | SD 9 | — | Aday (düşük hacim) |
+| 2026-12-17 | US | antalya web tasarım | 1.600 | SD 9, CPC $2,40 | /antalya-web-tasarim/ | Sayfa derinleştirildi (bu PR) |
 | 2026-12-16 | US | muğla / manisa / balıkesir web tasarım | 140 / 140 / 140 | SD 16 / 12 / 22 | — | Düşük hacim, hedeflenmedi |
 
 ## Notlar
@@ -76,3 +77,4 @@ Kaynak: OR = OpenRush (Türkiye, Türkçe), US = Ubersuggest (locId 2792, tr). Z
 - 2026-12-14 (OpenRush sayfa verisi, 16.11-13.12): 1.060 gösterim, 18 tık, ort. sıra 10,3. Business Hub yazıları gösterimin yarısı (nedir 294 gösterim sıra 9,1 CTR %0,3); meta 6 Aralık'ta yenilendi, etkisi için Aralık sonunda bakılacak.
 - 2026-12-15: OpenRush kredisi hâlâ bitik (402), yeni çağrı yapılmadı. Windsor GSC son 28 gün: sayfa düzeyi 117 sorgu satırı. Tüm büyük şehir sayfaları açık. Business Hub yazıları ve haritada-gorunmuyor #171'de (açık PR) ele alındı, dokunulmadı; yerel-seo-nedir sıra 66, sayfa 1'e uzak. Ubersuggest: 3 günlük rapor hakkı kullanılmadı, kelime metrik güncellemesi 4/10.
 - 2026-12-16: OpenRush kredisi hâlâ bitik (402). Windsor GSC son 28 gün: afyon sayfası 62 gösterim sıra 26,7; haritada-gorunmuyor 65 gösterim sıra 7,7; Business Hub yazıları 700'den fazla gösterim. Gösterim alan sayfalar 14-15 Aralık'ta değiştiği için dokunulmadı; ölçüm için 22 Aralık sonrası bakılacak. Ubersuggest 3/3 rapor kullanıldı. Şehir sayfaları 250-385 kelime (en ince: gaziantep, antalya); yeni il açmadan önce bunları derinleştirmek öncelikli.
+- 2026-12-17: OpenRush hâlâ 402 (kredi yok). Windsor GSC son 28 gün: gösterim alan sayfalar 14-16 Aralık'ta değiştiği için dokunulmadı. 16.12 notu uyarınca yeni il açmak yerine ince Antalya sayfası derinleştirildi. US SERP (23 Kasım verisi, kredi harcanmadı): harita paketinde marinosajans, antalyawebtasarimciniz, pixelans; organik ajansweb DA 16, tubayazilim DA 39, maxantalya DA 11. US kelime (bir rapor): antalya web tasarım 1.600/SD 9, "… ajansı" 70/SD 23, "… fiyatları" 20/SD 18; gaziantep web tasarım 1.300/SD 6. Sıradaki derinleştirme adayı: /gaziantep-web-tasarim/.

@@ -785,6 +785,8 @@ const antalyaFaq = [
   { q: "Otelim Booking'de var, ayrıca site gerekir mi?", a: "Gerekir. Platformlar her rezervasyondan komisyon alır. Kendi sitenizden gelen doğrudan talepte komisyon yoktur. Site, platformdaki misafirin sizi aratıp bulduğu yerdir." },
   { q: "Site birden fazla dilde olabilir mi?", a: "Evet. Türkçe yanında İngilizce, Almanca ya da Rusça sayfalar eklenebilir; her dil teklifte ayrı kalem olarak yazılır." },
   { q: "Antalya'da yüz yüze görüşüyor musunuz?", a: "Görüşme ve teslim online yapılır. Süreç ve fiyat yüz yüze çalıştığım müşterilerle aynıdır." },
+  { q: "Antalya'da web tasarım fiyatı ne kadar?", a: "Tanıtım siteleri 5.000 ₺'den başlar. Dil sayısı, oda veya tur sayfalarının adedi ve rezervasyon modülü fiyatı yükseltir. Yazılı teklif görüşmeden sonraki 24 saat içinde gelir." },
+  { q: "Site yayına girince Google'da hemen çıkar mı?", a: "Sıra ve süre garantisi vermiyorum. Yeni sitenin dizine girmesi günler, rekabetli aramalarda yer edinmesi aylar sürebilir. Bu yüzden turizm işletmesinde sitenin sezondan önce hazır olması iyi olur." },
 ];
 
 const antalya = {
@@ -806,8 +808,29 @@ antalya.body = landingBody({
       <li><strong>Haritada görünmek:</strong> Google İşletme Profili ile sitedeki adres, telefon ve çalışma saatlerinin aynı olması. Ayrıntı <a href="/blog/haritada-gorunmuyor/">bu yazıda</a>.</li>
       <li><strong>Sezon dışı hazırlık:</strong> siteyi kışın kurup sezon başlamadan Google'da yerleşmesini sağlamak.</li>
     </ul>
+    <h2>İlçeye göre sitede öne çıkan bilgi</h2>
+    <ul>
+      <li><strong>Muratpaşa, Konyaaltı, Lara:</strong> klinik, güzellik salonu ve restoranlarda müşteri adres, çalışma saati ve randevu yolunu arar. Bu bilgiler telefonda ilk ekranda görünmeli.</li>
+      <li><strong>Kemer, Belek, Side:</strong> otel, tur ve transfer işlerinde alış noktası, saat ve fiyata dâhil olanlar her hizmetin sayfasında yazmalı.</li>
+      <li><strong>Kaş ve Kalkan:</strong> villa, tekne ve dalış hizmetinde fotoğraf, kapasite ve müsaitlik sorusu yan yana durmalı.</li>
+      <li><strong>Serik, Kumluca, Gazipaşa:</strong> sera ürünü, tarım girdisi ve paketleme firmalarında ürün listesi, sevkiyat bölgeleri ve teklif formu gerekir. Yurt dışına satışta bu sayfaların İngilizce ya da Rusça karşılığı eklenir.</li>
+    </ul>
+    <p>Alanya için emlak ve yabancı yerleşikleri de anlatan ayrı bir <a href="/alanya-web-tasarim/">Alanya web tasarım</a> sayfası var.</p>
+    <h2>Rezervasyon mesajı hazır gelsin</h2>
+    <p>Misafir düğmeye bastığında WhatsApp boş açılırsa aynı soruları tek tek sormak size kalır. Sitedeki form ya da hazır mesaj şunları baştan toplamalı:</p>
+    <ul>
+      <li>giriş ve çıkış tarihi ya da tur günü,</li>
+      <li>yetişkin ve çocuk sayısı,</li>
+      <li>oda, villa veya tur adı,</li>
+      <li>misafirin yazışmak istediği dil.</li>
+    </ul>
+    <p>Sitede online ödeme ve canlı müsaitlik takvimi de istiyorsanız iş tanıtım sitesinden büyür; süresi ve bedeli teklifte ayrıca yazılır.</p>
+    <h2>Villa ve daire kiralayanlar</h2>
+    <p>Konutu 100 gün veya daha kısa süreyle turistlere kiralamak 7464 sayılı Kanun'a göre izin belgesine bağlı. Sitede yayınlayacağınız her konut için belgenin hazır olması ve tanıtımın konutun gerçek durumunu yansıtması gerekiyor. Uygulama ayrıntısını İl Kültür ve Turizm Müdürlüğü'ne ya da danışmanınıza sorun.</p>
     <h2>Turizm dışı işletmeler</h2>
     <p>Klinik, emlak, inşaat ve üretim firmaları için tanıtım ve katalog siteleri de yapıyorum. Firmalar için kapsam <a href="/kurumsal-web-tasarim/">kurumsal web tasarım</a> sayfasında.</p>
+    <h2>Teklif için ne göndermelisiniz?</h2>
+    <p>Sattığınız oda, tur ya da ürünlerin listesi, istediğiniz diller, elinizdeki fotoğraflar ve varsa alan adınız yeterli. Mevcut bir siteniz varsa önce <a href="/checkup/">ücretsiz testten</a> geçirebilirsiniz.</p>
     ${processHtml}
     <h2>Fiyat</h2>
     <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; her ek dil ve rezervasyon modülü teklifte ayrı yazılır. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>.</p>`,
