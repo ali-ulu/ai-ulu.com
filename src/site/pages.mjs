@@ -619,6 +619,8 @@ const afyonBody = () => `<section class="s">
       <li><strong>Tasarım ve geliştirme:</strong> mobil kullanım, içerik ve iletişim akışı birlikte hazırlanır; ara sürümü görürsünüz.</li>
       <li><strong>Test ve yayın:</strong> formlar, bağlantılar ve farklı ekranlar kontrol edilir. Alan adı ve hesaplar sizin adınıza olur.</li>
     </ol>
+    <h2>Örnek tasarımlar</h2>
+    <p>Butik konaklama, tatil köyü, restoran, kafe ve diş kliniği gibi sektörler için <a href="/sablonlar/">örnek tasarımlara</a> bakabilirsiniz. Bunlar tarz örneğidir, müşteri işi değildir; siteniz kendi içeriğinize göre tasarlanır.</p>
     <h2>İhtiyacınıza göre doğru hizmet</h2>
     <ul>
       <li><strong>Kurumsal tanıtım ve hizmet sayfaları:</strong> <a href="/kurumsal-web-tasarim/">kurumsal web tasarım</a>.</li>
