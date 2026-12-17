@@ -1296,7 +1296,7 @@ export const posts = [
         "p": "İlk adım, ChatGPT web arayüzündeki Business Hub bölümünde işletme adını aramak. İşletmeyle eşleşen mevcut bir listeleme varsa onu seçerek talep başlatılır. Yeni profil ekleme seçeneği yalnızca uygun işletmelerde görünür. Adımların tamamı, doğrulama yöntemlerinin ayrıntısı ve sık takılınan hatalar [kurulum rehberinde](/blog/chatgpt-business-hub-kurulumu/) tek tek anlatılıyor."
       },
       {
-        "p": "Yetkinizi işletme telefonu, işletme e-postası, web alan adı veya Shopify bağlantısıyla doğruladığınızda OpenAI talebi inceleyip kararını e-postayla bildirir. Profili düzenlemek, içgörüleri görmek ya da ürün feed'i bağlamak içinse ayrıca Persona kimlik doğrulaması gerekir. Her adım [kurulum yazısında](/blog/chatgpt-business-hub-kurulumu/) ayrıntılı anlatılıyor."
+        "p": "Yetkinizi işletme telefonu, işletme e-postası, web alan adı veya Shopify bağlantısıyla doğruladığınızda OpenAI talebi inceleyip kararını e-postayla bildirir. Profili düzenlemek, içgörüleri görmek ya da ürün feed'i bağlamak içinse ayrıca Persona kimlik doğrulaması gerekir."
       },
       {
         "p": "Persona aşamasında devlet tarafından verilmiş kimlik, işletme kayıt bilgileri ve işletmeyi temsil etme yetkisini gösteren belgeler istenebilir. Mavi doğrulama işareti, ilk sahiplenme talebiyle birlikte Persona kimlik doğrulaması da onaylandıktan sonra gösterilir."
