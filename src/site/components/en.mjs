@@ -86,6 +86,7 @@ export const enServicesBody = () => `<section class="s">
 export const enAboutBody = () => `<section class="s">
   <span class="eyebrow">About</span>
   <h1>The person behind <em>Lara</em></h1>
+  <p class="answer"><strong>Short answer:</strong> Lara is the one-person studio of ${site.owner}: he designs, codes and writes every site, and stays the contact after launch. Scope and price are agreed in writing; no ranking or sales guarantee is given.</p>
   <div class="prose">
     <p>Lara is a brand of ${site.company}, the one-person web studio of ${site.owner}. It builds websites and web applications that bring customers to businesses and individuals. The same person does the design, the code and the copy: no agency layer, no sales team, no call centre in between.</p>
     <h2>Who writes and who codes?</h2>

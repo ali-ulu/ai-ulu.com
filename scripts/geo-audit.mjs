@@ -619,7 +619,7 @@ function contentSignals(html) {
   return { signals, boilerplateRatio: Math.round(boilerplateRatio * 100) / 100 };
 }
 
-const BLUF_RE = /(?:kısa cevap|kısacası|kısaca|özetle|özet:|sonuç olarak|cevap:|net cevap|tl;dr)/i;
+const BLUF_RE = /(?:kısa cevap|kısacası|kısaca|özetle|özet:|sonuç olarak|cevap:|net cevap|short answer|in short|tl;dr)/i;
 const DEFINITION_RE = /[A-ZÇĞİÖŞÜ][^.!?]{5,160}?(?:dır|dir|dur|dür|tır|tir|tur|tür)\b/;
 
 function llmsUrls(body) {
