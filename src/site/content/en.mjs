@@ -21,6 +21,7 @@ export const enFooterLinks = [
   { href: "/blog/", label: "Blog (Turkish)" },
   { href: "/gizlilik/", label: "Privacy (Turkish)" },
   { href: "/kullanim-sartlari/", label: "Terms (Turkish)" },
+  { href: "/editoryal-politika/", label: "Editorial policy (Turkish)" },
 ];
 
 export const enHomeFaq = [

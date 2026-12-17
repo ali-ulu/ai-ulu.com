@@ -97,10 +97,10 @@ async function build() {
 /about               /hakkimizda/   301
 /about/              /hakkimizda/   301
 /ai.txt              /.well-known/ai.txt  301
-/iletisim            /#iletisim     301
-/iletisim/           /#iletisim     301
-/contact             /#iletisim     301
-/contact/            /#iletisim     301
+# /iletisim/ is a real page now; the bare and English spellings land on it
+/iletisim            /iletisim/     301
+/contact             /iletisim/     301
+/contact/            /iletisim/     301
 # old service pages → the packages section on the home page
 /services            /hizmetler/   301
 /services/           /hizmetler/   301
@@ -185,12 +185,12 @@ async function build() {
 /tr/hakkinda         /hakkimizda/  301
 /tr/hakkinda/        /hakkimizda/  301
 # old contact/application paths → the form
-/tr/iletisim         /#iletisim    301
-/tr/iletisim/        /#iletisim    301
-/basvuru             /#iletisim    301
-/basvuru/            /#iletisim    301
-/form.php            /#iletisim    301
-/form.php/           /#iletisim    301
+/tr/iletisim         /iletisim/     301
+/tr/iletisim/        /iletisim/     301
+/basvuru             /iletisim/     301
+/basvuru/            /iletisim/     301
+/form.php            /iletisim/     301
+/form.php/           /iletisim/     301
 # dead locale prefix and a stray embed path
 /tr                  /             301
 /tr/                 /             301
@@ -317,9 +317,12 @@ ${feedItems}
 - [Ana sayfa](${site.url}/): hizmetler, süreç, paketler, SSS ve iletişim formu\n- [Hizmetler](${site.url}/hizmetler/): SEO, GEO/AEO, e-ticaret, özel web yazılımı ve site bakımı\n- [SEO hizmeti](${site.url}/seo-hizmeti/): teknik SEO, indeksleme ve dönüşüm iyileştirmesi\n- [GEO / AEO hizmeti](${site.url}/geo-hizmeti/): yapay zekâ tarayıcı erişimi ve kaynak okunabilirliği\n- [E-ticaret sitesi](${site.url}/e-ticaret-sitesi/): ürün kataloğu, sepet, ödeme ve sipariş akışı\n- [Özel web yazılımı](${site.url}/ozel-web-yazilimi/): panel, portal, roller ve iş akışları\n- [Web sitesi bakımı](${site.url}/web-sitesi-bakim/): erişim, form, yedek ve teknik kontroller
 - [Çalışmalar](${site.url}/calismalar/): ai-ulu'nun kendi geliştirdiği açık kaynak yazılımlar ve başka platformlarda yayınlanmış yazılar
 - [Hakkında](${site.url}/hakkimizda/): stüdyonun arkasındaki kişi, çalışma şekli ve verilmeyen garantiler
+- [İletişim](${site.url}/iletisim/): WhatsApp, e-posta ve form; ilk görüşme ücretsiz, dönüş en geç 24 saat içinde
+- [Editoryal politika](${site.url}/editoryal-politika/): yazıların nasıl hazırlandığı, doğrulama, düzeltme ve sponsorluk kuralları
 - [Örnek tasarımlar](${site.url}/sablonlar/): sektöre göre site tarzı örnekleri
 - [Blog](${site.url}/blog/): web sitesi fiyatı, arama görünürlüğü ve müşteri kazanma üzerine yazılar
 - [Ücretsiz test](${site.url}/checkup/): bir sitenin arama motorları ve yapay zekâ asistanları için hazırlığını ölçen ücretsiz araç; GEO ve teknik maddeler, kayıt gerekmez
+- [Teklif sihirbazı](${site.url}/teklif-hesapla/): kapsamı adım adım seçip yazılı teklif isteyin; kesin fiyat görüşmeden sonra teklifte netleşir
 - [Afyon web tasarım](${site.url}/afyon-web-tasarim/): Afyonkarahisar'da yüz yüze görüşmeyle web sitesi
 - [Online web tasarım](${site.url}/online-web-tasarim/): İstanbul, Ankara, İzmir, Bursa, Antalya ve diğer şehirlere uzaktan web sitesi
 - [İstanbul web tasarım](${site.url}/istanbul-web-tasarim/): ilçe bazlı hizmet işletmeleri ve e-ticaret için online web sitesi

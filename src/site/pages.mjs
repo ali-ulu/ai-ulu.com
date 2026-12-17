@@ -1,12 +1,15 @@
 import { page } from "./components/layout.mjs";
-import { homeBody, noJsStyles } from "./components/home.mjs";
+import { homeBody, noJsStyles, trContactCopy, waTalk } from "./components/home.mjs";
+import { contactSection } from "./components/contact-form.mjs";
+import { editorialPolicyBody, contactBody } from "./content/trust.mjs";
 import { faqSection } from "./components/faq.mjs";
 import { blogCategoryBody, blogIndexBody, byDateDesc, postBody } from "./components/blog.mjs";
 import { workBody, workLd } from "./components/work.mjs";
 import { site, waLink } from "./config.mjs";
+import { AI_CRAWLERS } from "./robots.mjs";
 import { escapeHtml } from "./lib/html.mjs";
 import { trDate } from "./lib/date.mjs";
-import { faq, homeFaq, bigCities, moreCities } from "./content/site-content.mjs";
+import { faq, homeFaq, bigCities, moreCities, projectTypes, budgets } from "./content/site-content.mjs";
 import { servicePages } from "./content/services.mjs";
 import { blogCategories } from "./content/blog-categories.mjs";
 import { quoteWizardBody, quoteWizardLd } from "./components/quote-wizard.mjs";
@@ -166,7 +169,7 @@ function serviceLd() {
     url: `${site.url}/#paketler`,
     provider: { "@id": `${site.url}/#organization` },
     areaServed: "TR",
-    availableChannel: { "@type": "ServiceChannel", serviceUrl: `${site.url}/#iletisim`, availableLanguage: ["tr"] },
+    availableChannel: { "@type": "ServiceChannel", serviceUrl: `${site.url}/iletisim/`, availableLanguage: ["tr"] },
     ...(site.priceFromAmount
       ? {
           offers: {
@@ -370,6 +373,52 @@ function aboutPageLd(name = `Hakkında · ${site.name}`) {
   };
 }
 
+// Google reads a page about one person as a ProfilePage and uses mainEntity to
+// tie the page to that Person. The about page is the author page for every
+// byline on the site, so it publishes both nodes with the same @id.
+function profilePageLd(name, path = "/hakkimizda/", lang = site.lang) {
+  const url = `${site.url}${path}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": `${url}#profilepage`,
+    name,
+    url,
+    inLanguage: lang,
+    isPartOf: { "@id": `${site.url}/#website` },
+    about: { "@id": `${site.url}/hakkimizda/#ali-ulu` },
+    mainEntity: { "@id": `${site.url}/hakkimizda/#ali-ulu` },
+    dateModified: site.updated,
+  };
+}
+
+function contactPageLd(name) {
+  const url = `${site.url}/iletisim/`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "@id": `${url}#contactpage`,
+    name,
+    url,
+    inLanguage: site.lang,
+    isPartOf: { "@id": `${site.url}/#website` },
+    about: { "@id": `${site.url}/#organization` },
+    dateModified: site.updated,
+  };
+}
+
+// Dated, reproducible measurements. They are shown as first-hand evidence on
+// the about page, so the date and the numbers move together: re-measure, then
+// edit both in the same commit.
+const proof = {
+  date: "2026-12-17",
+  geoScore: 98,
+  htmlKb: 8.3,
+  cssKb: 9.3,
+  jsKb: 4.4,
+  tests: 326,
+};
+
 // A profile link only when the owner actually configured that profile.
 const profileLink = (host, label) => {
   const href = site.sameAs.find((u) => u.includes(host));
@@ -400,9 +449,23 @@ const aboutBody = () => `<section class="s">
     <h2>Neye söz vermiyoruz?</h2>
     <p>Google'da belirli bir sıralama, ChatGPT'de belirli bir yerde çıkma ya da satış garantisi vermiyoruz. Kim veriyorsa, o garantinin nasıl ölçüleceğini sorun. Yaptığımız şey ölçülebilir: site hızlı açılır, telefonda okunur, arama motorları ve yapay zekâ asistanları içeriği okuyabilir, ziyaretçi tek dokunuşla size ulaşır.</p>
     <h2>Şeffaflık</h2>
-    <p>Bu sitede uydurma istatistik, sahte referans ya da olmayan bir ekip listesi yoktur. Fiyat aralıkları 2026'da yayınlanmış sektör rehberlerinden derlenir ve <a href="/blog/web-sitesi-fiyatlari-2026/">fiyat yazısında</a> kaynağıyla birlikte durur. Gizlilik ve veri işleme kuralları <a href="/gizlilik/">Gizlilik ve KVKK</a> sayfasındadır.</p>
+    <p>Bu sitede uydurma istatistik, sahte referans ya da olmayan bir ekip listesi yoktur. Fiyat aralıkları 2026'da yayınlanmış sektör rehberlerinden derlenir ve <a href="/blog/web-sitesi-fiyatlari-2026/">fiyat yazısında</a> kaynağıyla birlikte durur. Gizlilik ve veri işleme kuralları <a href="/gizlilik/">Gizlilik ve KVKK</a> sayfasındadır. Yazıların nasıl hazırlandığı ve düzeltildiği <a href="/editoryal-politika/">editoryal politikada</a> yazılı.</p>
+    <h2 id="kanit">Ölçülebilir kanıt</h2>
+    <p>Aşağıdaki değerler ${trDate(proof.date)} tarihinde ölçüldü. Hepsi tekrar üretilebilir; yöntemi her satırın yanında yazıyor. Sayılar değiştiğinde bu tablo ve tarih birlikte güncellenir.</p>
+    <div class="svc-table-wrap" tabindex="0" role="region" aria-label="Ölçüm tablosu"><table class="svc-table">
+      <thead><tr><th scope="col">Ölçüm</th><th scope="col">Sonuç</th><th scope="col">Nasıl tekrar edilir?</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Yayındaki sayfa</th><td>${pages.length} sayfa</td><td><code>npm run build</code> çıktısı; <code>sitemap.xml</code> bu sayfaları listeler</td></tr>
+        <tr><th scope="row">GEO denetim puanı</th><td>${proof.geoScore}/100</td><td><code>npm run geo:audit https://ai-ulu.com</code></td></tr>
+        <tr><th scope="row">Ana sayfa HTML (gzip)</th><td>${proof.htmlKb.toFixed(1)} kB</td><td>Tarayıcı ağı ya da <code>curl -H "Accept-Encoding: gzip" -s -o - -w "%{size_download}" https://ai-ulu.com/</code></td></tr>
+        <tr><th scope="row">CSS + JS (gzip)</th><td>${proof.cssKb.toFixed(1)} kB + ${proof.jsKb.toFixed(1)} kB</td><td>Aynı ölçüm, <code>site.css</code> ve <code>app.js</code></td></tr>
+        <tr><th scope="row">YZ tarayıcı erişimi</th><td>${AI_CRAWLERS.length}/${AI_CRAWLERS.length} adlandırılmış bot açık</td><td><code>robots.txt</code> ve <code>/.well-known/ai.txt</code></td></tr>
+        <tr><th scope="row">Otomatik test</th><td>${proof.tests} birim testi + tarayıcı testleri</td><td><code>npm test</code> ve <code>npm run test:e2e</code></td></tr>
+      </tbody>
+    </table></div>
+    <p>Site çerçevesiz HTML olarak üretilir: ana sayfa tek bir CSS ve tek bir JS dosyası yükler, harici yazı tipi isteği yoktur. Ölçüm aracı <a href="/checkup/">checkup</a> sayfasında herkese açıktır; kendi sitenizi aynı ölçütlerle test edebilirsiniz.</p>
     <h2>İletişim</h2>
-    <p>Bir sorunuz varsa <a href="mailto:${site.email}">${site.email}</a> adresine yazın, <a href="${site.whatsapp}" rel="noopener">WhatsApp'tan</a> yazın ya da <a href="/#iletisim">formu</a> doldurun. Profiller: ${profileLink("linkedin.com", "LinkedIn")}, ${profileLink("github.com", "GitHub")}, ${profileLink("fiverr.com", "Fiverr")}.</p>
+    <p>Bir sorunuz varsa <a href="mailto:${site.email}">${site.email}</a> adresine yazın, <a href="${site.whatsapp}" rel="noopener">WhatsApp'tan</a> yazın ya da <a href="/iletisim/">iletişim sayfasındaki formu</a> doldurun. Profiller: ${profileLink("linkedin.com", "LinkedIn")}, ${profileLink("github.com", "GitHub")}, ${profileLink("fiverr.com", "Fiverr")}.</p>
   </div>
 </section>`;
 
@@ -447,6 +510,11 @@ const termsBody = () => `<section class="s">
     <p>Sorularınız için <a href="mailto:${site.email}">${site.email}</a> adresine yazabilirsiniz.</p>
   </div>
 </section>`;
+
+// The contact page reuses the postcard form from the home page so both point at
+// the same /api/lead contract; only the surrounding copy differs.
+const contactPageBody = () => `${contactBody()}
+${contactSection({ copy: trContactCopy, projectTypes, budgets, waHref: waTalk })}`;
 
 // 404: honest, with a way out. Served by Cloudflare Workers assets
 // (wrangler.jsonc → not_found_handling: "404-page").
@@ -495,6 +563,7 @@ const checkupBody = () => `<section class="s ck">
     <p class="eyebrow">Ücretsiz checkup</p>
     <h1>Siteniz Google'da ve <em>ChatGPT'de</em> nasıl görünüyor?</h1>
     <p class="lead">Adresi yazın; sitenin açılıp açılmadığını, telefonda ve arama motorlarında nasıl okunduğunu, yapay zekâ asistanlarının sizi bulup bulamadığını ölçelim. Kayıt yok.</p>
+    <p class="answer"><strong>Kısa cevap:</strong> Test ücretsiz ve kayıt istemez. Adresi yazdıktan 10-20 saniye sonra sitenin erişimi, yapay zekâ erişimi, okunabilirliği, yapılandırılmış verisi ve dönüşüm yolu puanıyla listelenir.</p>
     <form id="ck-form" class="ck-form" novalidate>
       <label for="ck-site">Site adresi</label>
       <div class="ck-row">
@@ -580,6 +649,7 @@ const afyonBody = () => `<section class="s">
   <span class="eyebrow">Afyonkarahisar · Web tasarım</span>
   <h1>Afyon web tasarım: işletmenize müşteri kazandıran web sitesi</h1>
   <p class="lead">Afyonkarahisar'daki işletmeniz için hizmetinizi anlatan, güven oluşturan ve ziyaretçiyi arama, WhatsApp veya teklif talebine yönlendiren web sitesi hazırlıyorum. Tasarım, kod ve içerik tek elden ilerler.</p>
+  <p class="answer"><strong>Kısa cevap:</strong> Afyonkarahisar'da tanıtım sitesi ${site.priceFrom} başlar ve en fazla 3 günde yayına girer; tasarım, kod ve metin tek elden çıkar, yayın sonrası iletişim aynı kişide kalır.</p>
   <p><a class="btn" href="${waLink("Merhaba, Afyonkarahisar'daki işletmem için web sitesi teklifi almak istiyorum. İşletmemin faaliyet alanı: ____. İhtiyacım: ____. Mevcut web sitem: ____.")}" rel="noopener">Web sitesi için teklif isteyin <span class="dot" aria-hidden="true"></span></a> <a class="btn ghost" href="/checkup/">Mevcut sitenizi ücretsiz test edin</a></p>
   <div class="prose">
     <h2>Afyon'daki işletmeler için hangi web sitesi?</h2>
@@ -658,6 +728,7 @@ const onlineBody = () => `<section class="s">
   <span class="eyebrow">Türkiye geneli</span>
   <h1>İstanbul, Ankara, İzmir'de <em>online</em> web tasarım</h1>
   <p class="lead">Büyük şehirlerdeki işletmelere uzaktan web sitesi yapıyorum. Görüşme online, teklif yazılı, tanıtım sitesi en fazla 3 günde yayında.</p>
+  <p class="answer"><strong>Kısa cevap:</strong> Tanıtım sitesi ${site.priceFrom} başlar ve en fazla 3 günde yayına girer; görüşme görüntülü yapılır, alan adı ve dosyalar sizin adınıza kaydedilir.</p>
   <p><a class="btn" href="${waLink("Merhaba, işletmem için online web sitesi yaptırmak istiyorum.")}" rel="noopener">WhatsApp'tan yazın <span class="dot" aria-hidden="true"></span></a> <a class="btn ghost" href="/checkup/">Mevcut sitenizi ücretsiz test edin</a></p>
   <div class="prose">
     <h2>Uzaktan nasıl çalışıyoruz?</h2>
@@ -694,10 +765,11 @@ const landingLd = ({ slug, name, area }) => ({
   offers: { "@type": "AggregateOffer", lowPrice: site.priceFromAmount, priceCurrency: "TRY", availability: "https://schema.org/InStock" },
 });
 
-const landingBody = ({ eyebrow, h1, lead, wa, prose, faq, ctaLabel = "WhatsApp'tan yazın" }) => () => `<section class="s">
+const landingBody = ({ eyebrow, h1, lead, bluf, wa, prose, faq, ctaLabel = "WhatsApp'tan yazın" }) => () => `<section class="s">
   <span class="eyebrow">${eyebrow}</span>
   <h1>${h1}</h1>
   <p class="lead">${lead}</p>
+  ${bluf ? `<p class="answer"><strong>Kısa cevap:</strong> ${escapeHtml(bluf)}</p>` : ""}
   <p><a class="btn" href="${waLink(wa)}" rel="noopener">${escapeHtml(ctaLabel)} <span class="dot" aria-hidden="true"></span></a> <a class="btn ghost" href="/checkup/">Mevcut sitenizi ücretsiz test edin</a></p>
   <div class="prose">
     ${prose}
@@ -732,6 +804,7 @@ const kurumsal = {
 };
 kurumsal.body = landingBody({
   eyebrow: "Kurumsal web tasarım",
+  bluf: "Kurumsal site genellikle 5–8 sayfadan oluşur; tanıtım siteleri 5.000 ₺'den başlar ve en fazla 3 günde yayına girer. Kapsam, süre ve ücret yazılı teklifte kalem kalem yazılır.",
   h1: "Kurumsal <em>web sitesi</em> tasarımı",
   lead: "Yeni müşteri sizi araştırdığında firmanızın ne yaptığını, hangi işleri üstlendiğini ve nasıl teklif alınacağını net biçimde görsün. Mobilde hızlı açılan, hizmet ve ürünlerinizi doğru anlatan kurumsal web sitesi.",
   wa: "Merhaba, firmam için kurumsal web sitesi teklifi almak istiyorum. Faaliyet alanım: ... İhtiyacım olan sayfalar: ... Mevcut sitem/alan adım: ...",
@@ -786,6 +859,7 @@ const antalya = {
 };
 antalya.body = landingBody({
   eyebrow: "Antalya",
+  bluf: "Antalya'da tanıtım sitesi 5.000 ₺'den başlar ve en fazla 3 günde yayına girer; rezervasyon talebi doğrudan WhatsApp'ınıza düşer, platform komisyonu yoktur.",
   h1: "Antalya <em>web tasarım</em>: otel, tur ve restoranlar için",
   lead: "Antalya'daki işletmelere online web sitesi. Turizm işinde site, misafirin rezervasyon platformundan çıkıp size doğrudan ulaştığı yerdir.",
   wa: "Merhaba, Antalya'daki işletmem için web sitesi yaptırmak istiyorum.",
@@ -818,6 +892,7 @@ const gaziantep = {
 };
 gaziantep.body = landingBody({
   eyebrow: "Gaziantep",
+  bluf: "Gaziantep'te üretici için katalog sitesi 5.000 ₺'den başlar; ürünler kategoriyle listelenir, her üründe teklif düğmesi olur. İngilizce ve Arapça sayfa teklifte ayrı kalem olarak yazılır.",
   h1: "Gaziantep <em>web tasarım</em>: üretici ve ihracatçılar için",
   lead: "Gaziantep'teki firmalara online web sitesi. Üretim ve ihracat yapan firmada site, yurt dışındaki alıcının sizi ilk kontrol ettiği yerdir.",
   wa: "Merhaba, Gaziantep'teki firmam için web sitesi yaptırmak istiyorum.",
@@ -853,6 +928,7 @@ const istanbul = {
 };
 istanbul.body = landingBody({
   eyebrow: "İstanbul",
+  bluf: "İstanbul'da tanıtım sitesi 5.000 ₺'den başlar ve en fazla 3 günde yayına girer; ilçe adıyla arandığınızda bulunmanız için site ile Google İşletme Profili aynı adres ve telefonu gösterecek şekilde kurulur.",
   h1: "İstanbul <em>web tasarım</em>: ilçenizde bulunan site",
   lead: "İstanbul'daki işletmelere online web sitesi. Rakibin bir sokak ötede olduğu şehirde site, müşterinin sizi aradığında ilk bulduğu ve hemen ulaştığı yer olmalı.",
   wa: "Merhaba, İstanbul'daki işletmem için web sitesi yaptırmak istiyorum.",
@@ -889,6 +965,7 @@ const ankara = {
 };
 ankara.body = landingBody({
   eyebrow: "Ankara",
+  bluf: "Ankara'da avukat, danışman, klinik ve eğitim kurumu sitesi 5.000 ₺'den başlar; uzmanlık, iletişim ve randevu yolu tek ekranda görünür, yazılı teklif 24 saat içinde gelir.",
   h1: "Ankara <em>web tasarım</em>: güven veren, sade site",
   lead: "Ankara'daki avukat, danışman, klinik, eğitim kurumu ve tedarikçiler için online web sitesi. Bu işlerde müşteri önce araştırır. Site uzmanlığınızı ve ulaşma yolunuzu net göstermeli.",
   wa: "Merhaba, Ankara'daki işletmem için web sitesi yaptırmak istiyorum.",
@@ -925,6 +1002,7 @@ const izmir = {
 };
 izmir.body = landingBody({
   eyebrow: "İzmir",
+  bluf: "İzmir'de tanıtım sitesi 5.000 ₺'den başlar; ihracatçı firma için İngilizce sayfa ve teklif formu, turizm işletmesi için doğrudan rezervasyon talebi eklenir. Ek diller teklifte ayrı kalemdir.",
   h1: "İzmir <em>web tasarım</em>: ihracatçı, üretici ve turizm işletmeleri için",
   lead: "İzmir'deki firmalara online web sitesi. Liman ve sanayi şehrinde site, yabancı alıcının ve tedarik zincirindeki firmanın sizi ilk kontrol ettiği yer; sahil ilçelerinde ise misafirin doğrudan size ulaştığı yer.",
   wa: "Merhaba, İzmir'deki firmam için web sitesi yaptırmak istiyorum.",
@@ -961,6 +1039,7 @@ const mersin = {
 };
 mersin.body = landingBody({
   eyebrow: "Mersin",
+  bluf: "Mersin'de hizmet firması için tanıtım sitesi 5.000 ₺'den başlar; lojistik ve üretici firmada hizmet türleri, belgeler ve teklif formu tek sayfada toplanır. Çok dilli yapı ve katalog teklifte ayrı kalemdir.",
   h1: "Mersin <em>web tasarım</em>: lojistik, tarım ve turizm işletmeleri için",
   lead: "Mersin'deki firmalara online web sitesi. Liman ve serbest bölge şehrinde müşteri sizi önce Google'da arar; ilçelerdeki üretici ve sahil işletmeleri için de site, telefonu çaldıran ilk yer.",
   wa: "Merhaba, Mersin'deki firmam için web sitesi yaptırmak istiyorum.",
@@ -996,6 +1075,7 @@ const alanya = {
 };
 alanya.body = landingBody({
   eyebrow: "Alanya",
+  bluf: "Alanya'da emlak ve tur işletmesi için site 5.000 ₺'den başlar; ilan ya da tur sayfası misafirin kendi dilinde açılır ve soru sorma düğmesi doğrudan WhatsApp'ınıza bağlanır.",
   h1: "Alanya <em>web tasarım</em>: emlak, villa ve tur işletmeleri için",
   lead: "Alanya'daki işletmelere online web sitesi. Müşterinin bir kısmı yurt dışından, kendi dilinde arar; site ilanı, evi ya da turu o dilde gösterip sizi doğrudan WhatsApp'a bağlamalı.",
   wa: "Merhaba, Alanya'daki işletmem için web sitesi yaptırmak istiyorum.",
@@ -1028,6 +1108,7 @@ const kayseri = {
 };
 kayseri.body = landingBody({
   eyebrow: "Kayseri",
+  bluf: "Kayseri'de mobilya ve gıda üreticisi için katalog sitesi 5.000 ₺'den başlar; ürün grubu, ölçü ve teklif yolu tek adreste durur. Tanıtım siteleri en fazla 3 günde yayına girer.",
   h1: "Kayseri <em>web tasarım</em>: mobilya, gıda ve üretim katalogları",
   lead: "Kayseri'deki firmalara online web sitesi. Mobilya ve gıdada alıcı ürünü görmeden karar vermiyor; site, kataloğun ve firma bilgisinin tek adreste durduğu yer.",
   wa: "Merhaba, Kayseri'deki firmam için web sitesi yaptırmak istiyorum.",
@@ -1060,6 +1141,7 @@ const bursa = {
 };
 bursa.body = landingBody({
   eyebrow: "Bursa",
+  bluf: "Bursa'da otomotiv yan sanayi ve tekstil firması için site 5.000 ₺'den başlar; belge, kapasite ve ürün bilgisi alıcının tek bakışta doğrulayacağı biçimde toplanır.",
   h1: "Bursa <em>web tasarım</em>: otomotiv tedarikçisi ve tekstil siteleri",
   lead: "Bursa'daki firmalara online web sitesi. Otomotiv yan sanayi ve tekstilde alıcı firmayı önce siteden doğruluyor; site belge, kapasite ve ürünü tek yerde göstermeli.",
   wa: "Merhaba, Bursa'daki firmam için web sitesi yaptırmak istiyorum.",
@@ -1092,6 +1174,7 @@ const adana = {
 };
 adana.body = landingBody({
   eyebrow: "Adana",
+  bluf: "Adana'da tarım ve gıda ihracatçısı için site 5.000 ₺'den başlar; ürün grubu ve sevkiyat bilgisi net yazılır, teklif talebi doğrudan size düşer. İngilizce sayfa ayrı kalemdir.",
   h1: "Adana <em>web tasarım</em>: tarım, gıda ve tekstil firmaları için",
   lead: "Adana'daki firmalara online web sitesi. Çukurova'da alıcı ürünü ve üreticiyi önce internetten kontrol ediyor; site, ürün grubunu ve sevkiyat bilgisini net göstermeli.",
   wa: "Merhaba, Adana'daki firmam için web sitesi yaptırmak istiyorum.",
@@ -1124,6 +1207,7 @@ const konya = {
 };
 konya.body = landingBody({
   eyebrow: "Konya",
+  bluf: "Konya'da tarım makinesi ve yan sanayi firması için katalog sitesi 5.000 ₺'den başlar; teknik özellik, ölçü ve teklif yolu tek sayfada toplanır.",
   h1: "Konya <em>web tasarım</em>: tarım makinesi ve katalog siteleri",
   lead: "Konya'daki firmalara online web sitesi. Tarım makinesi ve yan sanayide alıcı teknik özelliği ve üreticiyi önce siteden okuyor; katalog, ölçü ve teklif yolu tek yerde olmalı.",
   wa: "Merhaba, Konya'daki firmam için web sitesi yaptırmak istiyorum.",
@@ -1156,6 +1240,7 @@ const eskisehir = {
 };
 eskisehir.body = landingBody({
   eyebrow: "Eskişehir",
+  bluf: "Eskişehir'de kafe, kurs ve küçük işletme için site 5.000 ₺'den başlar ve en fazla 3 günde yayına girer; telefonda hızlı açılır, Instagram profiline bağlanır.",
   h1: "Eskişehir <em>web tasarım</em>: kafe, kurs ve küçük işletme siteleri",
   lead: "Eskişehir'deki küçük işletmelere online web sitesi. İki üniversitenin şehri olduğu için müşteri genç ve mobil: site telefonda hızlı açılmalı, Instagram'ı beslemeli.",
   wa: "Merhaba, Eskişehir'deki işletmem için web sitesi yaptırmak istiyorum.",
@@ -1188,6 +1273,7 @@ const denizli = {
 };
 denizli.body = landingBody({
   eyebrow: "Denizli",
+  bluf: "Denizli'de havlu ve bornoz ihracatçısı için site 5.000 ₺'den başlar; İngilizce katalog ile Türkçe tanıtım ayrı ayrı fiyatlanır, turizm işletmesinde rezervasyon talebi WhatsApp'a düşer.",
   h1: "Denizli <em>web tasarım</em>: havlu tekstili ve Pamukkale otelleri",
   lead: "Denizli'deki firmalara online web sitesi. Havlu ve bornozda alıcı yurt dışından geliyor, Pamukkale'de misafir kendi dilinde arıyor: iki iş de siteyle başlıyor.",
   wa: "Merhaba, Denizli'deki firmam için web sitesi yaptırmak istiyorum.",
@@ -1222,6 +1308,7 @@ const diyarbakir = {
 };
 diyarbakir.body = landingBody({
   eyebrow: "Diyarbakır",
+  bluf: "Diyarbakır'da bazalt ve mermer alıcısı ile turizm işletmesi için site 5.000 ₺'den başlar; ölçü, adres ve iletişim telefonda tek ekranda görünür.",
   h1: "Diyarbakır <em>web tasarım</em>: taş, gıda ve turizm işletmeleri için",
   lead: "Diyarbakır'daki işletmelere online web sitesi. Bazalt ve mermer alıcısı ölçü arar, Sur'u gezmeye gelen ziyaretçi adres arar: site ikisine de telefonda hemen cevap vermeli.",
   wa: "Merhaba, Diyarbakır'daki işletmem için web sitesi yaptırmak istiyorum.",
@@ -1530,9 +1617,27 @@ export const pages = [
     altPath: "/en/about/",
     title: "Ali Ulu ve ai-ulu: Lara'yı kim yürütüyor?",
     description: "Lara'yı kim yürütüyor, nasıl çalışıyor ve neyi garanti etmiyor? Ali Ulu'nun çalışma şekli, verdiği sözler, sınırları ve şeffaf kapsamı.",
-    jsonLd: ({ h1Text }) => [aboutPageLd(h1Text), personLd()],
+    jsonLd: ({ h1Text }) => [aboutPageLd(h1Text), personLd(), profilePageLd(h1Text)],
     crumbs: [{ href: "/", label: "Ana sayfa" }, { href: "/hakkimizda/", label: "Hakkında" }],
     body: aboutBody,
+  },
+  {
+    path: "/iletisim/",
+    file: "iletisim/index.html",
+    title: "İletişim: WhatsApp, e-posta ve form",
+    description: "Lara (ai-ulu) ile iletişim: WhatsApp, e-posta, telefon ve form. En geç 24 saat içinde cevap; ilk görüşme ücretsiz.",
+    jsonLd: ({ h1Text }) => [contactPageLd(h1Text)],
+    styles: ["/postmark-form.css"],
+    crumbs: [{ href: "/", label: "Ana sayfa" }, { href: "/iletisim/", label: "İletişim" }],
+    body: contactPageBody,
+  },
+  {
+    path: "/editoryal-politika/",
+    file: "editoryal-politika/index.html",
+    title: "Editoryal politika: yazılar nasıl hazırlanıyor?",
+    description: "Bu sitedeki yazılar kim tarafından, hangi kaynaklara dayanarak ve nasıl doğrulanarak yazılıyor? Yapay zekâ kullanımı, düzeltme, sponsorluk ve güncelleme kuralları.",
+    crumbs: [{ href: "/", label: "Ana sayfa" }, { href: "/editoryal-politika/", label: "Editoryal politika" }],
+    body: editorialPolicyBody,
   },
   {
     path: "/checkup/",
@@ -1604,7 +1709,7 @@ export const pages = [
     title: "About Ali Ulu, web designer and developer",
     description:
       "Who runs Lara, how the studio works, what it promises and what it does not. Design, code and copy from the same person.",
-    jsonLd: ({ h1Text }) => [enAboutPageLd(h1Text), personLd()],
+    jsonLd: ({ h1Text }) => [enAboutPageLd(h1Text), personLd(), profilePageLd(h1Text, "/en/about/", "en")],
     crumbs: [{ href: "/en/", label: "Home" }, { href: "/en/about/", label: "About" }],
     body: enAboutBody,
   },

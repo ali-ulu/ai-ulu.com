@@ -44,7 +44,7 @@ export function aiSummary() {
       geo: `${site.url}/geo-hizmeti/`,
       faq: `${site.url}/sss/`,
       about: `${site.url}/hakkimizda/`,
-      contact: `${site.url}/#iletisim`,
+      contact: `${site.url}/iletisim/`,
       blog: `${site.url}/blog/`,
     },
     notGuaranteed: [

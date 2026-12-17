@@ -76,7 +76,12 @@ test("each product connects its real capabilities to a relevant client service",
     assert.ok(product.serviceLabel);
   }
   const html = renderPage(pages.find((p) => p.path === "/calismalar/"));
-  for (const phrase of ["Bu deneyim hangi işlerde işe yarar?", "kontrol ve yetkilendirme", "bilgi yönetimi", "müşteri adayı takibi"]) {
+  // Each card's transfer heading names its own product, so the page does not
+  // repeat one identical h3 three times (duplicate-heading signal).
+  for (const product of products) {
+    assert.ok(html.includes(`${product.name} hangi işlerde işe yarar?`), `work page should name ${product.name}'s transfer heading`);
+  }
+  for (const phrase of ["kontrol ve yetkilendirme", "bilgi yönetimi", "müşteri adayı takibi"]) {
     assert.ok(html.includes(phrase), `work page should explain: ${phrase}`);
   }
   for (const href of ["/ozel-web-yazilimi/", "/seo-hizmeti/", "/kurumsal-web-tasarim/", "/e-ticaret-sitesi/"]) {

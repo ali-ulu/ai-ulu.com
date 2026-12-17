@@ -134,9 +134,10 @@ export const footerLinks = [
   { href: "/online-web-tasarim/", label: "Online web tasarım" },
   { href: "/checkup/", label: "Ücretsiz site testi" },
   { href: "/sss/", label: "SSS" },
-  { href: "/#iletisim", label: "İletişim" },
+  { href: "/iletisim/", label: "İletişim" },
   { href: "/gizlilik/", label: "Gizlilik ve KVKK" },
   { href: "/kullanim-sartlari/", label: "Kullanım şartları" },
+  { href: "/editoryal-politika/", label: "Editoryal politika" },
 ];
 
 // Profile links shown as icons in the footer. Kept in one place so the footer

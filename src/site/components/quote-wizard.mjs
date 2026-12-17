@@ -76,7 +76,7 @@ export function quoteWizardBody() {
 
     <noscript>
       <div class="qw-noscript">
-        <p>Adım adım teklif sihirbazı için JavaScript gerekir. JavaScript olmadan doğrudan <a href="/#iletisim">iletişim formundan</a> veya <a href="${waLink("Merhaba, projem için teklif almak istiyorum.")}" rel="noopener">WhatsApp üzerinden</a> yazabilirsiniz.</p>
+        <p>Adım adım teklif sihirbazı için JavaScript gerekir. JavaScript olmadan doğrudan <a href="/iletisim/">iletişim formundan</a> veya <a href="${waLink("Merhaba, projem için teklif almak istiyorum.")}" rel="noopener">WhatsApp üzerinden</a> yazabilirsiniz.</p>
       </div>
     </noscript>
 

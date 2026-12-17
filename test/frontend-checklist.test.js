@@ -88,8 +88,10 @@ test("guessed about/contact URLs redirect instead of 404ing", async () => {
   for (const from of ["/about", "/about/"]) {
     assert.match(redirects, new RegExp(`^${from}\\s+/hakkimizda/\\s+301$`, "m"), `${from} must 301 to /hakkimizda/`);
   }
-  for (const from of ["/iletisim", "/iletisim/", "/contact", "/contact/"]) {
-    assert.match(redirects, new RegExp(`^${from}\\s+/#iletisim\\s+301$`, "m"), `${from} must 301 to the contact section`);
+  // /iletisim/ is a real page since 2026-12-17, so only the bare and English
+  // spellings redirect; a page redirecting to itself would be a loop.
+  for (const from of ["/iletisim", "/contact", "/contact/"]) {
+    assert.match(redirects, new RegExp(`^${from}\\s+/iletisim/\\s+301$`, "m"), `${from} must 301 to the contact page`);
   }
   assert.match(redirects, /^\/ai\.txt\s+\/\.well-known\/ai\.txt\s+301$/m, "the root ai.txt points at the canonical copy");
 });
@@ -134,9 +136,9 @@ test("every URL Search Console still reports from the old site 301s", async () =
     ["/privacy/", "/gizlilik/"],
     ["/tr/gizlilik/", "/gizlilik/"],
     ["/tr/hakkinda/", "/hakkimizda/"],
-    ["/tr/iletisim/", "/#iletisim"],
-    ["/basvuru/", "/#iletisim"],
-    ["/form.php", "/#iletisim"],
+    ["/tr/iletisim/", "/iletisim/"],
+    ["/basvuru/", "/iletisim/"],
+    ["/form.php", "/iletisim/"],
     ["/tr/", "/"],
     ["/frame_", "/"],
   ]);
@@ -151,7 +153,7 @@ test("the sitemap lists the about page and never a redirect-only URL", async () 
   if (!built) return;
   const sitemap = await read("dist/sitemap.xml");
   assert.match(sitemap, /<loc>https:\/\/ai-ulu\.com\/hakkimizda\/<\/loc>/, "the about page is indexable");
-  assert.doesNotMatch(sitemap, /<loc>https:\/\/ai-ulu\.com\/about\/?<\/loc>|iletisim/, "redirect-only URLs stay out of the sitemap");
+  assert.doesNotMatch(sitemap, /<loc>https:\/\/ai-ulu\.com\/(about|contact)\/?<\/loc>/, "redirect-only URLs stay out of the sitemap");
 });
 
 test("legacy service hubs redirect to the new service hub", async () => {

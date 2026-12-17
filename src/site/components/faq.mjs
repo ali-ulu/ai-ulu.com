@@ -44,7 +44,7 @@ export const faqSection = () => {
           </div>
         </div>
         <div class="fq-ask">
-          <p class="fq-note">Aradığınızı bulamadınız mı? Bir kişi yanıtlar, genellikle aynı gün.</p>
+          <h2 class="fq-note">Aradığınızı bulamadınız mı? Bir kişi yanıtlar, genellikle aynı gün.</h2>
           <a class="fq-key" href="mailto:${site.email}">Bize sorun</a>
         </div>
       </div>
