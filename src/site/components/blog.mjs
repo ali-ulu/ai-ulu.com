@@ -101,7 +101,7 @@ function cardMedia(post) {
   const base = `/img/blog/${post.slug}`;
   return `<span class="bl-card-media"><picture>
             <source type="image/webp" srcset="${webpSrcset(post)}" sizes="(max-width: 700px) 100vw, 774px">
-            <img src="${base}.jpg" alt="" width="${image.width}" height="${image.height}" loading="lazy" decoding="async">
+            <img src="${base}.jpg" alt="${escapeHtml(image.alt)}" width="${image.width}" height="${image.height}" loading="lazy" decoding="async">
           </picture></span>`;
 }
 

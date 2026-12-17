@@ -222,8 +222,13 @@ const renderBody = (service) => () => {
     <ul>${service.decisionGuide.map(([name, detail]) => `<li><strong>${escapeHtml(name)}:</strong> ${escapeHtml(detail)}</li>`).join("\n")}</ul>
     <h2>Proje sonunda ne teslim edilir?</h2>
     <ul>${service.delivery.map(([name, detail]) => `<li><strong>${escapeHtml(name)}:</strong> ${escapeHtml(detail)}</li>`).join("\n")}</ul>
-    <p>Bu yaklaşımın teknik örneklerini müşteri referansı olarak değil, kendi geliştirdiğim ürünler olarak <a href="/calismalar/">Çalışmalar</a> sayfasında inceleyebilirsiniz.</p>` : ""}<h2>Hizmet kapsamı</h2>
-    <ul>${service.scope.map(([name, detail, href]) => `<li>${href ? `<a href="${href}"><strong>${escapeHtml(name)}</strong></a>` : `<strong>${escapeHtml(name)}</strong>`}: ${escapeHtml(detail)}</li>`).join("\n")}</ul>
+    <p>Bu yaklaşımın teknik örneklerini müşteri referansı olarak değil, kendi geliştirdiğim ürünler olarak <a href="/calismalar/">Çalışmalar</a> sayfasında inceleyebilirsiniz.</p>` : ""}    <h2>Hizmet kapsamı</h2>
+    ${service.slug === "hizmetler"
+      ? `<div class="svc-table-wrap"><table class="svc-table">
+      <thead><tr><th scope="col">Hizmet</th><th scope="col">Ne çözer</th><th scope="col">Sayfa</th></tr></thead>
+      <tbody>${service.scope.map(([name, detail, href]) => `<tr><th scope="row">${escapeHtml(name)}</th><td>${escapeHtml(detail)}</td><td>${href ? `<a href="${href}">İncele</a>` : ""}</td></tr>`).join("\n      ")}</tbody>
+    </table></div>`
+      : `<ul>${service.scope.map(([name, detail, href]) => `<li>${href ? `<a href="${href}"><strong>${escapeHtml(name)}</strong></a>` : `<strong>${escapeHtml(name)}</strong>`}: ${escapeHtml(detail)}</li>`).join("\n")}</ul>`}
     <h2>Çalışma şekli</h2>
     <ol>
       <li><strong>İhtiyaç:</strong> hedef, mevcut altyapı ve öncelikler belirlenir.</li>

@@ -266,7 +266,7 @@ test("the cover renders above the article with the JPEG fallback and WebP source
   assert.ok(!html.includes("undefined"), "no placeholder leaks into the markup");
 });
 
-test("index cards lazy-load the small cover and keep an empty alt", () => {
+test("index cards lazy-load the small cover with descriptive alt text", () => {
   const index = pages.find((p) => p.path === "/blog/");
   const html = renderPage(index);
   const first = posts.find((p) => html.includes(`href="/blog/${p.slug}/"`));
@@ -274,7 +274,12 @@ test("index cards lazy-load the small cover and keep an empty alt", () => {
   assert.ok(html.includes('class="bl-card-media"'), "cards carry a thumbnail");
   assert.ok(html.includes('loading="lazy"'), "thumbnails are lazy");
   assert.ok(/class="bl-card-media"><picture>\s*<source type="image\/webp"/.test(html), "WebP first");
-  assert.ok(html.includes('alt=""'), "the thumbnail repeats the title, so it is decorative");
+  assert.ok(
+    html.includes(`class="bl-card-media"><picture>`) &&
+      posts.some((p) => p.image && html.includes(`alt="${escapeHtml(p.image.alt)}" width="${p.image.width}" height="${p.image.height}" loading="lazy"`)),
+    "card thumbnails carry the post's descriptive alt text for image search",
+  );
+  assert.ok(!/class="bl-card-media"><picture>[\s\S]*?alt=""/.test(html), "no card thumbnail ships with an empty alt");
 });
 
 test("each post advertises its own cover as og:image and BlogPosting image", () => {

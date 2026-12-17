@@ -7,6 +7,12 @@ import { escapeHtml } from "../lib/html.mjs";
 // this exact string into the CSP script-src, so edit it only here.
 export const ENTER_SCRIPT = 'document.documentElement.classList.add("m-enter")';
 
+// Speculation Rules: prefetch same-origin pages when a link is hovered or
+// pressed, so the next page arrives from cache. API paths are left alone. The
+// build hashes this exact string into the CSP script-src, like ENTER_SCRIPT.
+export const SPECULATION_RULES =
+  '{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}}]},"eagerness":"moderate"}]}';
+
 function head({ title, description, path, jsonLd, styles = [], noscript = "", canonical = true, noindex = false, image, lang = site.lang, altPath = null }) {
   const fullTitle = title ? `${title} · ${site.name}` : site.title;
   const url = `${site.url}${path}`;
@@ -34,7 +40,8 @@ function head({ title, description, path, jsonLd, styles = [], noscript = "", ca
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${escapeHtml(fullTitle)}</title>
 <meta name="description" content="${escapeHtml(description)}">
-${canonicalTag}${robotsTag}${alternates}<meta name="theme-color" content="#F4F1EA">
+${canonicalTag}${robotsTag}${alternates}<script type="speculationrules">${SPECULATION_RULES}</script>
+<meta name="theme-color" content="#F4F1EA">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${site.name}">
 <meta property="og:title" content="${escapeHtml(fullTitle)}">
