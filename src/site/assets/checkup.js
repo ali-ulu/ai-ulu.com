@@ -1,9 +1,7 @@
-// /checkup/: runs the free site test and offers a full report or a quote.
+// /checkup/: runs the free site test, shows the report on the page and hands the visitor to WhatsApp.
 // A ?site= link re-runs the test, so a report can be shared.
 const $ = (id) => document.getElementById(id);
 const form = $("ck-form");
-const lead = $("ck-lead");
-let last = null;
 
 const el = (tag, cls, text) => Object.assign(document.createElement(tag), cls ? { className: cls } : {}, text ? { textContent: text } : {});
 const SUMMARY = {
@@ -142,7 +140,6 @@ async function run(site, name = "") {
     const res = await fetch(`/api/checkup?${q}`);
     const data = await res.json();
     if (!res.ok) { $("ck-status").textContent = data.error || "Test yapılamadı."; return; }
-    last = data;
     $("ck-status").textContent = "";
     history.replaceState(null, "", `?${new URLSearchParams(name ? { site: data.host, name } : { site: data.host })}`);
     render(data);
@@ -167,83 +164,27 @@ $("ck-copy").addEventListener("click", async () => {
   }
 });
 
-const wizardCta = $("ck-wizard");
-if (wizardCta) {
-  wizardCta.addEventListener("click", () => {
-    try {
-      const body = JSON.stringify({ event: "checkup_to_wizard", path: location.pathname, meta: "source=checkup" });
-      const blob = new Blob([body], { type: "application/json" });
-      if (!navigator.sendBeacon?.("/api/hit", blob)) {
-        fetch("/api/hit", { method: "POST", headers: { "content-type": "application/json" }, body, keepalive: true }).catch(() => {});
-      }
-    } catch {
-      /* ignore analytics failure */
+function hit(event, meta) {
+  try {
+    const body = JSON.stringify({ event, path: location.pathname, meta });
+    const blob = new Blob([body], { type: "application/json" });
+    if (!navigator.sendBeacon?.("/api/hit", blob)) {
+      fetch("/api/hit", { method: "POST", headers: { "content-type": "application/json" }, body, keepalive: true }).catch(() => {});
     }
-  });
+  } catch {
+    /* ignore analytics failure */
+  }
 }
 
-lead.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  if (!last) return;
-  const btn = lead.querySelector("button");
-  const status = $("ck-lead-status");
-  if (!lead.consent.checked) {
-    status.textContent = "Raporu gönderebilmem için onay kutusunu işaretleyin.";
-    lead.consent.focus();
-    return;
-  }
-  btn.disabled = true;
-  status.textContent = "Gönderiliyor…";
-  const todo = last.checks.filter((c) => c.status === "fail" || c.status === "warn");
-  const geo = last.geo && typeof last.geo.score === "number" ? last.geo : null;
-  const phone = lead.phone.value.trim();
-  const siteScore = typeof last.score === "number" ? last.score : "";
-  const headline = typeof last.score === "number"
-    ? `Checkup: ${last.host} · ${last.score}/100 (${last.grade})${geo ? ` · GEO ${geo.score}/100 (${geo.grade})` : ""}`
-    : `Checkup: ${last.host} · otomatik ölçüm engellendi (bot koruması)`;
-  const geoTop = geo?.recommendations?.slice(0, 3).map((r, i) => `GEO ${i + 1}. ${r.title}: ${r.evidence}`).join("\n") || "";
-  // First line is machine-readable so the reply can be written without opening the report.
-  const tag = `[checkup] site=${last.host} site_score=${siteScore} geo=${geo ? geo.score : ""}`;
-  const lines = [tag, headline, phone ? `WhatsApp: ${phone}` : "", todo.map((c, i) => `${i + 1}. ${c.label}: ${c.detail}`).join("\n"), geoTop]
-    .filter(Boolean)
-    .join("\n");
-  try {
-    const res = await fetch("/api/lead", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({
-        name: lead.name.value,
-        reach: lead.email.value,
-        consent: true,
-        company: lead.company.value,
-        type: "checkup",
-        msg: lines.slice(0, 2000),
-        page: location.pathname,
-      }),
-    });
-    const data = await res.json();
-    if (!res.ok) {
-      status.textContent = data.error || "Gönderilemedi.";
-      return;
-    }
-    if (data.mail === "failed") {
-      const wa = $("ck-wa");
-      const link = document.createElement("a");
-      link.href = wa.href;
-      link.textContent = "WhatsApp'tan yazın";
-      status.textContent = "Talebiniz alındı. E-posta bildirimi şu an gönderilemedi. ";
-      status.append(link, ".");
-    } else {
-      status.textContent = "Aldım. Raporu bugün içinde e-postanıza gönderiyorum.";
-    }
+$("ck-wizard")?.addEventListener("click", () => hit("checkup_to_wizard", "source=checkup"));
+
+// A WhatsApp tap is the lead now: count it and report it to GA4 (consent-gated, no personal data).
+for (const id of ["ck-quote", "ck-wa"]) {
+  $(id)?.addEventListener("click", () => {
+    hit("wa_click", "source=checkup");
     window.aiuluEvent?.("generate_lead", { lead_source: "checkup" });
-    lead.reset();
-  } catch {
-    status.textContent = "Bağlantı hatası. Lütfen tekrar deneyin.";
-  } finally {
-    btn.disabled = false;
-  }
-});
+  });
+}
 
 const params = new URLSearchParams(location.search);
 const preset = params.get("site");

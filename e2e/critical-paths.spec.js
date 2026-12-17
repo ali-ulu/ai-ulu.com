@@ -44,7 +44,7 @@ test("@crossbrowser WhatsApp links point at wa.me with the number", async ({ pag
   expect(href).toContain("wa.me/905079581642");
 });
 
-test("@crossbrowser checkup offers a site-specific quote and a free report", async ({ page }) => {
+test("@crossbrowser checkup shows the report and hands over to WhatsApp", async ({ page }) => {
   await page.route("**/api/checkup?*", async (route) => {
     const host = new URL(route.request().url()).searchParams.get("site");
     const scored = host === "ornek.com";
@@ -75,9 +75,12 @@ test("@crossbrowser checkup offers a site-specific quote and a free report", asy
   expect(url.searchParams.get("text")).toContain("ornek.com adresindeki sitem için teklif");
   expect(url.searchParams.get("text")).toContain("Telefon bağlantısı");
 
-  const report = page.getByRole("link", { name: "Ücretsiz raporu iste" });
-  await expect(report).toHaveAttribute("href", "#ck-lead");
-  await expect(page.locator('#ck-lead input[type="email"]')).toBeVisible();
+  await expect(page.locator("#ck-lead")).toHaveCount(0);
+  const talk = page.locator("#ck-wa");
+  await expect(talk).toBeVisible();
+  const talkUrl = new URL(await talk.getAttribute("href"));
+  expect(talkUrl.origin + talkUrl.pathname).toBe("https://wa.me/905079581642");
+  expect(talkUrl.searchParams.get("text")).toContain("ornek.com");
 
   const wizard = page.getByRole("link", { name: "Kapsamı adım adım belirle" });
   await expect(wizard).toBeVisible();
