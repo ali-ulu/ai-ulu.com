@@ -408,7 +408,8 @@ export const posts = [
       },
       {
         "p": "ai-ulu'da: İlk görüşme ücretsiz. Kapsam, takvim ve teslim edilecekler yazılı teklifte netleşir; tasarım, kod ve içerik yayında size teslim edilir. Belirli bir sıralama garanti edilmez."
-      }
+      },
+      { "p": "Siteyi kendiniz kurmak yerine yaptırmak isterseniz ve Afyonkarahisar'daysanız [Afyon web tasarım](/afyon-web-tasarim/) sayfasına bakın." }
     ],
     "cta": {
       "text": "İşiniz için hangisi doğru, birlikte bakalım →",
@@ -1047,7 +1048,8 @@ export const posts = [
       },
       {
         "note": "**İkinci bir göz isterseniz:** Sitenizin adresini gönderin, maddeleri telefonda kontrol edip hangisinin sizi en çok tuttuğunu yazalım. Ücretsiz."
-      }
+      },
+      { "p": "Afyonkarahisar'daki siteniz için yenileme düşünüyorsanız kapsamı [Afyon web tasarım](/afyon-web-tasarim/) sayfasında bulabilirsiniz." }
     ],
     "cta": {
       "text": "WhatsApp'tan site adresinizi gönderin →",
@@ -2012,7 +2014,8 @@ export const posts = [
       },
       {
         "note": "**ai-ulu'da:** Kurduğumuz her sitede iletişim bilgileri tutarlı girilir, LocalBusiness işaretlemesi eklenir. Profil açma ve doğrulama sizin adınıza yapılır. Sahiplik sizde kalır."
-      }
+      },
+      { "p": "Profilin yanına bir site de gerekiyorsa ve Afyonkarahisar'daysanız [Afyon web tasarım](/afyon-web-tasarim/) sayfasına bakın." }
     ],
     "cta": {
       "text": "İşletme profilinizi birlikte kontrol edelim →",
@@ -2689,7 +2692,8 @@ export const posts = [
           { "label": "Google İşletme Profili Yardım: İşletme Profilinizi ekleme veya hak talebinde bulunma", "href": "https://support.google.com/business/answer/7091" },
           { "label": "Google Search Central: LocalBusiness yapılandırılmış verisi", "href": "https://developers.google.com/search/docs/appearance/structured-data/local-business" }
         ]
-      }
+      },
+      { "p": "İşletmeniz Afyonkarahisar'daysa [Afyon web tasarım](/afyon-web-tasarim/) sayfasında sitenin kapsamını ve başlangıç fiyatını anlattım." }
     ],
     "cta": {
       "text": "Yerel SEO için teklif isteyin →",
