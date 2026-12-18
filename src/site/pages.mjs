@@ -412,7 +412,7 @@ function contactPageLd(name) {
 // edit both in the same commit.
 const proof = {
   date: "2026-12-17",
-  geoScore: 98,
+  geoScore: 99,
   htmlKb: 8.3,
   cssKb: 9.3,
   jsKb: 4.4,
