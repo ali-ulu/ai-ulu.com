@@ -42,14 +42,18 @@ export const site = {
   // schema. Kept short so it reads the same everywhere.
   ownerTitle: "Web sitesi tasarımcısı ve geliştiricisi",
   knowsAbout: ["Web sitesi tasarımı", "Web uygulamaları", "Arama motoru optimizasyonu", "Yapay zekâ aramalarında görünürlük"],
-  // Only profiles the owner actually owns. LinkedIn, GitHub and Fiverr are the
-  // ones that exist today; adding a dead or foreign profile would misrepresent
-  // the brand.
+  // Profiles of the brand itself (Lara / ai-ulu). They feed the Organization and
+  // ProfessionalService sameAs, which schema.org reads as "this business is also
+  // this page". Only profiles the brand actually owns; a personal account here
+  // would tell search engines the person and the business are one entity.
   sameAs: [
+    "https://www.instagram.com/lara.cinematic/",
+  ],
+  // The owner's personal profiles. They feed the Person sameAs only.
+  ownerSameAs: [
     "https://www.linkedin.com/in/aliulu777/",
     "https://github.com/ali-ulu",
     "https://www.fiverr.com/ali_ulu_",
-    "https://www.instagram.com/lara.cinematic/",
   ],
   // Cloudflare Turnstile site key. Empty = the widget is not rendered and the CSP
   // stays 'self'-only. Set it (and the worker's TURNSTILE_SECRET) to switch on

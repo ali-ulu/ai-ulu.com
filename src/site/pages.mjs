@@ -40,7 +40,7 @@ function personLd() {
     email: site.email,
     worksFor: { "@id": `${site.url}/#organization` },
     knowsAbout: site.knowsAbout,
-    ...(site.sameAs.length ? { sameAs: site.sameAs } : {}),
+    ...(site.ownerSameAs.length ? { sameAs: site.ownerSameAs } : {}),
   };
 }
 
@@ -421,7 +421,7 @@ const proof = {
 
 // A profile link only when the owner actually configured that profile.
 const profileLink = (host, label) => {
-  const href = site.sameAs.find((u) => u.includes(host));
+  const href = [...site.ownerSameAs, ...site.sameAs].find((u) => u.includes(host));
   return href ? `<a href="${href}" rel="noopener me">${label}</a>` : label;
 };
 
