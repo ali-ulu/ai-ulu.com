@@ -174,7 +174,7 @@ export const posts = [
     "description": "ChatGPT, Gemini ya da hazır araçla ücretsiz site kurmak mümkün. Hangi iş için yeter, hangisinde müşteri kaybettirir? Tarafsız bir karşılaştırma.",
     "targetQuery": "yapay zeka ile web sitesi yapılır mı, chatgpt ile web sitesi yapmak, yapay zeka web sitesi oluşturucu",
     "published": "2026-11-11",
-    "updated": "2026-12-14",
+    "updated": "2026-12-18",
     "image": { "alt": "İki ekranda yazılım kodu üzerinde çalışan web geliştiricisi", "width": 480, "height": 270 },
     "related": ["web-sitesi-yaptirmak-istiyorum", "web-sitesi-fiyatlari-2026", "freelance-mi-ajans-mi"],
         "body": [
@@ -389,6 +389,18 @@ export const posts = [
       },
       {
         "p": "Üçünün cevabı \"müşteri, evet, sizi\" ise bir kuruluma ihtiyacınız var. İstanbul'daysanız, ilçenizde aranınca bulunan bir sitenin neleri içerdiğini [İstanbul web tasarım sayfasında](/istanbul-web-tasarim/) görebilirsiniz. \"Var olmak, fark etmez, kimseyi\" ise ücretsiz araçla başlamanız mantıklı. Bütçenizi de büyük işe saklarsınız."
+      },
+      {
+        "h": "Yapay zekâ ile web sitesi yaptırmak isterseniz"
+      },
+      {
+        "p": "Siteyi kendiniz kurmak yerine birine yaptıracaksanız yukarıdaki üç soruyu ona sorun. Alan adı, kod ve içerik kimin adına kayıtlı olacak? Site bir aracın ücretsiz planına bağlı mı kalacak, yoksa başka yere taşınabilecek mi? Yayından sonra bir şey bozulduğunda kime yazacaksınız? Cevapları teklifte yazılı görün."
+      },
+      {
+        "p": "Metni kimin yazacağını da sorun. Google yapay zekâ kullanımını tek başına cezalandırmıyor. Baktığı şey, içeriğin insanlar için yazılıp yazılmadığı ve özgün bir değer taşıyıp taşımadığı."
+      },
+      {
+        "p": "Yapay zekâ aramalarında görünmek için gereken adımları (robots.txt, JavaScript olmadan okunan içerik, yapılandırılmış veri) [yapay zekâ aramalarında görünmek](/blog/yapay-zeka-aramalarinda-gorunmek/) yazısında anlattım. ai-ulu'da kurulan her site bu adımlarla birlikte teslim edilir. Teklif alırken sorulacak soruların tam listesi [web sitesi yaptırmak istiyorum](/blog/web-sitesi-yaptirmak-istiyorum/) rehberinde, bütçe aralıkları [web sitesi fiyatları 2026](/blog/web-sitesi-fiyatlari-2026/) yazısında. Kendi işiniz için kapsamı görmek isterseniz [teklif sihirbazından](/teklif-hesapla/?hizmet=web-tasarim) başlayabilirsiniz."
       },
       {
         "h": "Sık sorulan sorular"
@@ -730,7 +742,7 @@ export const posts = [
     "description": "Müşterileriniz artık ChatGPT ve Gemini'ye de soruyor. Sitenizin yapay zekâ yanıtlarında yer alabilmesi için yapılması gereken 6 teknik adım.",
     "targetQuery": "web sitesi google'da nasıl üst sıralara çıkar, yapay zeka aramalarında görünmek, llms.txt nedir, claudebot nedir, claude-searchbot",
     "published": "2026-11-11",
-    "updated": "2026-12-12",
+    "updated": "2026-12-18",
     "image": { "alt": "Dizüstü bilgisayarda çevrimiçi araştırma yapan kişi", "width": 480, "height": 270 },
     "body": [
       {
@@ -853,6 +865,24 @@ export const posts = [
       },
       {
         "p": "ChatGPT'de görünmek, asistanın sorulan soruya cevap verirken sitenizi kaynak olarak okuyup anması demektir. Bunu satın alamazsınız ve kimse garanti edemez; yapılabilen, yukarıdaki adımlarla sitenizi okunabilir ve tutarlı tutmaktır. ChatGPT'nin işletme profili tarafı ayrı bir kanaldır: [Business Hub nedir](/blog/chatgpt-business-hub-nedir/) yazısına bakın."
+      },
+      {
+        "h": "Markamı ChatGPT'ye nasıl tanıtırım?"
+      },
+      {
+        "p": "ChatGPT cevabını çoğunlukla web sayfalarından kuruyor. Markanızı ona tanıtmanın yolu, okuduğu sayfaları düzgün ve tutarlı tutmak. Kısaca sırası şöyle:"
+      },
+      {
+        "ol": [
+          "ChatGPT'ye şehrinizde bu hizmeti kimin verdiğini, işletmenizin ne yaptığını ve fiyatınızı sorun. Cevap her seferinde değişebilir; birkaç denemede ne anlattığını not edin.",
+          "robots.txt dosyanızın OAI-SearchBot'u engellemediğine bakın.",
+          "Hizmetlerinizi, adresinizi ve telefonunuzu sayfaya düz metin olarak yazın, JavaScript olmadan da görünsün.",
+          "Organization ya da LocalBusiness işaretlemesi ekleyin. İçindeki ad, adres ve telefon sayfada görünenle birebir aynı olsun.",
+          "Bu bilgileri Google İşletme Profili'nde ve sosyal hesaplarınızda da aynen yazın."
+        ]
+      },
+      {
+        "p": "Her adımın ayrıntısı yukarıda. Bunların hiçbiri belirli bir cevapta görünmeyi garanti etmiyor; okunabilir ve tutarlı bir site sizi aday yapar. Sitenizin bugünkü durumunu [ücretsiz site checkup](/checkup/) ile görebilirsiniz."
       },
       {
         "h": "Neler işe yaramaz?"
