@@ -67,7 +67,7 @@ test("the about page is a real page with a Person entity and a byline", () => {
   const person = objects.find((o) => o["@type"] === "Person");
   assert.ok(person, "Person JSON-LD");
   assert.equal(person.name, site.owner);
-  assert.deepEqual(person.sameAs, site.sameAs);
+  assert.deepEqual(person.sameAs, site.ownerSameAs, "the Person carries the owner's personal profiles");
 });
 
 // The visible "Son güncelleme" line was removed at the owner's request; the date

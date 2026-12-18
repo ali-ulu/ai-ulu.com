@@ -40,7 +40,7 @@ function personLd() {
     email: site.email,
     worksFor: { "@id": `${site.url}/#organization` },
     knowsAbout: site.knowsAbout,
-    ...(site.sameAs.length ? { sameAs: site.sameAs } : {}),
+    ...(site.ownerSameAs.length ? { sameAs: site.ownerSameAs } : {}),
   };
 }
 
@@ -421,7 +421,7 @@ const proof = {
 
 // A profile link only when the owner actually configured that profile.
 const profileLink = (host, label) => {
-  const href = site.sameAs.find((u) => u.includes(host));
+  const href = [...site.ownerSameAs, ...site.sameAs].find((u) => u.includes(host));
   return href ? `<a href="${href}" rel="noopener me">${label}</a>` : label;
 };
 
@@ -1746,7 +1746,11 @@ export function renderPage(p) {
   const h1Text = plainText((body.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || "");
   const extra = typeof p.jsonLd === "function" ? p.jsonLd({ h1Text }) : p.jsonLd || [];
   // Organization ships on every page: the identity block is what search engines
-  // and assistants use to recognise the brand before they read the page.
-  const jsonLd = [organizationLd(), webSiteLd(), webPageLd(p.path, { ...p, h1Text }), ...(bc ? [bc] : []), ...extra];
+  // and assistants use to recognise the brand before they read the page. The
+  // founder's Person ships with it, so the owner's personal profiles (which are
+  // not the business's own and stay out of Organization.sameAs) are still on
+  // every page. The about pages already carry the full Person in `extra`.
+  const hasPerson = extra.some((o) => o?.["@type"] === "Person");
+  const jsonLd = [organizationLd(), ...(hasPerson ? [] : [personLd()]), webSiteLd(), webPageLd(p.path, { ...p, h1Text }), ...(bc ? [bc] : []), ...extra];
   return page({ ...p, jsonLd, body });
 }

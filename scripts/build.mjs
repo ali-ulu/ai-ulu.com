@@ -301,11 +301,12 @@ ${feedItems}
 </rss>
 `);
 
+  const allProfiles = [...site.ownerSameAs, ...site.sameAs];
   const profiles = [
-    ["LinkedIn", site.sameAs.find((u) => u.includes("linkedin.com"))],
-    ["GitHub", site.sameAs.find((u) => u.includes("github.com"))],
-    ["Fiverr", site.sameAs.find((u) => u.includes("fiverr.com"))],
-    ["Instagram", site.sameAs.find((u) => u.includes("instagram.com"))],
+    ["LinkedIn", allProfiles.find((u) => u.includes("linkedin.com"))],
+    ["GitHub", allProfiles.find((u) => u.includes("github.com"))],
+    ["Fiverr", allProfiles.find((u) => u.includes("fiverr.com"))],
+    ["Instagram", allProfiles.find((u) => u.includes("instagram.com"))],
   ].filter(([, href]) => href);
 
   // GEO: a plain summary AI assistants can quote.

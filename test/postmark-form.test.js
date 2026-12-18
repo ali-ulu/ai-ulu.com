@@ -151,7 +151,7 @@ test("the footer carries the owner's profiles as labelled icons", async () => {
     assert.ok(html.includes(`aria-label="${s.label}"`), `${s.label} icon is labelled for screen readers`);
   }
   // The identity profiles feed the JSON-LD, so footer and schema cannot drift.
-  for (const href of site.sameAs) {
+  for (const href of [...site.sameAs, ...site.ownerSameAs]) {
     assert.ok(socials.some((s) => s.href === href), `footer shows the configured profile ${href}`);
   }
 });
