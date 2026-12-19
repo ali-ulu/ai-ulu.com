@@ -1,5 +1,6 @@
 // /checkup/: runs the free site test, shows the report on the page and hands the visitor to WhatsApp.
-// A ?site= link re-runs the test, so a report can be shared.
+// A ?site= link opens the result the server saved (up to 14 days old) and says
+// when it was measured; "Yeniden ölç" and a new test from the form measure live.
 const $ = (id) => document.getElementById(id);
 const form = $("ck-form");
 
@@ -66,6 +67,16 @@ function renderGeo(d) {
   $("ck-geo-fix").replaceChildren(...(fixes.length ? fixes.map(geoItem) : [el("li", "", "GEO kontrollerinde düzeltilecek bir şey çıkmadı.")]));
 }
 
+// Measurement time in Istanbul time, written the Turkish way: 19 Aralık 2026, saat 15.48.
+function measuredText(iso) {
+  const d = new Date(iso);
+  if (!iso || Number.isNaN(d.getTime())) return "";
+  const parts = Object.fromEntries(new Intl.DateTimeFormat("tr-TR", {
+    timeZone: "Europe/Istanbul", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+  }).formatToParts(d).map((p) => [p.type, p.value]));
+  return `Ölçüm tarihi: ${parts.day} ${parts.month} ${parts.year}, saat ${parts.hour}.${parts.minute}`;
+}
+
 function render(d) {
   const graded = typeof d.score === "number";
   $("ck-grade").textContent = graded ? d.grade : "?";
@@ -75,6 +86,9 @@ function render(d) {
   $("ck-sum").textContent = graded
     ? `${d.host}: ${SUMMARY[d.grade]}`
     : `${d.host}: bu siteyi otomatik ölçemedim.`;
+  const when = $("ck-when");
+  when.textContent = measuredText(d.measured_at);
+  when.hidden = !when.textContent;
   const basis = $("ck-basis");
   basis.hidden = !d.basis || d.basis.skipped === 0;
   if (d.basis && d.basis.skipped > 0) {
@@ -129,7 +143,7 @@ function render(d) {
   $("ck-out").hidden = false;
 }
 
-async function run(site, name = "") {
+async function run(site, name = "", fresh = true) {
   const btn = form.querySelector("button");
   btn.disabled = true;
   $("ck-status").textContent = "Siteniz ölçülüyor, 10-30 saniye sürebilir…";
@@ -137,6 +151,7 @@ async function run(site, name = "") {
   try {
     const q = new URLSearchParams({ site });
     if (name) q.set("name", name);
+    if (fresh) q.set("fresh", "1");
     const res = await fetch(`/api/checkup?${q}`);
     const data = await res.json();
     if (!res.ok) { $("ck-status").textContent = data.error || "Test yapılamadı."; return; }
@@ -152,6 +167,10 @@ async function run(site, name = "") {
 
 form.addEventListener("submit", (e) => {
   e.preventDefault();
+  run(form.site.value.trim(), form.name.value.trim());
+});
+
+$("ck-rerun").addEventListener("click", () => {
   run(form.site.value.trim(), form.name.value.trim());
 });
 
@@ -191,5 +210,5 @@ const preset = params.get("site");
 if (preset) {
   form.site.value = preset;
   form.name.value = params.get("name") || "";
-  run(preset, form.name.value);
+  run(preset, form.name.value, false);
 }

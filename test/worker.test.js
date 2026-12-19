@@ -10,9 +10,11 @@ function makeDb() {
   const hits = [];
   const botHits = [];
   const events = [];
-  const deleted = { leads: 0, rates: 0, hits: 0, botHits: 0, events: 0 };
+  const checkups = new Map();
+  const deleted = { leads: 0, rates: 0, hits: 0, botHits: 0, events: 0, checkups: 0 };
   const db = {
     leads,
+    checkups,
     rates,
     hits,
     botHits,
@@ -53,6 +55,16 @@ function makeDb() {
             if (existing) existing.views += 1;
             else botHits.push({ day, bot, path, views: 1 });
           }
+          if (sql.includes("INSERT INTO checkup_results")) {
+            const [host, result_json, site_score, geo_score, measured_at] = this._args;
+            checkups.set(host, { host, result_json, site_score, geo_score, measured_at });
+          }
+          if (sql.includes("DELETE FROM checkup_results")) {
+            const [cutoff] = this._args;
+            for (const [host, row] of checkups) {
+              if (row.measured_at < cutoff) { checkups.delete(host); deleted.checkups++; }
+            }
+          }
           if (sql.includes("DELETE FROM leads")) {
             const [cutoff] = this._args;
             for (let i = leads.length - 1; i >= 0; i--) {
@@ -86,6 +98,9 @@ function makeDb() {
           return { success: true };
         },
         async first() {
+          if (sql.includes("FROM checkup_results")) {
+            return checkups.get(this._args[0]) ?? null;
+          }
           if (sql.includes("INSERT INTO rate_limits")) {
             const [ip, now, windowStart] = this._args;
             const cur = rates.get(ip);
@@ -1053,4 +1068,190 @@ test("retention cleanup also prunes old funnel events", async () => {
   await worker.scheduled({}, env);
   assert.equal(env.DB.deleted.events, 1);
   assert.equal(env.DB.events.length, 0);
+});
+
+// ---- Saved checkup results ----
+
+const EXAMPLE_PAGE = `<html><head><title>Example Klinik | Diş Tedavisi</title>
+<meta name="description" content="Example Klinik'te implant, ortodonti ve estetik diş tedavileri. Randevu alın, gülüşünüzü birlikte planlayalım.">
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="canonical" href="https://ornekklinik.com.tr/">
+</head><body><h1>Example Klinik</h1><p>${"Example Klinik implant ve ortodonti hizmeti sunar. ".repeat(40)}</p></body></html>`;
+
+// Serves a small reachable site and counts how many outbound requests the
+// checkup made, so a test can tell a saved answer from a live run.
+async function withSite(fn, { reachable = true } = {}) {
+  const realFetch = globalThis.fetch;
+  const calls = { n: 0 };
+  globalThis.fetch = async (req) => {
+    calls.n += 1;
+    if (!reachable) throw new TypeError("fetch failed");
+    const u = new URL(req.url);
+    if (u.protocol === "http:") return new Response("", { status: 301, headers: { location: `https://${u.hostname}/` } });
+    if (u.pathname === "/") return new Response(EXAMPLE_PAGE, { status: 200 });
+    return new Response("", { status: 404 });
+  };
+  try {
+    return await fn(calls);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+}
+
+const checkupGet = (query, ip = "5.5.5.5") =>
+  new Request(`https://ai-ulu.com/api/checkup?${query}`, { headers: { "cf-connecting-ip": ip } });
+
+test("a live checkup is saved and the shared link then opens the saved result", async () => {
+  await withSite(async (calls) => {
+    const env = makeEnv();
+    const first = await worker.fetch(checkupGet("site=ornekklinik.com.tr&fresh=1"), env);
+    assert.equal(first.status, 200);
+    const live = await first.json();
+    assert.equal(live.cached, false);
+    assert.ok(!Number.isNaN(Date.parse(live.measured_at)));
+    const row = env.DB.checkups.get("ornekklinik.com.tr");
+    assert.ok(row, "a reachable result must be saved");
+    assert.equal(row.site_score, live.score);
+    assert.equal(row.geo_score, live.geo.score);
+    assert.equal(row.measured_at, live.measured_at);
+
+    const before = calls.n;
+    const second = await worker.fetch(checkupGet("site=https://ornekklinik.com.tr/"), env);
+    const saved = await second.json();
+    assert.equal(calls.n, before, "the saved result needs no outbound request");
+    assert.equal(saved.cached, true);
+    assert.equal(saved.measured_at, live.measured_at);
+    assert.equal(saved.score, live.score);
+    assert.equal(saved.geo.score, live.geo.score);
+    assert.deepEqual(saved.checks, live.checks);
+  });
+});
+
+test("fresh=1 measures again even when a saved result exists", async () => {
+  await withSite(async (calls) => {
+    const env = makeEnv();
+    env.DB.checkups.set("ornekklinik.com.tr", {
+      host: "ornekklinik.com.tr", result_json: JSON.stringify({ host: "ornekklinik.com.tr", score: 1 }),
+      site_score: 1, geo_score: 1, measured_at: new Date().toISOString(),
+    });
+    const res = await worker.fetch(checkupGet("site=ornekklinik.com.tr&fresh=1"), env);
+    const data = await res.json();
+    assert.ok(calls.n > 0);
+    assert.equal(data.cached, false);
+    assert.notEqual(data.score, 1);
+    assert.equal(env.DB.checkups.get("ornekklinik.com.tr").site_score, data.score, "the new measurement replaces the old row");
+  });
+});
+
+test("a saved result older than 14 days is measured again", async () => {
+  await withSite(async (calls) => {
+    const env = makeEnv();
+    const old = new Date(Date.now() - 15 * 86400000).toISOString();
+    env.DB.checkups.set("ornekklinik.com.tr", {
+      host: "ornekklinik.com.tr", result_json: JSON.stringify({ host: "ornekklinik.com.tr", score: 1 }),
+      site_score: 1, geo_score: 1, measured_at: old,
+    });
+    const data = await (await worker.fetch(checkupGet("site=ornekklinik.com.tr"), env)).json();
+    assert.ok(calls.n > 0);
+    assert.equal(data.cached, false);
+    assert.ok(env.DB.checkups.get("ornekklinik.com.tr").measured_at > old);
+  });
+});
+
+test("a checkup with a business name is neither read from nor written to the store", async () => {
+  await withSite(async (calls) => {
+    const env = makeEnv();
+    env.DB.checkups.set("ornekklinik.com.tr", {
+      host: "ornekklinik.com.tr", result_json: JSON.stringify({ host: "ornekklinik.com.tr", score: 1 }),
+      site_score: 1, geo_score: 1, measured_at: new Date().toISOString(),
+    });
+    const data = await (await worker.fetch(checkupGet("site=ornekklinik.com.tr&name=Örnek%20Klinik"), env)).json();
+    assert.ok(calls.n > 0, "a named checkup always runs live");
+    assert.equal(data.cached, false);
+    assert.equal(env.DB.checkups.get("ornekklinik.com.tr").site_score, 1, "the saved row is left as it was");
+  });
+});
+
+test("an unreachable site is not saved, so the next open tries again", async () => {
+  await withSite(async () => {
+    const env = makeEnv();
+    const res = await worker.fetch(checkupGet("site=ornekklinik.com.tr"), env);
+    assert.equal(res.status, 200);
+    const data = await res.json();
+    assert.equal(data.reachable, false);
+    assert.equal(env.DB.checkups.size, 0);
+  }, { reachable: false });
+});
+
+test("opening a saved result does not use up the live-test budget", async () => {
+  await withSite(async () => {
+    const env = makeEnv();
+    await worker.fetch(checkupGet("site=ornekklinik.com.tr&fresh=1"), env);
+    const liveCount = env.DB.rates.get("chk:5.5.5.5").submissions;
+    for (let i = 0; i < 5; i += 1) await worker.fetch(checkupGet("site=ornekklinik.com.tr"), env);
+    assert.equal(env.DB.rates.get("chk:5.5.5.5").submissions, liveCount);
+    assert.equal(env.DB.rates.get("ckr:5.5.5.5").submissions, 5);
+  });
+});
+
+test("past the saved-result read budget the request falls back to the live test", async () => {
+  await withSite(async (calls) => {
+    const env = makeEnv();
+    await worker.fetch(checkupGet("site=ornekklinik.com.tr&fresh=1"), env);
+    env.DB.rates.set("ckr:5.5.5.5", { ip: "ckr:5.5.5.5", window_started_at: Date.now(), submissions: 120, updated_at: Date.now() });
+    const before = calls.n;
+    const data = await (await worker.fetch(checkupGet("site=ornekklinik.com.tr"), env)).json();
+    assert.ok(calls.n > before);
+    assert.equal(data.cached, false);
+  });
+});
+
+test("without the checkup_results table the checkup still works live", async () => {
+  await withSite(async () => {
+    const env = makeEnv();
+    const realPrepare = env.DB.prepare.bind(env.DB);
+    env.DB.prepare = (sql) => {
+      if (sql.includes("checkup_results")) throw new Error("D1_ERROR: no such table: checkup_results");
+      return realPrepare(sql);
+    };
+    const realWarn = console.warn;
+    const warned = [];
+    console.warn = (...a) => warned.push(a);
+    try {
+      const res = await worker.fetch(checkupGet("site=ornekklinik.com.tr"), env);
+      assert.equal(res.status, 200);
+      const data = await res.json();
+      assert.equal(typeof data.score, "number");
+      assert.equal(data.cached, false);
+      assert.equal(warned.length, 2, "both the read and the save are logged, neither breaks the answer");
+    } finally {
+      console.warn = realWarn;
+    }
+  });
+});
+
+test("cron deletes saved results older than 14 days and keeps the rest", async () => {
+  const env = makeEnv();
+  const now = Date.now();
+  env.DB.checkups.set("eski.com", { host: "eski.com", result_json: "{}", site_score: 1, geo_score: 1, measured_at: new Date(now - 15 * 86400000).toISOString() });
+  env.DB.checkups.set("yeni.com", { host: "yeni.com", result_json: "{}", site_score: 1, geo_score: 1, measured_at: new Date(now - 86400000).toISOString() });
+  await worker.scheduled({}, env);
+  assert.deepEqual([...env.DB.checkups.keys()], ["yeni.com"]);
+});
+
+test("cron still cleans the other tables when checkup_results does not exist yet", async () => {
+  const env = makeEnv();
+  const realPrepare = env.DB.prepare.bind(env.DB);
+  env.DB.prepare = (sql) => {
+    if (sql.includes("checkup_results")) throw new Error("D1_ERROR: no such table: checkup_results");
+    return realPrepare(sql);
+  };
+  env.DB.leads.push({ id: "old", name: "x", reach: "a@b.com", project_type: "unsure", msg: "", ip: "1.1.1.1", user_agent: "", page: "", created_at: "2000-01-01T00:00:00.000Z" });
+  const realWarn = console.warn;
+  console.warn = () => {};
+  try {
+    await worker.scheduled({}, env);
+  } finally {
+    console.warn = realWarn;
+  }
+  assert.equal(env.DB.leads.length, 0);
 });

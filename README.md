@@ -26,7 +26,31 @@ npm run ping       # submit sitemap URLs to IndexNow (Bing, Yandex)
 npm run geo:audit -- ai-ulu.com --max-pages 8 --out geo-report.html  # score a site for AI search
 npm run geo:audit -- ai-ulu.com --llms-out public/llms.txt --fix-dir .geo-fixes  # generate llms.txt and fix files
 npm run geo:audit -- ai-ulu.com --ua-check --out geo-report.html  # also probe citation-bot UAs
+npm run checkup:warm -- liste.xlsx  # measure a list before outreach; prints each /checkup/?site= link
 ```
+
+## Saved checkup results
+
+`/api/checkup` saves each readable result without a business name in the D1
+table `checkup_results` for 14 days. A `/checkup/?site=` link opens that saved
+result at once and shows when it was measured; "Yeniden ölç", a new test from
+the form, and `fresh=1` always measure live. A result with a business name
+(Google Maps lookup) and a site that could not be read are never saved. Reading
+a saved result has its own budget (120/hour per IP) and does not use the 30
+live tests per hour.
+
+Before sending outreach messages, measure the list once:
+
+```bash
+npm run checkup:warm -- liste.xlsx                    # column "website" (or site/url/web)
+npm run checkup:warm -- liste.xlsx --sheet "Gonderim listesi" --dry-run
+npm run checkup:warm -- siteler.txt --force           # one address per line; measure again
+```
+
+The script measures one site at a time; on the 30-per-hour limit it waits and
+tries again. Apply the table once to an existing database:
+`npx wrangler d1 execute ai-ulu-leads --remote --file=migrations/0003_checkup_results.sql`.
+Until then the checkup keeps working live and nothing is saved.
 
 ## Search engines and AI crawlers
 
@@ -81,6 +105,7 @@ apps/sablonlar/    /sablonlar/ gallery (React, components in src/components/ui)
 src/worker.js      contact form API
 scripts/build.mjs  static site generator
 scripts/geo-audit.mjs  GEO audit (AI search readiness)
+scripts/checkup-warm.mjs  measure a list with /checkup before outreach
 test/              unit tests
 schema.sql         D1 schema (apply once per database)
 ```
@@ -93,8 +118,8 @@ schema.sql         D1 schema (apply once per database)
 3. Push to `main` — CI builds, tests, and deploys.
 
 `wrangler deploy` also registers the daily cron in `wrangler.jsonc`; the
-`scheduled` handler in `src/worker.js` prunes stale rate-limit rows and leads
-older than the retention window. Verify the SPF/DKIM/DMARC records for
+`scheduled` handler in `src/worker.js` prunes stale rate-limit rows, leads
+older than the retention window and saved checkup results older than 14 days. Verify the SPF/DKIM/DMARC records for
 `ai-ulu.com` (see `SECURITY.md`) so `noreply@ai-ulu.com` cannot be spoofed.
 
 `package-lock.json` is committed and CI installs with `npm ci`; do not delete
