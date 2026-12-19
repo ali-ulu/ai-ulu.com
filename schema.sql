@@ -90,3 +90,16 @@ CREATE TABLE IF NOT EXISTS events (
 
 CREATE INDEX IF NOT EXISTS idx_events_day
   ON events(day DESC);
+
+-- Saved /checkup results (see migrations/0003_checkup_results.sql). One row
+-- per host, business site data only, deleted after 14 days by the cron.
+CREATE TABLE IF NOT EXISTS checkup_results (
+  host        TEXT PRIMARY KEY,
+  result_json TEXT NOT NULL,
+  site_score  INTEGER,
+  geo_score   INTEGER,
+  measured_at TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_checkup_results_measured_at
+  ON checkup_results(measured_at);

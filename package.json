@@ -20,6 +20,7 @@
     "geo:audit": "node scripts/geo-audit.mjs",
     "ping": "node scripts/indexnow.mjs",
     "report": "node scripts/report.mjs",
+    "checkup:warm": "node scripts/checkup-warm.mjs",
     "shots:mobile": "node scripts/mobile-shots.mjs"
   },
   "devDependencies": {

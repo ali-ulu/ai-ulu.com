@@ -161,10 +161,60 @@ const checkupRateLimited = (env, ip) => overBudget(env, `chk:${ip}`, HOUR_MS, CH
 const TOKEN_MAX_PER_HOUR = 120;
 const tokenRateLimited = (env, ip) => overBudget(env, `tok:${ip}`, HOUR_MS, TOKEN_MAX_PER_HOUR);
 
+// A shared /checkup/?site= link opens the saved result instead of running the
+// eight-request test again, so a business owner opening the link sees the report
+// at once. 14 days covers the time between sending an outreach message and the
+// reply; past that the site may have changed, so the link measures again. The
+// page always shows when the result was measured and offers a fresh run.
+const CHECKUP_MAX_AGE_DAYS = 14;
+const CHECKUP_MAX_AGE_MS = CHECKUP_MAX_AGE_DAYS * 24 * HOUR_MS;
+// A saved result costs one D1 read and no outbound request, so reading it has
+// its own budget and does not use up the 30 live tests above.
+const CHECKUP_READ_MAX_PER_HOUR = 120;
+const checkupReadRateLimited = (env, ip) => overBudget(env, `ckr:${ip}`, HOUR_MS, CHECKUP_READ_MAX_PER_HOUR);
+
+async function loadCheckup(env, host) {
+  const row = await env.DB.prepare(
+    "SELECT result_json, measured_at FROM checkup_results WHERE host = ?1"
+  ).bind(host).first();
+  if (!row || !row.result_json || !row.measured_at) return null;
+  const age = Date.now() - Date.parse(row.measured_at);
+  if (!(age >= 0 && age < CHECKUP_MAX_AGE_MS)) return null;
+  return { ...JSON.parse(row.result_json), measured_at: row.measured_at, cached: true };
+}
+
+async function saveCheckup(env, result, measuredAt) {
+  await env.DB.prepare(
+    `INSERT INTO checkup_results (host, result_json, site_score, geo_score, measured_at)
+     VALUES (?1, ?2, ?3, ?4, ?5)
+     ON CONFLICT(host) DO UPDATE SET
+       result_json = excluded.result_json,
+       site_score = excluded.site_score,
+       geo_score = excluded.geo_score,
+       measured_at = excluded.measured_at`
+  ).bind(result.host, JSON.stringify(result), result.score, result.geo?.score ?? null, measuredAt).run();
+}
+
 async function handleCheckup(request, env) {
   if (request.method !== "GET") return json({ error: "Yöntem desteklenmiyor." }, 405);
-  const host = parseHost(new URL(request.url).searchParams.get("site"));
+  const params = new URL(request.url).searchParams;
+  const host = parseHost(params.get("site"));
   if (!host) return json({ error: "Geçerli bir site adresi yazın (örnek: siteniz.com)." }, 422);
+  const name = sanitize(params.get("name"), 120);
+  // Only results without a business name are saved: the name adds a Google Maps
+  // lookup, and Places data may not be stored. fresh=1 always measures again.
+  const reusable = !name;
+  if (reusable && params.get("fresh") !== "1") {
+    try {
+      if (!(await checkupReadRateLimited(env, clientIp(request)))) {
+        const saved = await loadCheckup(env, host);
+        if (saved) return json(saved);
+      }
+    } catch (err) {
+      // No table yet (migration not run) or D1 down: measure live as before.
+      console.warn("saved checkup unavailable", err);
+    }
+  }
   let limited;
   try {
     limited = await checkupRateLimited(env, clientIp(request));
@@ -173,14 +223,24 @@ async function handleCheckup(request, env) {
     return json({ error: "Şu anda test yapılamıyor. Lütfen biraz sonra tekrar deneyin." }, 503);
   }
   if (limited) return json({ error: `Bir saatte en fazla ${CHECKUP_MAX_PER_HOUR} test yapılabilir. Lütfen sonra tekrar deneyin.` }, 429);
-  const name = sanitize(new URL(request.url).searchParams.get("name"), 120);
   const data = await collect(host, env, name);
   // Cloudflare answers 530 when the hostname does not resolve: almost always a typo.
   if (!data.page.ok && data.https.status === 530 && data.http.status === 530) {
     return json({ error: `${host} adresi bulunamadı. Yazımı kontrol edin (örnek: siteniz.com).` }, 422);
   }
   const base = evaluate(data);
-  return json({ host, ...base, geo: base.reachable ? evaluateGeo(data) : null });
+  const result = { host, ...base, geo: base.reachable ? evaluateGeo(data) : null };
+  const measuredAt = new Date().toISOString();
+  // A site that could not be read (timeout, firewall) is not kept: the next
+  // open should try again rather than show "ölçülemedi" for two weeks.
+  if (reusable && base.reachable && typeof base.score === "number") {
+    try {
+      await saveCheckup(env, result, measuredAt);
+    } catch (err) {
+      console.warn("checkup result not saved", err);
+    }
+  }
+  return json({ ...result, measured_at: measuredAt, cached: false });
 }
 
 const MAX_BODY_BYTES = 16 * 1024;
@@ -702,6 +762,14 @@ export default {
       ]);
     } catch (err) {
       console.error("retention cleanup failed", err);
+    }
+    // Separate from the batch above: until the 0003 migration runs, this table
+    // does not exist, and its failure must not roll back the other deletes.
+    try {
+      const checkupCutoff = new Date(now - CHECKUP_MAX_AGE_MS).toISOString();
+      await env.DB.prepare("DELETE FROM checkup_results WHERE measured_at < ?1").bind(checkupCutoff).run();
+    } catch (err) {
+      console.warn("checkup result cleanup failed", err);
     }
   },
 };
