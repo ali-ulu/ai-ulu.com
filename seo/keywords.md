@@ -54,6 +54,7 @@ Kaynak: OR = OpenRush (Türkiye, Türkçe), US = Ubersuggest (locId 2792, tr). Z
 | 2026-12-16 | US | trabzon web tasarım | 320 | SD 7, CPC $3,32 | — | Aday |
 | 2026-12-16 | US | tekirdağ web tasarım | 210 | SD 9 | — | Aday (düşük hacim) |
 | 2026-12-16 | US | muğla / manisa / balıkesir web tasarım | 140 / 140 / 140 | SD 16 / 12 / 22 | — | Düşük hacim, hedeflenmedi |
+| 2026-12-22 | Google Suggest | mermer web tasarım / mermer firması web sitesi / doğal taş web sitesi | autocomplete boş (düşük head-hacim) | — | /mermer-web-tasarim/ | Sektör sayfası açıldı: bölgesel (Afyon İscehisar + Ege/Denizli/Diyarbakır) + yüksek biletli; uzun kuyruk + dönüşüm hedefli |
 
 ## Notlar
 
