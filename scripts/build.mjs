@@ -342,6 +342,7 @@ ${feedItems}
 - [Diyarbakır web tasarım](${site.url}/diyarbakir-web-tasarim/): bazalt-mermer, gıda ve turizm işletmeleri için site
 - [Mermer web tasarım](${site.url}/mermer-web-tasarim/): mermer, granit ve doğal taş firmaları için katalog, çok dilli ihracat ve teklif sitesi
 - [Tekstil web tasarım](${site.url}/tekstil-web-tasarim/): tekstil, konfeksiyon ve hazır giyim firmaları için katalog, çok dilli ihracat ve teklif sitesi
+- [Sanayi web tasarım](${site.url}/sanayi-web-tasarim/): sanayi, üretici ve yan sanayi firmaları için teknik katalog, kapasite, sertifika ve teklif sitesi
 - [Alanya web tasarım](${site.url}/alanya-web-tasarim/): otel, tur ve yabancı yerleşikler için çok dilli site
 - [SSS](${site.url}/sss/): fiyat, süre, sahiplik ve görünürlük hakkında en çok sorulan sorular
 - [Gizlilik ve KVKK](${site.url}/gizlilik/)

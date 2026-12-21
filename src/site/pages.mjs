@@ -1027,7 +1027,7 @@ izmir.body = landingBody({
   prose: `<h2>İzmir'de sitenin işi ne?</h2>
     <ul>
       <li><strong>İhracat ve yabancı alıcı:</strong> zeytinyağı, kuru meyve, gıda, tekstil ya da makine; yurt dışındaki alıcı numune istemeden önce siteye bakar. Ürün grupları, üretim kapasitesi, belgeler ve teklif isteme yolu İngilizce sayfada da aynı yerde olmalı.</li>
-      <li><strong>Organize sanayi ve yan sanayi tedarikçileri:</strong> Çiğli, Kemalpaşa ya da serbest bölgedeki firmalara parça veya hizmet veren işletmede satın almacı önce firmayı arar. Faaliyet alanı, makine parkı, belgeler ve yetkili iletişimi güncel olmalı. Firma ölçeği için <a href="/kurumsal-web-tasarim/">kurumsal web tasarım</a> sayfasına bakın.</li>
+      <li><strong>Organize sanayi ve yan sanayi tedarikçileri:</strong> Çiğli, Kemalpaşa ya da serbest bölgedeki firmalara parça veya hizmet veren işletmede satın almacı önce firmayı arar. Faaliyet alanı, makine parkı, belgeler ve yetkili iletişimi güncel olmalı. Firma ölçeği için <a href="/kurumsal-web-tasarim/">kurumsal web tasarım</a> sayfasına bakın. Sanayi sektörünün tamamı için <a href="/sanayi-web-tasarim/">sanayi web tasarım</a> sayfası.</li>
       <li><strong>Sahil turizmi:</strong> Çeşme, Urla, Seferihisar ya da Foça'daki butik otel, pansiyon ve restoranlar için doğrudan rezervasyon talebi WhatsApp'a düşmeli; sezon başlamadan site yayında ve haritada doğru görünmeli. Haritada çıkmama nedenleri <a href="/blog/haritada-gorunmuyor/">bu yazıda</a>.</li>
       <li><strong>Şehir içi hizmet işletmeleri:</strong> Bornova, Karşıyaka, Buca gibi ilçelerden gelen yerel aramalarda sitedeki adres ve telefon, <a href="/blog/google-isletme-profili-nedir/">Google İşletme Profili</a> ile aynı olmalı.</li>
     </ul>
@@ -1165,7 +1165,7 @@ bursa.body = landingBody({
   faq: bursaFaq,
   prose: `<h2>Bursa'da sitenin işi ne?</h2>
     <ul>
-      <li><strong>Otomotiv yan sanayi:</strong> kalıp, plastik, metal ve kablo üreten firmada satın almacı teklif istemeden önce kapasiteye, makine parkına ve kalite belgelerine bakıyor. IATF/ISO gibi belgeler, üretim adedi ve yetkili iletişim tek sayfada okunmalı. Kapsam büyükse <a href="/kurumsal-web-tasarim/">kurumsal web tasarım</a> sayfasına bakın.</li>
+      <li><strong>Otomotiv yan sanayi:</strong> kalıp, plastik, metal ve kablo üreten firmada satın almacı teklif istemeden önce kapasiteye, makine parkına ve kalite belgelerine bakıyor. IATF/ISO gibi belgeler, üretim adedi ve yetkili iletişim tek sayfada okunmalı. Kapsam büyükse <a href="/kurumsal-web-tasarim/">kurumsal web tasarım</a> sayfasına bakın. Sanayi ve yan sanayi sektörünün tamamı için <a href="/sanayi-web-tasarim/">sanayi web tasarım</a> sayfası.</li>
       <li><strong>Tekstil ve havlu:</strong> toptan satışta katalog ve teklif formu yeterli; ürünün kumaşı, gramajı ve ölçüsü yazılmalı. Yurt dışı alıcı için İngilizce sayfa aynı düzende durur. Perakende satılacaksa <a href="/blog/e-ticaret-sitesi-kurmak/">e-ticaret yapısı</a> gerekir. Sektörün tamamı için <a href="/tekstil-web-tasarim/">tekstil web tasarım</a> sayfasına bakın.</li>
       <li><strong>Uludağ ve İznik:</strong> kayak sezonunda konaklama ve tur talebi, İznik'te günübirlik ziyaretçi için yol ve saat bilgisi. Rezervasyon talebi WhatsApp'a düşmeli.</li>
       <li><strong>Şehir içi hizmetler:</strong> Nilüfer, Osmangazi, Yıldırım ilçelerinden gelen aramalarda sitedeki adres ve telefon <a href="/blog/google-isletme-profili-nedir/">Google İşletme Profili</a> ile aynı olmalı. Haritada çıkmama nedenleri <a href="/blog/haritada-gorunmuyor/">bu yazıda</a>.</li>
@@ -1237,7 +1237,7 @@ konya.body = landingBody({
       <li><strong>Mevlana ve şehir turizmi:</strong> konaklama, tur ve restoran için rezervasyon talebi WhatsApp'a düşmeli; haritadaki kayıt siteyle aynı adres ve saati göstermeli. Ayrıntı <a href="/blog/haritada-gorunmuyor/">haritada görünmeme yazısında</a>.</li>
     </ul>
     <h2>Katalog sitesi ile e-ticaret arasındaki fark</h2>
-    <p>Katalogda ürün ve teklif düğmesi vardır, sepet yoktur; toptan satan üretici için doğru yapı budur. Sepet, ödeme ve kargo ancak perakende satışta gerekir. Kapsam büyükse <a href="/kurumsal-web-tasarim/">kurumsal web tasarım</a> sayfasına, tasarım örnekleri için <a href="/sablonlar/">şablonlar sayfasına</a> bakın.</p>
+    <p>Katalogda ürün ve teklif düğmesi vardır, sepet yoktur; toptan satan üretici için doğru yapı budur. Sepet, ödeme ve kargo ancak perakende satışta gerekir. Kapsam büyükse <a href="/kurumsal-web-tasarim/">kurumsal web tasarım</a> sayfasına, tasarım örnekleri için <a href="/sablonlar/">şablonlar sayfasına</a> bakın. Sanayi ve üretici firmalar için sektör sayfası <a href="/sanayi-web-tasarim/">burada</a>.</p>
     ${processHtml}
     <h2>Fiyat</h2>
     <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; makine sayısı, teknik tablolar ve ek diller teklifte ayrı yazılır. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>.</p>`,
@@ -1436,6 +1436,49 @@ tekstil.body = landingBody({
     <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; ürün kataloğu, ek dil ve özel modüller teklifte ayrı yazılır. Piyasa aralıkları <a href="/blog/web-sitesi-fiyatlari-2026/">fiyat rehberinde</a>, teklifi nasıl okuyacağınız <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>.</p>`,
 });
 
+// Sanayi / üretici / yan sanayi sektör sayfası. Mermer ve tekstil ile aynı desen:
+// head-hacim düşük ("sanayi firması web sitesi" autocomplete boş) ama yüksek biletli
+// B2B. Hedef niyet: sanayi/üretici FİRMA site arıyor (fabrika, yan sanayi tedarikçi,
+// imalatçı, OEM), alıcı değil. Farkı: teknik özellik + makine parkı + kalite belgesi
+// + tedarik zinciri (satın almacı) odağı.
+const sanayiFaq = [
+  { q: "Sanayi firması için web sitesi ne kadar?", a: "Tanıtım sitesi 5.000 ₺'den başlar. Teknik ürün kataloğu, çok dilli sayfalar ve teklif/RFQ formu kapsamı büyütür; kesin ücret görüşme sonrası yazılı teklifte kalem kalem yazılır." },
+  { q: "Yan sanayi tedarikçisiyiz, site ne göstermeli?", a: "Makine parkı, üretim kapasitesi, kalite belgesi (IATF, ISO, CE gibi) ve yetkili iletişim tek yerde, satın almacının teklif istemeden önce doğrulayacağı biçimde olmalı." },
+  { q: "Ürün kataloğu nasıl işler?", a: "Teknik özellik, ölçü, malzeme ve tolerans ürün ürün listelenir; alıcının RFQ/teklif ve numune istediği form siteye düşer. Fiyat göstermek zorunda değilsiniz." },
+  { q: "İhracat ve B2B için hangi diller olmalı?", a: "İngilizce tabanda; hedef pazara göre Arapça, Almanca, Fransızca ve Rusça. Aynı ürün tablosu her dilde kendi dilinde gösterilir." },
+  { q: "Mevcut sitemiz var, yenilemek mi güncellemek mi?", a: "Önce ücretsiz site checkup ile mevcut durum ölçülür; rapor ve görüşme ihtiyacın SEO, GEO, katalog veya bakım olup olmadığını netleştirir." },
+];
+
+const sanayi = {
+  slug: "sanayi-web-tasarim",
+  name: "Sanayi web tasarım",
+  area: "TR",
+  faq: sanayiFaq,
+};
+sanayi.body = landingBody({
+  eyebrow: "Sanayi ve üretici firmalar",
+  bluf: "Sanayi, üretici, fabrika ve yan sanayi tedarikçileri için teknik ürün kataloğulu, çok dilli, teklif toplayan web sitesi. Tanıtım siteleri 5.000 ₺'den başlar; katalog, ek dil ve özel modüller teklifte ayrı yazılır.",
+  h1: "Sanayi <em>web tasarım</em>: üretici, fabrika ve tedarikçi firmalar",
+  lead: "Sanayi, imalat ve yan sanayi firmaları, fabrikalar ve tedarikçiler için web sitesi. Tedarik zincirindeki satın almacı ve yurt dışı alıcı, teklif ve numune öncesi firmayı araştırır; site teknik özelliği, kapasiteyi, belgeleri ve teklif yolunu net göstermeli.",
+  wa: "Merhaba, sanayi/üretim firmamız için web sitesi teklifi almak istiyorum. Faaliyetimiz: [üretim / yan sanayi tedarikçi / imalat]. Ürünler ve sektör: .... İhracat yapıyoruz mu: ....",
+  ctaLabel: "Sanayi sitesi için teklif isteyin",
+  faq: sanayiFaq,
+  prose: `<h2>Sanayi ve üretici firmalar için site ne işe yarar?</h2>
+    <p>Sanayide karar veren alıcı — tedarik zincirindeki satın almacı, distribütör, mühendislik veya ürün geliştirme ekibi, ihracatçı — teklif, numune ve tedarikçi onayı öncesi firmayı arar. Site; teknik özelliği, üretimi, kapasiteyi ve belgeleri tek yerde gösterir, RFQ ve numune isteğini WhatsApp veya forma düşürür. Kapsam <a href="/kurumsal-web-tasarim/">kurumsal web tasarım</a> çerçevesinin sanayi sektörüne uyarlanmışıdır.</p>
+    <h2>Sitede ne olur?</h2>
+    <ul>
+      <li><strong>Teknik ürün kataloğu:</strong> ürün ailesi, teknik özellik, ölçü, malzeme ve tolerans. Her üründe "teklif isteyin" düğmesi; fiyat göstermek zorunda değilsiniz.</li>
+      <li><strong>Makine parkı ve kapasite:</strong> üretim hatları, makine envanteri, aylık/yıllık kapasite ve kalite kontrol. Satın almacı kapasiteyi teklif öncesi doğrular.</li>
+      <li><strong>Belge ve kalite:</strong> ISO, IATF, CE gibi sertifikalar, test ve garanti bilgisi. Tedarikçi onayı ve kamu ihalelerinde bu belgeler arlanır.</li>
+      <li><strong>Çok dilli ihracat ve RFQ:</strong> İngilizce tabanda hedef pazar dilleri; metre/koli/adet ve teslim yerini soran teklif formu, bayi ve bayii başvurusu.</li>
+    </ul>
+    <h2>Yan sanayi, tedarik ve ihracat</h2>
+    <p>Otomotiv, havacılık, enerji ve makine yan sanayinde firma bir tedarikçi olarak değerlendirilir. Site; uzmanlık alanını, referans sektörleri, kapasiteyi ve yetkili kişiyi net yazmalı; sınır ötesine satış varsa aynı ürün tablosu İngilizce ve hedef dilde durmalı. Perakende veya yarı toptan satış da planlanıyorsa <a href="/e-ticaret-sitesi/">e-ticaret sitesi</a> kapsamı devreye girer.</p>
+    ${processHtml}
+    <h2>Fiyat</h2>
+    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; teknik katalog, ek dil ve özel modüller teklifte ayrı yazılır. Piyasa aralıkları <a href="/blog/web-sitesi-fiyatlari-2026/">fiyat rehberinde</a>, teklifi nasıl okuyacağınız <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>.</p>`,
+});
+
 const landings = [
   { ...istanbul, title: "İstanbul web tasarım: ilçe ve e-ticaret odaklı site", description: "İstanbul web tasarım: ilçenizde aranınca bulunan, hızlı açılan ve WhatsApp'tan teklif alan web sitesi. Online süreç, tanıtım siteleri 5.000 ₺'den." },
   { ...ankara, title: "Ankara web tasarım: avukat ve klinik siteleri", description: "Ankara web tasarım: avukat, danışman, klinik ve tedarikçiler için güven veren, hızlı web sitesi. Online süreç, tanıtım siteleri 5.000 ₺'den." },
@@ -1454,6 +1497,7 @@ const landings = [
   { ...diyarbakir, title: "Diyarbakır web tasarım: taş, gıda ve turizm siteleri", description: "Diyarbakır web tasarım: mermer ve gıda firmaları, Sur'daki otel ve restoranlar için katalog, teklif ve rezervasyon sitesi. 5.000 ₺'den." },
   { ...mermer, title: "Mermer web tasarım: üretici ve ihracat firmaları", description: "Mermer ve doğal taş firmaları için web sitesi: ürün kataloğu, çok dilli ihracat sayfası, teklif/RFQ formu ve WhatsApp. Tanıtım sitesi 5.000 ₺'den." },
   { ...tekstil, title: "Tekstil web tasarım: üretici ve ihracat firmaları", description: "Tekstil, konfeksiyon ve hazır giyim firmaları için web sitesi: ürün kataloğu, çok dilli ihracat sayfası, teklif/RFQ formu ve WhatsApp. 5.000 ₺'den." },
+  { ...sanayi, title: "Sanayi web tasarım: üretici ve tedarikçi firmalar", description: "Sanayi, üretici ve yan sanayi firmaları için web sitesi: teknik ürün kataloğu, makine parkı ve kapasite, sertifika, teklif/RFQ formu. 5.000 ₺'den." },
 ].map((l) => ({
   path: `/${l.slug}/`,
   file: `${l.slug}/index.html`,
