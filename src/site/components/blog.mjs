@@ -70,6 +70,16 @@ const serviceByPost = {
   "e-ticaret-sitesi-kurmak": ["/e-ticaret-sitesi/", "e-ticaret sitesi kapsamı ve teklifi", "e-ticaret"],
 };
 
+// The free checkup is the low-friction next step for commercially relevant
+// posts that do not already link it in-body. Keep this list tight: only pages
+// where a reader may own (or be about to replace) a site they can measure.
+const checkupByPost = new Set([
+  "web-sitesi-fiyatlari-2026",
+  "web-sitesi-yaptirmak-istiyorum",
+  "haritada-gorunmuyor",
+  "yerel-seo-nedir",
+]);
+
 // Cover art. <picture> lets the browser take WebP and keeps the JPEG as the
 // fallback; the width/height pair reserves the box so the text does not jump.
 // A 480 px cover is never stretched past its own pixels.
@@ -113,6 +123,9 @@ export function postBody(slug) {
   const serviceLink = service
     ? `<p class="bl-service-link">Bu konuyu sitenizde uygulamak istiyorsanız: <a href="${service[0]}">${service[1]}</a> veya <a href="/teklif-hesapla/?hizmet=${service[2]}">teklif sihirbazı</a>.</p>`
     : "";
+  const checkupLink = checkupByPost.has(slug)
+    ? `<p class="bl-checkup-link">Karar vermeden önce mevcut sitenizin teknik ve arama sinyallerini ücretsiz <a href="/checkup/">site checkup</a> aracıyla ölçebilirsiniz.</p>`
+    : "";
   const related = (post.related || []).map(findPost).filter((p) => p && p.slug !== slug);
   const relatedNav = related.length
     ? `<nav class="bl-related" aria-labelledby="bl-related-title">
@@ -149,7 +162,7 @@ export function postBody(slug) {
       </header>
       ${cover}
       <article class="prose bl-post">
-        ${post.body.map(block).join("\n        ")}${serviceLink ? `\n        ${serviceLink}` : ""}
+        ${post.body.map(block).join("\n        ")}${checkupLink ? `\n        ${checkupLink}` : ""}${serviceLink ? `\n        ${serviceLink}` : ""}
         <p class="bl-cta"><a class="btn" href="${waLink(cta.message)}" rel="noopener">${escapeHtml(cta.text)}</a></p>
       </article>${authorBox}${relatedNav ? `\n      ${relatedNav}` : ""}
       <nav class="bl-back" aria-label="Blog">

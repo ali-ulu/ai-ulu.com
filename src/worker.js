@@ -452,6 +452,7 @@ const ALLOWED_EVENTS = new Set([
   "wizard_step",
   "wizard_complete",
   "wa_click",
+  "call_click",
   "lead_submit",
   "checkup_to_wizard",
 ]);

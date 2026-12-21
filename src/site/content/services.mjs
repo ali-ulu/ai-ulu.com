@@ -63,7 +63,7 @@ export const services = [
       ["Aylık çalışma zorunlu mu?", "Hayır. Tek seferlik teknik çalışma veya devam eden takip ayrı kapsamlar olarak teklif edilir."],
       ["Yerel SEO çalışması neleri kapsar?", "Google İşletme Profili, işletme bilgilerinin tutarlılığı, gerçek hizmet bölgeleri, yerel sayfa yapısı ve sitenin yerel arama sinyalleri birlikte incelenir. Harita sıralaması veya belirli bir sıra garanti edilmez."],
     ],
-    related: [["Ücretsiz site checkup", "/checkup/"], ["Kurumsal web tasarım", "/kurumsal-web-tasarim/"], ["GEO / AEO hizmeti", "/geo-hizmeti/"], ["Yerel SEO rehberi", "/blog/yerel-seo-nedir/"], ["Tüm hizmetler", "/hizmetler/"]],
+    related: [["Ücretsiz site checkup", "/checkup/"], ["Kurumsal web tasarım", "/kurumsal-web-tasarim/"], ["GEO / AEO hizmeti", "/geo-hizmeti/"], ["Yerel SEO rehberi", "/blog/yerel-seo-nedir/"], ["Web sitesi bakımı", "/web-sitesi-bakim/"], ["Tüm hizmetler", "/hizmetler/"]],
   },
   {
     slug: "geo-hizmeti",
@@ -97,7 +97,7 @@ export const services = [
       ["llms.txt tek başına yeterli mi?", "Hayır. Bu dosya yardımcı bir içerik özeti olabilir. Tek başına Google sıralaması veya yapay zekâ yanıtlarında görünürlük sağlamaz."],
       ["GEO ile SEO aynı mı?", "Teknik temellerin bir bölümü ortaktır. SEO klasik arama görünürlüğünü; GEO/AEO ise üretken sistemlerin kaynakları bulup anlamasını da kapsayan daha geniş bir hazırlığı ele alır."],
     ],
-    related: [["Ücretsiz GEO checkup", "/checkup/"], ["SEO hizmeti", "/seo-hizmeti/"], ["Çalışmalar", "/calismalar/"], ["Yapay zekâ görünürlüğü yazıları", "/blog/"], ["Tüm hizmetler", "/hizmetler/"]],
+    related: [["Ücretsiz GEO checkup", "/checkup/"], ["SEO hizmeti", "/seo-hizmeti/"], ["Çalışmalar", "/calismalar/"], ["Yapay zekâ görünürlüğü yazıları", "/blog/"], ["Web sitesi bakımı", "/web-sitesi-bakim/"], ["Tüm hizmetler", "/hizmetler/"]],
   },
   {
     slug: "e-ticaret-sitesi",
@@ -125,7 +125,7 @@ export const services = [
       ["Ödeme kuruluşu hesabını kim açar?", "Hesap işletme adına açılır. Başvuru ve teknik entegrasyon kapsamı, seçilen sağlayıcıya göre belirlenir."],
       ["Ürünleri ben ekleyebilir miyim?", "Yönetim paneli bulunan kurulumlarda ürün ve stok yönetimi işletme tarafından yapılabilir. Eğitim ve veri aktarımı kapsamı teklifte belirtilir."],
     ],
-    related: [["Özel web yazılımı", "/ozel-web-yazilimi/"], ["SEO hizmeti", "/seo-hizmeti/"], ["E-ticaret kurulum rehberi", "/blog/e-ticaret-sitesi-kurmak/"], ["Kurumsal web tasarım", "/kurumsal-web-tasarim/"], ["Tüm hizmetler", "/hizmetler/"]],
+    related: [["Özel web yazılımı", "/ozel-web-yazilimi/"], ["SEO hizmeti", "/seo-hizmeti/"], ["E-ticaret kurulum rehberi", "/blog/e-ticaret-sitesi-kurmak/"], ["Kurumsal web tasarım", "/kurumsal-web-tasarim/"], ["Web sitesi bakımı", "/web-sitesi-bakim/"], ["Tüm hizmetler", "/hizmetler/"]],
   },
   {
     slug: "ozel-web-yazilimi",
@@ -171,7 +171,7 @@ export const services = [
       ["Kaynak kodu teslim edilir mi?", "Kod ve erişim devri, proje kapsamı ve teklif içinde açıkça belirtilir. Teslim koşulları işe başlamadan yazılı netleştirilir."],
       ["Mobil uygulama da geliştiriyor musunuz?", "Bu hizmet mobil uyumlu web uygulamalarına odaklanır. Native mobil uygulama ayrı bir kapsamdır."],
     ],
-    related: [["E-ticaret sitesi", "/e-ticaret-sitesi/"], ["Kurumsal web tasarım", "/kurumsal-web-tasarim/"], ["Çalışmalar", "/calismalar/"], ["Tüm hizmetler", "/hizmetler/"]],
+    related: [["E-ticaret sitesi", "/e-ticaret-sitesi/"], ["Kurumsal web tasarım", "/kurumsal-web-tasarim/"], ["Çalışmalar", "/calismalar/"], ["Web sitesi bakımı", "/web-sitesi-bakim/"], ["Tüm hizmetler", "/hizmetler/"]],
   },
   {
     slug: "web-sitesi-bakim",

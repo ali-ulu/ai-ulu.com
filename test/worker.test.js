@@ -1062,6 +1062,19 @@ test("hit endpoint records allowed anonymous funnel events and strips unsafe met
   assert.equal(env.DB.events[1].meta, "", "unsafe meta containing free text/email must be stripped");
 });
 
+test("hit endpoint accepts call_click funnel events", async () => {
+  const env = makeEnv();
+  await worker.fetch(new Request("https://ai-ulu.com/api/hit", {
+    method: "POST",
+    headers: { "content-type": "application/json", "cf-connecting-ip": "9.9.9.9" },
+    body: JSON.stringify({ event: "call_click", path: "/iletisim/", meta: "source=link" }),
+  }), env);
+  assert.equal(env.DB.events.length, 1);
+  assert.equal(env.DB.events[0].event, "call_click");
+  assert.equal(env.DB.events[0].count, 1);
+  assert.equal(env.DB.events[0].meta, "source=link");
+});
+
 test("retention cleanup also prunes old funnel events", async () => {
   const env = makeEnv();
   env.DB.events.push({ day: "2000-01-01", event: "wizard_start", path: "/teklif-hesapla/", meta: "", count: 3 });
