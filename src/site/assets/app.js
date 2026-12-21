@@ -53,11 +53,14 @@
     if (document.readyState === "complete") send();
     else addEventListener("load", send, { once: true });
 
-    // Anonymous aggregate counter for WhatsApp CTA clicks (no personal data).
+    // Anonymous aggregate counter for WhatsApp and phone CTA clicks (no
+    // personal data). tel: clicks matter too: desktop visitors call instead of
+    // messaging, and that intent was previously invisible.
     document.addEventListener("click", (e) => {
-      const link = e.target?.closest?.('a[href^="https://wa.me/"]');
+      const link = e.target?.closest?.('a[href^="https://wa.me/"], a[href^="tel:"]');
       if (!link) return;
-      const evBody = JSON.stringify({ event: "wa_click", path: location.pathname, meta: "source=link" });
+      const event = (link.getAttribute("href") || "").startsWith("tel:") ? "call_click" : "wa_click";
+      const evBody = JSON.stringify({ event, path: location.pathname, meta: "source=link" });
       if (!navigator.sendBeacon?.("/api/hit", new Blob([evBody], { type: "application/json" }))) {
         fetch("/api/hit", { method: "POST", headers: { "content-type": "application/json" }, body: evBody, keepalive: true }).catch(() => {});
       }
