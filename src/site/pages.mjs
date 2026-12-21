@@ -660,7 +660,7 @@ const afyonBody = () => `<section class="s">
     <h2>Afyon'daki işletmeler için hangi web sitesi?</h2>
     <p>Her işletmenin müşterisi aynı şeyi aramaz. Bu nedenle tasarıma başlamadan önce müşterinin sizi nasıl bulduğunu, hangi bilgiyi görmek istediğini ve nasıl iletişime geçtiğini belirleriz.</p>
     <ul>
-      <li><strong>Mermer, doğal taş ve üretim:</strong> İscehisar ve Afyonkarahisar merkezdeki üreticiler için ürün ve uygulama fotoğrafları, ebat veya teknik özellikler, üretim kapasitesi ve alıcıların proje bazlı teklif isteyebileceği katalog yapısı.</li>
+      <li><strong>Mermer, doğal taş ve üretim:</strong> İscehisar ve Afyonkarahisar merkezdeki üreticiler için ürün ve uygulama fotoğrafları, ebat veya teknik özellikler, üretim kapasitesi ve alıcıların proje bazlı teklif isteyebileceği katalog yapısı. Mermer sektörü için hazırladığımız ayrı sayfa <a href="/mermer-web-tasarim/">burada</a>.</li>
       <li><strong>Gıda, tarım ve hayvancılık:</strong> sucuk, kaymak, lokum gibi yöresel ürünler ve tarım ürünleri için ürün grupları, üretim ve kalite bilgileri, dağıtım bölgeleri, bayi veya toptan alıcı iletişim formu.</li>
       <li><strong>Termal turizm, otel ve konaklama:</strong> Sandıklı, Gazlıgöl ve çevresindeki termal tesisler ile oteller için oda ve tesis bilgileri, konum, hizmetler, fotoğraflar ve rezervasyon talebine giden açık bir yol.</li>
       <li><strong>Mağaza ve yerel hizmet işletmeleri:</strong> hizmet listesi, çalışma saatleri, konum, sık sorulan sorular ve tek dokunuşla arama veya WhatsApp.</li>
@@ -1332,7 +1332,7 @@ diyarbakir.body = landingBody({
   faq: diyarbakirFaq,
   prose: `<h2>Diyarbakır'da sitenin işi ne?</h2>
     <ul>
-      <li><strong>Bazalt, mermer ve doğal taş:</strong> taş cinsi, yüzey işlemi, ebat ve kalınlık her ürünün yanında yazar; uygulama fotoğrafları alıcının taşı yerinde görmesini sağlar. Teklif formu metraj ve teslim yerini baştan sorar.</li>
+      <li><strong>Bazalt, mermer ve doğal taş:</strong> taş cinsi, yüzey işlemi, ebat ve kalınlık her ürünün yanında yazar; uygulama fotoğrafları alıcının taşı yerinde görmesini sağlar. Teklif formu metraj ve teslim yerini baştan sorar. Taş sektörünün tamamı için <a href="/mermer-web-tasarim/">mermer web tasarım</a> sayfasına bakın.</li>
       <li><strong>Tarım ve gıda:</strong> bakliyat, tahıl ya da yöresel ürün satan firmada ürün grubu, paketleme seçenekleri, asgari sipariş ve bayi başvurusu tek yerde durur.</li>
       <li><strong>Sur ve turizm:</strong> Diyarbakır Kalesi ve Hevsel Bahçeleri UNESCO Dünya Mirası listesinde. Çevredeki butik otel, kahvaltı salonu ve restoran için konum, çalışma saati, menü ve rezervasyon isteği ilk ekranda olmalı.</li>
       <li><strong>Sağlık ve eğitim:</strong> klinik, diş hekimi ya da kurs çevre illerden de aranır; uzmanlık, adres ve randevu yolu sade yazılır. Mesleğin reklam kurallarının izin vermediği iddia siteye girmez.</li>
@@ -1352,6 +1352,48 @@ diyarbakir.body = landingBody({
     <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; katalog büyüklüğü, ek diller ve rezervasyon akışı teklifte ayrı yazılır; bu işlerde süre de ayrıca belirlenir. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>, piyasa aralıkları <a href="/blog/web-sitesi-fiyatlari-2026/">2026 fiyat rehberinde</a>.</p>`,
 });
 
+// Mermer / doğal taş sektör sayfası. "mermer web sitesi" head-term'i autocomplete'te
+// boş (düşük hacim) ama bölgesel ve yüksek biletli: ocak, işleme tesisi ve ihracatçı
+// firmalar için katalog + çok dilli + teklif toplayan site. Hedef niyet: mermer
+// FIRMASI site arıyor, mermer ALICISI değil.
+const mermerFaq = [
+  { q: "Mermer firması için web sitesi ne kadar?", a: "Tanıtım sitesi 5.000 ₺'den başlar. Ürün kataloğu, çok dilli sayfalar ve teklif/RFQ formu kapsamı büyütür; kesin ücret görüşme sonrası yazılı teklifte kalem kalem yazılır." },
+  { q: "İhracat yapıyoruz, hangi diller olmalı?", a: "Hedef pazara göre İngilizce tabanda; Arapça, Almanca, Rusça ve Fransızca eklenir. Ürün adı, ölçü ve teknik özellik her dilde aynı doğrulukta gösterilir." },
+  { q: "Ürün kataloğu nasıl işler?", a: "Taş cinsi, ok/ka, kalınlık, yüzey işlemi, ebat ve stok ürün ürün listelenir; alıcının metraj ve teslim yerini sorduğu teklif formu siteye düşer. Güncelleme yöntemi teklifte belirlenir." },
+  { q: "Ocak ve işleme tesisi için site farklı mı?", a: "Evet. Kapasite, üretim hattı, belge ve sevk bilgisi öne çıkar; alıcı proje bazlı teklif ister. Bu kapsam teklifte ayrıca yazılır." },
+  { q: "Mevcut sitemiz var, yenilemek mi güncellemek mi?", a: "Önce ücretsiz site checkup ile mevcut durum ölçülür; rapor ve görüşme ihtiyacın SEO, GEO, katalog veya bakım olup olmadığını netleştirir." },
+];
+
+const mermer = {
+  slug: "mermer-web-tasarim",
+  name: "Mermer web tasarım",
+  area: "TR",
+  faq: mermerFaq,
+};
+mermer.body = landingBody({
+  eyebrow: "Mermer ve doğal taş",
+  bluf: "Mermer, granit, travertin ve doğal taş işleyen ocak, işleme tesisi ve üreticiler için ürün kataloğulu, çok dilli, teklif toplayan web sitesi. Tanıtım siteleri 5.000 ₺'den başlar; katalog ve ek diller teklifte ayrı yazılır.",
+  h1: "Mermer <em>web tasarım</em>: üretici, işleme ve ihracat firmaları",
+  lead: "Mermer, granit, travertin, oniks ve doğal taş işleyen ocak, işleme tesisi ve üreticiler için web sitesi. Yurt içi alıcı ve ihracatçı firmayı teklif öncesi araştırır; site ürünü, tonajı, belgeleri ve teklif yolunu net göstermeli.",
+  wa: "Merhaba, mermer/doğal taş firmamız için web sitesi teklifi almak istiyorum. Faaliyetimiz: [ocak / işleme / ihracat]. Ürünler: .... İhracat yapıyoruz mı: ....",
+  ctaLabel: "Mermer sitesi için teklif isteyin",
+  faq: mermerFaq,
+  prose: `<h2>Mermer ve doğal taş firmaları için site ne işe yarar?</h2>
+    <p>Mermer, granit, travertin ve doğal taşta karar veren alıcı — mimar, müteahhit, distribütör veya ihracatçı — teklif öncesi firmayı arar ve inceler. Site; taş cinsini, ürünten ürüne ebat ve yüzey işlemini, kapasiteyi ve belgeleri tek yerde gösterir, teklif isteğini WhatsApp veya forma düşürür. Kapsam <a href="/kurumsal-web-tasarim/">kurumsal web tasarım</a> çerçevesinin mermer sektörüne uyarlanmışıdır.</p>
+    <h2>Sitede ne olur?</h2>
+    <ul>
+      <li><strong>Ürün kataloğu:</strong> taş cinsi, ok/ka, kalınlık, yüzey işlemi (zımpara, lazer, antiquo, brush) ebat ve stok. Her ürünün yanına uygulama fotoğrafı; alıcı taşı yerinde görmeden de karşılaştırma yapabilir.</li>
+      <li><strong>Çok dilli ihracat sayfası:</strong> İngilizce tabanda Arapça, Almanca, Rusça ve Fransızca. Ürün adı, ölçü ve teknik özellik her dilde aynı doğrulukta.</li>
+      <li><strong>Teklif / RFQ:</strong> metraj, kalınlık ve teslim yerini baştan soran form; talep WhatsApp'a düşer. İhracatta incoterm ve sevk bilgisi sorulabilir.</li>
+      <li><strong>Belge ve kapasite:</strong> sertifika, laboratuvar değeri, üretim kapasitesi ve sevk bilgisi; büyük alıcı ve kamu ihalesi bu veriyi arar.</li>
+    </ul>
+    <h2>İhracat yapıyorsanız</h2>
+    <p>Yurt dışı alıcı hedef pazarın dilinde arar, yerel alıcı Türkçe. İki taraf da aynı sitede ürün, ölçü ve teklif bulmalı. Ek diller ve katalog kapsamı teklifte ayrı kalem yazılır; süreç <a href="/teklif-hesapla/?hizmet=web-tasarim">teklif sihirbazında</a> netleşir, mevcut sitenizin durumunu <a href="/checkup/">ücretsiz checkup</a> ile ölçebilirsiniz.</p>
+    ${processHtml}
+    <h2>Fiyat</h2>
+    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; ürün kataloğu, ek dil ve özel modüller teklifte ayrı yazılır. Piyasa aralıkları <a href="/blog/web-sitesi-fiyatlari-2026/">fiyat rehberinde</a>, teklifi nasıl okuyacağınız <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>.</p>`,
+});
+
 const landings = [
   { ...istanbul, title: "İstanbul web tasarım: ilçe ve e-ticaret odaklı site", description: "İstanbul web tasarım: ilçenizde aranınca bulunan, hızlı açılan ve WhatsApp'tan teklif alan web sitesi. Online süreç, tanıtım siteleri 5.000 ₺'den." },
   { ...ankara, title: "Ankara web tasarım: avukat ve klinik siteleri", description: "Ankara web tasarım: avukat, danışman, klinik ve tedarikçiler için güven veren, hızlı web sitesi. Online süreç, tanıtım siteleri 5.000 ₺'den." },
@@ -1368,6 +1410,7 @@ const landings = [
   { ...eskisehir, title: "Eskişehir web tasarım: kafe, kurs ve küçük işletmeler", description: "Eskişehir web tasarım: kafe, kurs ve küçük işletmeler için telefonda hızlı açılan, WhatsApp'a bağlı tek sayfa site. 5.000 ₺'den." },
   { ...denizli, title: "Denizli web tasarım: tekstil ve otel siteleri", description: "Denizli web tasarım: havlu tekstili ihracatçıları ve Pamukkale otelleri için çok dilli katalog ve rezervasyon sitesi. 5.000 ₺'den." },
   { ...diyarbakir, title: "Diyarbakır web tasarım: taş, gıda ve turizm siteleri", description: "Diyarbakır web tasarım: mermer ve gıda firmaları, Sur'daki otel ve restoranlar için katalog, teklif ve rezervasyon sitesi. 5.000 ₺'den." },
+  { ...mermer, title: "Mermer web tasarım: üretici ve ihracat firmaları", description: "Mermer ve doğal taş firmaları için web sitesi: ürün kataloğu, çok dilli ihracat sayfası, teklif/RFQ formu ve WhatsApp. Tanıtım sitesi 5.000 ₺'den." },
 ].map((l) => ({
   path: `/${l.slug}/`,
   file: `${l.slug}/index.html`,
