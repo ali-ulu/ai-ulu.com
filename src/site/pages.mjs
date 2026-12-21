@@ -1204,7 +1204,7 @@ adana.body = landingBody({
       <li><strong>Şehir içi hizmetler:</strong> Seyhan, Yüreğir, Çukurova ve Sarıçam ilçelerinden gelen aramalarda adres ve telefon <a href="/blog/google-isletme-profili-nedir/">Google İşletme Profili</a> ile aynı olmalı. Haritada çıkmama nedenleri <a href="/blog/haritada-gorunmuyor/">bu yazıda</a>.</li>
     </ul>
     <h2>Tarımda site ne kazandırır?</h2>
-    <p>Ürünü ve üreticiyi arayan alıcı çoğu zaman ilk kez sizi duyuyor. Bu yüzden site bir doğrulama aracı: kim olduğunuz, ne ürettiğiniz, hangi dönemde sevk ettiğiniz ve nasıl ulaşılacağı tek sayfada net olmalı. Ürün sayısı arttıkça katalog yapısı gerekir. Online satış düşünüyorsanız <a href="/blog/e-ticaret-sitesi-kurmak/">e-ticaret yazısına</a> bakın.</p>
+    <p>Ürünü ve üreticiyi arayan alıcı çoğu zaman ilk kez sizi duyuyor. Bu yüzden site bir doğrulama aracı: kim olduğunuz, ne ürettiğiniz, hangi dönemde sevk ettiğiniz ve nasıl ulaşılacağı tek sayfada net olmalı. Ürün sayısı arttıkça katalog yapısı gerekir. Tarım sektörünün tamamı için <a href="/tarim-web-tasarim/">tarım web tasarım</a> sayfasına bakın. Online satış düşünüyorsanız <a href="/blog/e-ticaret-sitesi-kurmak/">e-ticaret yazısına</a> bakın.</p>
     ${processHtml}
     <h2>Fiyat</h2>
     <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; ek diller ve katalog büyüklüğü teklifte ayrı yazılır. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>, piyasa aralıkları <a href="/blog/web-sitesi-fiyatlari-2026/">2026 fiyat rehberinde</a>.</p>`,
@@ -1231,7 +1231,7 @@ konya.body = landingBody({
   faq: konyaFaq,
   prose: `<h2>Konya'da sitenin işi ne?</h2>
     <ul>
-      <li><strong>Tarım makineleri:</strong> mibzer, gübre serpme, balya ve sulama ekipmanı üreten firmada her makine kendi sayfasında, teknik tabloyla durmalı: kapasite, güç, ölçü, kullanım alanı. Alıcı iki modeli karşılaştırabilsin diye ölçüler aynı düzende yazılır.</li>
+      <li><strong>Tarım makineleri:</strong> mibzer, gübre serpme, balya ve sulama ekipmanı üreten firmada her makine kendi sayfasında, teknik tabloyla durmalı: kapasite, güç, ölçü, kullanım alanı. Alıcı iki modeli karşılaştırabilsin diye ölçüler aynı düzende yazılır. Tarım sektörünün tamamı için <a href="/tarim-web-tasarim/">tarım web tasarım</a> sayfasına bakın.</li>
       <li><strong>Yurt dışı satış:</strong> İngilizce katalog, yetkili bölge listesi ve bayi başvuru formu. Gelen talep e-postanıza düşer. Yayınlanan bilgi yalnızca sizin verdiğinizdir.</li>
       <li><strong>Gıda ve un sanayi:</strong> ürün grubu, kapasite, belge ve toptan teklif yolu. Perakende satış hedefleniyorsa <a href="/blog/e-ticaret-sitesi-kurmak/">e-ticaret yapısı</a> gerekir.</li>
       <li><strong>Mevlana ve şehir turizmi:</strong> konaklama, tur ve restoran için rezervasyon talebi WhatsApp'a düşmeli; haritadaki kayıt siteyle aynı adres ve saati göstermeli. Ayrıntı <a href="/blog/haritada-gorunmuyor/">haritada görünmeme yazısında</a>.</li>
@@ -1479,6 +1479,48 @@ sanayi.body = landingBody({
     <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; teknik katalog, ek dil ve özel modüller teklifte ayrı yazılır. Piyasa aralıkları <a href="/blog/web-sitesi-fiyatlari-2026/">fiyat rehberinde</a>, teklifi nasıl okuyacağınız <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>.</p>`,
 });
 
+// Tarım sektör sayfası. Mermer/tekstil/sanayi ile aynı desen: head-hacim düşük
+// ("tarım firması web sitesi" autocomplete boş) ama Konya/Çukurova'da gerçek talep.
+// Hedef niyet: tarım FIRMASI site arıyor — tarım makinesi/ekipman üreticisi, zirai
+// girdi firması (tohum/gübre/ilaç/sulama) ve tarım ürünleri üretici/tüccarı/ihracatçısı.
+const tarimFaq = [
+  { q: "Tarım firması için web sitesi ne kadar?", a: "Tanıtım sitesi 5.000 ₺'den başlar. Teknik katalog, çok dilli sayfalar ve teklif/bayi formu kapsamı büyütür; kesin ücret görüşme sonrası yazılı teklifte kalem kalem yazılır." },
+  { q: "Tarım makinesi üretiyoruz, site ne göstermeli?", a: "Her makine kendi sayfasında teknik tabloyla durmalı: kapasite, güç, ölçü ve kullanım alanı. Alıcı iki modeli karşılaştırabilsin diye ölçüler aynı düzende yazılır; servis ve yedek parça yolu da belirtilir." },
+  { q: "Tarım ürünü üretiyor veya ihraç ediyoruz?", a: "Ürün grubu, hasat dönemi, paketleme ve sevkiyat bilgisi öne çıkar. Toptan teklif formu ve WhatsApp yeterli; ihracatta İngilizce ve hedef pazar dili aynı düzende durur." },
+  { q: "Zirai girdi firmasıyız (tohum, gübre, ilaç, sulama)?", a: "Kayıt ve sertifika bilgisi, kullanım dönemi ve dozu, bayi başvuru formu siteye girer. Ürün bilgileri resmî kayıtlarla tutarlı olmalı; etik dışı iddia ve vaatlerden kaçınılır." },
+  { q: "Mevcut sitemiz var, yenilemek mi güncellemek mi?", a: "Önce ücretsiz site checkup ile mevcut durum ölçülür; rapor ve görüşme ihtiyacın SEO, GEO, katalog veya bakım olup olmadığını netleştirir." },
+];
+
+const tarim = {
+  slug: "tarim-web-tasarim",
+  name: "Tarım web tasarım",
+  area: "TR",
+  faq: tarimFaq,
+};
+tarim.body = landingBody({
+  eyebrow: "Tarım ve tarım makinesi",
+  bluf: "Tarım makinesi ve ekipman üreticileri, zirai girdi firmaları ve tarım ürünleri üreticileri için teknik kataloglu, çok dilli, teklif toplayan web sitesi. Tanıtım siteleri 5.000 ₺'den başlar; katalog ve ek diller teklifte ayrı yazılır.",
+  h1: "Tarım <em>web tasarım</em>: makine, zirai girdi ve ürün firmaları",
+  lead: "Tarım makinesi ve ekipman üreten firmalar, tohum-gübre-ilaç-sulama gibi zirai girdi sağlayanlar ve tarım ürünleri üreten, tüccarlık yapan ya da ihraç eden işletmeler için web sitesi. Toptancı, bayi ve ihracatçı alıcı, teklif ve numune öncesi firmayı araştırır; site ürünü, kapasiteyi, sezonu ve teklif yolunu net göstermeli.",
+  wa: "Merhaba, tarım firmamız için web sitesi teklifi almak istiyorum. Faaliyetimiz: [tarım makinesi / zirai girdi / tarım ürünü]. Ürünler: .... İhracat yapıyoruz mu: ....",
+  ctaLabel: "Tarım sitesi için teklif isteyin",
+  faq: tarimFaq,
+  prose: `<h2>Tarım firmaları için site ne işe yarar?</h2>
+    <p>Tarımda alıcı — toptancı, bayi, çiftçi, tüccar veya ihracatçı — teklif ve numune öncesi firmayı arar. Satış mevsimseldir; ürün, hasat dönemi ve servis bilgisi doğru yerde durmazsa alıcı başka firmaya döner. Site; ürünü, kapasiteyi, sezonu ve teklif yolunu tek yerde gösterir, teklif ve bayi isteğini WhatsApp veya forma düşürür. Kapsam <a href="/kurumsal-web-tasarim/">kurumsal web tasarım</a> çerçevesinin tarım sektörüne uyarlanmışıdır.</p>
+    <h2>Sitede ne olur?</h2>
+    <ul>
+      <li><strong>Tarım makinesi ve ekipman:</strong> her makine kendi sayfasında teknik tabloyla — kapasite, güç, ölçü, kullanım alanı; servis ve yedek parça yolu. Alıcı modelleri karşılaştırabilsin diye ölçüler aynı düzende yazılır.</li>
+      <li><strong>Zirai girdiler:</strong> tohum, gübre, zirai ilaç ve sulama sistemlerinde kayıt/sertifika bilgisi, kullanım dönemi ve dozu, bayi başvuru formu. Ürün bilgileri resmî kayıtlarla tutarlı olur.</li>
+      <li><strong>Tarım ürünleri:</strong> ürün grubu, hasat dönemi, paketleme ve sevkiyat bilgisi öne çıkar. Toptan teklif formu ve WhatsApp yeterli; fiyat göstermek zorunda değilsiniz.</li>
+      <li><strong>Çok dilli ihracat ve RFQ:</strong> İngilizce tabanda hedef pazar dilleri; ürün, adet ve teslim yerini soran teklif formu, bayi ve distributor başvurusu.</li>
+    </ul>
+    <h2>Makine, girdi veya ürün?</h2>
+    <p>Üçü de doğru yapıya farklı ihtiyaçla bağlanır: makinede teknik tablo ve servis, girdide kayıt/sertifika ve sezonluk bayi ağı, üründe hasat-sevkiyat ve toptan teklif. Hangisinin geçerli olduğu kapsam görüşmesinde netleşir; online perakende de planlanıyorsa <a href="/e-ticaret-sitesi/">e-ticaret sitesi</a> devreye girer.</p>
+    ${processHtml}
+    <h2>Fiyat</h2>
+    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; makine sayısı, teknik tablolar ve ek diller teklifte ayrı yazılır. Piyasa aralıkları <a href="/blog/web-sitesi-fiyatlari-2026/">fiyat rehberinde</a>, teklifi nasıl okuyacağınız <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>.</p>`,
+});
+
 const landings = [
   { ...istanbul, title: "İstanbul web tasarım: ilçe ve e-ticaret odaklı site", description: "İstanbul web tasarım: ilçenizde aranınca bulunan, hızlı açılan ve WhatsApp'tan teklif alan web sitesi. Online süreç, tanıtım siteleri 5.000 ₺'den." },
   { ...ankara, title: "Ankara web tasarım: avukat ve klinik siteleri", description: "Ankara web tasarım: avukat, danışman, klinik ve tedarikçiler için güven veren, hızlı web sitesi. Online süreç, tanıtım siteleri 5.000 ₺'den." },
@@ -1498,6 +1540,7 @@ const landings = [
   { ...mermer, title: "Mermer web tasarım: üretici ve ihracat firmaları", description: "Mermer ve doğal taş firmaları için web sitesi: ürün kataloğu, çok dilli ihracat sayfası, teklif/RFQ formu ve WhatsApp. Tanıtım sitesi 5.000 ₺'den." },
   { ...tekstil, title: "Tekstil web tasarım: üretici ve ihracat firmaları", description: "Tekstil, konfeksiyon ve hazır giyim firmaları için web sitesi: ürün kataloğu, çok dilli ihracat sayfası, teklif/RFQ formu ve WhatsApp. 5.000 ₺'den." },
   { ...sanayi, title: "Sanayi web tasarım: üretici ve tedarikçi firmalar", description: "Sanayi, üretici ve yan sanayi firmaları için web sitesi: teknik ürün kataloğu, makine parkı ve kapasite, sertifika, teklif/RFQ formu. 5.000 ₺'den." },
+  { ...tarim, title: "Tarım web tasarım: makine, girdi ve ürün firmaları", description: "Tarım firmaları için web sitesi: tarım makinesi kataloğu, zirai girdi ve ürün bilgisi, hasat-sevkiyat, teklif/bayi formu ve çok dilli ihracat. 5.000 ₺'den." },
 ].map((l) => ({
   path: `/${l.slug}/`,
   file: `${l.slug}/index.html`,
