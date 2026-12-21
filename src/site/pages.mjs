@@ -1166,7 +1166,7 @@ bursa.body = landingBody({
   prose: `<h2>Bursa'da sitenin işi ne?</h2>
     <ul>
       <li><strong>Otomotiv yan sanayi:</strong> kalıp, plastik, metal ve kablo üreten firmada satın almacı teklif istemeden önce kapasiteye, makine parkına ve kalite belgelerine bakıyor. IATF/ISO gibi belgeler, üretim adedi ve yetkili iletişim tek sayfada okunmalı. Kapsam büyükse <a href="/kurumsal-web-tasarim/">kurumsal web tasarım</a> sayfasına bakın.</li>
-      <li><strong>Tekstil ve havlu:</strong> toptan satışta katalog ve teklif formu yeterli; ürünün kumaşı, gramajı ve ölçüsü yazılmalı. Yurt dışı alıcı için İngilizce sayfa aynı düzende durur. Perakende satılacaksa <a href="/blog/e-ticaret-sitesi-kurmak/">e-ticaret yapısı</a> gerekir.</li>
+      <li><strong>Tekstil ve havlu:</strong> toptan satışta katalog ve teklif formu yeterli; ürünün kumaşı, gramajı ve ölçüsü yazılmalı. Yurt dışı alıcı için İngilizce sayfa aynı düzende durur. Perakende satılacaksa <a href="/blog/e-ticaret-sitesi-kurmak/">e-ticaret yapısı</a> gerekir. Sektörün tamamı için <a href="/tekstil-web-tasarim/">tekstil web tasarım</a> sayfasına bakın.</li>
       <li><strong>Uludağ ve İznik:</strong> kayak sezonunda konaklama ve tur talebi, İznik'te günübirlik ziyaretçi için yol ve saat bilgisi. Rezervasyon talebi WhatsApp'a düşmeli.</li>
       <li><strong>Şehir içi hizmetler:</strong> Nilüfer, Osmangazi, Yıldırım ilçelerinden gelen aramalarda sitedeki adres ve telefon <a href="/blog/google-isletme-profili-nedir/">Google İşletme Profili</a> ile aynı olmalı. Haritada çıkmama nedenleri <a href="/blog/haritada-gorunmuyor/">bu yazıda</a>.</li>
     </ul>
@@ -1200,7 +1200,7 @@ adana.body = landingBody({
     <ul>
       <li><strong>Tarım ve tarım ürünleri:</strong> pamuk, narenciye, mısır ve sebze üreticisi ya da tüccarı için ürün grubu, hasat dönemi, paketleme ve sevkiyat bilgisi öne çıkar. Toptan alıcı numune istemeden önce bunları okuyor. Teklif formu ve WhatsApp yeterli.</li>
       <li><strong>Gıda işletmeleri:</strong> üretim, soğuk zincir ve belge bilgisi. Yurt dışına satış varsa İngilizce ve Arapça sayfa. Menü ve şube bilgisi restoranlar için.</li>
-      <li><strong>Tekstil ve makine:</strong> ürün kataloğu ve teklif düğmesi. Fiyat göstermek zorunlu değil, ürün ölçüsü ve kapasite yazılmalı. Kapsam büyükse <a href="/kurumsal-web-tasarim/">kurumsal web tasarım</a> sayfasına bakın.</li>
+      <li><strong>Tekstil ve makine:</strong> ürün kataloğu ve teklif düğmesi. Fiyat göstermek zorunlu değil, ürün ölçüsü ve kapasite yazılmalı. Tekstil sektörü için <a href="/tekstil-web-tasarim/">tekstil web tasarım</a> sayfasına bakın. Kapsam büyükse <a href="/kurumsal-web-tasarim/">kurumsal web tasarım</a> sayfasına bakın.</li>
       <li><strong>Şehir içi hizmetler:</strong> Seyhan, Yüreğir, Çukurova ve Sarıçam ilçelerinden gelen aramalarda adres ve telefon <a href="/blog/google-isletme-profili-nedir/">Google İşletme Profili</a> ile aynı olmalı. Haritada çıkmama nedenleri <a href="/blog/haritada-gorunmuyor/">bu yazıda</a>.</li>
     </ul>
     <h2>Tarımda site ne kazandırır?</h2>
@@ -1303,7 +1303,7 @@ denizli.body = landingBody({
       <li><strong>Şehir içi hizmetler:</strong> Merkezefendi ve Pamukkale ilçelerinden gelen aramalarda adres ve telefon <a href="/blog/google-isletme-profili-nedir/">Google İşletme Profili</a> ile aynı olmalı.</li>
     </ul>
     <h2>İhracatçı tekstil firması için site</h2>
-    <p>Yurt dışı alıcı için site bir güven kontrolü: firma bilgisi, üretim kapasitesi, belgeler ve iletişim. Ürün sayısı arttıkça kategori ve ürün sayfaları gerekir. Her üründe teklif düğmesi olur. Online perakende satış düşünüyorsanız <a href="/blog/e-ticaret-sitesi-kurmak/">e-ticaret yazısına</a> bakın.</p>
+    <p>Yurt dışı alıcı için site bir güven kontrolü: firma bilgisi, üretim kapasitesi, belgeler ve iletişim. Ürün sayısı arttıkça kategori ve ürün sayfaları gerekir. Her üründe teklif düğmesi olur. Tekstil sektörünün tamamı için <a href="/tekstil-web-tasarim/">tekstil web tasarım</a> sayfasına bakın. Online perakende satış düşünüyorsanız <a href="/blog/e-ticaret-sitesi-kurmak/">e-ticaret yazısına</a> bakın.</p>
     ${processHtml}
     <h2>Fiyat</h2>
     <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; ek diller, ürün sayısı ve rezervasyon modülü teklifte ayrı yazılır. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>, piyasa aralıkları <a href="/blog/web-sitesi-fiyatlari-2026/">2026 fiyat rehberinde</a>.</p>`,
@@ -1394,6 +1394,48 @@ mermer.body = landingBody({
     <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; ürün kataloğu, ek dil ve özel modüller teklifte ayrı yazılır. Piyasa aralıkları <a href="/blog/web-sitesi-fiyatlari-2026/">fiyat rehberinde</a>, teklifi nasıl okuyacağınız <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>.</p>`,
 });
 
+// Tekstil / konfeksiyon / hazır giyim sektör sayfası. Mermer ile aynı mantık:
+// head-hacim düşük ("tekstil firması web sitesi" autocomplete boş) ama bölgesel +
+// yüksek biletli B2B/ihracat. Hedef niyet: tekstil FIRMASI site arıyor (üretici,
+// konfeksiyon, hazır giyim, havlu/ev tekstili, dokuma), alıcı değil.
+const tekstilFaq = [
+  { q: "Tekstil firması için web sitesi ne kadar?", a: "Tanıtım sitesi 5.000 ₺'den başlar. Ürün kataloğu, çok dilli sayfalar ve teklif/RFQ formu kapsamı büyütür; kesin ücret görüşme sonrası yazılı teklifte kalem kalem yazılır." },
+  { q: "İhracat yapıyoruz, hangi diller olmalı?", a: "Hedef pazara göre İngilizce tabanda; Arapça, Almanca, Fransızca ve Rusça eklenir. Kumaş adı, gramaj, ölçü ve teknik özellik her dilde aynı doğrulukta gösterilir." },
+  { q: "Ürün kataloğu nasıl işler?", a: "Kumaş/ürün türü, gramaj, eni, ölçü, renk ve minimum sipariş adedi (MOQ) ürün ürün listelenir; alıcının numune ve teklif istediği form siteye düşer. Fotoğraf ve ölçü tablosu en çok işe yarayan kısımdır." },
+  { q: "Toptan mı perakende mi satıyoruz?", a: "Toptan satışta katalog ve teklif formu yeterli, fiyat göstermek zorunda değilsiniz. Perakende hedefliyorsanız ürün, sepet, ödeme ve kargo gerekir; ayrıntı e-ticaret sayfasında." },
+  { q: "Mevcut sitemiz var, yenilemek mi güncellemek mi?", a: "Önce ücretsiz site checkup ile mevcut durum ölçülür; rapor ve görüşme ihtiyacın SEO, GEO, katalog veya bakım olup olmadığını netleştirir." },
+];
+
+const tekstil = {
+  slug: "tekstil-web-tasarim",
+  name: "Tekstil web tasarım",
+  area: "TR",
+  faq: tekstilFaq,
+};
+tekstil.body = landingBody({
+  eyebrow: "Tekstil ve konfeksiyon",
+  bluf: "Tekstil, konfeksiyon, hazır giyim ve ev tekstili firmaları için ürün kataloğulu, çok dilli, teklif toplayan web sitesi. Tanıtım siteleri 5.000 ₺'den başlar; katalog ve ek diller teklifte ayrı yazılır.",
+  h1: "Tekstil <em>web tasarım</em>: üretici, konfeksiyon ve ihracat firmaları",
+  lead: "Tekstil, konfeksiyon, hazır giyim, havlu ve ev tekstili üreten firmalar ile dokuma ve örme işletmeleri için web sitesi. Yurt içi toptancı ve yurt dışı alıcı firmayı teklif öncesi araştırır; site kumaşı, gramajı, ölçüsü ve teklif yolunu net göstermeli.",
+  wa: "Merhaba, tekstil firmamız için web sitesi teklifi almak istiyorum. Faaliyetimiz: [üretim / konfeksiyon / hazır giyim / havlu]. Ürünler: .... İhracat yapıyoruz mu: ....",
+  ctaLabel: "Tekstil sitesi için teklif isteyin",
+  faq: tekstilFaq,
+  prose: `<h2>Tekstil ve konfeksiyon firmaları için site ne işe yarar?</h2>
+    <p>Tekstilde karar veren alıcı — toptancı, distribütör, markanın ürün geliştirme ekibi veya ihracatçı — teklif ve numune öncesi firmayı arar. Site; kumaş ve ürün çeşidini, gramaj ve ölçüyü, renk ve MOQ'yu, kapasiteyi ve belgeleri tek yerde gösterir, teklif ve numune isteğini WhatsApp veya forma düşürür. Kapsam <a href="/kurumsal-web-tasarim/">kurumsal web tasarım</a> çerçevesinin tekstil sektörüne uyarlanmışıdır.</p>
+    <h2>Sitede ne olur?</h2>
+    <ul>
+      <li><strong>Ürün kataloğu:</strong> kumaş/ürün türü, gramaj, eni, ölçü, renk ve minimum sipariş adedi (MOQ). Her ürünün yanına fotoğraf ve ölçü tablosu; alıcı numunesini görmeden de karşılaştırma yapabilir.</li>
+      <li><strong>Çok dilli ihracat sayfası:</strong> İngilizce tabanda Arapça, Almanca, Fransızca ve Rusça. Kumaş adı, gramaj ve teknik özellik her dilde aynı doğrulukta.</li>
+      <li><strong>Teklif / numune (RFQ):</strong> ürün, metre/koli adedi ve teslim yerini baştan soran form; talep WhatsApp'a düşer. İhracatta numune kargo ve incoterm bilgisi sorulabilir.</li>
+      <li><strong>Belge ve kapasite:</strong> sertifikalar, üretim kapasitesi, sevkiyat ve referanslar; büyük alıcı ve markalar bu veriyi arar.</li>
+    </ul>
+    <h2>Toptan mı, perakende mi?</h2>
+    <p>Toptan satıyorsanız katalog ve teklif formu yeterli; fiyat göstermek zorunda değilsiniz. Perakendeye de satış hedefliyorsanız ürün, sepet, ödeme ve kargo gerekir — o zaman <a href="/e-ticaret-sitesi/">e-ticaret sitesi</a> kapsamı devreye girer. İkisi birlikte de yürüyebilir.</p>
+    ${processHtml}
+    <h2>Fiyat</h2>
+    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; ürün kataloğu, ek dil ve özel modüller teklifte ayrı yazılır. Piyasa aralıkları <a href="/blog/web-sitesi-fiyatlari-2026/">fiyat rehberinde</a>, teklifi nasıl okuyacağınız <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>.</p>`,
+});
+
 const landings = [
   { ...istanbul, title: "İstanbul web tasarım: ilçe ve e-ticaret odaklı site", description: "İstanbul web tasarım: ilçenizde aranınca bulunan, hızlı açılan ve WhatsApp'tan teklif alan web sitesi. Online süreç, tanıtım siteleri 5.000 ₺'den." },
   { ...ankara, title: "Ankara web tasarım: avukat ve klinik siteleri", description: "Ankara web tasarım: avukat, danışman, klinik ve tedarikçiler için güven veren, hızlı web sitesi. Online süreç, tanıtım siteleri 5.000 ₺'den." },
@@ -1411,6 +1453,7 @@ const landings = [
   { ...denizli, title: "Denizli web tasarım: tekstil ve otel siteleri", description: "Denizli web tasarım: havlu tekstili ihracatçıları ve Pamukkale otelleri için çok dilli katalog ve rezervasyon sitesi. 5.000 ₺'den." },
   { ...diyarbakir, title: "Diyarbakır web tasarım: taş, gıda ve turizm siteleri", description: "Diyarbakır web tasarım: mermer ve gıda firmaları, Sur'daki otel ve restoranlar için katalog, teklif ve rezervasyon sitesi. 5.000 ₺'den." },
   { ...mermer, title: "Mermer web tasarım: üretici ve ihracat firmaları", description: "Mermer ve doğal taş firmaları için web sitesi: ürün kataloğu, çok dilli ihracat sayfası, teklif/RFQ formu ve WhatsApp. Tanıtım sitesi 5.000 ₺'den." },
+  { ...tekstil, title: "Tekstil web tasarım: üretici ve ihracat firmaları", description: "Tekstil, konfeksiyon ve hazır giyim firmaları için web sitesi: ürün kataloğu, çok dilli ihracat sayfası, teklif/RFQ formu ve WhatsApp. 5.000 ₺'den." },
 ].map((l) => ({
   path: `/${l.slug}/`,
   file: `${l.slug}/index.html`,
