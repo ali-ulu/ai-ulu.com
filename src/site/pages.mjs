@@ -375,7 +375,9 @@ function aboutPageLd(name = `Hakkında · ${site.name}`) {
 
 // Google reads a page about one person as a ProfilePage and uses mainEntity to
 // tie the page to that Person. The about page is the author page for every
-// byline on the site, so it publishes both nodes with the same @id.
+// byline on the site, so it publishes both nodes with the same @id. ProfilePage
+// requires dateModified as a full ISO 8601 datetime with a timezone, not a bare
+// date, so Search Console does not reject the value.
 function profilePageLd(name, path = "/hakkimizda/", lang = site.lang) {
   const url = `${site.url}${path}`;
   return {
@@ -388,7 +390,7 @@ function profilePageLd(name, path = "/hakkimizda/", lang = site.lang) {
     isPartOf: { "@id": `${site.url}/#website` },
     about: { "@id": `${site.url}/hakkimizda/#ali-ulu` },
     mainEntity: { "@id": `${site.url}/hakkimizda/#ali-ulu` },
-    dateModified: site.updated,
+    dateModified: `${site.updated}T00:00:00+03:00`,
   };
 }
 
@@ -632,7 +634,8 @@ const afyonFaq = [
   { q: "Google'da Afyon aramalarında üst sıralara çıkar mısınız?", a: "Belirli bir sıra garanti edilmez. Teknik SEO, sayfa içeriği, Google İşletme Profili bilgilerinin tutarlılığı ve işletmenin gerçek yerel görünürlüğü birlikte ele alınır. Yapılan işler ve ölçüm yöntemi teklifte netleştirilir." },
   { q: "Mevcut web sitemi yenileyebilir misiniz?", a: "Evet. Önce mevcut sayfaları, mobil kullanımı, açılış hızını, Google görünürlüğünü ve iletişim akışını incelerim. İşe yarayan içerik ve URL'leri koruyarak yenileme kapsamını belirleriz." },
   { q: "Site ve alan adı kimin adına olur?", a: "Alan adı ve gerekli hesaplar sizin adınıza açılır. Ödeme tamamlandığında üzerinde anlaşılan tasarım, kod ve içerik teslim edilir. Sürekli bakım veya üçüncü taraf abonelikleri varsa teklif içinde ayrıca belirtilir." },
-  { q: "Afyon dışındaki ilçelerden veya şehirlerden çalışabilir miyiz?", a: "Evet. Afyonkarahisar merkez ve ilçelerindeki işletmelerle telefon veya görüntülü görüşmeyle çalışabiliriz. Diğer şehirlerde de süreç online yürür." },
+  { q: "Afyon dışındaki ilçelerden veya şehirlerden çalışabilir miyiz?", a: "Evet. Sandıklı, Bolvadin, Dinar, Emirdağ, Sinanpaşa, Çay, İscehisar ve Sultandağı dâhil Afyonkarahisar'ın tüm ilçelerindeki işletmelerle telefon veya görüntülü görüşmeyle çalışabiliriz. Diğer şehirlerde de süreç online yürür." },
+  { q: "Afyonkarahisar'da yüz yüze görüşme yapıyor musunuz?", a: "Evet. Afyonkarahisar merkezdeki işletmelerle yüz yüze görüşme yapabiliriz; ilçelerde ve diğer şehirlerde süreç telefon veya görüntülü görüşmeyle ilerler. İlk görüşme ücretsizdir." },
 ];
 
 const afyonServiceLd = () => ({
@@ -657,12 +660,23 @@ const afyonBody = () => `<section class="s">
     <h2>Afyon'daki işletmeler için hangi web sitesi?</h2>
     <p>Her işletmenin müşterisi aynı şeyi aramaz. Bu nedenle tasarıma başlamadan önce müşterinin sizi nasıl bulduğunu, hangi bilgiyi görmek istediğini ve nasıl iletişime geçtiğini belirleriz.</p>
     <ul>
-      <li><strong>Mermer, doğal taş ve üretim:</strong> ürün ve uygulama fotoğrafları, ebat veya teknik özellikler, üretim kapasitesi ve alıcıların proje bazlı teklif isteyebileceği katalog yapısı.</li>
-      <li><strong>Gıda, tarım ve hayvancılık:</strong> ürün grupları, üretim ve kalite bilgileri, dağıtım bölgeleri, bayi veya toptan alıcı iletişim formu.</li>
-      <li><strong>Termal turizm, otel ve konaklama:</strong> oda ve tesis bilgileri, konum, hizmetler, fotoğraflar ve rezervasyon talebine giden açık bir yol.</li>
+      <li><strong>Mermer, doğal taş ve üretim:</strong> İscehisar ve Afyonkarahisar merkezdeki üreticiler için ürün ve uygulama fotoğrafları, ebat veya teknik özellikler, üretim kapasitesi ve alıcıların proje bazlı teklif isteyebileceği katalog yapısı.</li>
+      <li><strong>Gıda, tarım ve hayvancılık:</strong> sucuk, kaymak, lokum gibi yöresel ürünler ve tarım ürünleri için ürün grupları, üretim ve kalite bilgileri, dağıtım bölgeleri, bayi veya toptan alıcı iletişim formu.</li>
+      <li><strong>Termal turizm, otel ve konaklama:</strong> Sandıklı, Gazlıgöl ve çevresindeki termal tesisler ile oteller için oda ve tesis bilgileri, konum, hizmetler, fotoğraflar ve rezervasyon talebine giden açık bir yol.</li>
       <li><strong>Mağaza ve yerel hizmet işletmeleri:</strong> hizmet listesi, çalışma saatleri, konum, sık sorulan sorular ve tek dokunuşla arama veya WhatsApp.</li>
       <li><strong>Profesyonel hizmetler:</strong> uzmanlık alanları, çalışma süreci, güven veren açıklamalar ve nitelikli başvuru formu.</li>
     </ul>
+    <h2>Afyonkarahisar merkez ve ilçelerde web tasarım</h2>
+    <p>Afyonkarahisar merkezde yüz yüze görüşerek çalışıyorum. Sandıklı, Bolvadin, Dinar, Emirdağ, Sinanpaşa, Çay, İscehisar ve Sultandağı'ndaki işletmelerle telefon veya görüntülü görüşmeyle aynı süreç yürür: ihtiyaç görüşmesi, yazılı teklif, canlı önizleme ve yayın sonrası destek. Yerel işletmeler için Google İşletme Profili bilgilerinin siteyle tutarlı olması, hizmet metninde ilçe ve hizmet adının açıkça geçmesi, telefon ve WhatsApp'ın tek dokunuşta ulaşılabilir olması özellikle önemlidir.</p>
+    <h2>Afyon web tasarım hizmetine neler dâhil?</h2>
+    <ul>
+      <li><strong>Mobil öncelikli özgün tasarım:</strong> şablon kopyası değil, işletmenizin hizmetlerine ve müşteri kitlesine göre sayfa düzeni.</li>
+      <li><strong>Metin ve fotoğraf yerleşimi:</strong> hizmetlerinizi arayan müşterinin anlayacağı başlıklar, açıklamalar ve sayfa yapısı.</li>
+      <li><strong>Google ve yapay zekâ taraması:</strong> hızlı açılan sayfalar, doğru başlık ve meta açıklamaları, yapılandırılmış veri ve site haritası.</li>
+      <li><strong>Talep toplama:</strong> WhatsApp, tıklanabilir telefon, teklif formu ve gerekiyorsa ürün kataloğu veya rezervasyon akışı.</li>
+      <li><strong>Yayın ve teslim:</strong> alan adı ve hesaplar sizin adınıza açılır; tanıtım sitesi en fazla 3 günde yayına girer.</li>
+    </ul>
+    <p>Paketlerin kapsamını ve başlangıç fiyatlarını <a href="/#paketler">ana sayfadaki paketler</a> bölümünde görebilir, işletmenize hangi kapsamın uyduğunu görüşmede netleştirebiliriz.</p>
     <h2>Site ziyaretçisini nasıl talebe dönüştürür?</h2>
     <p>Ziyaretçi ilk ekranda ne sunduğunuzu anlamalı; ürün veya hizmet ayrıntılarına ulaşmalı; fiyat, randevu ya da teklif için ne yapacağını görmeli.</p>
     <ul>
@@ -698,6 +712,7 @@ const afyonBody = () => `<section class="s">
       <li><strong>Kurumsal tanıtım ve hizmet sayfaları:</strong> <a href="/kurumsal-web-tasarim/">kurumsal web tasarım</a>.</li>
       <li><strong>Ürünleri internetten satmak:</strong> <a href="/e-ticaret-sitesi/">e-ticaret sitesi</a>.</li>
       <li><strong>Google ve yerel arama görünürlüğü:</strong> <a href="/seo-hizmeti/">SEO hizmeti</a>.</li>
+      <li><strong>Yapay zekâ aramalarında görünürlük:</strong> <a href="/geo-hizmeti/">GEO / AEO hizmeti</a>.</li>
       <li><strong>Mevcut sitenin teknik durumunu görmek:</strong> <a href="/checkup/">ücretsiz site checkup</a>.</li>
     </ul>
     <h2>Afyon web tasarım teklifi alın</h2>
@@ -1583,8 +1598,8 @@ export const pages = [
   {
     path: "/afyon-web-tasarim/",
     file: "afyon-web-tasarim/index.html",
-    title: "Afyonkarahisar web tasarım: web sitesi 5.000 ₺'den",
-    description: "Afyon web tasarım: Afyonkarahisar web tasarım arayan işletmeler için web sitesi. Tanıtım siteleri 5.000 ₺'den başlar, yazılı teklif 24 saat içinde.",
+    title: "Afyon web tasarım: web sitesi 5.000 ₺'den",
+    description: "Afyon web tasarım: Afyonkarahisar'daki işletmeler için müşteri getiren web sitesi. 5.000 ₺'den başlar, 3 günde yayında; yazılı teklif 24 saatte.",
     jsonLd: [afyonServiceLd(), faqLd(afyonFaq)],
     crumbs: [{ href: "/", label: "Ana sayfa" }, { href: "/afyon-web-tasarim/", label: "Afyon web tasarım" }],
     body: afyonBody,

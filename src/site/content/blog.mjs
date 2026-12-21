@@ -1256,11 +1256,11 @@ export const posts = [
   {
     "slug": "chatgpt-business-hub-nedir",
     "title": "ChatGPT Business Hub nedir, ne işe yarar? İşletme rehberi",
-    "metaTitle": "ChatGPT Business Hub nedir, ne işe yarar? (2026)",
+    "metaTitle": "ChatGPT Business Hub nedir? İşletme profili (2026)",
     "description": "ChatGPT Business Hub, işletmenin ChatGPT'deki profilini yönettiği arayüz. Türkiye'den kim kullanabilir, ChatGPT Business'tan farkı ne, neyi garanti etmez?",
     "targetQuery": "ChatGPT Business Hub, ChatGPT Business Hub nedir, ChatGPT işletme profili, Google İşletme Profili alternatifi",
     "published": "2026-11-12",
-    "updated": "2026-11-29",
+    "updated": "2026-12-21",
     "image": { "alt": "Mağaza tezgâhındaki bilgisayarda işletme işlemlerini yürüten esnaf", "width": 960, "height": 540 },
     "related": [
       "chatgpt-business-hub-kurulumu",
@@ -1406,6 +1406,9 @@ export const posts = [
         "note": "**ai-ulu'da:** Web sitenizin arama motorları ve yapay zekâ asistanları tarafından doğru okunabilmesi için teknik yapı, içerik ve işletme bilgilerini birlikte değerlendirebiliriz. Belirli bir platformda görünürlük veya sıralama garantisi vermiyoruz."
       },
       {
+        "p": "Profil talebi onaylansa bile işletmenin ChatGPT yanıtlarında kaynak olarak görünmesi ayrı bir iştir: sitenizin yapay zekâ tarayıcılarına açık olması, hizmetlerinizi açıkça anlatması ve yapılandırılmış verinin doğru olması gerekir. Sitenizin bu maddelerdeki durumunu [ücretsiz site checkup](/checkup/) ile görebilir, eksiklerin kapsamını [GEO / AEO hizmetinde](/geo-hizmeti/) inceleyebilirsiniz. Adımların özeti [yapay zekâ aramalarında görünmek](/blog/yapay-zeka-aramalarinda-gorunmek/) yazısında."
+      },
+      {
         "h": "Resmî kaynaklar"
       },
       {
@@ -1437,11 +1440,11 @@ export const posts = [
   {
     "slug": "chatgpt-business-hub-kurulumu",
     "title": "ChatGPT Business Hub kurulumu: adım adım kayıt ve profil talebi",
-    "metaTitle": "ChatGPT Business Hub kaydı ve kurulumu (2026)",
+    "metaTitle": "ChatGPT Business Hub kurulumu: adım adım kayıt",
     "description": "ChatGPT Business Hub'a nasıl kayıt olunur? Profil talebi, alan adı ve Persona doğrulaması ile onay sonrası yapılacaklar adım adım.",
     "targetQuery": "ChatGPT Business Hub kurulumu, ChatGPT işletme profili nasıl oluşturulur, ChatGPT business hub kayıt, ChatGPT işletme kaydı",
     "published": "2026-11-29",
-    "updated": "2026-11-29",
+    "updated": "2026-12-21",
     "image": { "alt": "Not defteri ve dizüstü bilgisayarla işletme profilini hazırlayan girişimci", "width": 960, "height": 540 },
     "related": [
       "chatgpt-business-hub-nedir",
@@ -1566,6 +1569,9 @@ export const posts = [
         "note": "**ai-ulu'da:** Profil talebini sizin adınıza yapamayız. Sahiplik ve Persona doğrulaması işletme sahibinin kendi hesabından yürür. Yaptığımız iş, profilin dayandığı siteyi makinelerin okuyabildiği hâle getirmek: hızlı sayfalar, açık hizmet metinleri, doğru yapılandırılmış veri. Belirli bir platformda görünürlük garantisi vermiyoruz."
       },
       {
+        "p": "Kurulum tamamlandıktan sonra sitenizin durumunu görmek için [ücretsiz site checkup](/checkup/) aracını kullanabilirsiniz. Hangi eksiklerin öncelikli olduğunu ve kapsamını [GEO / AEO hizmetinde](/geo-hizmeti/), bağlantı adımlarını [ChatGPT Business Hub nedir?](/blog/chatgpt-business-hub-nedir/) yazısında bulabilirsiniz."
+      },
+      {
         "h": "Resmî kaynaklar"
       },
       {
@@ -1597,7 +1603,7 @@ export const posts = [
     "description": "ChatGPT Business koltuk sayısına göre ücretli, Enterprise ayrı sözleşmeyle satılır, Business Hub profili ücretsizdir. Hangisi size lazım, karşılaştırdık.",
     "targetQuery": "ChatGPT Business Hub ücretli mi, ChatGPT Business Hub fiyat, ChatGPT Business ile Business Hub farkı",
     "published": "2026-11-29",
-    "updated": "2026-12-08",
+    "updated": "2026-12-21",
     "image": { "alt": "Hesap makinesiyle iki farklı hizmet teklifini karşılaştıran kişi", "width": 960, "height": 540 },
     "related": [
       "chatgpt-business-hub-nedir",
@@ -1689,6 +1695,9 @@ export const posts = [
       },
       {
         "note": "**ai-ulu'da:** Web sitenizin yapay zekâ asistanları tarafından okunabilir olup olmadığını ölçüyoruz. Profil talebini sizin adınıza yapamayız. Ücretsiz görüşmede kapsamı konuşur, 24 saat içinde yazılı teklif göndeririz. Görünürlük garantisi vermiyoruz."
+      },
+      {
+        "p": "Profil talebi ücretsiz olsa da işletmenin ChatGPT yanıtlarında kaynak olarak görünmesi için sitenizin erişilebilir ve okunabilir olması gerekir. Mevcut durumu [ücretsiz site checkup](/checkup/) ile görebilir, düzeltme kapsamını [GEO / AEO hizmetinde](/geo-hizmeti/) inceleyebilirsiniz. Kurulum adımları [ChatGPT Business Hub kurulumu](/blog/chatgpt-business-hub-kurulumu/) yazısında."
       },
       {
         "h": "Resmî kaynaklar"

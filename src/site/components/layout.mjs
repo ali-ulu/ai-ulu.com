@@ -8,10 +8,19 @@ import { escapeHtml } from "../lib/html.mjs";
 export const ENTER_SCRIPT = 'document.documentElement.classList.add("m-enter")';
 
 // Speculation Rules: prefetch same-origin pages when a link is hovered or
-// pressed, so the next page arrives from cache. API paths are left alone. The
-// build hashes this exact string into the CSP script-src, like ENTER_SCRIPT.
-export const SPECULATION_RULES =
-  '{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}}]},"eagerness":"moderate"}]}';
+// pressed, so the next page arrives from cache. The rule matches link elements
+// (selector_matches) instead of URL wildcards, so crawlers do not read "/*" or
+// "/api/*" as real URLs on the site. The build hashes this exact string into
+// the CSP script-src, like ENTER_SCRIPT.
+export const SPECULATION_RULES = JSON.stringify({
+  prefetch: [
+    {
+      source: "document",
+      where: { selector_matches: 'a[href^="/"]:not([href^="//"]):not([href^="/api/"])' },
+      eagerness: "moderate",
+    },
+  ],
+});
 
 function head({ title, description, path, jsonLd, styles = [], noscript = "", canonical = true, noindex = false, image, lang = site.lang, altPath = null }) {
   const fullTitle = title ? `${title} · ${site.name}` : site.title;
