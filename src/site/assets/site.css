@@ -49,7 +49,7 @@ em{font-style:normal;color:var(--amber)}
    No glass, no gradient. */
 .site-header{position:sticky;top:0;z-index:20;background:var(--ink);padding:calc(.4rem + env(safe-area-inset-top,0px)) var(--pad) .4rem}
 .nav-glass{position:relative;display:flex;align-items:center;gap:1.2rem;width:100%;max-width:90rem;margin:0 auto;height:64px}
-.logo{position:relative;z-index:1;display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding-inline:.25rem;font:600 1.45rem/1 var(--sans);letter-spacing:-.04em;text-decoration:none;white-space:nowrap;transition:opacity .2s,transform .3s}
+.logo{position:relative;z-index:1;display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding-inline:.25rem;font:600 1.45rem/1 var(--sans);letter-spacing:-.04em;text-decoration:none;white-space:nowrap;flex:none;transition:opacity .2s,transform .3s}
 .logo:hover{opacity:.85;transform:translateY(-1px)}
 .logo-lara{height:2.7rem;width:auto;flex:none}
 .nav-glass nav{position:relative;z-index:1;display:flex;gap:clamp(.7rem,1.5vw,1.8rem);margin-left:auto;min-width:0;font-size:1rem;color:var(--soft)}
@@ -208,6 +208,11 @@ section.s{padding:clamp(6rem,16vh,11rem) var(--pad) clamp(4rem,10vh,7rem);max-wi
 .social-btn:hover{background:#2b2a28}
 .social-btn:active{transform:translateY(1px)}
 
+/* All ten links fit down to 1240px once tightened; below that only the kept ones stay,
+   because links that do not fit run under the language switch. */
+@media (max-width:1400px){.nav-glass nav{gap:.8rem;font-size:.95rem}}
+@media (max-width:1239px){.site-header nav a:not(.keep){display:none}.nav-glass nav{gap:clamp(.7rem,1.5vw,1.8rem);font-size:1rem}}
+
 /* Sticky call/WhatsApp bar. Below 860px the nav hides its links, so the two
    actions a phone visitor wants most sit within thumb reach; the footer gains
    the matching bottom padding below. */
@@ -221,8 +226,8 @@ section.s{padding:clamp(6rem,16vh,11rem) var(--pad) clamp(4rem,10vh,7rem);max-wi
 @media (max-width:860px){
   .site-header{padding:calc(.5rem + env(safe-area-inset-top,0px)) .7rem}
   .nav-glass{gap:.6rem;padding:.3rem .35rem .3rem .9rem}
-  .site-header nav a:not(.keep){display:none}
-  .nav-glass nav{gap:1rem;margin-left:auto}
+  .logo-lara{height:2rem}
+  .nav-glass nav{gap:.8rem}
   .nav-cta{padding:.6rem .85rem}
   .site-footer nav a{min-height:44px}
   .g3,.contact-grid{grid-template-columns:1fr}
@@ -233,9 +238,10 @@ section.s{padding:clamp(6rem,16vh,11rem) var(--pad) clamp(4rem,10vh,7rem);max-wi
   .tag{display:none}
 
 }
-/* The callbar already carries WhatsApp on phones, so the header keeps the logo and the three kept links. */
-@media (max-width:560px){
-  .nav-cta{display:none}
+/* The callbar carries WhatsApp up to 767px, so the header drops its own button there. */
+@media (max-width:767px){.nav-cta{display:none}}
+@media (max-width:680px){
+  .logo-lara{height:1.6rem}
   .nav-glass{padding-right:.5rem;gap:.4rem}
   /* One row that scrolls sideways instead of being clipped when the phone uses a
      larger default text size (Android font scaling). */

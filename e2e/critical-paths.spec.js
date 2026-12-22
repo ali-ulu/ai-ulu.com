@@ -140,6 +140,21 @@ test("no horizontal overflow at any common viewport", async ({ page }) => {
   }
 });
 
+test("header links never run under the language switch or the WhatsApp button", async ({ page }) => {
+  for (const path of ["/", "/en/"]) {
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready);
+    for (const w of [600, 768, 861, 1024, 1239, 1240, 1280, 1366, 1401, 1536]) {
+      await page.setViewportSize({ width: w, height: 800 });
+      const gap = await page.evaluate(() => {
+        const right = Math.max(...[...document.querySelectorAll(".nav-glass nav a")].map((a) => a.getBoundingClientRect().right));
+        return document.querySelector(".lang-switch").getBoundingClientRect().left - right;
+      });
+      expect(gap, `${path} header overlaps at ${w}px`).toBeGreaterThanOrEqual(6);
+    }
+  }
+});
+
 test("the hero falls back to a readable static column on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
