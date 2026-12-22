@@ -344,7 +344,8 @@ ${feedItems}
 - [Tekstil web tasarım](${site.url}/tekstil-web-tasarim/): tekstil, konfeksiyon ve hazır giyim firmaları için katalog, çok dilli ihracat ve teklif sitesi
 - [Sanayi web tasarım](${site.url}/sanayi-web-tasarim/): sanayi, üretici ve yan sanayi firmaları için teknik katalog, kapasite, sertifika ve teklif sitesi
 - [Tarım web tasarım](${site.url}/tarim-web-tasarim/): tarım makinesi, zirai girdi ve tarım ürünleri firmaları için katalog, hasat-sevkiyat ve teklif sitesi
-- [Alanya web tasarım](${site.url}/alanya-web-tasarim/): otel, tur ve yabancı yerleşikler için çok dilli site
+- [Alanya web tasarım](${site.url}/alanya-web-tasarim/): emlak, kiralık villa ve tur işletmeleri için çok dilli site
+- [Doktor web sitesi tasarımı](${site.url}/doktor-web-sitesi/): muayenehane ve klinikler için, sağlık tanıtım yönetmeliğine göre hazırlanan site
 - [SSS](${site.url}/sss/): fiyat, süre, sahiplik ve görünürlük hakkında en çok sorulan sorular
 - [Gizlilik ve KVKK](${site.url}/gizlilik/)
 - [Kullanım şartları](${site.url}/kullanim-sartlari/): hizmet kapsamı, ödeme, fikri mülkiyet ve sorumluluk

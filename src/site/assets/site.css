@@ -111,7 +111,7 @@ section.s{padding:clamp(6rem,16vh,11rem) var(--pad) clamp(4rem,10vh,7rem);max-wi
 .s .lead{color:var(--soft);max-width:36rem;font-size:1.125rem}
 /* The answer-first line: a short direct answer under the lead, before the CTA
    buttons, so a reader and an assistant both hit the conclusion first. */
-.s .answer{margin-top:.9rem;max-width:36rem;padding-left:1rem;border-left:2px solid var(--amber);color:var(--soft);font-size:1rem}
+.s .answer{margin:.9rem 0 1.25rem;max-width:36rem;padding-left:1rem;border-left:2px solid var(--amber);color:var(--soft);font-size:1rem}
 /* Service cards: Framer "ServiceCards"-style tiles (no backdrop blur: it cut desktop scroll to ~14 fps over the moving canvas). Detached squares
    (not a hairline grid) with a top light edge, faint grain, and a hover glow
    that lights the card from above. */

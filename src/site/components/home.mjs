@@ -132,7 +132,7 @@ const packages = `<section class="s" id="paketler" aria-labelledby="paketler-tit
     <h2 id="paketler-title">Paketi seçin, <em>net teklif</em> alın.</h2>
     <p class="lead"><a href="/hizmetler/">Tüm hizmetleri inceleyin</a>: SEO, GEO, e-ticaret, özel yazılım ve bakım.</p>
     <p class="lead">${site.priceFrom ? `Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; kalan kapsam projeye göre netleşir.` : "Fiyat listesi yok. Her proje kendi kapsamıyla fiyatlanır."} Fiyatı neyin belirlediğini <a href="/blog/web-sitesi-fiyatini-ne-belirler/">rehberde</a> anlattık.</p>${site.serviceAreas.length ? `
-    <p class="pk-areas">Şehir bazlı çalışma için <a href="/online-web-tasarim/">online web tasarım</a>, <a href="/afyon-web-tasarim/">Afyon web tasarım</a> ve <a href="/istanbul-web-tasarim/">İstanbul web tasarım</a> sayfalarına bakın.</p>` : ""}
+    <p class="pk-areas">Firmalar için <a href="/kurumsal-web-tasarim/">kurumsal web tasarım</a>. Şehrinize göre: <a href="/afyon-web-tasarim/">Afyon web tasarım</a>, <a href="/istanbul-web-tasarim/">İstanbul web tasarım</a>, <a href="/izmir-web-tasarim/">İzmir web tasarım</a>, <a href="/antalya-web-tasarim/">Antalya web tasarım</a>, <a href="/mersin-web-tasarim/">Mersin web tasarım</a>, <a href="/gaziantep-web-tasarim/">Gaziantep web tasarım</a>. Diğer şehirler <a href="/online-web-tasarim/">online web tasarım</a> sayfasında.</p>` : ""}
   </div>
   <div class="grid g3">
     <div class="card"><h3>Tanıtım sitesi</h3><ul><li>Markanıza özel tasarım</li><li>Hızlı açılış</li><li>Google ve yapay zekâ aramalarına hazır</li><li>Yayın ve sonrası destek</li></ul></div>

@@ -552,7 +552,18 @@ const checkupExplain = () => `<section class="s">
     <p>Her kontrolün bir ağırlığı vardır; puan, ölçülebilen kontrollerin toplamına göre hesaplanır. Ölçülemeyen bir kontrol sıfır puan alır ama toplamdan düşülmez; böylece "100", her şeyin gerçekten doğrulandığını gösterir. 90 ve üzeri A, 80-89 B, 70-79 C, 60-69 D, 50-59 E, altı F. Düşük puan, sırayla düzeltilecek maddeler listesidir.</p>
     <h2>Neyi ölçmüyor?</h2>
     <p>Google Haritalar puanınızı, ChatGPT'de adınızın geçip geçmediğini, rakiplerinizin durumunu ve WhatsApp'a ne kadar hızlı cevap verdiğinizi otomatik olarak ölçmez. Bunlar için tam raporu elle hazırlıyorum. Ayrıca güvenlik duvarı isteğimizi reddederse test "site ölü" demez; "ölçülemedi" der. Google'daki sıranızı ve sitenize verilen bağlantıları (backlink) da ölçmez.</p>
+    <h2>SEO analizi nasıl yapılır?</h2>
+    <p>Bir site SEO analizi üç soruya sırayla cevap arar. Bu araç ilkini ölçer, diğer ikisi için nereye bakacağınızı aşağıda yazdım.</p>
+    <ol>
+      <li><strong>Google siteyi okuyabiliyor mu?</strong> Erişim, başlıklar, site haritası, mobil görünüm ve yapılandırılmış veri. Yukarıdaki kutuya adresinizi yazmanız yeterli.</li>
+      <li><strong>Hangi aramalarda çıkıyorsunuz?</strong> Bunun cevabı <a href="https://search.google.com/search-console/about" rel="noopener" target="_blank">Google Search Console</a>'da. Ücretsizdir; sitenizin hangi kelimede, ortalama kaçıncı sırada göründüğünü Google'ın kendi verisiyle gösterir.</li>
+      <li><strong>Sayfa aranan şeye cevap veriyor mu?</strong> Kelimeyi Google'a yazın, ilk beş sonucu açın. Onların cevapladığı ama sizin sayfanızda bulunmayan soruları not edin.</li>
+    </ol>
+    <h2>Analizden sonra ne düzeltilmeli?</h2>
+    <p>Önce siteyi görünmez yapan hatalar: noindex etiketi, açılmayan sayfa, robots.txt engeli. Sonra başlık ve açıklamalar. Ardından eksik içerik. Hepsini aynı gün yapmaya çalışmayın, en üstteki maddeden başlayın. Site var ama arayan yoksa <a href="/blog/web-sitem-var-musteri-gelmiyor/">olası nedenleri bu yazıda</a> topladım. Düzeltmeyi bize bırakmak isterseniz kapsam <a href="/seo-hizmeti/">SEO hizmeti</a> sayfasında.</p>
     <h2>Sık sorulanlar</h2>
+    <p><strong>SEO analizi ücretsiz mi?</strong> Bu test ücretsiz, kayıt da istemez. Elle hazırlanan ayrıntılı rapor ücretlidir.</p>
+    <p><strong>Rakibimin sitesini de test edebilir miyim?</strong> Evet. Test yalnızca herkese açık sayfaları okur. İki sonucu yan yana koyunca hangi maddede geride kaldığınız görünür.</p>
     <p><strong>Site analizi hangi sayfaya bakar?</strong> Yazdığınız adresin ana sayfasına, robots.txt dosyasına ve site haritasına bakar. İç sayfaları tek tek taramaz.</p>
     <p><strong>Test siteyi değiştirir mi?</strong> Hayır. Yalnızca herkese açık sayfaları okur; hiçbir şey yazmaz, kurmaz veya silmez.</p>
     <p><strong>Kaç dakika sürer?</strong> Genellikle 10-20 saniye. Hız ölçümü açıksa bu süre bir dakikaya çıkabilir.</p>
@@ -825,7 +836,7 @@ const kurumsal = {
 kurumsal.body = landingBody({
   eyebrow: "Kurumsal web tasarım",
   bluf: "Kurumsal site genellikle 5–8 sayfadan oluşur; tanıtım siteleri 5.000 ₺'den başlar ve en fazla 3 günde yayına girer. Kapsam, süre ve ücret yazılı teklifte kalem kalem yazılır.",
-  h1: "Kurumsal <em>web sitesi</em> tasarımı",
+  h1: "Kurumsal <em>web tasarım</em>: firmanızı anlatan, teklif toplayan site",
   lead: "Yeni müşteri sizi araştırdığında firmanızın ne yaptığını, hangi işleri üstlendiğini ve nasıl teklif alınacağını net biçimde görsün. Mobilde hızlı açılan, hizmet ve ürünlerinizi doğru anlatan kurumsal web sitesi.",
   wa: "Merhaba, firmam için kurumsal web sitesi teklifi almak istiyorum. Faaliyet alanım: ... İhtiyacım olan sayfalar: ... Mevcut sitem/alan adım: ...",
   ctaLabel: "Kurumsal web sitesi için teklif isteyin",
@@ -853,6 +864,14 @@ kurumsal.body = landingBody({
     <h2>Kurumsal web tasarım fiyatı nasıl belirlenir?</h2>
     <p>Tanıtım siteleri 5.000 ₺'den başlar. Net teklif sayfa sayısı, metin ve görsel üretimi, dil seçenekleri, ürün kataloğu, form alanları ve özel entegrasyonlara göre hazırlanır. Alan adı, hosting, e-posta ve lisans gibi yenilenen üçüncü taraf ücretleri teklifte ayrı gösterilir. <a href="/blog/web-sitesi-fiyatlari-2026/">2026 web sitesi fiyat rehberi</a> piyasa aralıklarını; <a href="/blog/web-sitesi-fiyatini-ne-belirler/">fiyatı belirleyen kalemler</a> ise kapsam farklarını açıklar.</p>
     <p>İlk kez site yaptıranlar için hazırlık, sağlayıcı seçimi ve teklif kontrolünü <a href="/blog/web-sitesi-yaptirmak-istiyorum/">web sitesi yaptırma rehberinde</a> adım adım anlattım.</p>
+    <h2>Sektöre göre kurumsal site ne göstermeli?</h2>
+    <ul>
+      <li><strong>Üretici ve yan sanayi:</strong> makine parkı, kapasite, belgeler ve teknik katalog. Ayrıntısı <a href="/sanayi-web-tasarim/">sanayi web tasarım</a> sayfasında.</li>
+      <li><strong>Tekstil ve hazır giyim:</strong> kumaş, gramaj, ölçü ve en az sipariş adedi. Kapsam <a href="/tekstil-web-tasarim/">tekstil web tasarım</a> sayfasında.</li>
+      <li><strong>Mermer ve doğal taş:</strong> yüzey, ebat ve blok bilgisi, yabancı alıcı için ikinci dil. Örnek yapı <a href="/mermer-web-tasarim/">mermer web tasarım</a> sayfasında.</li>
+      <li><strong>Tarım ve gıda:</strong> hasat dönemi, paketleme ve sevkiyat. Bakınız <a href="/tarim-web-tasarim/">tarım web tasarım</a>.</li>
+      <li><strong>Hekim ve klinik:</strong> uzmanlık, adres ve çalışma saati; fiyat ve kampanya yazılamaz. Kurallar <a href="/doktor-web-sitesi/">doktor web sitesi</a> sayfasında.</li>
+    </ul>
     <h2>Teklif sürecini hızlandırmak için</h2>
     <ul>
       <li>Firmanızın faaliyet alanını ve hedef müşterisini yazın.</li>
@@ -866,6 +885,8 @@ kurumsal.body = landingBody({
 });
 
 const antalyaFaq = [
+  { q: "Antalya web tasarım fiyatları ne kadar?", a: "Bizde tanıtım sitesi 5.000 ₺'den başlar. Oda ya da tur sayısı, ek dil ve rezervasyon modülü fiyatı artırır; her kalem yazılı teklifte ayrı satırda durur." },
+  { q: "Sezon başlamadan ne kadar önce başlamalıyım?", a: "Sitenin kurulumu günler sürer, Google'ın yeni sayfaları tanıması ise haftalar alabilir. Bu yüzden siteyi sezonun ilk haftasında değil, kış aylarında yayına almak daha güvenlidir." },
   { q: "Otelim Booking'de var, ayrıca site gerekir mi?", a: "Gerekir. Platformlar her rezervasyondan komisyon alır. Kendi sitenizden gelen doğrudan talepte komisyon yoktur. Site, platformdaki misafirin sizi aratıp bulduğu yerdir." },
   { q: "Site birden fazla dilde olabilir mi?", a: "Evet. Türkçe yanında İngilizce, Almanca ya da Rusça sayfalar eklenebilir; her dil teklifte ayrı kalem olarak yazılır." },
   { q: "Antalya'da yüz yüze görüşüyor musunuz?", a: "Görüşme ve teslim online yapılır. Süreç ve fiyat yüz yüze çalıştığım müşterilerle aynıdır." },
@@ -891,14 +912,26 @@ antalya.body = landingBody({
       <li><strong>Haritada görünmek:</strong> Google İşletme Profili ile sitedeki adres, telefon ve çalışma saatlerinin aynı olması. Ayrıntı <a href="/blog/haritada-gorunmuyor/">bu yazıda</a>.</li>
       <li><strong>Sezon dışı hazırlık:</strong> siteyi kışın kurup sezon başlamadan Google'da yerleşmesini sağlamak.</li>
     </ul>
+    <h2>Otel ya da pansiyon sitesinde hangi sayfalar olur?</h2>
+    <ul>
+      <li><strong>Odalar:</strong> her oda tipi için kişi sayısı, yatak düzeni, manzara ve gerçek fotoğraf. Misafirin ilk açtığı sayfa genellikle budur.</li>
+      <li><strong>Konum:</strong> havalimanına ve denize uzaklık, otopark, transfer seçeneği. "Merkeze yakın" yazmak yerine kaç kilometre olduğunu yazın.</li>
+      <li><strong>Bilinmesi gerekenler:</strong> giriş ve çıkış saati, evcil hayvan, çocuk yatağı, iptal koşulu. Bu bilgiler açıkça yazınca aynı soruyu telefonda tekrar tekrar cevaplamazsınız.</li>
+      <li><strong>Rezervasyon talebi:</strong> giriş-çıkış tarihi, kişi sayısı ve oda tipi tek mesajda gelir. Müsaitliği siz onaylarsınız.</li>
+    </ul>
+    <h2>İlçeye göre site değişir mi?</h2>
+    <p>Değişir. Kaş ve Kalkan'da villa ile butik otel misafiri manzaraya, mahremiyete ve ulaşıma bakar. Kemer, Belek ve Side'de tur, transfer ve restoranlar otelde kalan yabancı misafire kendi dilinde ulaşmalı. Muratpaşa, Konyaaltı ve Kepez'de ise müşteri şehirde yaşar: kuaför, oto servis ya da emlak ofisi için ilçe adı, adres ve çalışma saati öne çıkar. Alanya'daki emlak ve kiralık konut işletmeleri için ayrı bir <a href="/alanya-web-tasarim/">Alanya web tasarım</a> sayfası var.</p>
     <h2>Turizm dışı işletmeler</h2>
     <p>Klinik, emlak, inşaat ve üretim firmaları için tanıtım ve katalog siteleri de yapıyorum. Firmalar için kapsam <a href="/kurumsal-web-tasarim/">kurumsal web tasarım</a> sayfasında.</p>
+    <h2>Antalya web tasarım firması seçerken</h2>
+    <p>Üç şeyi yazılı isteyin. Alan adı kimin adına açılacak? Her dil için kaç sayfa hazırlanacak ve çeviriyi kim yapacak? Sezon ortasında fiyat ya da fotoğraf değişince güncellemeyi kim, ne kadar sürede yapacak? Sözleşmeye girecek maddeler <a href="/blog/web-sitesi-sozlesmesinde-olmasi-gerekenler/">bu yazıda</a>, ajansla serbest çalışan arasındaki fark <a href="/blog/freelance-mi-ajans-mi/">bu yazıda</a>.</p>
     ${processHtml}
     <h2>Fiyat</h2>
     <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; her ek dil ve rezervasyon modülü teklifte ayrı yazılır. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>.</p>`,
 });
 
 const gaziantepFaq = [
+  { q: "Gaziantep web tasarım fiyatları ne kadar?", a: "Tanıtım sitesi 5.000 ₺'den başlar. Katalogdaki ürün sayısı, İngilizce ve Arapça sayfalar ayrı kalemdir; toplamı işe başlamadan yazılı görürsünüz." },
   { q: "İhracat için İngilizce ya da Arapça site yapılır mı?", a: "Evet. Türkçe yanında İngilizce ve Arapça sayfalar eklenebilir. Arapça sayfalar sağdan sola düzenle hazırlanır. Her dil teklifte ayrı kalemdir." },
   { q: "Ürün kataloğu sitede nasıl gösterilir?", a: "Ürünler kategori ve ürün sayfaları olarak listelenir, her üründe teklif isteme düğmesi olur. Fiyat göstermek zorunlu değil." },
   { q: "Gaziantep'te yüz yüze görüşüyor musunuz?", a: "Görüşme ve teslim online yapılır. Süreç ve fiyat yüz yüze çalıştığım müşterilerle aynıdır." },
@@ -924,8 +957,21 @@ gaziantep.body = landingBody({
       <li><strong>Güven:</strong> fabrika fotoğrafları, sertifikalar ve referans firmalar. Alıcı numune istemeden önce bunlara bakar.</li>
       <li><strong>Yemek ve gıda işletmeleri:</strong> menü, sipariş için WhatsApp ve haritada doğru görünmek.</li>
     </ul>
+    <h2>Ürün sayfasında alıcı neyi arar?</h2>
+    <ul>
+      <li><strong>Halı:</strong> iplik türü, tarak ve hav bilgisi, ebat seçenekleri, desen kodu. Alıcı mesajında desen kodunu yazabilmeli.</li>
+      <li><strong>Gıda:</strong> gramaj, raf ömrü, koli içi adet, saklama koşulu ve belgeler. Baklava, bulgur, makarna ya da kuruyemişte ambalaj fotoğrafı da gerekir.</li>
+      <li><strong>Ambalaj ve plastik:</strong> malzeme, mikron, baskı seçeneği ve en az sipariş adedi.</li>
+      <li><strong>Makine ve metal:</strong> teknik tablo, çalışma videosu, yedek parça ve servis yolu. Sektörün tamamı için <a href="/sanayi-web-tasarim/">sanayi web tasarım</a> sayfasına, iplik ve kumaş için <a href="/tekstil-web-tasarim/">tekstil web tasarım</a> sayfasına bakın.</li>
+    </ul>
+    <h2>Arapça sayfa çeviriden ibaret değil</h2>
+    <p>Arapça sağdan sola okunur. Menü, tablo, ok ve ürün kartlarının yönü de buna göre döner; telefon numarası ve ürün kodu ise soldan sağa kalır. Her dilin kendi adresi olmalı ki Google doğru sayfayı doğru ülkede gösterebilsin. WhatsApp düğmesinin hazır mesajını da o dilde kurarız. Metni sektörü bilen bir kişinin okuması şart: makine çevirisi ürün adlarında yanılabilir.</p>
+    <h2>Şehir içinde müşteri arayanlar</h2>
+    <p>Şahinbey ve Şehitkamil'deki lokanta, klinik, kuaför ya da servis işletmesinde iş başka yürür. Müşteri telefondan arar, haritaya bakar, sonra yazar. Adres ve telefon <a href="/blog/google-isletme-profili-nedir/">Google İşletme Profili</a> ile aynı olmalı. Haritada hiç çıkmıyorsanız nedenleri <a href="/blog/haritada-gorunmuyor/">bu yazıda</a>.</p>
     <h2>Kurumsal site mi, katalog mu?</h2>
     <p>Az ürünlü firmalarda birkaç sayfalık <a href="/kurumsal-web-tasarim/">kurumsal site</a> yeter. Yüzlerce ürün varsa katalog yapısı gerekir. Online satış yapılacaksa <a href="/blog/e-ticaret-sitesi-kurmak/">e-ticaret yazısına</a> bakın.</p>
+    <h2>Gaziantep web tasarım firması seçerken</h2>
+    <p>Ürün fotoğrafını kimin çekeceğini, katalog Excel'den mi yoksa tek tek mi girileceğini ve yeni ürünü sonradan kimin ekleyeceğini baştan sorun. Fiyat farkının çoğu bu üç cevaptan çıkar. Teklifleri aynı kapsama indirmek için <a href="/blog/web-tasarim-ajansi-nedir/">firma seçerken sorulacak 8 soru</a> yazısını kullanabilirsiniz.</p>
     ${processHtml}
     <h2>Fiyat</h2>
     <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; ek diller ve katalog büyüklüğü teklifte ayrı yazılır. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>.</p>`,
@@ -935,6 +981,7 @@ gaziantep.body = landingBody({
 // directories, "best agencies" lists and a map pack, so the page leans on district
 // targeting and the map, not on claiming to be the biggest agency.
 const istanbulFaq = [
+  { q: "İstanbul web tasarım fiyatları ne kadar?", a: "Bizde tanıtım sitesi 5.000 ₺'den başlar; şehir fiyatı değiştirmez. Piyasada ajans teklifleri çok daha yukarı çıkabiliyor, aralıklar fiyat rehberinde kaynağıyla duruyor." },
   { q: "İstanbul'da yüz yüze görüşüyor musunuz?", a: "Hayır, görüşme ve teslim online yapılır: görüntülü görüşme, yazılı teklif ve canlı bağlantıdan izlenen ara sürüm. Yüz yüze görüşme yalnızca Afyonkarahisar'da." },
   { q: "Sitede ilçemi mi yazmalıyım, İstanbul'u mu?", a: "İkisini de. Müşteri çoğu zaman \"Kadıköy kuaför\" ya da \"Beşiktaş diş hekimi\" gibi ilçeyle arar. Hizmet verdiğiniz ilçeler sitede ve Google İşletme Profili'nde aynı biçimde yazmalı." },
   { q: "E-ticaret sitesi de yapılıyor mu?", a: "Evet, ama kapsamı tanıtım sitesinden büyüktür; süre ve fiyat ürün sayısına, ödeme ve kargo entegrasyonuna göre teklifte ayrıca yazılır. 3 günlük süre yalnızca tanıtım siteleri için geçerli." },
@@ -973,7 +1020,7 @@ istanbul.body = landingBody({
 // the page is about proving expertise and being easy to verify, not about price.
 const ankaraFaq = [
   { q: "Ankara'da yüz yüze görüşüyor musunuz?", a: "Hayır, görüşme ve teslim online yapılır: görüntülü görüşme, yazılı teklif ve canlı bağlantıdan izlenen ara sürüm. Yüz yüze görüşme yalnızca Afyonkarahisar'da." },
-  { q: "Avukat, doktor ya da danışman sitesinde neler olmalı?", a: "Uzmanlık alanları, çalışma şekli, iletişim ve randevu yolu sade ve doğrulanabilir biçimde yazılmalı. Meslek kurallarının izin vermediği iddialar (garanti, kıyaslama) siteye girmez; bunu sizin meslek odanızın kuralları belirler, metni ona göre yazarım." },
+  { q: "Avukat, doktor ya da danışman sitesinde neler olmalı?", a: "Uzmanlık alanları, çalışma şekli, iletişim ve randevu yolu sade ve doğrulanabilir biçimde yazılmalı. Avukat sitesinde müvekkil referansı ve iş elde etme amacıyla arama motorunda öne çıkmaya dönük anahtar kelime kullanımı yasaktır. Hekim sitesinde fiyat, kampanya ve reklam niteliğinde hasta teşekkürü yayımlanamaz. Metni bu sınırlara göre yazarım, son kontrolü baronuz ya da odanızla yaparsınız." },
   { q: "Kamuya ya da büyük firmalara tedarik yapıyoruz, site işe yarar mı?", a: "Yarar. Satın alma yapan kişi teklif öncesi firmayı arar. Faaliyet alanı, belgeler, iletişim ve yetkili bilgisi tek yerde, güncel olmalı. Kapsam büyüyorsa teklifte ayrı yazılır. 3 günlük süre yalnızca tanıtım siteleri için geçerli." },
 ];
 
@@ -992,7 +1039,7 @@ ankara.body = landingBody({
   faq: ankaraFaq,
   prose: `<h2>Ankara'da sitenin işi ne?</h2>
     <ul>
-      <li><strong>Güven satan meslekler:</strong> hukuk, mali müşavirlik, danışmanlık ve sağlıkta karar veren kişi, aramadan önce bakar. Site; uzmanlık alanlarını, çalışma şeklini ve randevu yolunu abartısız yazmalı. Sektöre göre site tarzlarını <a href="/sablonlar/">örnek tasarımlarda</a> görebilirsiniz.</li>
+      <li><strong>Güven satan meslekler:</strong> hukuk, mali müşavirlik, danışmanlık ve sağlıkta karar veren kişi, aramadan önce bakar. Site; uzmanlık alanlarını, çalışma şeklini ve randevu yolunu abartısız yazmalı. Hekimler için kurallar <a href="/doktor-web-sitesi/">doktor web sitesi</a> sayfasında. Sektöre göre site tarzlarını <a href="/sablonlar/">örnek tasarımlarda</a> görebilirsiniz.</li>
       <li><strong>Eğitim ve kurslar:</strong> program, tarih, yer ve kayıt yolu tek bakışta bulunmalı; kayıt talebi WhatsApp ya da formla gelmeli.</li>
       <li><strong>Kamu ve büyük firma tedarikçileri:</strong> satın alma yapan kişi teklif öncesi firmayı arar. Faaliyet alanı, belgeler ve yetkili iletişimi güncel ve tek yerde olmalı. Firma ölçeği için <a href="/kurumsal-web-tasarim/">kurumsal web tasarım</a> sayfasına bakın.</li>
       <li><strong>İlçe ve harita görünürlüğü:</strong> Çankaya, Keçiören, Yenimahalle gibi ilçelerden gelen yerel aramalarda haritadaki kaydınız siteyle aynı adres ve telefonu göstermeli. Ayrıntılar <a href="/blog/google-isletme-profili-nedir/">işletme profili</a> ve <a href="/blog/haritada-gorunmuyor/">haritada görünmeme</a> yazılarında.</li>
@@ -1009,6 +1056,7 @@ ankara.body = landingBody({
 // home pages; map pack and ads. İzmir's demand is exporters, industrial-zone suppliers
 // and coastal tourism, so the page is about export catalogs and seasonal booking.
 const izmirFaq = [
+  { q: "İzmir web tasarım fiyatları ne kadar?", a: "Tanıtım sitesi 5.000 ₺'den başlar. İngilizce sayfa, ürün kataloğu ya da rezervasyon modülü eklenince tutar değişir; hepsi yazılı teklifte ayrı ayrı görünür." },
   { q: "İzmir'de yüz yüze görüşüyor musunuz?", a: "Hayır, görüşme ve teslim online yapılır: görüntülü görüşme, yazılı teklif ve canlı bağlantıdan izlenen ara sürüm. Yüz yüze görüşme yalnızca Afyonkarahisar'da." },
   { q: "İhracat yapıyoruz, site İngilizce de olur mu?", a: "Evet. Türkçe yanında İngilizce ve gerekirse başka diller eklenebilir. Her dil teklifte ayrı kalem olarak yazılır. Ürün ve firma bilgisi her dilde aynı düzende durur." },
   { q: "Katalog sitesi de 3 günde biter mi?", a: "Hayır. 3 günlük süre yalnızca tanıtım siteleri için geçerli. Çok ürünlü katalog, çok dilli yapı ya da e-ticaret için süre teklifte ayrıca yazılır." },
@@ -1034,8 +1082,14 @@ izmir.body = landingBody({
       <li><strong>Sahil turizmi:</strong> Çeşme, Urla, Seferihisar ya da Foça'daki butik otel, pansiyon ve restoranlar için doğrudan rezervasyon talebi WhatsApp'a düşmeli; sezon başlamadan site yayında ve haritada doğru görünmeli. Haritada çıkmama nedenleri <a href="/blog/haritada-gorunmuyor/">bu yazıda</a>.</li>
       <li><strong>Şehir içi hizmet işletmeleri:</strong> Bornova, Karşıyaka, Buca gibi ilçelerden gelen yerel aramalarda sitedeki adres ve telefon, <a href="/blog/google-isletme-profili-nedir/">Google İşletme Profili</a> ile aynı olmalı.</li>
     </ul>
+    <h2>İki örnek sayfa planı</h2>
+    <p><strong>Zeytinyağı ya da kuru meyve ihracatçısı:</strong> ana sayfa, ürün grupları, üretim ve depolama, belgeler, teklif isteme. Ürün sayfasında ambalaj seçeneği, koli ve palet bilgisi, hasat yılı bulunur. Aynı beş sayfa İngilizce olarak da kurulur.</p>
+    <p><strong>Çeşme ya da Foça'da butik otel:</strong> odalar, konum, kahvaltı ve olanaklar, sık sorulanlar, rezervasyon talebi. Misafir tarih ve kişi sayısını seçer, hazır mesaj WhatsApp'ınıza düşer.</p>
+    <p>Planı işinize göre birlikte kısaltır ya da genişletiriz. Boş kalacak sayfayı baştan açmayız.</p>
     <h2>Katalog mu, tanıtım sitesi mi, e-ticaret mi?</h2>
     <p>Az ürünlü firmada birkaç sayfalık tanıtım sitesi yeter. Ürün sayısı büyüdükçe kategori ve ürün sayfalarıyla katalog yapısı gerekir; her üründe teklif isteme düğmesi olur, fiyat göstermek zorunlu değildir. Online satış yapılacaksa gerekenler <a href="/blog/e-ticaret-sitesi-kurmak/">e-ticaret yazısında</a>.</p>
+    <h2>İzmir web tasarım firması ararken</h2>
+    <p>Aramada ajansların yanında rehber siteleri ve ilan platformları da çıkıyor. Hangisinden gelirse gelsin, teklifte sayfa adları, teslim tarihi ve alan adının kimin adına açılacağı yazmalı. Gösterilen örneklerin hâlâ yayında olup olmadığına telefonunuzdan bakın. Sorulacak diğer sorular <a href="/blog/web-tasarim-ajansi-nedir/">bu yazıda</a>, sözleşme maddeleri <a href="/blog/web-sitesi-sozlesmesinde-olmasi-gerekenler/">bu yazıda</a>.</p>
     ${processHtml}
     <h2>Fiyat</h2>
     <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; ek diller, katalog büyüklüğü ve rezervasyon modülü teklifte ayrı yazılır. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>, piyasa aralıkları <a href="/blog/web-sitesi-fiyatlari-2026/">2026 fiyat rehberinde</a>.</p>`,
@@ -1046,6 +1100,7 @@ izmir.body = landingBody({
 // map pack present. Mersin's demand is port/free-zone logistics, citrus and greenhouse
 // producers in the districts, and coastal tourism, so the page covers those.
 const mersinFaq = [
+  { q: "Mersin web tasarım fiyatları ne kadar?", a: "Başlangıç 5.000 ₺, bu tutar tanıtım sitesi içindir. Yabancı dil, ürün kataloğu ve özel formlar kapsamı büyütür; kesin rakam ücretsiz görüşmeden sonra yazılı gelir." },
   { q: "Mersin'de yüz yüze görüşüyor musunuz?", a: "Hayır, görüşme ve teslim online yapılır: görüntülü görüşme, yazılı teklif ve canlı bağlantıdan izlenen ara sürüm. Yüz yüze görüşme yalnızca Afyonkarahisar'da." },
   { q: "Lojistik ya da gümrük firmasıyız, hangi sayfalar gerekir?", a: "Hizmet türleri, çalışılan hatlar, belgeler ve teklif isteme formu yeterli bir başlangıçtır. Yabancı müşteri varsa İngilizce sayfa eklenir. Her dil teklifte ayrı kalem olarak yazılır." },
   { q: "Tanıtım sitesi 3 günde biter mi?", a: "Evet, yalnızca tanıtım siteleri için. Çok dilli yapı, ürün kataloğu ya da e-ticaret için süre teklifte ayrıca yazılır." },
@@ -1071,8 +1126,19 @@ mersin.body = landingBody({
       <li><strong>İlçelerdeki üreticiler:</strong> Erdemli, Silifke ya da Anamur gibi ilçelerde sera, narenciye ve muz üretenler için ürün listesi, sevkiyat bilgisi ve doğrudan sipariş ya da toptan teklif yolu yeterlidir. Haritada kayıt doğruysa yöre aramalarında da görünürsünüz. Haritada çıkmama nedenleri <a href="/blog/haritada-gorunmuyor/">bu yazıda</a>.</li>
       <li><strong>Sahil turizmi ve şehir içi hizmetler:</strong> Kızkalesi, Erdemli ya da merkez ilçelerdeki pansiyon, restoran ve klinik gibi işletmelerde sitedeki adres ve telefon <a href="/blog/google-isletme-profili-nedir/">Google İşletme Profili</a> ile aynı olmalı. Rezervasyon ya da randevu talebi WhatsApp'a düşmeli.</li>
     </ul>
+    <h2>Lojistik firmasında teklif formu ne sormalı?</h2>
+    <p>"Adınız, mesajınız" formu nakliyede işe yaramaz; fiyat verebilmek için yine telefon açarsınız. Form şunları sorarsa ilk cevapta rakam konuşabilirsiniz:</p>
+    <ul>
+      <li>Yükleme ve varış noktası</li>
+      <li>Yükün cinsi, ağırlığı ve hacmi; konteyner mi, parsiyel mi?</li>
+      <li>Hazır olma tarihi</li>
+      <li>Gümrükleme ya da depolama da isteniyor mu?</li>
+    </ul>
+    <p>Aynı mantık narenciye ve sebze alıcısı için de geçerli: ürün, miktar, kasa tipi ve teslim yeri. Tarım tarafının ayrıntısı <a href="/tarim-web-tasarim/">tarım web tasarım</a> sayfasında.</p>
     <h2>Tanıtım sitesi mi, katalog mu, e-ticaret mi?</h2>
     <p>Hizmet firmasında birkaç sayfalık tanıtım sitesi yeter. Ürün sayısı büyüdükçe kategori ve ürün sayfalarıyla katalog yapısı gerekir. Online satış yapılacaksa gerekenler <a href="/blog/e-ticaret-sitesi-kurmak/">e-ticaret yazısında</a>.</p>
+    <h2>Mersin web tasarım firması seçmeden önce</h2>
+    <p>Örnek işleri telefondan açın, hızına bakın. Sitenin panelini, alan adını ve e-posta hesabını kimin yöneteceğini sorun. İngilizce sayfa istiyorsanız çevirinin fiyata girip girmediğini yazdırın. Teklifleri yan yana koyarken <a href="/blog/web-tasarim-ajansi-nedir/">firma seçme rehberi</a> işinizi kolaylaştırır.</p>
     ${processHtml}
     <h2>Fiyat</h2>
     <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; ek diller, katalog büyüklüğü ve rezervasyon modülü teklifte ayrı yazılır. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>, piyasa aralıkları <a href="/blog/web-sitesi-fiyatlari-2026/">2026 fiyat rehberinde</a>.</p>`,
@@ -1082,6 +1148,7 @@ mersin.body = landingBody({
 // process block and the price paragraph are the only repeated parts. A city
 // added by copying another page and swapping the name would be a doorway page.
 const alanyaFaq = [
+  { q: "Alanya web tasarım fiyatları ne kadar?", a: "Tek dilli tanıtım sitesi 5.000 ₺'den başlar. Rusça, Almanca ya da İngilizce sayfalar ile ilan paneli ayrı fiyatlanır ve teklifte tek tek yazılır." },
   { q: "Alanya'da yüz yüze görüşüyor musunuz?", a: "Hayır, görüşme ve teslim online yapılır: görüntülü görüşme, yazılı teklif ve canlı bağlantıdan izlenen ara sürüm. Yüz yüze görüşme yalnızca Afyonkarahisar'da." },
   { q: "Rusça, Almanca ve İngilizce sayfa eklenebilir mi?", a: "Evet. Her dil ayrı sayfa adresiyle kurulur ve teklifte ayrı kalem olarak yazılır. Metnin çevirisini kimin yapacağı da teklifte belirtilir." },
   { q: "Emlak ilanlarını kendim güncelleyebilir miyim?", a: "İlan sık değişiyorsa yönetim paneli gerekir. Bu, tanıtım sitesinden büyük bir iştir; süresi ve bedeli teklifte ayrıca yazılır." },
@@ -1107,6 +1174,8 @@ alanya.body = landingBody({
       <li><strong>Tur, tekne ve transfer:</strong> güzergâh, kalkış saati, fiyata dâhil olanlar ve buluşma noktası telefonda okunacak kadar kısa yazılmalı. Misafir çoğu zaman Alanya'dayken, aynı gün karar verir.</li>
       <li><strong>Yerleşik yabancılara hizmet:</strong> klinik, güzellik, tadilat ve danışmanlık işletmelerinde konuşulan diller açıkça yazılmalı; adres ve telefon <a href="/blog/google-isletme-profili-nedir/">Google İşletme Profili</a> ile aynı olmalı. Haritada çıkmama nedenleri <a href="/blog/haritada-gorunmuyor/">bu yazıda</a>.</li>
     </ul>
+    <h2>Dört dil gerekir mi?</h2>
+    <p>Çoğu işletmede hayır. Son bir yılda size en çok hangi dilde yazıldığına bakın, önce o dili ekleyin. Yarım çevrilmiş dört dil, eksiksiz iki dilden daha az güven verir. Cevap veremeyeceğiniz dilde sayfa açmak da sorun çıkarır: müşteri Rusça yazar, siz karşılık veremezsiniz.</p>
     <h2>İlan sitesi ve sosyal medya yeterli mi?</h2>
     <p>Portal ilanı ve Instagram müşteri getirir ama sayfanın düzeni, dili ve iletişim yolu sizin elinizde değildir. Kendi sitenizde alan adı sizindir. Ayrıntılı karşılaştırma <a href="/blog/instagram-varken-web-sitesi-gerekli-mi/">bu yazıda</a>. Otel, pansiyon ve restoranlar için kapsam <a href="/antalya-web-tasarim/">Antalya web tasarım</a> sayfasında.</p>
     ${processHtml}
@@ -1115,6 +1184,7 @@ alanya.body = landingBody({
 });
 
 const kayseriFaq = [
+  { q: "Kayseri web tasarım fiyatları ne kadar?", a: "Başlangıç 5.000 ₺. Mobilya kataloğunda model ve kumaş sayısı arttıkça iş büyür; ürün listenizi gönderirseniz teklif daha isabetli çıkar." },
   { q: "Kayseri'de yüz yüze görüşüyor musunuz?", a: "Görüşme ve teslim online: görüntülü görüşme, yazılı teklif, canlı bağlantıdan izlenen ara sürüm. Yüz yüze görüşme yalnızca Afyonkarahisar'da yapılıyor." },
   { q: "Mobilya kataloğunda kaç ürün gösterilebilir?", a: "Ürün sayısında sert bir sınır yok. Sınırı katalog yapısı belirler. 30 ürüne kadar tek sayfada kategori blokları yeter, yüzlerce üründe kategori ve ürün sayfaları gerekir. Fiyat göstermek zorunlu değil, her ürüne teklif düğmesi konabilir." },
   { q: "Bayi listemizi sitede yayınlayabilir miyiz?", a: "Evet. İl bazlı bayi listesi, bayiye özel iletişim ve \"bayimiz olun\" formu eklenebilir. Bayi verisi sizden gelir. Olmayan bayi adı siteye yazılmaz." },
@@ -1148,6 +1218,7 @@ kayseri.body = landingBody({
 });
 
 const bursaFaq = [
+  { q: "Bursa web tasarım fiyatları ne kadar?", a: "Tanıtım sitesi 5.000 ₺'den başlar. Makine parkı ve parça listesi olan tedarikçi sitesinde fiyatı sayfa sayısı, yabancı dil ve katalog belirler." },
   { q: "Bursa'da yüz yüze görüşüyor musunuz?", a: "Görüşme ve teslim online yürüyor; yazılı teklif 24 saat içinde gelir, site canlı bağlantıdan izlenir. Yüz yüze görüşme yalnızca Afyonkarahisar'da." },
   { q: "Tedarikçi firmayız, sitede ne göstermeliyiz?", a: "Faaliyet alanı, üretim kapasitesi, makine parkı, sertifikalar ve yetkili iletişim. Satın almacı fiyat sormadan önce bunları arıyor. İngilizce sayfa yurt dışı müşteri için aynı düzende olmalı." },
   { q: "Tekstil ürünleri için katalog mu, e-ticaret mi?", a: "Toptan satıyorsanız katalog ve teklif formu yeterli, fiyat göstermek zorunda değilsiniz. Perakende satış hedefliyorsanız ürün, sepet, ödeme ve kargo gerekir; süre ve fiyat teklifte ayrı yazılır." },
@@ -1524,15 +1595,76 @@ tarim.body = landingBody({
     <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; makine sayısı, teknik tablolar ve ek diller teklifte ayrı yazılır. Piyasa aralıkları <a href="/blog/web-sitesi-fiyatlari-2026/">fiyat rehberinde</a>, teklifi nasıl okuyacağınız <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>.</p>`,
 });
 
+// "doktor web sitesi tasarımı" 50/ay, SD 7 (Ubersuggest, TR, Dec 2026). Every rule on
+// this page comes from the regulation in force (Resmî Gazete 33075, 12 Nov 2025,
+// which repealed the July 2023 text). Re-read it before changing a sentence.
+const doktorFaq = [
+  { q: "Doktor web sitesi ne kadar?", a: "Tanıtım sitesi 5.000 ₺'den başlar ve en fazla 3 günde yayına girer. Hekim sayısı, tedavi sayfaları, yabancı dil ve randevu sistemi kapsamı büyütür; tutar yazılı teklifte kalem kalem görünür." },
+  { q: "Sitede muayene ücreti ya da indirim yazabilir miyim?", a: "Hayır. Yönetmeliğin 5. maddesi tanıtım ve bilgilendirmede ücret, indirim, kampanya ve promosyon bilgisini yasaklıyor. Sağlık turizmi yetki belgesiyle yurt dışına yapılan tanıtımın kuralları 8. maddede ayrıca düzenlenir." },
+  { q: "Hasta yorumlarını siteye koyabilir miyim?", a: "Hasta ya da yakınının teşekkür ve memnuniyet ifadesi reklam niteliğinde paylaşılamaz. Bu yüzden hekim sitesine yorum bölümü kurmuyorum." },
+  { q: "Google'a reklam verebilir miyim?", a: "Kural olarak ücretli ve sponsorlu öne çıkma yok. Yönetmelik arama motoruna ücretsiz kayda izin veriyor. Sağlık tesisleri için açılıştan sonraki ilk bir ay gibi sınırlı istisnalar var; kendi durumunuzu il sağlık müdürlüğüne sorun." },
+  { q: "Bu bilgiler hukuki görüş yerine geçer mi?", a: "Hayır. Yönetmeliğin site hazırlarken işe yarayan maddelerini özetledim. Yayından önce metni tabip odanıza, diş hekimleri odanıza ya da avukatınıza gösterin." },
+];
+
+const doktor = {
+  slug: "doktor-web-sitesi",
+  name: "Doktor web sitesi tasarımı",
+  area: "TR",
+  faq: doktorFaq,
+};
+doktor.body = landingBody({
+  eyebrow: "Hekim ve klinik",
+  bluf: "Doktor web sitesi 5.000 ₺'den başlar. Uzmanlık, adres, çalışma saati ve bilgilendirme yazıları yer alır; fiyat, kampanya ve reklam niteliğinde hasta teşekkürü yer alamaz.",
+  h1: "Doktor <em>web sitesi</em> tasarımı: yönetmeliğe göre hazırlanan site",
+  lead: "Muayenehane, diş kliniği ve poliklinikler için web sitesi. Hasta sizi aradığında uzmanlığınızı, adresinizi ve saatlerinizi görsün; sitede başınızı ağrıtacak bir cümle de bulunmasın.",
+  wa: "Merhaba, muayenehanem/kliniğim için web sitesi yaptırmak istiyorum. Branşım: ... Şehir: ...",
+  ctaLabel: "Hekim sitesi için teklif isteyin",
+  faq: doktorFaq,
+  prose: `<h2>Hekim sitesinde neler yazabilir?</h2>
+    <p>Sağlıkta tanıtımı 12 Kasım 2025'te yürürlüğe giren <a href="https://www.resmigazete.gov.tr/eskiler/2025/11/20251112-2.htm" rel="noopener" target="_blank">Sağlık Hizmetlerinde Tanıtım ve Bilgilendirme Faaliyetleri Hakkında Yönetmelik</a> düzenliyor. 2023 tarihli eski metin kalktı. Yeni metne göre sitede şunlar yer alabilir:</p>
+    <ul>
+      <li><strong>Hekim bilgisi:</strong> ana dal ve yan dal uzmanlığı, akademik ünvan, hasta kabul edilen gün, saat ve yer.</li>
+      <li><strong>Mesleki geçmiş:</strong> kendi uzmanlık alanınızda kalmak şartıyla eğitimler, Bakanlıkça tescilli sertifikalar, bilimsel yayınlar ve dernek üyelikleri.</li>
+      <li><strong>Klinik bilgisi:</strong> adres, iletişim, çalışma saatleri, hasta kabul edilen branşlar ve çalışan hekimler.</li>
+      <li><strong>Bilgilendirme yazıları:</strong> kendi alanınızda, sağlığı koruyan ve geliştiren bilgiler.</li>
+    </ul>
+    <h2>Neler yazamaz?</h2>
+    <ul>
+      <li>Ücret, indirim, kampanya, çekiliş ve hediye.</li>
+      <li>Reklam niteliğinde hasta teşekkürü ya da memnuniyet paylaşımı.</li>
+      <li>Hizmetin ya da cihazın diğerlerinden üstün olduğu algısını yaratan ifade.</li>
+      <li>Tescilli uzmanlık dışında, sertifikaya dayanan uzmanlık ünvanı.</li>
+      <li>Bilimsel olarak kanıtlanmamış tedaviler ve firma, ürün, marka tanıtımı.</li>
+    </ul>
+    <h2>Öncesi ve sonrası fotoğrafı konabilir mi?</h2>
+    <p>Şartlı olarak evet. Hastanın yönetmelikteki formla açık rızası alınır. İki fotoğraf aynı ortamda ve aynı teknik şartlarda çekilir, işlem ve çekim tarihleri yazılır, görsele sonradan düzeltme uygulanmaz. "Her cerrahi veya girişimsel işlemde sonuçlar kişiden kişiye değişiklik gösterebilir. İşlem öncesinde hekiminizden detaylı görüş almanız önerilir." uyarısı da okunur biçimde görselde durur. Ameliyat anı görüntüsü paylaşılamaz. Hasta iznini geri çekerse fotoğraf hemen kaldırılmalı.</p>
+    <h2>Çoğu sitede eksik kalan iki bilgi</h2>
+    <p>Yönetmelik, internet sitesinde bilgilerin son güncelleme tarihini ve site editörüne ulaşılacak iletişim bilgisini açıkça istiyor. İkisini de her sayfanın altına yerleştiririm. Mevcut siteniz varsa bugün bakabilirsiniz: bu iki satır yoksa eksik demektir.</p>
+    <h2>Muayenehane sitesi hangi sayfalardan oluşur?</h2>
+    <ul>
+      <li><strong>Ana sayfa:</strong> branş, şehir ve ilçe, telefon, çalışma saatleri.</li>
+      <li><strong>Hekim:</strong> uzmanlık, eğitim ve üyelikler.</li>
+      <li><strong>Çalışma alanları:</strong> her konu için sade bir bilgilendirme sayfası. Metni hekim onaylamadan yayına almam.</li>
+      <li><strong>İletişim:</strong> harita, otopark, toplu taşıma ve engelli girişi bilgisi.</li>
+      <li><strong>KVKK:</strong> form varsa aydınlatma metni. Formda şikâyet ya da tanı sormuyoruz; sağlık verisi özel nitelikli veridir.</li>
+    </ul>
+    <p>Adres ve telefonun haritadaki kayıtla aynı olması gerekir. Nasıl kontrol edileceği <a href="/blog/google-isletme-profili-nedir/">Google İşletme Profili yazısında</a>. Birden çok hekimli klinikler için kapsam <a href="/kurumsal-web-tasarim/">kurumsal web tasarım</a> sayfasında.</p>
+    ${processHtml}
+    <h2>Fiyat</h2>
+    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; ek hekim, yabancı dil ve randevu sistemi teklifte ayrı yazılır. Piyasa aralıkları <a href="/blog/web-sitesi-fiyatlari-2026/">2026 fiyat rehberinde</a>.</p>
+    <p>Yönetmelik maddeleri 23 Aralık 2026'da Resmî Gazete metninden kontrol edildi.</p>`,
+});
+
 const landings = [
+  { ...doktor, title: "Doktor web sitesi tasarımı: yönetmeliğe uygun", description: "Doktor web sitesi tasarımı: sağlık tanıtım yönetmeliğine göre neler yazılır, neler yazılamaz? Muayenehane ve klinik sitesi 5.000 ₺'den." },
   { ...istanbul, title: "İstanbul web tasarım: ilçe ve e-ticaret odaklı site", description: "İstanbul web tasarım: ilçenizde aranınca bulunan, hızlı açılan ve WhatsApp'tan teklif alan web sitesi. Online süreç, tanıtım siteleri 5.000 ₺'den." },
   { ...ankara, title: "Ankara web tasarım: avukat ve klinik siteleri", description: "Ankara web tasarım: avukat, danışman, klinik ve tedarikçiler için güven veren, hızlı web sitesi. Online süreç, tanıtım siteleri 5.000 ₺'den." },
   { ...izmir, title: "İzmir web tasarım: ihracat ve turizm siteleri", description: "İzmir web tasarım: ihracatçı, üretici ve turizm işletmeleri için çok dilli katalog ve teklif sitesi. Online süreç, tanıtım siteleri 5.000 ₺'den." },
   { ...mersin, title: "Mersin web tasarım: lojistik ve turizm siteleri", description: "Mersin web tasarım: lojistik, ihracat, üretici ve turizm işletmeleri için hızlı, çok dilli web sitesi. Online süreç, tanıtım siteleri 5.000 ₺'den." },
-  { ...kurumsal, title: "Web sitesi yapan firmalar | Kurumsal web tasarım", description: "Web sitesi yapan firmaları seçerken kapsamı, teslimi, kod ve alan adı sahipliğini karşılaştırın. AI-ULU'dan kurumsal site için yazılı teklif alın." },
+  { ...kurumsal, title: "Kurumsal web tasarım | Web sitesi yapan firmalar", description: "Kurumsal web tasarım 5.000 ₺'den başlar. Web sitesi yapan firmaları seçerken kapsamı, teslimi ve sahipliği karşılaştırın, yazılı teklif alın." },
   { ...antalya, title: "Antalya web tasarım: otel ve turizm siteleri", description: "Antalya web tasarım: otel, tur ve restoranlar için çok dilli, doğrudan rezervasyon talebi alan web sitesi. Tanıtım siteleri 5.000 ₺'den." },
   { ...gaziantep, title: "Gaziantep web tasarım: katalog ve ihracat siteleri", description: "Gaziantep web tasarım: üretici ve ihracatçılar için İngilizce/Arapça katalog ve teklif sitesi. Tanıtım siteleri 5.000 ₺'den, online süreç." },
-  { ...alanya, title: "Alanya web tasarım: otel ve tur siteleri", description: "Alanya web tasarım: otel, dalış ve emlak işletmeleri için Rusça-Almanca sayfalı, doğrudan rezervasyon talebi alan site. 5.000 ₺'den." },
+  { ...alanya, title: "Alanya web tasarım: emlak, villa ve tur siteleri", description: "Alanya web tasarım: emlak ofisi, kiralık villa ve tur işletmeleri için Rusça, Almanca ve İngilizce sayfalı, WhatsApp'a bağlı site. 5.000 ₺'den." },
   { ...kayseri, title: "Kayseri web tasarım: mobilya ve gıda katalogları", description: "Kayseri web tasarım: mobilya, gıda ve sanayi firmaları için ürün kataloğu ve teklif sitesi. Online süreç, tanıtım siteleri 5.000 ₺'den." },
   { ...bursa, title: "Bursa web tasarım: otomotiv ve tekstil firmaları", description: "Bursa web tasarım: otomotiv tedarikçisi ve tekstil firmaları için belge, kapasite ve ürün gösteren kurumsal site. 5.000 ₺'den." },
   { ...adana, title: "Adana web tasarım: tarım ve gıda ihracatçısı siteleri", description: "Adana web tasarım: tarım, gıda ve tekstil firmaları için ürün grubu ve sevkiyat bilgisi gösteren, teklif alan site. 5.000 ₺'den." },
@@ -1835,7 +1967,7 @@ export const pages = [
   {
     path: "/checkup/",
     file: "checkup/index.html",
-    title: "Ücretsiz SEO analizi ve yapay zekâ görünürlük testi",
+    title: "Ücretsiz SEO analizi: Google ve ChatGPT testi",
     description: "Ücretsiz SEO analizi: Google ve ChatGPT sitenizi okuyabiliyor mu? Adresi yazın, puanınızı ve düzeltilecekleri 10-20 saniyede görün. Kayıt gerekmez.",
     scripts: ["/checkup.js"],
     crumbs: [{ href: "/", label: "Ana sayfa" }, { href: "/checkup/", label: "Checkup" }],
