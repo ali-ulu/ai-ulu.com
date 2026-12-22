@@ -455,6 +455,7 @@ const ALLOWED_EVENTS = new Set([
   "call_click",
   "lead_submit",
   "checkup_to_wizard",
+  "checkup_to_paket",
 ]);
 const SAFE_EVENT_META = /^[a-z0-9_=,-]{0,60}$/;
 
