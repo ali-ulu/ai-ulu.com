@@ -5,32 +5,54 @@
 export const posts = [
   {
     "slug": "web-sitesi-fiyatlari-2026",
-    "title": "Web sitesi tasarımı fiyatları 2026: aralıklar, kapsam ve teklif karşılaştırması",
-    "metaTitle": "Web sitesi tasarımı fiyatları 2026: ne kadar?",
-    "description": "Web sitesi tasarımı fiyatları; tek sayfa, kurumsal, e-ticaret ve özel yazılım kapsamına göre değişir. 2026 aralıkları ve teklif karşılaştırma rehberi.",
-    "targetQuery": "web sitesi tasarımı fiyatları, web site tasarımı fiyatları, web sitesi fiyatları 2026, web sitesi kaç paraya yapılır, web sitesi kurma maliyeti",
+    "title": "Web sitesi fiyatları 2026: bizde 5.000 ₺'den, piyasada ne kadar?",
+    "metaTitle": "Web sitesi fiyatları 2026: 5.000 ₺'den başlar",
+    "description": "Tanıtım sitesi 5.000 ₺'den başlar, en fazla 3 günde yayında. Fiyata neler dâhil, kurumsal ve e-ticaret siteleri piyasada ne kadar, tek tabloda.",
+    "targetQuery": "web sitesi fiyatları, web sitesi fiyatları 2026, web tasarım fiyatları, web site tasarımı fiyatları, web sitesi kaç paraya yapılır, web sitesi kurma maliyeti",
     "published": "2026-11-11",
-    "updated": "2026-12-12",
+    "updated": "2026-12-22",
     "image": { "alt": "Dizüstü bilgisayar yanında web sitesi fiyat teklifi hazırlayan tasarımcı", "width": 480, "height": 270 },
     "related": ["web-sitesi-yaptirmak-istiyorum", "web-sitesi-fiyatini-ne-belirler", "freelance-mi-ajans-mi", "web-sitesi-sozlesmesinde-olmasi-gerekenler"],
     "body": [
       {
-        "p": "Önce dürüst olayım: bu rakamlar bizim fiyatlarımız değil. 2026'da yayımlanan ajans ve yazılım rehberlerinden derlendi. Tek teklif alınca rakamın nereye oturduğunu görebilesiniz diye topladım."
+        "p": "**Kısa cevap:** Lara'da tanıtım sitesi 5.000 ₺'den başlar ve en fazla 3 günde yayına girer. Kurumsal site ve e-ticarette fiyatı kapsam belirler; ücretsiz görüşmeden sonra 24 saat içinde yazılı teklif alırsınız."
       },
       {
-        "p": "Bu aralıkları kendi projenize uyarlarken standart mağaza ihtiyacı için [e-ticaret sitesi hizmetinin kapsamına](/e-ticaret-sitesi/), özel panel ve entegrasyon gerekiyorsa [özel web yazılımı hizmetine](/ozel-web-yazilimi/) bakabilirsiniz."
+        "h": "Bizim fiyatlarımız"
       },
       {
-        "p": "Kısa cevap: \"web sitesi\" tek bir ürün değil. Aynı işe 8.000 lira da deniyor, 180.000 lira da. Aradaki farkı kapsam ve işi kimin yaptığı belirliyor."
+        "table": {
+          "head": ["Site türü", "Fiyat", "Süre"],
+          "rows": [
+            ["Tanıtım sitesi", "5.000 ₺'den", "En fazla 3 gün"],
+            ["Kurumsal site (5-8 sayfa)", "Sayfa ve içeriğe göre yazılı teklif", "Teklifte yazar"],
+            ["E-ticaret sitesi", "Ürün sayısı ve entegrasyona göre yazılı teklif", "Teklifte yazar"]
+          ]
+        }
       },
       {
-        "h": "Web sitesi tasarımı fiyatları ne kadar?"
+        "h": "Tanıtım sitesine neler dâhil?"
       },
       {
-        "p": "Web site tasarımı fiyatları; sayfa sayısı, hazır tema veya özel tasarım tercihi, içerik üretimi ve istenen işlevlere göre değişir. Tek sayfalık tanıtım sitesiyle ürün kataloğu, ödeme ve sipariş yönetimi olan e-ticaret sitesi aynı kapsamda değildir. Aşağıdaki aralıklar farklı proje türlerini karşılaştırmak için başlangıç noktasıdır. Kesin teklif değildir. Aralıklar tek seferlik kurulum içindir. Alan adı ve barındırma gibi yenilenen giderler ayrı sütunda."
+        "ul": [
+          "**Size özel tasarım:** telefonda rahat okunan, işletmenize göre çizilmiş sayfa düzeni.",
+          "**Metin:** hizmetlerinizi müşterinin anlayacağı dille yazarız. Fotoğraflarınızı da biz yerleştiririz.",
+          "**Google hazırlığı:** hızlı açılan sayfalar, doğru başlıklar, site haritası.",
+          "**Ulaşım:** WhatsApp ve telefon tek dokunuşta.",
+          "**Teslim:** alan adı sizin adınıza açılır, tasarım ve kod sizin olur."
+        ]
       },
       {
-        "h": "2026 aralıkları"
+        "p": "Fiyatı ne artırır? Fazladan sayfa, ikinci bir dil, ürün kataloğu, randevu ya da ödeme sistemi. Alan adı, kurumsal e-posta ve bakım gibi yenilenen giderler teklifte ayrı satırda durur; sonradan karşınıza çıkmaz. Ürün satacaksanız [e-ticaret sitesi](/e-ticaret-sitesi/), panel ya da entegrasyon gerekiyorsa [özel web yazılımı](/ozel-web-yazilimi/) sayfasına bakın."
+      },
+      {
+        "p": "İşinizi birkaç adımda anlatmak isterseniz [teklif sihirbazı](/teklif-hesapla/?hizmet=web-tasarim) açık."
+      },
+      {
+        "h": "Web sitesi yaptırmak kaç TL? Piyasadaki aralıklar"
+      },
+      {
+        "p": "Web site tasarımı fiyatları; sayfa sayısı, hazır tema veya özel tasarım tercihi, içerik üretimi ve istenen işlevlere göre değişir. Tek sayfalık tanıtım sitesiyle ürün kataloğu, ödeme ve sipariş yönetimi olan e-ticaret sitesi aynı kapsamda değildir. Aşağıdaki rakamlar bizim değil, piyasanın: 2026'da yayımlanan sektör rehberlerinden derledim ki elinizdeki teklifi kıyaslayabilesiniz."
       },
       {
         "table": {
@@ -145,13 +167,10 @@ export const posts = [
         "p": "Basit bir ölçü: sitenizin tek işi telefonu çaldırmaksa tek sayfa ya da küçük bir kurumsal site yeter. Aynı sitede ürün satacak, randevu alacak ya da müşteri girişi tutacaksanız bant yukarı kayar. Henüz Instagram'dan başka bir şeyiniz yoksa önce [Instagram varken site gerekli mi](/blog/instagram-varken-web-sitesi-gerekli-mi/) yazısına bakın; her işletmenin site için acelesi yok."
       },
       {
-        "h": "ai-ulu nerede duruyor?"
+        "h": "Teklif almak için ne yapmalı?"
       },
       {
-        "p": "Şablon kullanmayız. Her site özgün tasarımla ve işinize göre yazılmış metinle kurulur. Bu yüzden şablon bandında değiliz. Kapsamı ücretsiz görüşmede konuşuruz, 24 saat içinde yazılı teklif göndeririz; alan adı, kod ve içerik yayında size teslim edilir."
-      },
-      {
-        "note": "**ai-ulu'da:** İlk görüşme ücretsiz. Kapsam, takvim ve teslim edilecekler teklifte yazılıdır. Belirli bir sıralama garanti edilmez."
+        "p": "WhatsApp'tan üç şey yazın, yeter: ne iş yaptığınız, sitenizin olup olmadığı, müşterinin sizden ne istemesini beklediğiniz. Görüşme ücretsiz. Kapsam, takvim ve ücret yazılı gelir. Google'da belirli bir sıra sözü vermeyiz, veren olursa da temkinli olun."
       },
       {
         "links": [
@@ -163,8 +182,8 @@ export const posts = [
       }
     ],
     "cta": {
-      "text": "Kapsamınızı konuşalım, yazılı teklif alın →",
-      "message": "Merhaba, web sitesi için fiyat ve kapsam konuşmak istiyorum."
+      "text": "WhatsApp'tan fiyat alın →",
+      "message": "Merhaba, web sitesi fiyatı almak istiyorum. İşim: ____. Mevcut sitem: ____."
     }
   },
   {

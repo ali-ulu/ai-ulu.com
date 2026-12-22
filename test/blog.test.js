@@ -100,10 +100,11 @@ test("meta descriptions fit the search snippet limit", () => {
 test("web design pricing guide targets design-price intent and explains comparable scope", () => {
   const post = posts.find((p) => p.slug === "web-sitesi-fiyatlari-2026");
   assert.ok(post, "pricing guide is registered");
-  assert.ok(post.metaTitle.includes("Web sitesi tasarımı fiyatları"), "meta title targets the pricing query");
+  assert.ok(post.metaTitle.includes("Web sitesi fiyatları 2026"), "meta title targets the pricing query");
   assert.ok(post.targetQuery.includes("web site tasarımı fiyatları"), "target queries include the supplied wording");
   const html = postBody(post.slug);
-  assert.match(html, /Web sitesi tasarımı fiyatları ne kadar\?/);
+  assert.match(html, /Web sitesi yaptırmak kaç TL\?/);
+  assert.ok(html.indexOf("5.000\u00a0₺&#39;den") < html.indexOf("5.000-40.000"), "own price comes before the market ranges");
   assert.match(html, /Web site tasarımı fiyatları;/);
   assert.match(html, /e-ticaret sitesi aynı kapsamda değildir/);
 });
