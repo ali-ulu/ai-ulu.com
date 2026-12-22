@@ -132,7 +132,7 @@ export const footerLinks = [
   { href: "/istanbul-web-tasarim/", label: "İstanbul web tasarım" },
   { href: "/kurumsal-web-tasarim/", label: "Kurumsal web tasarım" },
   { href: "/online-web-tasarim/", label: "Online web tasarım" },
-  { href: "/checkup/", label: "Ücretsiz site testi" },
+  { href: "/checkup/", label: "Ücretsiz SEO analizi" },
   { href: "/sss/", label: "SSS" },
   { href: "/iletisim/", label: "İletişim" },
   { href: "/gizlilik/", label: "Gizlilik ve KVKK" },
