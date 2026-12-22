@@ -614,6 +614,8 @@ const checkupBody = () => `<section class="s ck">
       </section>
       <h2 class="ck-h">Düzeltilecekler</h2>
       <ol id="ck-fix" class="ck-list"></ol>
+      <p>Bu liste otomatik testten çıktı. Siteyi müşteri gibi gezip takıldığım her yeri çözümüyle yazdığım ayrıntılı rapor ise 690 TL’den başlıyor.</p>
+      <p class="ck-row"><a class="btn ghost" id="ck-paket" href="https://paketler.ai-ulu.com/">Ayrıntılı rapor al</a></p>
       <details class="ck-passed"><summary id="ck-pass-sum"></summary><ul id="ck-ok" class="ck-list"></ul></details>
       <div class="ck-cta">
         <p><strong>Rapor yukarıda, e-posta beklemeniz gerekmiyor.</strong> Otomatik testin görmediği üç şeye de elle bakıyorum: Google Haritalar puanınız, ChatGPT'de adınızın geçip geçmediği ve WhatsApp cevap hızınız. WhatsApp'tan yazın, bu rapordaki ilk maddelerle başlayalım.</p>

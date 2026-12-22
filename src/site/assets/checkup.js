@@ -196,6 +196,7 @@ function hit(event, meta) {
 }
 
 $("ck-wizard")?.addEventListener("click", () => hit("checkup_to_wizard", "source=checkup"));
+$("ck-paket")?.addEventListener("click", () => hit("checkup_to_paket", "source=checkup"));
 
 // A WhatsApp tap is the lead now: count it and report it to GA4 (consent-gated, no personal data).
 for (const id of ["ck-quote", "ck-wa"]) {
