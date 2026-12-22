@@ -57,6 +57,7 @@ Kaynak: OR = OpenRush (Türkiye, Türkçe), US = Ubersuggest (locId 2792, tr). Z
 | 2026-12-22 | Google Suggest | mermer web tasarım / mermer firması web sitesi / doğal taş web sitesi | autocomplete boş (düşük head-hacim) | — | /mermer-web-tasarim/ | Sektör sayfası açıldı: bölgesel (Afyon İscehisar + Ege/Denizli/Diyarbakır) + yüksek biletli; uzun kuyruk + dönüşüm hedefli |
 | 2026-12-22 | Google Suggest | tekstil web tasarım / tekstil firması web sitesi / konfeksiyon web sitesi | autocomplete boş (düşük head-hacim) | — | /tekstil-web-tasarim/ | Sektör sayfası açıldı: bölgesel (Denizli havlu + Bursa + Adana) + yüksek biletli B2B/ihracat; toptan katalog+teklif, perakende e-ticaret ayrımı |
 | 2026-12-22 | Google Suggest | sanayi web tasarım / sanayi firması web sitesi / üretici firma web sitesi / yan sanayi | autocomplete boş (düşük head-hacim) | — | /sanayi-web-tasarim/ | Sektör sayfası açıldı: yüksek biletli B2B (Konya yan sanayi + Bursa otomotiv + İzmir organize sanayi); teknik katalog + makine parkı/kapasite + sertifika (ISO/IATF/CE) + RFQ |
+| 2026-12-22 | Google Suggest | tarım web tasarım / tarım makinesi web sitesi / zirai girdi / tarım ürünü | autocomplete boş (düşük head-hacim) | — | /tarim-web-tasarim/ | Sektör sayfası açıldı: Konya tarım makinesi + Adana tarım ürünleri; makine teknik tablo + zirai girdi (kayıt/sertifika) + hasat-sevkiyat + bayi/RFQ |
 
 ## Notlar
 
