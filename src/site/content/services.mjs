@@ -63,7 +63,7 @@ export const services = [
       ["Aylık çalışma zorunlu mu?", "Hayır. Tek seferlik teknik çalışma veya devam eden takip ayrı kapsamlar olarak teklif edilir."],
       ["Yerel SEO çalışması neleri kapsar?", "Google İşletme Profili, işletme bilgilerinin tutarlılığı, gerçek hizmet bölgeleri, yerel sayfa yapısı ve sitenin yerel arama sinyalleri birlikte incelenir. Harita sıralaması veya belirli bir sıra garanti edilmez."],
     ],
-    related: [["Ücretsiz site checkup", "/checkup/"], ["Kurumsal web tasarım", "/kurumsal-web-tasarim/"], ["GEO / AEO hizmeti", "/geo-hizmeti/"], ["Yerel SEO rehberi", "/blog/yerel-seo-nedir/"], ["Web sitesi bakımı", "/web-sitesi-bakim/"], ["Tüm hizmetler", "/hizmetler/"]],
+    related: [["Ücretsiz SEO analizi", "/checkup/"], ["Kurumsal web tasarım", "/kurumsal-web-tasarim/"], ["GEO / AEO hizmeti", "/geo-hizmeti/"], ["Yerel SEO rehberi", "/blog/yerel-seo-nedir/"], ["Web sitesi bakımı", "/web-sitesi-bakim/"], ["Tüm hizmetler", "/hizmetler/"]],
   },
   {
     slug: "geo-hizmeti",

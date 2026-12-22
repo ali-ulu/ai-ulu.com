@@ -551,8 +551,9 @@ const checkupExplain = () => `<section class="s">
     <h2>Puan nasıl okunur?</h2>
     <p>Her kontrolün bir ağırlığı vardır; puan, ölçülebilen kontrollerin toplamına göre hesaplanır. Ölçülemeyen bir kontrol sıfır puan alır ama toplamdan düşülmez; böylece "100", her şeyin gerçekten doğrulandığını gösterir. 90 ve üzeri A, 80-89 B, 70-79 C, 60-69 D, 50-59 E, altı F. Düşük puan, sırayla düzeltilecek maddeler listesidir.</p>
     <h2>Neyi ölçmüyor?</h2>
-    <p>Google Haritalar puanınızı, ChatGPT'de adınızın geçip geçmediğini, rakiplerinizin durumunu ve WhatsApp'a ne kadar hızlı cevap verdiğinizi otomatik olarak ölçmez. Bunlar için tam raporu elle hazırlıyorum. Ayrıca güvenlik duvarı isteğimizi reddederse test "site ölü" demez; "ölçülemedi" der.</p>
+    <p>Google Haritalar puanınızı, ChatGPT'de adınızın geçip geçmediğini, rakiplerinizin durumunu ve WhatsApp'a ne kadar hızlı cevap verdiğinizi otomatik olarak ölçmez. Bunlar için tam raporu elle hazırlıyorum. Ayrıca güvenlik duvarı isteğimizi reddederse test "site ölü" demez; "ölçülemedi" der. Google'daki sıranızı ve sitenize verilen bağlantıları (backlink) da ölçmez.</p>
     <h2>Sık sorulanlar</h2>
+    <p><strong>Site analizi hangi sayfaya bakar?</strong> Yazdığınız adresin ana sayfasına, robots.txt dosyasına ve site haritasına bakar. İç sayfaları tek tek taramaz.</p>
     <p><strong>Test siteyi değiştirir mi?</strong> Hayır. Yalnızca herkese açık sayfaları okur; hiçbir şey yazmaz, kurmaz veya silmez.</p>
     <p><strong>Kaç dakika sürer?</strong> Genellikle 10-20 saniye. Hız ölçümü açıksa bu süre bir dakikaya çıkabilir.</p>
     <p><strong>Sonucu kim görür?</strong> Puan ve bulgular tarayıcınızda gösterilir. Tam raporu isterseniz iletişim bilginizi bırakırsınız. Bilgi yalnızca o raporu göndermek için kullanılır.</p>
@@ -563,9 +564,9 @@ const checkupExplain = () => `<section class="s">
 const checkupBody = () => `<section class="s ck">
   <div class="ck-wrap">
     <p class="eyebrow">Ücretsiz checkup</p>
-    <h1>Siteniz Google'da ve <em>ChatGPT'de</em> nasıl görünüyor?</h1>
+    <h1>Ücretsiz SEO analizi: siteniz Google'da ve <em>ChatGPT'de</em> nasıl görünüyor?</h1>
     <p class="lead">Adresi yazın; sitenin açılıp açılmadığını, telefonda ve arama motorlarında nasıl okunduğunu, yapay zekâ asistanlarının sizi bulup bulamadığını ölçelim. Kayıt yok.</p>
-    <p class="answer"><strong>Kısa cevap:</strong> Test ücretsiz ve kayıt istemez. Adresi yazdıktan 10-20 saniye sonra sitenin erişimi, yapay zekâ erişimi, okunabilirliği, yapılandırılmış verisi ve dönüşüm yolu puanıyla listelenir.</p>
+    <p class="answer"><strong>Kısa cevap:</strong> SEO analizi ücretsiz ve kayıt istemez. Adresi yazdıktan 10-20 saniye sonra sitenin erişimi, yapay zekâ erişimi, okunabilirliği, yapılandırılmış verisi ve dönüşüm yolu puanıyla listelenir.</p>
     <form id="ck-form" class="ck-form" novalidate>
       <label for="ck-site">Site adresi</label>
       <div class="ck-row">
@@ -1791,8 +1792,8 @@ export const pages = [
   {
     path: "/checkup/",
     file: "checkup/index.html",
-    title: "Ücretsiz site ve GEO checkup",
-    description: "Siteniz açılıyor mu, Google ve ChatGPT onu okuyabiliyor mu? Ücretsiz site checkup'ı ve GEO skoru ile ölçün. Kayıt gerekmez.",
+    title: "Ücretsiz SEO analizi ve yapay zekâ görünürlük testi",
+    description: "Ücretsiz SEO analizi: Google ve ChatGPT sitenizi okuyabiliyor mu? Adresi yazın, puanınızı ve düzeltilecekleri 10-20 saniyede görün. Kayıt gerekmez.",
     scripts: ["/checkup.js"],
     crumbs: [{ href: "/", label: "Ana sayfa" }, { href: "/checkup/", label: "Checkup" }],
     body: checkupBody,
