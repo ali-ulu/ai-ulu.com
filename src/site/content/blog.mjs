@@ -8,7 +8,7 @@ export const posts = [
     "title": "Web sitesi fiyatları 2026: bizde 5.000 ₺'den, piyasada ne kadar?",
     "metaTitle": "Web sitesi fiyatları 2026: 5.000 ₺'den başlar",
     "description": "Tanıtım sitesi 5.000 ₺'den başlar, en fazla 3 günde yayında. Fiyata neler dâhil, kurumsal ve e-ticaret siteleri piyasada ne kadar, tek tabloda.",
-    "targetQuery": "web sitesi fiyatları, web sitesi fiyatları 2026, web tasarım fiyatları, web site tasarımı fiyatları, web sitesi kaç paraya yapılır, web sitesi kurma maliyeti",
+    "targetQuery": "web sitesi fiyatları, web sitesi fiyatları 2026, web tasarım fiyatları, web site tasarımı fiyatları, web sitesi kaç paraya yapılır, web sitesi kurma maliyeti, kurumsal web sitesi fiyatları, hazır web sitesi fiyatları, profesyonel web sitesi fiyatları, ucuz web sitesi",
     "published": "2026-11-11",
     "updated": "2026-12-22",
     "image": { "alt": "Dizüstü bilgisayar yanında web sitesi fiyat teklifi hazırlayan tasarımcı", "width": 480, "height": 270 },
@@ -72,7 +72,7 @@ export const posts = [
         "note": "Aralıklar 2026'da yayımlanan sektör rehberlerinden derlendi (Kod16, Tasarlab, Comsuite, İşinn, Piksel & Co). Bunlar tahmini bantlar; her satır için tek bir doğru fiyat yoktur ve resmî bir tarife bulunmaz. Her proje kendi kapsamıyla fiyatlanır. Yenilenen giderlerin (alan adı, barındırma, sertifika) resmî fiyatları yazının sonundaki bağlantılarda. Sizin teklifiniz bu bandın neresine düşer, kapsam konuşulunca netleşir."
       },
       {
-        "p": "İstanbul'daki bir işletme için tanıtım sitesinin kapsamını ve başlangıç fiyatını [İstanbul'da web sitesi fiyatı](/istanbul-web-tasarim/) sayfasında bulabilirsiniz."
+        "p": "Şehir bizde fiyatı değiştirmez, ihtiyacı değiştirir. Kapsam örnekleri: [İstanbul](/istanbul-web-tasarim/), [İzmir](/izmir-web-tasarim/), [Antalya](/antalya-web-tasarim/), [Mersin](/mersin-web-tasarim/), [Gaziantep](/gaziantep-web-tasarim/), [Alanya](/alanya-web-tasarim/), [Bursa](/bursa-web-tasarim/) ve [Kayseri](/kayseri-web-tasarim/)."
       },
       {
         "h": "Site türüne göre: hangi aralık kime uyar?"
@@ -125,7 +125,17 @@ export const posts = [
         "p": "Bu kalemlerin tutarını burada yazmıyorum. Firmadan firmaya değişiyor. Sizin yapacağınız tek şey: teklife **ilk yıl ve ikinci yıl toplam maliyetini** yazdırmak. Sözleşme tarafı için [sözleşmede olması gereken 6 madde](/blog/web-sitesi-sozlesmesinde-olmasi-gerekenler/) yazısına bakın."
       },
       {
-        "h": "Ucuz teklif ne zaman pahalı olur?"
+        "h": "Hazır, kurumsal, profesyonel: aynı site neden farklı fiyatlanır?"
+      },
+      {
+        "ul": [
+          "**Hazır web sitesi fiyatları** düşüktür, çünkü tasarım bir kez yapılıp çok kez satılır. Aylık ücretli platformlarda ilk ay değil, üç yılın toplamı karşılaştırılmalı.",
+          "**Kurumsal web sitesi fiyatları** sayfa sayısı ve içerikle büyür: hizmet sayfaları, belgeler, ekip, ikinci dil. Neler gerektiği [kurumsal web tasarım](/kurumsal-web-tasarim/) sayfasında.",
+          "**Profesyonel web sitesi fiyatları** diye ayrı bir tarife yok. Metni kimin yazdığını, telefonda kaç saniyede açıldığını ve yayından sonra kimin baktığını sorun; fark orada."
+        ]
+      },
+      {
+        "h": "Ucuz web sitesi ne zaman pahalıya gelir?"
       },
       {
         "p": "Alan adı satıcının adına kayıtlıysa, kod teslim edilmiyorsa, ikinci yıl barındırma faturası ilk yılın kat kat üstündeyse... Ucuz başlayan iş pahalı biter. Tek bir soru çoğunu açığa çıkarır: **\"Yarın başka biriyle çalışmak istersem siteyi alıp gidebilir miyim?\"** Cevap net bir \"evet\" değilse, teklifi yeniden okuyun."
@@ -2814,7 +2824,7 @@ export const posts = [
         "p": "Birden fazla iş seçebilirsiniz ama biri ana iş olmalı. Tasarımdaki en büyük buton o işe ait olur. Bu karar, sonraki bütün teklifleri de sadeleştirir."
       },
       {
-        "p": "Bir örnekle düşünün. Bir diş kliniği için ana iş randevu almaktır. Bu durumda ana sayfada hizmet listesinden önce randevu butonu görünür. Aynı klinik tüm tedavileri anlatmaya çalışırsa ziyaretçi ne yapacağını bulamadan çıkar."
+        "p": "Bir örnekle düşünün. Bir diş kliniği için ana iş randevu almaktır. Bu durumda ana sayfada hizmet listesinden önce randevu butonu görünür. Aynı klinik tüm tedavileri anlatmaya çalışırsa ziyaretçi ne yapacağını bulamadan çıkar. Hekim sitelerinde neyin yazılamayacağı ayrıca kurala bağlı; [doktor web sitesi](/doktor-web-sitesi/) sayfasında özetledim."
       },
       {
         "p": "Henüz elinizde Instagram'dan başka bir şey yoksa ve siteye gerçekten ihtiyacınız var mı emin değilseniz, önce bu soruyu netleştirmek de bir seçenek. Karar sizin. Acele etmek zorunda değilsiniz."
@@ -4070,12 +4080,12 @@ export const posts = [
 },
 {
   "slug": "web-tasarim-ajansi-nedir",
-  "title": "Web tasarım ajansı nedir, ne iş yapar? Firma seçerken 8 soru",
-  "metaTitle": "Web tasarım ajansı nedir? 8 soru",
+  "title": "Web tasarım ajansları nasıl seçilir? Ne iş yaparlar, sorulacak 8 soru",
+  "metaTitle": "Web tasarım ajansları nasıl seçilir? 8 soru",
   "description": "Web tasarım ajansı ne yapar, neyi yapmaz? Roller, fiyatı belirleyen kalemler ve firma seçerken sorulacak 8 soru; abartısız bir rehber.",
-  "targetQuery": "web tasarım ajansı nedir, web tasarım ajansı ne iş yapar, web tasarım firması nasıl seçilir",
+  "targetQuery": "web tasarım ajansları, web tasarım ajansı nedir, web tasarım ajansı ne iş yapar, web tasarım firması nasıl seçilir",
   "published": "2026-12-10",
-  "updated": "2026-12-10",
+  "updated": "2026-12-22",
   "image": { "alt": "Tasarım örnekleri üzerinde birlikte çalışan dijital ajans ekibi", "width": 480, "height": 270 },
   "body": [
     {
