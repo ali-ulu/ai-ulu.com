@@ -213,3 +213,14 @@ test("every short answer that quotes a price says VAT is excluded", () => {
   }
   assert.ok(checked >= 20, `only ${checked} priced answers found`);
 });
+
+test("no page claims a catalogue site at the brochure price, and the big-city pages show the price table", () => {
+  for (const page of pages) {
+    assert.doesNotMatch(renderPage(page), /katalog sitesi 5\.000/, `${page.path} prices a catalogue as a brochure site`);
+  }
+  for (const slug of ["izmir", "antalya", "mersin", "gaziantep"]) {
+    const html = renderPage(pages.find((p) => p.path === `/${slug}-web-tasarim/`));
+    assert.match(html, /<table class="bl-table/, `${slug} needs the price table`);
+    assert.ok(html.includes("/blog.css"), `${slug} needs the table styles`);
+  }
+});

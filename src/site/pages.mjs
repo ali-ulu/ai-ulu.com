@@ -927,6 +927,7 @@ const antalyaFaq = [
 
 const antalya = {
   slug: "antalya-web-tasarim",
+  styles: ["/blog.css"],
   name: "Antalya web tasarım",
   area: { "@type": "City", name: "Antalya" },
   faq: antalyaFaq,
@@ -959,8 +960,10 @@ antalya.body = landingBody({
     <h2>Antalya web tasarım firması seçerken</h2>
     <p>Üç şeyi yazılı isteyin. Alan adı kimin adına açılacak? Her dil için kaç sayfa hazırlanacak ve çeviriyi kim yapacak? Sezon ortasında fiyat ya da fotoğraf değişince güncellemeyi kim, ne kadar sürede yapacak? Sözleşmeye girecek maddeler <a href="/blog/web-sitesi-sozlesmesinde-olmasi-gerekenler/">bu yazıda</a>, ajansla serbest çalışan arasındaki fark <a href="/blog/freelance-mi-ajans-mi/">bu yazıda</a>.</p>
     ${processHtml}
-    <h2>Fiyat</h2>
-    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; her ek dil ve rezervasyon modülü teklifte ayrı yazılır. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>.</p>`,
+    <h2>Antalya web tasarım fiyatları</h2>
+    ${block({ table: priceTable })}
+    <p>Restoran, kuaför ya da küçük pansiyon tanıtım sitesiyle başlayabilir. Oda tiplerini, konumu ve koşulları ayrı ayrı anlatacak otelde kurumsal kapsam gerekir. Her ek dil ve rezervasyon modülü teklifte ayrı yazılır.</p>
+    <p>Piyasa aralıkları ve yıllık giderler <a href="/web-sitesi-fiyatlari/">web sitesi fiyatları</a> sayfasında, fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>.</p>`,
 });
 
 const gaziantepFaq = [
@@ -972,13 +975,14 @@ const gaziantepFaq = [
 
 const gaziantep = {
   slug: "gaziantep-web-tasarim",
+  styles: ["/blog.css"],
   name: "Gaziantep web tasarım",
   area: { "@type": "City", name: "Gaziantep" },
   faq: gaziantepFaq,
 };
 gaziantep.body = landingBody({
   eyebrow: "Gaziantep",
-  bluf: "Gaziantep'te üretici için katalog sitesi 5.000 ₺'den başlar; ürünler kategoriyle listelenir, her üründe teklif düğmesi olur. İngilizce ve Arapça sayfa teklifte ayrı kalem olarak yazılır.",
+  bluf: "Gaziantep'te tanıtım sitesi 5.000 ₺'den, 5-8 sayfalık kurumsal site 15.000 ₺'den başlar. Ürün kataloğu, İngilizce ve Arapça sayfa teklifte ayrı kalem olarak yazılır; katalogda her ürünün teklif düğmesi olur.",
   h1: "Gaziantep <em>web tasarım</em>: üretici ve ihracatçılar için",
   lead: "Gaziantep'teki firmalara online web sitesi. Üretim ve ihracat yapan firmada site, yurt dışındaki alıcının sizi ilk kontrol ettiği yerdir.",
   wa: "Merhaba, Gaziantep'teki firmam için web sitesi yaptırmak istiyorum.",
@@ -1006,8 +1010,10 @@ gaziantep.body = landingBody({
     <h2>Gaziantep web tasarım firması seçerken</h2>
     <p>Ürün fotoğrafını kimin çekeceğini, katalog Excel'den mi yoksa tek tek mi girileceğini ve yeni ürünü sonradan kimin ekleyeceğini baştan sorun. Fiyat farkının çoğu bu üç cevaptan çıkar. Teklifleri aynı kapsama indirmek için <a href="/blog/web-tasarim-ajansi-nedir/">firma seçerken sorulacak 8 soru</a> yazısını kullanabilirsiniz.</p>
     ${processHtml}
-    <h2>Fiyat</h2>
-    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; ek diller ve katalog büyüklüğü teklifte ayrı yazılır. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>.</p>`,
+    <h2>Gaziantep web tasarım fiyatları</h2>
+    ${block({ table: priceTable })}
+    <p>Üretici firma belgelerini, kapasitesini ve ürün gruplarını ayrı sayfalarda göstereceği için genellikle kurumsal siteyle başlar. Kataloğa girecek ürün sayısı, İngilizce ve Arapça sayfalar teklifte ayrı yazılır.</p>
+    <p>Piyasa aralıkları ve yıllık giderler <a href="/web-sitesi-fiyatlari/">web sitesi fiyatları</a> sayfasında, fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>.</p>`,
 });
 
 // "istanbul web tasarım" 1.000/ay, rekabet MEDIUM (OpenRush, TR, Dec 2026); SERP is
@@ -1097,6 +1103,7 @@ const izmirFaq = [
 
 const izmir = {
   slug: "izmir-web-tasarim",
+  styles: ["/blog.css"],
   name: "İzmir web tasarım",
   area: { "@type": "City", name: "İzmir" },
   faq: izmirFaq,
@@ -1124,8 +1131,10 @@ izmir.body = landingBody({
     <h2>İzmir web tasarım firması ararken</h2>
     <p>Aramada ajansların yanında rehber siteleri ve ilan platformları da çıkıyor. Hangisinden gelirse gelsin, teklifte sayfa adları, teslim tarihi ve alan adının kimin adına açılacağı yazmalı. Gösterilen örneklerin hâlâ yayında olup olmadığına telefonunuzdan bakın. Sorulacak diğer sorular <a href="/blog/web-tasarim-ajansi-nedir/">bu yazıda</a>, sözleşme maddeleri <a href="/blog/web-sitesi-sozlesmesinde-olmasi-gerekenler/">bu yazıda</a>.</p>
     ${processHtml}
-    <h2>Fiyat</h2>
-    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; ek diller, katalog büyüklüğü ve rezervasyon modülü teklifte ayrı yazılır. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>, piyasa aralıkları <a href="/web-sitesi-fiyatlari/">fiyat sayfasında</a>.</p>`,
+    <h2>İzmir web tasarım fiyatları</h2>
+    ${block({ table: priceTable })}
+    <p>İhracatçı firma çoğunlukla kurumsal siteden başlar: ürün grupları, belgeler ve üretim ayrı sayfa ister. Butik otel ya da şehir içi hizmet işletmesine tanıtım sitesi yetebilir. İngilizce sayfalar, ürün kataloğu ve rezervasyon modülü teklifte ayrı kalemdir.</p>
+    <p>Piyasa aralıkları ve yıllık giderler <a href="/web-sitesi-fiyatlari/">web sitesi fiyatları</a> sayfasında, fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>.</p>`,
 });
 
 // "mersin web tasarım" 1.600/ay, rekabet MEDIUM, CPC $3,50 (OpenRush, TR, Dec 2026; US SD 18).
@@ -1141,6 +1150,7 @@ const mersinFaq = [
 
 const mersin = {
   slug: "mersin-web-tasarim",
+  styles: ["/blog.css"],
   name: "Mersin web tasarım",
   area: { "@type": "City", name: "Mersin" },
   faq: mersinFaq,
@@ -1173,8 +1183,10 @@ mersin.body = landingBody({
     <h2>Mersin web tasarım firması seçmeden önce</h2>
     <p>Örnek işleri telefondan açın, hızına bakın. Sitenin panelini, alan adını ve e-posta hesabını kimin yöneteceğini sorun. İngilizce sayfa istiyorsanız çevirinin fiyata girip girmediğini yazdırın. Teklifleri yan yana koyarken <a href="/blog/web-tasarim-ajansi-nedir/">firma seçme rehberi</a> işinizi kolaylaştırır.</p>
     ${processHtml}
-    <h2>Fiyat</h2>
-    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; ek diller, katalog büyüklüğü ve rezervasyon modülü teklifte ayrı yazılır. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>, piyasa aralıkları <a href="/web-sitesi-fiyatlari/">fiyat sayfasında</a>.</p>`,
+    <h2>Mersin web tasarım fiyatları</h2>
+    ${block({ table: priceTable })}
+    <p>Tek hizmet veren nakliye ya da gümrük firmasına tanıtım sitesi yeter. Depolama, taşıma ve gümrüklemeyi ayrı ayrı anlatacaksanız kurumsal site gerekir. Ayrıntılı teklif formu, ek dil ve ürün kataloğu teklifte ayrı kalemdir.</p>
+    <p>Piyasa aralıkları ve yıllık giderler <a href="/web-sitesi-fiyatlari/">web sitesi fiyatları</a> sayfasında, fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>.</p>`,
 });
 
 // Each city page below is written for that city's own economy; the shared
@@ -1231,7 +1243,7 @@ const kayseri = {
 };
 kayseri.body = landingBody({
   eyebrow: "Kayseri",
-  bluf: "Kayseri'de mobilya ve gıda üreticisi için katalog sitesi 5.000 ₺'den başlar; ürün grubu, ölçü ve teklif yolu tek adreste durur. Tanıtım siteleri en fazla 3 günde yayına girer.",
+  bluf: "Kayseri'de tanıtım sitesi 5.000 ₺'den başlar ve en fazla 3 günde yayına girer. Mobilya ve gıda üreticisinin ürün kataloğu teklifte ayrı yazılır; ürün grubu, ölçü ve teklif yolu tek adreste durur.",
   h1: "Kayseri <em>web tasarım</em>: mobilya, gıda ve üretim katalogları",
   lead: "Kayseri'deki firmalara online web sitesi. Mobilya ve gıdada alıcı ürünü görmeden karar vermiyor; site, kataloğun ve firma bilgisinin tek adreste durduğu yer.",
   wa: "Merhaba, Kayseri'deki firmam için web sitesi yaptırmak istiyorum.",
@@ -1331,7 +1343,7 @@ const konya = {
 };
 konya.body = landingBody({
   eyebrow: "Konya",
-  bluf: "Konya'da tarım makinesi ve yan sanayi firması için katalog sitesi 5.000 ₺'den başlar; teknik özellik, ölçü ve teklif yolu tek sayfada toplanır.",
+  bluf: "Konya'da tanıtım sitesi 5.000 ₺'den başlar. Tarım makinesi ve yan sanayi firmasının ürün kataloğu teklifte ayrı yazılır; teknik özellik, ölçü ve teklif yolu tek sayfada toplanır.",
   h1: "Konya <em>web tasarım</em>: tarım makinesi ve katalog siteleri",
   lead: "Konya'daki firmalara online web sitesi. Tarım makinesi ve yan sanayide alıcı teknik özelliği ve üreticiyi önce siteden okuyor; katalog, ölçü ve teklif yolu tek yerde olmalı.",
   wa: "Merhaba, Konya'daki firmam için web sitesi yaptırmak istiyorum.",
@@ -1539,6 +1551,7 @@ tekstil.body = landingBody({
     <h2>Toptan mı, perakende mi?</h2>
     <p>Toptan satıyorsanız katalog ve teklif formu yeterli; fiyat göstermek zorunda değilsiniz. Perakendeye de satış hedefliyorsanız ürün, sepet, ödeme ve kargo gerekir — o zaman <a href="/e-ticaret-sitesi/">e-ticaret sitesi</a> kapsamı devreye girer. İkisi birlikte de yürüyebilir.</p>
     ${processHtml}
+    <p>Şehre göre notlar: halı ve iplik üreticileri için <a href="/gaziantep-web-tasarim/">Gaziantep</a>, ihracatçı firmalar için <a href="/izmir-web-tasarim/">İzmir</a>.</p>
     <h2>Fiyat</h2>
     <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; ürün kataloğu, ek dil ve özel modüller teklifte ayrı yazılır. Piyasa aralıkları <a href="/web-sitesi-fiyatlari/">fiyat sayfasında</a>, teklifi nasıl okuyacağınız <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>.</p>`,
 });
@@ -1582,6 +1595,7 @@ sanayi.body = landingBody({
     <h2>Yan sanayi, tedarik ve ihracat</h2>
     <p>Otomotiv, havacılık, enerji ve makine yan sanayinde firma bir tedarikçi olarak değerlendirilir. Site; uzmanlık alanını, referans sektörleri, kapasiteyi ve yetkili kişiyi net yazmalı; sınır ötesine satış varsa aynı ürün tablosu İngilizce ve hedef dilde durmalı. Perakende veya yarı toptan satış da planlanıyorsa <a href="/e-ticaret-sitesi/">e-ticaret sitesi</a> kapsamı devreye girer.</p>
     ${processHtml}
+    <p>Şehre göre notlar: OSB ve serbest bölge tedarikçileri için <a href="/izmir-web-tasarim/">İzmir</a>, makine ve ambalaj üreticileri için <a href="/gaziantep-web-tasarim/">Gaziantep</a>, otomotiv yan sanayi için <a href="/bursa-web-tasarim/">Bursa</a>.</p>
     <h2>Fiyat</h2>
     <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; teknik katalog, ek dil ve özel modüller teklifte ayrı yazılır. Piyasa aralıkları <a href="/web-sitesi-fiyatlari/">fiyat sayfasında</a>, teklifi nasıl okuyacağınız <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>.</p>`,
 });
@@ -1624,6 +1638,7 @@ tarim.body = landingBody({
     <h2>Makine, girdi veya ürün?</h2>
     <p>Üçü de doğru yapıya farklı ihtiyaçla bağlanır: makinede teknik tablo ve servis, girdide kayıt/sertifika ve sezonluk bayi ağı, üründe hasat-sevkiyat ve toptan teklif. Hangisinin geçerli olduğu kapsam görüşmesinde netleşir; online perakende de planlanıyorsa <a href="/e-ticaret-sitesi/">e-ticaret sitesi</a> devreye girer.</p>
     ${processHtml}
+    <p>Şehre göre notlar: narenciye, sera ve muz üreticileri için <a href="/mersin-web-tasarim/">Mersin</a>, zeytinyağı ve kuru meyve ihracatçıları için <a href="/izmir-web-tasarim/">İzmir</a>.</p>
     <h2>Fiyat</h2>
     <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; makine sayısı, teknik tablolar ve ek diller teklifte ayrı yazılır. Piyasa aralıkları <a href="/web-sitesi-fiyatlari/">fiyat sayfasında</a>, teklifi nasıl okuyacağınız <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>.</p>`,
 });
