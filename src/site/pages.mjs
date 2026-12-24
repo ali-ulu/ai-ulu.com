@@ -3,7 +3,7 @@ import { homeBody, noJsStyles, trContactCopy, waTalk } from "./components/home.m
 import { contactSection } from "./components/contact-form.mjs";
 import { editorialPolicyBody, contactBody } from "./content/trust.mjs";
 import { faqSection } from "./components/faq.mjs";
-import { blogCategoryBody, blogIndexBody, byDateDesc, postBody } from "./components/blog.mjs";
+import { block, blogCategoryBody, blogIndexBody, byDateDesc, postBody } from "./components/blog.mjs";
 import { workBody, workLd } from "./components/work.mjs";
 import { site, waLink } from "./config.mjs";
 import { AI_CRAWLERS } from "./robots.mjs";
@@ -11,6 +11,7 @@ import { escapeHtml } from "./lib/html.mjs";
 import { trDate } from "./lib/date.mjs";
 import { faq, homeFaq, bigCities, moreCities, projectTypes, budgets } from "./content/site-content.mjs";
 import { servicePages } from "./content/services.mjs";
+import { blocks, included, priceTable, pricingFaq, separate, sources } from "./content/pricing.mjs";
 import { blogCategories } from "./content/blog-categories.mjs";
 import { quoteWizardBody, quoteWizardLd } from "./components/quote-wizard.mjs";
 import { enHomeBody, enServicesBody, enAboutBody, enWorkBody } from "./components/en.mjs";
@@ -451,7 +452,7 @@ const aboutBody = () => `<section class="s">
     <h2>Neye söz vermiyoruz?</h2>
     <p>Google'da belirli bir sıralama, ChatGPT'de belirli bir yerde çıkma ya da satış garantisi vermiyoruz. Kim veriyorsa, o garantinin nasıl ölçüleceğini sorun. Yaptığımız şey ölçülebilir: site hızlı açılır, telefonda okunur, arama motorları ve yapay zekâ asistanları içeriği okuyabilir, ziyaretçi tek dokunuşla size ulaşır.</p>
     <h2>Şeffaflık</h2>
-    <p>Bu sitede uydurma istatistik, sahte referans ya da olmayan bir ekip listesi yoktur. Fiyat aralıkları 2026'da yayınlanmış sektör rehberlerinden derlenir ve <a href="/blog/web-sitesi-fiyatlari-2026/">fiyat yazısında</a> kaynağıyla birlikte durur. Gizlilik ve veri işleme kuralları <a href="/gizlilik/">Gizlilik ve KVKK</a> sayfasındadır. Yazıların nasıl hazırlandığı ve düzeltildiği <a href="/editoryal-politika/">editoryal politikada</a> yazılı.</p>
+    <p>Bu sitede uydurma istatistik, sahte referans ya da olmayan bir ekip listesi yoktur. Fiyat aralıkları 2026'da yayınlanmış sektör rehberlerinden derlenir ve <a href="/web-sitesi-fiyatlari/">fiyat sayfasında</a> kaynağıyla birlikte durur. Gizlilik ve veri işleme kuralları <a href="/gizlilik/">Gizlilik ve KVKK</a> sayfasındadır. Yazıların nasıl hazırlandığı ve düzeltildiği <a href="/editoryal-politika/">editoryal politikada</a> yazılı.</p>
     <h2 id="kanit">Ölçülebilir kanıt</h2>
     <p>Aşağıdaki değerler ${trDate(proof.date)} tarihinde ölçüldü. Hepsi tekrar üretilebilir; yöntemi her satırın yanında yazıyor. Sayılar değiştiğinde bu tablo ve tarih birlikte güncellenir.</p>
     <div class="svc-table-wrap" tabindex="0" role="region" aria-label="Ölçüm tablosu"><table class="svc-table">
@@ -708,7 +709,7 @@ const afyonBody = () => `<section class="s">
       <li><strong>İşlevler:</strong> rezervasyon veya teklif akışı ve dış sistem entegrasyonları.</li>
       <li><strong>Ayrıca ödenebilecekler:</strong> alan adı, e-posta, bakım ve üçüncü taraf abonelikleri; varsa teklifte ayrı kalem olarak belirtilir.</li>
     </ul>
-    <p>Piyasa aralıklarını <a href="/blog/web-sitesi-fiyatlari-2026/">2026 web sitesi fiyat rehberinde</a>, kapsamı etkileyen kalemleri <a href="/blog/web-sitesi-fiyatini-ne-belirler/">web sitesi fiyatını ne belirler?</a> yazısında anlattım.</p>
+    <p>Piyasa aralıklarını <a href="/web-sitesi-fiyatlari/">web sitesi fiyatları</a> sayfasında, kapsamı etkileyen kalemleri <a href="/blog/web-sitesi-fiyatini-ne-belirler/">web sitesi fiyatını ne belirler?</a> yazısında anlattım.</p>
     <p>İlk kez web sitesi yaptırıyorsanız, hazırlık ve teklifleri karşılaştırma adımlarını <a href="/blog/web-sitesi-yaptirmak-istiyorum/">web sitesi yaptırma rehberinde</a> anlattım.</p>
     <h2>Google'da yerel görünürlük</h2>
     <p>Afyon'da web tasarım aramalarında görünmek yalnızca sayfada şehir adının geçmesine bağlı değildir. Sayfanın gerçek hizmeti açıklaması, teknik olarak taranabilir olması, işletme iletişim bilgilerinin tutarlı olması ve Google İşletme Profili'nin doğru yönetilmesi gerekir. Yerel SEO çalışmasının kapsamını <a href="/seo-hizmeti/">SEO hizmeti</a> sayfasında, temel adımları <a href="/blog/yerel-seo-nedir/">yerel SEO rehberinde</a> bulabilirsiniz. Hiçbir çalışma belirli bir sıralama garantisi vermez.</p>
@@ -784,7 +785,7 @@ const onlineBody = () => `<section class="s">
 // tasarım" 2.900/ay SD 7, "antalya web tasarım" 1.600 SD 9, "gaziantep web
 // tasarım" 1.300 SD 6. Each city page carries content specific to that city;
 // a copy-paste template per city would be a doorway page, so keep them distinct.
-const landingLd = ({ slug, name, area }) => ({
+const landingLd = ({ slug, name, area, priceFromAmount = site.priceFromAmount }) => ({
   "@context": "https://schema.org",
   "@type": "Service",
   "@id": `${site.url}/${slug}/#service`,
@@ -793,7 +794,7 @@ const landingLd = ({ slug, name, area }) => ({
   url: `${site.url}/${slug}/`,
   provider: { "@id": `${site.url}/#organization` },
   areaServed: area,
-  offers: { "@type": "AggregateOffer", lowPrice: site.priceFromAmount, priceCurrency: "TRY", availability: "https://schema.org/InStock" },
+  offers: { "@type": "AggregateOffer", lowPrice: priceFromAmount, priceCurrency: "TRY", availability: "https://schema.org/InStock" },
 });
 
 const landingBody = ({ eyebrow, h1, lead, bluf, wa, prose, faq, ctaLabel = "WhatsApp'tan yazın" }) => () => `<section class="s">
@@ -819,7 +820,7 @@ const processHtml = `<h2>Nasıl çalışıyoruz?</h2>
 
 const kurumsalFaq = [
   { q: "Kurumsal web sitesi kaç sayfa olur?", a: "Çoğu işletme için 5-8 sayfa yeter: ana sayfa, hakkımızda, hizmetler, referanslar, iletişim ve gerekirse blog. Sayfa adları teklifte tek tek yazılır." },
-  { q: "Kurumsal web tasarım fiyatı ne kadar?", a: "Tanıtım siteleri 5.000 ₺'den başlar. Sayfa sayısı, özgün metin ve görsel ihtiyacı, dil seçenekleri, ürün kataloğu ve özel entegrasyonlar fiyatı belirler. Piyasa aralıkları kaynaklarıyla birlikte fiyat rehberinde." },
+  { q: "Kurumsal web tasarım fiyatı ne kadar?", a: "5-8 sayfalık kurumsal site 15.000 ₺'den başlar. Sayfa sayısı, özgün metin ve görsel ihtiyacı, dil seçenekleri, ürün kataloğu ve özel entegrasyonlar fiyatı belirler. Piyasa aralıkları kaynaklarıyla birlikte fiyat sayfasında." },
   { q: "Teklif almak için neler gerekli?", a: "İşletmenizin faaliyet alanı, istediğiniz sayfalar, varsa örnek aldığınız siteler ve mevcut alan adınız başlangıç için yeterli. İlk görüşme ücretsiz; kapsam, takvim ve ücret yazılı teklifte kalem kalem belirtilir." },
   { q: "Site yayına girdikten sonra kod ve alan adı kimin olur?", a: "Teslim koşulları teklifte yazılır. Proje kapsamında üretilen kod ve alan adı müşteriye teslim edilir. Üçüncü taraf abonelikleri ve lisanslar ayrıca belirtilir." },
   { q: "SEO çalışması fiyata dâhil mi?", a: "Teknik başlangıç ayarları, sayfa başlıkları ve indekslenebilir yapı kurulum kapsamındadır. Sürekli içerik üretimi, rakip takibi ve kapsamlı SEO çalışması ayrı hizmettir." },
@@ -831,11 +832,12 @@ const kurumsal = {
   slug: "kurumsal-web-tasarim",
   name: "Kurumsal web tasarım",
   area: "TR",
+  priceFromAmount: site.corporatePriceFromAmount,
   faq: kurumsalFaq,
 };
 kurumsal.body = landingBody({
   eyebrow: "Kurumsal web tasarım",
-  bluf: "Kurumsal site genellikle 5–8 sayfadan oluşur; tanıtım siteleri 5.000 ₺'den başlar ve en fazla 3 günde yayına girer. Kapsam, süre ve ücret yazılı teklifte kalem kalem yazılır.",
+  bluf: "Kurumsal site genellikle 5–8 sayfadan oluşur ve 15.000 ₺'den başlar. Kapsam, süre ve ücret yazılı teklifte kalem kalem yazılır.",
   h1: "Kurumsal <em>web tasarım</em>: firmanızı anlatan, teklif toplayan site",
   lead: "Yeni müşteri sizi araştırdığında firmanızın ne yaptığını, hangi işleri üstlendiğini ve nasıl teklif alınacağını net biçimde görsün. Mobilde hızlı açılan, hizmet ve ürünlerinizi doğru anlatan kurumsal web sitesi.",
   wa: "Merhaba, firmam için kurumsal web sitesi teklifi almak istiyorum. Faaliyet alanım: ... İhtiyacım olan sayfalar: ... Mevcut sitem/alan adım: ...",
@@ -862,7 +864,7 @@ kurumsal.body = landingBody({
     </ul>
     <p>AI-ULU'nun <a href="/calismalar/">çalışmalar sayfasındaki</a> HUQAN, LEVH ve LeadScout müşteri referansı değil, kendi geliştirdiğim ürünlerdir. Bir web sitesi teklifi değerlendirirken bu ayrımı ve örnek işlerin gerçek kapsamını sorun.</p>
     <h2>Kurumsal web tasarım fiyatı nasıl belirlenir?</h2>
-    <p>Tanıtım siteleri 5.000 ₺'den başlar. Net teklif sayfa sayısı, metin ve görsel üretimi, dil seçenekleri, ürün kataloğu, form alanları ve özel entegrasyonlara göre hazırlanır. Alan adı, hosting, e-posta ve lisans gibi yenilenen üçüncü taraf ücretleri teklifte ayrı gösterilir. <a href="/blog/web-sitesi-fiyatlari-2026/">2026 web sitesi fiyat rehberi</a> piyasa aralıklarını; <a href="/blog/web-sitesi-fiyatini-ne-belirler/">fiyatı belirleyen kalemler</a> ise kapsam farklarını açıklar.</p>
+    <p>5-8 sayfalık kurumsal site ${escapeHtml(site.corporatePriceFrom)} başlar; tek sayfalık tanıtım sitesi ${escapeHtml(site.priceFrom)}. Fiyatlara KDV dâhil değildir. Net teklif sayfa sayısı, metin ve görsel üretimi, dil seçenekleri, ürün kataloğu, form alanları ve özel entegrasyonlara göre hazırlanır. Alan adı, hosting, e-posta ve lisans gibi yenilenen üçüncü taraf ücretleri teklifte ayrı gösterilir. <a href="/web-sitesi-fiyatlari/">Web sitesi fiyatları</a> sayfası bütün başlangıç fiyatlarını ve piyasa aralıklarını; <a href="/blog/web-sitesi-fiyatini-ne-belirler/">fiyatı belirleyen kalemler</a> ise kapsam farklarını açıklar.</p>
     <p>İlk kez site yaptıranlar için hazırlık, sağlayıcı seçimi ve teklif kontrolünü <a href="/blog/web-sitesi-yaptirmak-istiyorum/">web sitesi yaptırma rehberinde</a> adım adım anlattım.</p>
     <h2>Sektöre göre kurumsal site ne göstermeli?</h2>
     <ul>
@@ -981,7 +983,7 @@ gaziantep.body = landingBody({
 // directories, "best agencies" lists and a map pack, so the page leans on district
 // targeting and the map, not on claiming to be the biggest agency.
 const istanbulFaq = [
-  { q: "İstanbul web tasarım fiyatları ne kadar?", a: "Bizde tanıtım sitesi 5.000 ₺'den başlar; şehir fiyatı değiştirmez. Piyasada ajans teklifleri çok daha yukarı çıkabiliyor, aralıklar fiyat rehberinde kaynağıyla duruyor." },
+  { q: "İstanbul web tasarım fiyatları ne kadar?", a: "Bizde tanıtım sitesi 5.000 ₺'den, kurumsal site 15.000 ₺'den, e-ticaret sitesi 30.000 ₺'den başlar; şehir fiyatı değiştirmez. Piyasada ajans teklifleri çok daha yukarı çıkabiliyor, aralıklar fiyat sayfasında kaynağıyla duruyor." },
   { q: "İstanbul'da yüz yüze görüşüyor musunuz?", a: "Hayır, görüşme ve teslim online yapılır: görüntülü görüşme, yazılı teklif ve canlı bağlantıdan izlenen ara sürüm. Yüz yüze görüşme yalnızca Afyonkarahisar'da." },
   { q: "Sitede ilçemi mi yazmalıyım, İstanbul'u mu?", a: "İkisini de. Müşteri çoğu zaman \"Kadıköy kuaför\" ya da \"Beşiktaş diş hekimi\" gibi ilçeyle arar. Hizmet verdiğiniz ilçeler sitede ve Google İşletme Profili'nde aynı biçimde yazmalı." },
   { q: "E-ticaret sitesi de yapılıyor mu?", a: "Evet, ama kapsamı tanıtım sitesinden büyüktür; süre ve fiyat ürün sayısına, ödeme ve kargo entegrasyonuna göre teklifte ayrıca yazılır. 3 günlük süre yalnızca tanıtım siteleri için geçerli." },
@@ -1048,7 +1050,7 @@ ankara.body = landingBody({
     <p>Aramada karşınıza çok sayıda ajans çıkar. Teklifte kapsamın, sürenin ve sahipliğin yazılı olmasına bakın; alan adı ve dosyalar sizin adınıza kaydedilmeli. Ajans mı serbest çalışan mı sorusunu <a href="/blog/freelance-mi-ajans-mi/">bu yazıda</a>, sözleşmede bulunması gerekenleri <a href="/blog/web-sitesi-sozlesmesinde-olmasi-gerekenler/">bu yazıda</a> anlattım.</p>
     ${processHtml}
     <h2>Fiyat</h2>
-    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; ek dil, özel modül ve büyük kapsam teklifte ayrı yazılır. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>, piyasa aralıkları <a href="/blog/web-sitesi-fiyatlari-2026/">2026 fiyat rehberinde</a>.</p>`,
+    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; ek dil, özel modül ve büyük kapsam teklifte ayrı yazılır. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>, piyasa aralıkları <a href="/web-sitesi-fiyatlari/">fiyat sayfasında</a>.</p>`,
 });
 
 // "izmir web tasarım" 1.900/ay, rekabet MEDIUM, CPC $2,59 (OpenRush, TR, Dec 2026; US SD 16).
@@ -1092,7 +1094,7 @@ izmir.body = landingBody({
     <p>Aramada ajansların yanında rehber siteleri ve ilan platformları da çıkıyor. Hangisinden gelirse gelsin, teklifte sayfa adları, teslim tarihi ve alan adının kimin adına açılacağı yazmalı. Gösterilen örneklerin hâlâ yayında olup olmadığına telefonunuzdan bakın. Sorulacak diğer sorular <a href="/blog/web-tasarim-ajansi-nedir/">bu yazıda</a>, sözleşme maddeleri <a href="/blog/web-sitesi-sozlesmesinde-olmasi-gerekenler/">bu yazıda</a>.</p>
     ${processHtml}
     <h2>Fiyat</h2>
-    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; ek diller, katalog büyüklüğü ve rezervasyon modülü teklifte ayrı yazılır. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>, piyasa aralıkları <a href="/blog/web-sitesi-fiyatlari-2026/">2026 fiyat rehberinde</a>.</p>`,
+    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; ek diller, katalog büyüklüğü ve rezervasyon modülü teklifte ayrı yazılır. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>, piyasa aralıkları <a href="/web-sitesi-fiyatlari/">fiyat sayfasında</a>.</p>`,
 });
 
 // "mersin web tasarım" 1.600/ay, rekabet MEDIUM, CPC $3,50 (OpenRush, TR, Dec 2026; US SD 18).
@@ -1141,7 +1143,7 @@ mersin.body = landingBody({
     <p>Örnek işleri telefondan açın, hızına bakın. Sitenin panelini, alan adını ve e-posta hesabını kimin yöneteceğini sorun. İngilizce sayfa istiyorsanız çevirinin fiyata girip girmediğini yazdırın. Teklifleri yan yana koyarken <a href="/blog/web-tasarim-ajansi-nedir/">firma seçme rehberi</a> işinizi kolaylaştırır.</p>
     ${processHtml}
     <h2>Fiyat</h2>
-    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; ek diller, katalog büyüklüğü ve rezervasyon modülü teklifte ayrı yazılır. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>, piyasa aralıkları <a href="/blog/web-sitesi-fiyatlari-2026/">2026 fiyat rehberinde</a>.</p>`,
+    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; ek diller, katalog büyüklüğü ve rezervasyon modülü teklifte ayrı yazılır. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>, piyasa aralıkları <a href="/web-sitesi-fiyatlari/">fiyat sayfasında</a>.</p>`,
 });
 
 // Each city page below is written for that city's own economy; the shared
@@ -1180,7 +1182,7 @@ alanya.body = landingBody({
     <p>Portal ilanı ve Instagram müşteri getirir ama sayfanın düzeni, dili ve iletişim yolu sizin elinizde değildir. Kendi sitenizde alan adı sizindir. Ayrıntılı karşılaştırma <a href="/blog/instagram-varken-web-sitesi-gerekli-mi/">bu yazıda</a>. Otel, pansiyon ve restoranlar için kapsam <a href="/antalya-web-tasarim/">Antalya web tasarım</a> sayfasında.</p>
     ${processHtml}
     <h2>Fiyat</h2>
-    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; ek diller, ilan paneli ve rezervasyon modülü teklifte ayrı yazılır. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>, piyasa aralıkları <a href="/blog/web-sitesi-fiyatlari-2026/">2026 fiyat rehberinde</a>.</p>`,
+    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; ek diller, ilan paneli ve rezervasyon modülü teklifte ayrı yazılır. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>, piyasa aralıkları <a href="/web-sitesi-fiyatlari/">fiyat sayfasında</a>.</p>`,
 });
 
 const kayseriFaq = [
@@ -1214,7 +1216,7 @@ kayseri.body = landingBody({
     <p>Az ürünlü firmada birkaç sayfalık tanıtım sitesi yeter. Ürün sayısı arttıkça kategori ve ürün sayfaları gerekir. Online satış yapılacaksa <a href="/blog/e-ticaret-sitesi-kurmak/">e-ticaret yazısına</a> bakın. Sektöre göre tasarım örnekleri <a href="/sablonlar/">şablonlar sayfasında</a>.</p>
     ${processHtml}
     <h2>Fiyat</h2>
-    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; katalog büyüklüğü ve ek diller teklifte ayrı yazılır. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>, piyasa aralıkları <a href="/blog/web-sitesi-fiyatlari-2026/">2026 fiyat rehberinde</a>.</p>`,
+    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; katalog büyüklüğü ve ek diller teklifte ayrı yazılır. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>, piyasa aralıkları <a href="/web-sitesi-fiyatlari/">fiyat sayfasında</a>.</p>`,
 });
 
 const bursaFaq = [
@@ -1281,7 +1283,7 @@ adana.body = landingBody({
     <p>Ürünü ve üreticiyi arayan alıcı çoğu zaman ilk kez sizi duyuyor. Bu yüzden site bir doğrulama aracı: kim olduğunuz, ne ürettiğiniz, hangi dönemde sevk ettiğiniz ve nasıl ulaşılacağı tek sayfada net olmalı. Ürün sayısı arttıkça katalog yapısı gerekir. Tarım sektörünün tamamı için <a href="/tarim-web-tasarim/">tarım web tasarım</a> sayfasına bakın. Online satış düşünüyorsanız <a href="/blog/e-ticaret-sitesi-kurmak/">e-ticaret yazısına</a> bakın.</p>
     ${processHtml}
     <h2>Fiyat</h2>
-    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; ek diller ve katalog büyüklüğü teklifte ayrı yazılır. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>, piyasa aralıkları <a href="/blog/web-sitesi-fiyatlari-2026/">2026 fiyat rehberinde</a>.</p>`,
+    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; ek diller ve katalog büyüklüğü teklifte ayrı yazılır. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>, piyasa aralıkları <a href="/web-sitesi-fiyatlari/">fiyat sayfasında</a>.</p>`,
 });
 
 const konyaFaq = [
@@ -1347,7 +1349,7 @@ eskisehir.body = landingBody({
     <p>Hızlı karar için: ne sattığınız, nerede olduğunuz, ne kadar olduğu ve nasıl ulaşılacağı. Mobil önce tasarım, gerçek fotoğraf ve tek dokunuşla yol tarifi ya da WhatsApp. Ağır animasyon ve video, telefonda interneti yavaşlattığı için burada işe yaramıyor; efekt yerine hız.</p>
     ${processHtml}
     <h2>Fiyat</h2>
-    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; menü yönetimi, rezervasyon ve ek diller teklifte ayrı yazılır. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>, piyasa aralıkları <a href="/blog/web-sitesi-fiyatlari-2026/">2026 fiyat rehberinde</a>.</p>`,
+    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; menü yönetimi, rezervasyon ve ek diller teklifte ayrı yazılır. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>, piyasa aralıkları <a href="/web-sitesi-fiyatlari/">fiyat sayfasında</a>.</p>`,
 });
 
 const denizliFaq = [
@@ -1380,7 +1382,7 @@ denizli.body = landingBody({
     <p>Yurt dışı alıcı için site bir güven kontrolü: firma bilgisi, üretim kapasitesi, belgeler ve iletişim. Ürün sayısı arttıkça kategori ve ürün sayfaları gerekir. Her üründe teklif düğmesi olur. Tekstil sektörünün tamamı için <a href="/tekstil-web-tasarim/">tekstil web tasarım</a> sayfasına bakın. Online perakende satış düşünüyorsanız <a href="/blog/e-ticaret-sitesi-kurmak/">e-ticaret yazısına</a> bakın.</p>
     ${processHtml}
     <h2>Fiyat</h2>
-    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; ek diller, ürün sayısı ve rezervasyon modülü teklifte ayrı yazılır. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>, piyasa aralıkları <a href="/blog/web-sitesi-fiyatlari-2026/">2026 fiyat rehberinde</a>.</p>`,
+    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; ek diller, ürün sayısı ve rezervasyon modülü teklifte ayrı yazılır. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>, piyasa aralıkları <a href="/web-sitesi-fiyatlari/">fiyat sayfasında</a>.</p>`,
 });
 
 // "diyarbakır web tasarım" 720/ay, SD 8 (Ubersuggest, TR, Dec 2026). Stone and food
@@ -1423,7 +1425,7 @@ diyarbakir.body = landingBody({
     </ul>
     ${processHtml}
     <h2>Fiyat</h2>
-    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; katalog büyüklüğü, ek diller ve rezervasyon akışı teklifte ayrı yazılır; bu işlerde süre de ayrıca belirlenir. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>, piyasa aralıkları <a href="/blog/web-sitesi-fiyatlari-2026/">2026 fiyat rehberinde</a>.</p>`,
+    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; katalog büyüklüğü, ek diller ve rezervasyon akışı teklifte ayrı yazılır; bu işlerde süre de ayrıca belirlenir. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>, piyasa aralıkları <a href="/web-sitesi-fiyatlari/">fiyat sayfasında</a>.</p>`,
 });
 
 // Mermer / doğal taş sektör sayfası. "mermer web sitesi" head-term'i autocomplete'te
@@ -1465,7 +1467,7 @@ mermer.body = landingBody({
     <p>Yurt dışı alıcı hedef pazarın dilinde arar, yerel alıcı Türkçe. İki taraf da aynı sitede ürün, ölçü ve teklif bulmalı. Ek diller ve katalog kapsamı teklifte ayrı kalem yazılır; süreç <a href="/teklif-hesapla/?hizmet=web-tasarim">teklif sihirbazında</a> netleşir, mevcut sitenizin durumunu <a href="/checkup/">ücretsiz checkup</a> ile ölçebilirsiniz.</p>
     ${processHtml}
     <h2>Fiyat</h2>
-    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; ürün kataloğu, ek dil ve özel modüller teklifte ayrı yazılır. Piyasa aralıkları <a href="/blog/web-sitesi-fiyatlari-2026/">fiyat rehberinde</a>, teklifi nasıl okuyacağınız <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>.</p>`,
+    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; ürün kataloğu, ek dil ve özel modüller teklifte ayrı yazılır. Piyasa aralıkları <a href="/web-sitesi-fiyatlari/">fiyat sayfasında</a>, teklifi nasıl okuyacağınız <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>.</p>`,
 });
 
 // Tekstil / konfeksiyon / hazır giyim sektör sayfası. Mermer ile aynı mantık:
@@ -1507,7 +1509,7 @@ tekstil.body = landingBody({
     <p>Toptan satıyorsanız katalog ve teklif formu yeterli; fiyat göstermek zorunda değilsiniz. Perakendeye de satış hedefliyorsanız ürün, sepet, ödeme ve kargo gerekir — o zaman <a href="/e-ticaret-sitesi/">e-ticaret sitesi</a> kapsamı devreye girer. İkisi birlikte de yürüyebilir.</p>
     ${processHtml}
     <h2>Fiyat</h2>
-    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; ürün kataloğu, ek dil ve özel modüller teklifte ayrı yazılır. Piyasa aralıkları <a href="/blog/web-sitesi-fiyatlari-2026/">fiyat rehberinde</a>, teklifi nasıl okuyacağınız <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>.</p>`,
+    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; ürün kataloğu, ek dil ve özel modüller teklifte ayrı yazılır. Piyasa aralıkları <a href="/web-sitesi-fiyatlari/">fiyat sayfasında</a>, teklifi nasıl okuyacağınız <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>.</p>`,
 });
 
 // Sanayi / üretici / yan sanayi sektör sayfası. Mermer ve tekstil ile aynı desen:
@@ -1550,7 +1552,7 @@ sanayi.body = landingBody({
     <p>Otomotiv, havacılık, enerji ve makine yan sanayinde firma bir tedarikçi olarak değerlendirilir. Site; uzmanlık alanını, referans sektörleri, kapasiteyi ve yetkili kişiyi net yazmalı; sınır ötesine satış varsa aynı ürün tablosu İngilizce ve hedef dilde durmalı. Perakende veya yarı toptan satış da planlanıyorsa <a href="/e-ticaret-sitesi/">e-ticaret sitesi</a> kapsamı devreye girer.</p>
     ${processHtml}
     <h2>Fiyat</h2>
-    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; teknik katalog, ek dil ve özel modüller teklifte ayrı yazılır. Piyasa aralıkları <a href="/blog/web-sitesi-fiyatlari-2026/">fiyat rehberinde</a>, teklifi nasıl okuyacağınız <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>.</p>`,
+    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; teknik katalog, ek dil ve özel modüller teklifte ayrı yazılır. Piyasa aralıkları <a href="/web-sitesi-fiyatlari/">fiyat sayfasında</a>, teklifi nasıl okuyacağınız <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>.</p>`,
 });
 
 // Tarım sektör sayfası. Mermer/tekstil/sanayi ile aynı desen: head-hacim düşük
@@ -1592,7 +1594,7 @@ tarim.body = landingBody({
     <p>Üçü de doğru yapıya farklı ihtiyaçla bağlanır: makinede teknik tablo ve servis, girdide kayıt/sertifika ve sezonluk bayi ağı, üründe hasat-sevkiyat ve toptan teklif. Hangisinin geçerli olduğu kapsam görüşmesinde netleşir; online perakende de planlanıyorsa <a href="/e-ticaret-sitesi/">e-ticaret sitesi</a> devreye girer.</p>
     ${processHtml}
     <h2>Fiyat</h2>
-    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; makine sayısı, teknik tablolar ve ek diller teklifte ayrı yazılır. Piyasa aralıkları <a href="/blog/web-sitesi-fiyatlari-2026/">fiyat rehberinde</a>, teklifi nasıl okuyacağınız <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>.</p>`,
+    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; makine sayısı, teknik tablolar ve ek diller teklifte ayrı yazılır. Piyasa aralıkları <a href="/web-sitesi-fiyatlari/">fiyat sayfasında</a>, teklifi nasıl okuyacağınız <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>.</p>`,
 });
 
 // "doktor web sitesi tasarımı" 50/ay, SD 7 (Ubersuggest, TR, Dec 2026). Every rule on
@@ -1651,9 +1653,46 @@ doktor.body = landingBody({
     <p>Adres ve telefonun haritadaki kayıtla aynı olması gerekir. Nasıl kontrol edileceği <a href="/blog/google-isletme-profili-nedir/">Google İşletme Profili yazısında</a>. Birden çok hekimli klinikler için kapsam <a href="/kurumsal-web-tasarim/">kurumsal web tasarım</a> sayfasında.</p>
     ${processHtml}
     <h2>Fiyat</h2>
-    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; ek hekim, yabancı dil ve randevu sistemi teklifte ayrı yazılır. Piyasa aralıkları <a href="/blog/web-sitesi-fiyatlari-2026/">2026 fiyat rehberinde</a>.</p>
+    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; ek hekim, yabancı dil ve randevu sistemi teklifte ayrı yazılır. Piyasa aralıkları <a href="/web-sitesi-fiyatlari/">fiyat sayfasında</a>.</p>
     <p>Yönetmelik maddeleri 23 Aralık 2026'da Resmî Gazete metninden kontrol edildi.</p>`,
 });
+
+const pricing = { slug: "web-sitesi-fiyatlari", name: "Web sitesi fiyatları", area: "TR" };
+const offerFrom = (name, lowPrice) => ({ "@type": "AggregateOffer", name, lowPrice, priceCurrency: "TRY", availability: "https://schema.org/InStock" });
+const pricingLd = () => ({
+  ...landingLd(pricing),
+  name: "Web sitesi tasarımı",
+  offers: [
+    offerFrom("Tanıtım sitesi", site.priceFromAmount),
+    offerFrom("Kurumsal site", site.corporatePriceFromAmount),
+    offerFrom("E-ticaret sitesi", site.ecommercePriceFromAmount),
+  ],
+});
+const pricingUpdated = "2026-12-24";
+const pricingCta = () => `<p class="bl-cta"><a class="btn" href="${waLink("Merhaba, web sitesi fiyatı almak istiyorum. İşim: ____. Mevcut sitem: ____.")}" rel="noopener">WhatsApp'tan fiyat alın <span class="dot" aria-hidden="true"></span></a> <a class="btn ghost" href="/teklif-hesapla/">Adım adım teklif isteyin</a></p>`;
+const pricingBody = () => `<section class="s">
+  <h1>Web sitesi fiyatları</h1>
+  <p class="lead">Tanıtım sitesi ${escapeHtml(site.priceFrom)} başlar, en fazla 3 günde yayında. Şehir fiyatı değiştirmez.</p>
+  <div class="prose bl-post pr-post">
+    ${block({ table: priceTable })}
+    <p><strong>Fiyatlara KDV dâhil değildir.</strong> Kurumsal site ve e-ticarette takvim teklifte yazar. Görüşme ücretsiz, yazılı teklif 24 saat içinde.</p>
+    ${pricingCta()}
+    <h2>${escapeHtml(site.priceFrom.replace("'den", ""))} neyi kapsıyor?</h2>
+    <div class="pr-split">
+      <div><h3>Fiyata dâhil</h3>${block({ ul: included })}</div>
+      <div><h3>Teklifte ayrı yazılır</h3>${block({ ul: separate })}</div>
+    </div>
+    ${blocks.map(block).join("\n    ")}
+    <h2>Sık sorulanlar</h2>
+    ${pricingFaq.map((f) => `<h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`).join("\n    ")}
+    <h2>Fiyat almak için ne yazmalı?</h2>
+    <p>Üç şey yeter: ne iş yaptığınız, sitenizin olup olmadığı, müşterinin sizden ne istemesini beklediğiniz.</p>
+    ${pricingCta()}
+    <p>Yenilenen giderlerin resmî sayfaları:</p>
+    ${block(sources)}
+    <p>Fiyatlar ${trDate(pricingUpdated)} tarihinde güncellendi.</p>
+  </div>
+</section>`;
 
 const landings = [
   { ...doktor, title: "Doktor web sitesi tasarımı: yönetmeliğe uygun", description: "Doktor web sitesi tasarımı: sağlık tanıtım yönetmeliğine göre neler yazılır, neler yazılamaz? Muayenehane ve klinik sitesi 5.000 ₺'den." },
@@ -1661,12 +1700,12 @@ const landings = [
   { ...ankara, title: "Ankara web tasarım: avukat ve klinik siteleri", description: "Ankara web tasarım: avukat, danışman, klinik ve tedarikçiler için güven veren, hızlı web sitesi. Online süreç, tanıtım siteleri 5.000 ₺'den." },
   { ...izmir, title: "İzmir web tasarım: ihracat ve turizm siteleri", description: "İzmir web tasarım: ihracatçı, üretici ve turizm işletmeleri için çok dilli katalog ve teklif sitesi. Online süreç, tanıtım siteleri 5.000 ₺'den." },
   { ...mersin, title: "Mersin web tasarım: lojistik ve turizm siteleri", description: "Mersin web tasarım: lojistik, ihracat, üretici ve turizm işletmeleri için hızlı, çok dilli web sitesi. Online süreç, tanıtım siteleri 5.000 ₺'den." },
-  { ...kurumsal, title: "Kurumsal web tasarım | Web sitesi yapan firmalar", description: "Kurumsal web tasarım 5.000 ₺'den başlar. Web sitesi yapan firmaları seçerken kapsamı, teslimi ve sahipliği karşılaştırın, yazılı teklif alın." },
+  { ...kurumsal, title: "Kurumsal web tasarım | Web sitesi yapan firmalar", description: "Kurumsal web tasarım 15.000 ₺'den başlar. Web sitesi yapan firmaları seçerken kapsamı, teslimi ve sahipliği karşılaştırın, yazılı teklif alın." },
   { ...antalya, title: "Antalya web tasarım: otel ve turizm siteleri", description: "Antalya web tasarım: otel, tur ve restoranlar için çok dilli, doğrudan rezervasyon talebi alan web sitesi. Tanıtım siteleri 5.000 ₺'den." },
   { ...gaziantep, title: "Gaziantep web tasarım: katalog ve ihracat siteleri", description: "Gaziantep web tasarım: üretici ve ihracatçılar için İngilizce/Arapça katalog ve teklif sitesi. Tanıtım siteleri 5.000 ₺'den, online süreç." },
   { ...alanya, title: "Alanya web tasarım: emlak, villa ve tur siteleri", description: "Alanya web tasarım: emlak ofisi, kiralık villa ve tur işletmeleri için Rusça, Almanca ve İngilizce sayfalı, WhatsApp'a bağlı site. 5.000 ₺'den." },
   { ...kayseri, title: "Kayseri web tasarım: mobilya ve gıda katalogları", description: "Kayseri web tasarım: mobilya, gıda ve sanayi firmaları için ürün kataloğu ve teklif sitesi. Online süreç, tanıtım siteleri 5.000 ₺'den." },
-  { ...bursa, title: "Bursa web tasarım: otomotiv ve tekstil firmaları", description: "Bursa web tasarım: otomotiv tedarikçisi ve tekstil firmaları için belge, kapasite ve ürün gösteren kurumsal site. 5.000 ₺'den." },
+  { ...bursa, title: "Bursa web tasarım: otomotiv ve tekstil firmaları", description: "Bursa web tasarım: otomotiv tedarikçisi ve tekstil firmaları için belge, kapasite ve ürün gösteren site. Tanıtım sitesi 5.000 ₺'den." },
   { ...adana, title: "Adana web tasarım: tarım ve gıda ihracatçısı siteleri", description: "Adana web tasarım: tarım, gıda ve tekstil firmaları için ürün grubu ve sevkiyat bilgisi gösteren, teklif alan site. 5.000 ₺'den." },
   { ...konya, title: "Konya web tasarım: tarım makinesi ve katalog siteleri", description: "Konya web tasarım: tarım makinesi ve yan sanayi için teknik tablolu ürün kataloğu, bayi başvuru formu. 5.000 ₺'den başlar." },
   { ...eskisehir, title: "Eskişehir web tasarım: kafe, kurs ve küçük işletmeler", description: "Eskişehir web tasarım: kafe, kurs ve küçük işletmeler için telefonda hızlı açılan, WhatsApp'a bağlı tek sayfa site. 5.000 ₺'den." },
@@ -1920,6 +1959,18 @@ export const pages = [
     jsonLd: [onlineServiceLd(), faqLd(onlineFaq)],
     crumbs: [{ href: "/", label: "Ana sayfa" }, { href: "/online-web-tasarim/", label: "Online web tasarım" }],
     body: onlineBody,
+  },
+  {
+    path: "/web-sitesi-fiyatlari/",
+    file: "web-sitesi-fiyatlari/index.html",
+    // shortcut: the year is typed by hand, update it with the prices each January.
+    title: "Web sitesi fiyatları 2026: 5.000 ₺'den başlar",
+    description: "Tanıtım sitesi 5.000 ₺'den, kurumsal site 15.000 ₺'den, e-ticaret sitesi 30.000 ₺'den başlar. Fiyata neler dâhil, her yıl ne ödersiniz, tek sayfada.",
+    dateModified: pricingUpdated,
+    jsonLd: [pricingLd(), faqLd(pricingFaq)],
+    styles: ["/blog.css"],
+    crumbs: [{ href: "/", label: "Ana sayfa" }, { href: "/web-sitesi-fiyatlari/", label: pricing.name }],
+    body: pricingBody,
   },
   ...landings,
   ...servicePages.map((p) => (p.path === "/hizmetler/" ? { ...p, altPath: "/en/services/" } : p)),

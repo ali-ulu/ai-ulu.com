@@ -84,7 +84,7 @@ export function quoteWizardBody() {
       <h2>Neden bu adımları soruyoruz?</h2>
       <ul>
         <li><strong>Net kapsam:</strong> Boş bir mesaj kutusu yerine temel kararları önceden netleştirerek ilk görüşmede vakit kazandırır.</li>
-        <li><strong>Şeffaf fiyatlandırma:</strong> Doğrulanmış başlangıç fiyatı yalnızca tanıtım siteleri (${escapeHtml(site.priceFrom)}) içindir; diğer hizmetlerde kesin ücret kapsam görüşmesinden sonra yazılı verilir.</li>
+        <li><strong>Şeffaf fiyatlandırma:</strong> Tanıtım sitesi ${escapeHtml(site.priceFrom)}, kurumsal site ${escapeHtml(site.corporatePriceFrom)}, e-ticaret sitesi ${escapeHtml(site.ecommercePriceFrom)} başlar (<a href="/web-sitesi-fiyatlari/">web sitesi fiyatları</a>, KDV hariç); diğer hizmetlerde kesin ücret kapsam görüşmesinden sonra yazılı verilir.</li>
         <li><strong>Veri gizliliği:</strong> Hizmet ve adım geçişleri yalnızca anonim sayaç olarak ölçülür. Adım cevaplarınız ve iletişim bilgileriniz siz gönder butonuna basmadan kaydedilmez. <a href="/gizlilik/">Gizlilik ve KVKK</a>.</li>
       </ul>
     </aside>

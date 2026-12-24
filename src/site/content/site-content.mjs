@@ -29,7 +29,7 @@ export const faq = {
     {
       tab: "Fiyat",
       q: "2026'da bir web sitesi ne kadar?",
-      a: "Lara'da tanıtım siteleri 5.000 ₺'den başlar; üst sınır yok, kapsam büyüdükçe fiyat artar. Piyasadaki genel bantları (tek sayfa, kurumsal, e-ticaret) kaynaklarıyla birlikte fiyat rehberinde topladık. Kesin fiyat, kapsam görüşmesinden sonra yazılı teklifte netleşir.",
+      a: "Lara'da tanıtım sitesi 5.000 ₺'den, 5-8 sayfalık kurumsal site 15.000 ₺'den, e-ticaret sitesi 30.000 ₺'den başlar. Fiyatlara KDV dâhil değildir. Kapsam büyüdükçe fiyat artar. Piyasadaki aralıklar web sitesi fiyatları sayfasında. Kesin fiyat, kapsam görüşmesinden sonra yazılı teklifte netleşir.",
     },
     {
       tab: "Sahiplik",
@@ -124,6 +124,7 @@ export const budgets = [
 
 export const footerLinks = [
   { href: "/hizmetler/", label: "Hizmetler" },
+  { href: "/web-sitesi-fiyatlari/", label: "Web sitesi fiyatları" },
   { href: "/hakkimizda/", label: "Hakkında" },
   { href: "/calismalar/", label: "Çalışmalar" },
   { href: "/sablonlar/", label: "Örnek tasarımlar" },

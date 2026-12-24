@@ -68,7 +68,7 @@ export const enServicesBody = () => `<section class="s">
       )
       .join("\n    ")}
     <h2>Pricing</h2>
-    <p>Brochure sites start at ${escapeHtml(enPriceFrom)}. Additional languages, product catalogues, booking modules and custom software are priced line by line in the quote. A fixed price for every project would be dishonest; the quote is written within 24 hours of the call.</p>
+    <p>Brochure sites start at ${escapeHtml(enPriceFrom)}, excluding VAT. Additional languages, product catalogues, booking modules and custom software are priced line by line in the quote. A fixed price for every project would be dishonest; the quote is written within 24 hours of the call.</p>
     <h2>What we do not promise</h2>
     <p>No specific Google ranking, no guaranteed mention in ChatGPT, no sales guarantee. What we do promise is measurable: the site loads fast, reads well on a phone, can be read by search engines and AI assistants, and lets a visitor reach you in one tap.</p>
     <nav aria-label="Related pages">

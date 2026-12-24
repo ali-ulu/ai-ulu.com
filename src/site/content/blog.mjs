@@ -4,199 +4,6 @@
 
 export const posts = [
   {
-    "slug": "web-sitesi-fiyatlari-2026",
-    "title": "Web sitesi fiyatları 2026: bizde 5.000 ₺'den, piyasada ne kadar?",
-    "metaTitle": "Web sitesi fiyatları 2026: 5.000 ₺'den başlar",
-    "description": "Tanıtım sitesi 5.000 ₺'den başlar, en fazla 3 günde yayında. Fiyata neler dâhil, kurumsal ve e-ticaret siteleri piyasada ne kadar, tek tabloda.",
-    "targetQuery": "web sitesi fiyatları, web sitesi fiyatları 2026, web tasarım fiyatları, web site tasarımı fiyatları, web sitesi kaç paraya yapılır, web sitesi kurma maliyeti, kurumsal web sitesi fiyatları, hazır web sitesi fiyatları, profesyonel web sitesi fiyatları, ucuz web sitesi",
-    "published": "2026-11-11",
-    "updated": "2026-12-22",
-    "image": { "alt": "Dizüstü bilgisayar yanında web sitesi fiyat teklifi hazırlayan tasarımcı", "width": 480, "height": 270 },
-    "related": ["web-sitesi-yaptirmak-istiyorum", "web-sitesi-fiyatini-ne-belirler", "freelance-mi-ajans-mi", "web-sitesi-sozlesmesinde-olmasi-gerekenler"],
-    "body": [
-      {
-        "p": "**Kısa cevap:** Lara'da tanıtım sitesi 5.000 ₺'den başlar ve en fazla 3 günde yayına girer. Kurumsal site ve e-ticarette fiyatı kapsam belirler; ücretsiz görüşmeden sonra 24 saat içinde yazılı teklif alırsınız."
-      },
-      {
-        "h": "Bizim fiyatlarımız"
-      },
-      {
-        "table": {
-          "head": ["Site türü", "Fiyat", "Süre"],
-          "rows": [
-            ["Tanıtım sitesi", "5.000 ₺'den", "En fazla 3 gün"],
-            ["Kurumsal site (5-8 sayfa)", "Sayfa ve içeriğe göre yazılı teklif", "Teklifte yazar"],
-            ["E-ticaret sitesi", "Ürün sayısı ve entegrasyona göre yazılı teklif", "Teklifte yazar"]
-          ]
-        }
-      },
-      {
-        "h": "Tanıtım sitesine neler dâhil?"
-      },
-      {
-        "ul": [
-          "**Size özel tasarım:** telefonda rahat okunan, işletmenize göre çizilmiş sayfa düzeni.",
-          "**Metin:** hizmetlerinizi müşterinin anlayacağı dille yazarız. Fotoğraflarınızı da biz yerleştiririz.",
-          "**Google hazırlığı:** hızlı açılan sayfalar, doğru başlıklar, site haritası.",
-          "**Ulaşım:** WhatsApp ve telefon tek dokunuşta.",
-          "**Teslim:** alan adı sizin adınıza açılır, tasarım ve kod sizin olur."
-        ]
-      },
-      {
-        "p": "Fiyatı ne artırır? Fazladan sayfa, ikinci bir dil, ürün kataloğu, randevu ya da ödeme sistemi. Alan adı, kurumsal e-posta ve bakım gibi yenilenen giderler teklifte ayrı satırda durur; sonradan karşınıza çıkmaz. Ürün satacaksanız [e-ticaret sitesi](/e-ticaret-sitesi/), panel ya da entegrasyon gerekiyorsa [özel web yazılımı](/ozel-web-yazilimi/) sayfasına bakın."
-      },
-      {
-        "p": "İşinizi birkaç adımda anlatmak isterseniz [teklif sihirbazı](/teklif-hesapla/?hizmet=web-tasarim) açık."
-      },
-      {
-        "h": "Web sitesi yaptırmak kaç TL? Piyasadaki aralıklar"
-      },
-      {
-        "p": "Web site tasarımı fiyatları; sayfa sayısı, hazır tema veya özel tasarım tercihi, içerik üretimi ve istenen işlevlere göre değişir. Tek sayfalık tanıtım sitesiyle ürün kataloğu, ödeme ve sipariş yönetimi olan e-ticaret sitesi aynı kapsamda değildir. Aşağıdaki rakamlar bizim değil, piyasanın: 2026'da yayımlanan sektör rehberlerinden derledim ki elinizdeki teklifi kıyaslayabilesiniz."
-      },
-      {
-        "table": {
-          "numeric": true,
-          "head": ["Site türü", "2026 aralığı", "Yenilenen giderler"],
-          "rows": [
-            ["Tek sayfa / landing page", "5.000-40.000 ₺", "Alan adı, barındırma"],
-            ["Şablon temelli kurumsal site", "8.000-25.000 ₺", "Alan adı, barındırma, tema lisansı"],
-            ["Freelancer kurumsal site (WordPress)", "20.000-60.000 ₺", "Alan adı, barındırma, bakım"],
-            ["Ajans, özel tasarım kurumsal", "35.000-250.000 ₺", "Alan adı, barındırma, bakım"],
-            ["E-ticaret sitesi", "40.000-450.000 ₺", "Alan adı, barındırma, ödeme sağlayıcı komisyonu"],
-            ["Kuruma özel yazılım", "150.000 ₺ ve üzeri", "Sunucu, bakım"]
-          ]
-        }
-      },
-      {
-        "note": "Aralıklar 2026'da yayımlanan sektör rehberlerinden derlendi (Kod16, Tasarlab, Comsuite, İşinn, Piksel & Co). Bunlar tahmini bantlar; her satır için tek bir doğru fiyat yoktur ve resmî bir tarife bulunmaz. Her proje kendi kapsamıyla fiyatlanır. Yenilenen giderlerin (alan adı, barındırma, sertifika) resmî fiyatları yazının sonundaki bağlantılarda. Sizin teklifiniz bu bandın neresine düşer, kapsam konuşulunca netleşir."
-      },
-      {
-        "p": "Şehir bizde fiyatı değiştirmez, ihtiyacı değiştirir. Kapsam örnekleri: [İstanbul](/istanbul-web-tasarim/), [İzmir](/izmir-web-tasarim/), [Antalya](/antalya-web-tasarim/), [Mersin](/mersin-web-tasarim/), [Gaziantep](/gaziantep-web-tasarim/), [Alanya](/alanya-web-tasarim/), [Bursa](/bursa-web-tasarim/) ve [Kayseri](/kayseri-web-tasarim/)."
-      },
-      {
-        "h": "Site türüne göre: hangi aralık kime uyar?"
-      },
-      {
-        "p": "Rakam tek başına bir şey söylemez. Hangi satırın kime ait olduğunu bilmeniz gerekir."
-      },
-      {
-        "ul": [
-          "**Tek sayfa:** Bir hizmeti ya da etkinliği tanıtan, altta telefon ve WhatsApp butonu olan tek uzun sayfa. Berber, çilingir, tek bir kursu satan eğitmen, kampanya sayfası. Çoğu küçük işletme için ilk adım bu.",
-          "**Şablon temelli kurumsal site:** Hazır temanın içine logo, renk ve metinlerin girdiği 5-8 sayfalık site. Hızlı çıkar, ucuzdur; aynı temayı başka işletmelerin de kullandığını bilin. Örnek tasarımlara [şablonlar sayfasından](/sablonlar/) bakabilirsiniz.",
-          "**Freelancer WordPress sitesi:** Tek kişinin kurduğu, eklentilerle genişleyen site. Fiyat iyidir. Asıl soru kişi bir ay sonra ulaşılabilir mi.",
-          "**Ajans işi özel tasarım:** Tasarımcı, yazılımcı ve proje yöneticisi aynı teklifin içinde. Marka kimliği, çok sayfalı yapı ve özel özellikler gerekiyorsa mantıklı.",
-          "**E-ticaret:** Ürün yönetimi, ödeme altyapısı, kargo ve fatura işin içine girdiği için bant en geniş olanı. Ürün sayısı ve ödeme yöntemi fiyatı doğrudan oynatır.",
-          "**Özel yazılım:** Rezervasyon sistemi, müşteri paneli gibi hazırda karşılığı olmayan işler. Bunu yalnızca hazır çözümler gerçekten yetmiyorsa düşünün."
-        ]
-      },
-      {
-        "h": "Neden bu kadar geniş?"
-      },
-      {
-        "p": "Fiyatı yedi kalem belirliyor: sayfa sayısı, metin ve fotoğrafın kimden çıktığı, tasarımın hazır mı özel mi olduğu, özellikler, revizyon hakkı, yayın sonrası destek ve siteyi kimin sahiplendiği. Teklifleri bu yedi soruyla karşılaştırın. Fark kendiliğinden açılır."
-      },
-      {
-        "h": "Fiyatı düşüren ve yükselten şeyler"
-      },
-      {
-        "ul": [
-          "**Düşürür:** hazır tema, metni sizin yazmanız, az sayfa, standart özellikler.",
-          "**Yükseltir:** özel tasarım, sizin için yazılmış metin, çoklu dil, randevu ve ödeme gibi özellikler, hızlı teslim."
-        ]
-      },
-      {
-        "h": "Teklifte görünmeyen yıllık maliyetler"
-      },
-      {
-        "p": "Site yayına çıkınca fatura bitmez. Aşağıdaki kalemler her yıl, bazıları her ay geri gelir; çoğu teklifin ilk sayfasında yer almaz:"
-      },
-      {
-        "ul": [
-          "**Alan adı yenilemesi:** Adresiniz her yıl yenilenir. Fiyat kayıt firmasına göre değişir; ilk yıl indirimli, sonraki yıllar daha pahalı olabilir.",
-          "**Barındırma (hosting):** Sitenin durduğu sunucu. Aylık ya da yıllık ödenir. Pakete göre hız ve yedek farkı olur.",
-          "**Güvenlik sertifikası (SSL):** Adres çubuğundaki kilit. Birçok sağlayıcıda ücretsizdir, bazılarında ayrı kalemdir. Sormadan varsaymayın.",
-          "**Bakım ve güncelleme:** WordPress gibi sistemlerde tema ve eklentiler düzenli güncellenmezse site açık verir. Kimin yaptığı yazılı olsun.",
-          "**Kurumsal e-posta:** `ad@isletmeniz.com` adresleri çoğu zaman ayrı bir abonelik ister.",
-          "**İçerik değişiklikleri:** Fiyat listesini güncellemek ya da yeni bir sayfa eklemek için her seferinde ödeme mi yapacaksınız, yoksa aylık bir paket mi var?"
-        ]
-      },
-      {
-        "p": "Bu kalemlerin tutarını burada yazmıyorum. Firmadan firmaya değişiyor. Sizin yapacağınız tek şey: teklife **ilk yıl ve ikinci yıl toplam maliyetini** yazdırmak. Sözleşme tarafı için [sözleşmede olması gereken 6 madde](/blog/web-sitesi-sozlesmesinde-olmasi-gerekenler/) yazısına bakın."
-      },
-      {
-        "h": "Hazır, kurumsal, profesyonel: aynı site neden farklı fiyatlanır?"
-      },
-      {
-        "ul": [
-          "**Hazır web sitesi fiyatları** düşüktür, çünkü tasarım bir kez yapılıp çok kez satılır. Aylık ücretli platformlarda ilk ay değil, üç yılın toplamı karşılaştırılmalı.",
-          "**Kurumsal web sitesi fiyatları** sayfa sayısı ve içerikle büyür: hizmet sayfaları, belgeler, ekip, ikinci dil. Neler gerektiği [kurumsal web tasarım](/kurumsal-web-tasarim/) sayfasında.",
-          "**Profesyonel web sitesi fiyatları** diye ayrı bir tarife yok. Metni kimin yazdığını, telefonda kaç saniyede açıldığını ve yayından sonra kimin baktığını sorun; fark orada."
-        ]
-      },
-      {
-        "h": "Ucuz web sitesi ne zaman pahalıya gelir?"
-      },
-      {
-        "p": "Alan adı satıcının adına kayıtlıysa, kod teslim edilmiyorsa, ikinci yıl barındırma faturası ilk yılın kat kat üstündeyse... Ucuz başlayan iş pahalı biter. Tek bir soru çoğunu açığa çıkarır: **\"Yarın başka biriyle çalışmak istersem siteyi alıp gidebilir miyim?\"** Cevap net bir \"evet\" değilse, teklifi yeniden okuyun."
-      },
-      {
-        "h": "Teklif gelince sorulacak beş soru"
-      },
-      {
-        "ul": [
-          "Fiyata hangi sayfalar dâhil, sayfa adlarıyla?",
-          "Metin ve fotoğrafı kim hazırlıyor?",
-          "Kaç revizyon turu var, hangi tarihlerde?",
-          "Yayından sonraki ilk yıl ve ikinci yıl toplam maliyet ne?",
-          "Alan adı ve kod kimin adına, bana ne zaman teslim edilecek?"
-        ]
-      },
-      {
-        "p": "Beş sorunun cevabı yazılı gelmiyorsa, teklif henüz teklif değildir. Daha ayrıntılı bir karşılaştırma tablosu için [fiyatı belirleyen 7 soru](/blog/web-sitesi-fiyatini-ne-belirler/) yazısına bakabilirsiniz."
-      },
-      {
-        "h": "Üç teklif aldınız, rakamlar birbirinden çok farklı"
-      },
-      {
-        "p": "Bu normal ve çoğu zaman biri \"yanlış\" değil. Örneğin biri metni sizden alıp hazır temaya yerleştirir, ikincisi metni de yazar, üçüncüsü baştan tasarım çizer; üçü de \"kurumsal site\" der. Teklifleri aynı kapsama indirmek için hepsine aynı soruyu sorun: sayfalar, metin, revizyon, yayın sonrası maliyet. Cevaplar eşitlenince rakamlar da yaklaşır. Yaklaşmıyorsa fark gerçek bir kapsam farkıdır."
-      },
-      {
-        "h": "Bütçe dar: neyi kısmalı, neyi kısmamalı?"
-      },
-      {
-        "p": "Fiyatı düşürmek istiyorsanız kısılabilecek şeyler belli: sayfa sayısını azaltmak, metni ve fotoğrafı kendiniz hazırlamak, özel tasarım yerine hazır tema seçmek, ilk sürümde randevu ya da ödeme gibi özellikleri sonraya bırakmak. Bunların hepsi sonradan eklenebilir."
-      },
-      {
-        "p": "Kısılmaması gerekenler sonradan telafisi zor olanlardır: alan adının sizin adınıza kayıtlı olması, dosyaların size teslim edilmesi, telefonda hızlı açılması ve ulaşım butonları. Ucuz bir siteyi sonradan büyütebilirsiniz. Başkasının elinde kalmış bir siteyi geri almak zor."
-      },
-      {
-        "h": "Hangi sitenin bana yettiğini nasıl anlarım?"
-      },
-      {
-        "p": "Basit bir ölçü: sitenizin tek işi telefonu çaldırmaksa tek sayfa ya da küçük bir kurumsal site yeter. Aynı sitede ürün satacak, randevu alacak ya da müşteri girişi tutacaksanız bant yukarı kayar. Henüz Instagram'dan başka bir şeyiniz yoksa önce [Instagram varken site gerekli mi](/blog/instagram-varken-web-sitesi-gerekli-mi/) yazısına bakın; her işletmenin site için acelesi yok."
-      },
-      {
-        "h": "Teklif almak için ne yapmalı?"
-      },
-      {
-        "p": "WhatsApp'tan üç şey yazın, yeter: ne iş yaptığınız, sitenizin olup olmadığı, müşterinin sizden ne istemesini beklediğiniz. Görüşme ücretsiz. Kapsam, takvim ve ücret yazılı gelir. Google'da belirli bir sıra sözü vermeyiz, veren olursa da temkinli olun."
-      },
-      {
-        "links": [
-          { "label": "Cloudflare Registrar: alan adı kaydı ve fiyatlandırma", "href": "https://developers.cloudflare.com/registrar/" },
-          { "label": "Cloudflare planları: barındırma ve ücretsiz katman", "href": "https://www.cloudflare.com/plans/" },
-          { "label": "Let's Encrypt: ücretsiz TLS sertifikası", "href": "https://letsencrypt.org/" },
-          { "label": "Google Search Central: Arama Temelleri", "href": "https://developers.google.com/search/docs/essentials" }
-        ]
-      }
-    ],
-    "cta": {
-      "text": "WhatsApp'tan fiyat alın →",
-      "message": "Merhaba, web sitesi fiyatı almak istiyorum. İşim: ____. Mevcut sitem: ____."
-    }
-  },
-  {
     "slug": "yapay-zeka-ile-web-sitesi-yapmak",
     "title": "Yapay zekâ ile web sitesi yapmak: ne zaman yeter, ne zaman yetmez?",
     "metaTitle": "Yapay zekâ ile web sitesi yapmak: ne zaman yeter?",
@@ -205,7 +12,7 @@ export const posts = [
     "published": "2026-11-11",
     "updated": "2026-12-18",
     "image": { "alt": "İki ekranda yazılım kodu üzerinde çalışan web geliştiricisi", "width": 480, "height": 270 },
-    "related": ["web-sitesi-yaptirmak-istiyorum", "web-sitesi-fiyatlari-2026", "freelance-mi-ajans-mi"],
+    "related": ["web-sitesi-yaptirmak-istiyorum", "freelance-mi-ajans-mi"],
         "body": [
       {
         "p": "Bu soruyu artık herkes soruyor: \"ChatGPT'ye yaptırsam olmaz mı?\" Dürüst cevap: çoğuna olur. Amaç, hangi durumda hangisinin yettiğini göstermek. Karar sizin."
@@ -429,7 +236,7 @@ export const posts = [
         "p": "Metni kimin yazacağını da sorun. Google yapay zekâ kullanımını tek başına cezalandırmıyor. Baktığı şey, içeriğin insanlar için yazılıp yazılmadığı ve özgün bir değer taşıyıp taşımadığı."
       },
       {
-        "p": "Yapay zekâ aramalarında görünmek için gereken adımları (robots.txt, JavaScript olmadan okunan içerik, yapılandırılmış veri) [yapay zekâ aramalarında görünmek](/blog/yapay-zeka-aramalarinda-gorunmek/) yazısında anlattım. ai-ulu'da kurulan her site bu adımlarla birlikte teslim edilir. Teklif alırken sorulacak soruların tam listesi [web sitesi yaptırmak istiyorum](/blog/web-sitesi-yaptirmak-istiyorum/) rehberinde, bütçe aralıkları [web sitesi fiyatları 2026](/blog/web-sitesi-fiyatlari-2026/) yazısında. Kendi işiniz için kapsamı görmek isterseniz [teklif sihirbazından](/teklif-hesapla/?hizmet=web-tasarim) başlayabilirsiniz."
+        "p": "Yapay zekâ aramalarında görünmek için gereken adımları (robots.txt, JavaScript olmadan okunan içerik, yapılandırılmış veri) [yapay zekâ aramalarında görünmek](/blog/yapay-zeka-aramalarinda-gorunmek/) yazısında anlattım. ai-ulu'da kurulan her site bu adımlarla birlikte teslim edilir. Teklif alırken sorulacak soruların tam listesi [web sitesi yaptırmak istiyorum](/blog/web-sitesi-yaptirmak-istiyorum/) rehberinde, bütçe aralıkları [web sitesi fiyatları](/web-sitesi-fiyatlari/) sayfasında. Kendi işiniz için kapsamı görmek isterseniz [teklif sihirbazından](/teklif-hesapla/?hizmet=web-tasarim) başlayabilirsiniz."
       },
       {
         "h": "Sık sorulan sorular"
@@ -453,7 +260,7 @@ export const posts = [
         "p": "---"
       },
       {
-        "p": "Bütçe aralıkları için [web sitesi fiyatları 2026](/blog/web-sitesi-fiyatlari-2026/) rehberine, tek başına mı yoksa bir ekiple mi çalışacağınız sorusu için [freelance mi ajans mı](/blog/freelance-mi-ajans-mi/) karşılaştırmasına bakabilirsiniz."
+        "p": "Bütçe aralıkları için [web sitesi fiyatları](/web-sitesi-fiyatlari/) sayfasına, tek başına mı yoksa bir ekiple mi çalışacağınız sorusu için [freelance mi ajans mı](/blog/freelance-mi-ajans-mi/) karşılaştırmasına bakabilirsiniz."
       },
       {
         "p": "ai-ulu'da: İlk görüşme ücretsiz. Kapsam, takvim ve teslim edilecekler yazılı teklifte netleşir; tasarım, kod ve içerik yayında size teslim edilir. Belirli bir sıralama garanti edilmez."
@@ -481,13 +288,13 @@ export const posts = [
     "published": "2026-11-11",
     "updated": "2026-12-12",
     "image": { "alt": "Hesap makinesi ve web tasarımı planlarıyla proje maliyetlerini hesaplama", "width": 480, "height": 270 },
-    "related": ["web-sitesi-fiyatlari-2026", "web-sitesi-yaptirmak-istiyorum", "web-sitesi-sozlesmesinde-olmasi-gerekenler", "freelance-mi-ajans-mi"],
+    "related": ["web-sitesi-yaptirmak-istiyorum", "web-sitesi-sozlesmesinde-olmasi-gerekenler", "freelance-mi-ajans-mi"],
     "body": [
       {
         "p": "Üç yerden teklif aldınız. Biri çok ucuz, biri on katı. Hangisi doğru? Büyük ihtimalle üçü de farklı bir şeyin fiyatını verdi."
       },
       {
-        "p": "\"Web sitesi\" tek bir ürün değil. Fiyatı aşağıdaki yedi kalem belirler. Rakam aralıklarını merak ediyorsanız [web sitesi fiyatları 2026](/blog/web-sitesi-fiyatlari-2026/) yazısına bakın; burada teklifin içini nasıl okuyacağınızı anlatıyorum."
+        "p": "\"Web sitesi\" tek bir ürün değil. Fiyatı aşağıdaki yedi kalem belirler. Rakam aralıklarını merak ediyorsanız [web sitesi fiyatları](/web-sitesi-fiyatlari/) sayfasına bakın; burada teklifin içini nasıl okuyacağınızı anlatıyorum."
       },
       {
         "p": "İhtiyacınız standart bir tanıtım sitesinden fazlasıysa; panel, portal veya entegrasyon içeren [özel web yazılımı hizmetinin kapsamını](/ozel-web-yazilimi/) ayrıca inceleyin."
@@ -625,7 +432,7 @@ export const posts = [
     "published": "2026-11-11",
     "updated": "2026-11-23",
     "image": { "alt": "Telefondaki sosyal medya sayfasıyla dizüstü bilgisayardaki restoran sitesini karşılaştıran kişi", "width": 544, "height": 306 },
-    "related": ["web-sitesi-yaptirmak-istiyorum", "web-sitem-var-musteri-gelmiyor", "web-sitesi-fiyatlari-2026"],
+    "related": ["web-sitesi-yaptirmak-istiyorum", "web-sitem-var-musteri-gelmiyor"],
     "body": [
       {
         "p": "Dürüst cevap: her işletmenin siteye ihtiyacı yok. Sizi sadece tavsiyeyle buluyorlarsa ve takviminiz doluysa Instagram yeter. Ama aşağıdaki dört durumdan biri size uyuyorsa, sitesizlik her hafta müşteri kaybettiriyor demektir."
@@ -738,7 +545,7 @@ export const posts = [
         "p": "Kendi cevaplarınızı yazarken bir ölçü kullanın: bir müşteri sizi bugün Google'da ararsa ne görür, Instagram'a ulaşmadan önce hangi bilgiye ihtiyaç duyar? Bu iki soru boş çıkıyorsa Instagram'ın yanında duran ikinci kanal eksik demektir."
       },
       {
-        "p": "İlk ve dördüncü soruda tereddüt ediyorsanız siteye büyük olasılıkla ihtiyacınız var. Maliyeti merak ediyorsanız [web sitesi fiyatları 2026](/blog/web-sitesi-fiyatlari-2026/) yazısı aralıkları gösteriyor; mevcut durumunuzu ücretsiz [site checkup](/checkup/) aracıyla ölçebilirsiniz."
+        "p": "İlk ve dördüncü soruda tereddüt ediyorsanız siteye büyük olasılıkla ihtiyacınız var. Maliyeti merak ediyorsanız [web sitesi fiyatları](/web-sitesi-fiyatlari/) sayfası aralıkları gösteriyor; mevcut durumunuzu ücretsiz [site checkup](/checkup/) aracıyla ölçebilirsiniz."
       },
       {
         "h": "Kaynaklar"
@@ -1075,7 +882,7 @@ export const posts = [
         "p": "Sıra önemli: önce ölçüm (5), sonra hız (1), sonra iletişim butonları (3). Dizine eklenme (6) ve Google İşletme Profili (7) de aynı hafta bakılacak ücretsiz işler. Bunlar çoğu sitede bir iki günde düzelir ve yeniden site yaptırmayı gerektirmez. İlk ekran (2) ve güven (4) içerik işi, biraz daha zaman ister."
       },
       {
-        "p": "Mevcut siteniz bu yediyi kaldıramayacak kadar eskiyse yenilemek daha ucuza gelir. Ama önce düzeltmeyi deneyin. Yeni site yaptıracaksanız bütçeyi bilmek için [web sitesi fiyatları 2026](/blog/web-sitesi-fiyatlari-2026/) yazısına bakın."
+        "p": "Mevcut siteniz bu yediyi kaldıramayacak kadar eskiyse yenilemek daha ucuza gelir. Ama önce düzeltmeyi deneyin. Yeni site yaptıracaksanız bütçeyi bilmek için [web sitesi fiyatları](/web-sitesi-fiyatlari/) sayfasına bakın."
       },
       {
         "h": "Bir akşamlık kontrol listesi"
@@ -1146,7 +953,7 @@ export const posts = [
     "published": "2026-11-11",
     "updated": "2026-11-23",
     "image": { "alt": "İş görüşmesinde sözleşme imzalayan müşteri", "width": 480, "height": 270 },
-    "related": ["web-sitesi-yaptirmak-istiyorum", "web-sitesi-fiyatlari-2026", "freelance-mi-ajans-mi"],
+    "related": ["web-sitesi-yaptirmak-istiyorum", "freelance-mi-ajans-mi"],
     "body": [
       {
         "p": "Web sitesi işlerinde en pahalı sorunlar bir yıl sonra çıkar: ajansla yollar ayrılır ve sitenin aslında size ait olmadığını öğrenirsiniz. Aşağıdaki altı madde yazılı değilse imzalamadan önce yazdırın. Bu hukuki tavsiye değildir. Büyük projelerde sözleşmeyi bir avukata gösterin."
@@ -1249,7 +1056,7 @@ export const posts = [
         "h": "Hızlı kontrol"
       },
       {
-        "p": "Görüşmede tek bir soru çoğunu açığa çıkarır: **\"Yarın başka biriyle çalışmak istersem siteyi alıp gidebilir miyim?\"** Cevap net bir \"evet\" değilse, diğer maddeleri tek tek sorun. Bütçeyi karşılaştırmak için [web sitesi fiyatları 2026](/blog/web-sitesi-fiyatlari-2026/) yazısındaki aralıklara, fiyatı neyin değiştirdiğini anlamak için [web sitesi fiyatını ne belirler](/blog/web-sitesi-fiyatini-ne-belirler/) yazısına bakabilirsiniz."
+        "p": "Görüşmede tek bir soru çoğunu açığa çıkarır: **\"Yarın başka biriyle çalışmak istersem siteyi alıp gidebilir miyim?\"** Cevap net bir \"evet\" değilse, diğer maddeleri tek tek sorun. Bütçeyi karşılaştırmak için [web sitesi fiyatları](/web-sitesi-fiyatlari/) sayfasındaki aralıklara, fiyatı neyin değiştirdiğini anlamak için [web sitesi fiyatını ne belirler](/blog/web-sitesi-fiyatini-ne-belirler/) yazısına bakabilirsiniz."
       },
       {
         "p": "Sitenizi mevcut hâliyle görmek isterseniz ücretsiz [site checkup](/checkup/) aracı temel teknik sinyalleri tek sayfada gösterir."
@@ -2930,7 +2737,7 @@ export const posts = [
         "h": "6. Ne kadar tutar?"
       },
       {
-        "p": "Rakamları burada tekrarlamıyoruz. Kapsama göre çok değişir. Site türüne göre aralıkları ve fiyatı neyin değiştirdiğini [web sitesi fiyatları 2026](/blog/web-sitesi-fiyatlari-2026/) yazısında bulabilirsiniz. Teklifleri karşılaştırırken hem ilk yıla hem ikinci yıl toplam maliyetine bakın."
+        "p": "Rakamları burada tekrarlamıyoruz. Kapsama göre çok değişir. Site türüne göre aralıkları ve fiyatı neyin değiştirdiğini [web sitesi fiyatları](/web-sitesi-fiyatlari/) sayfasında bulabilirsiniz. Teklifleri karşılaştırırken hem ilk yıla hem ikinci yıl toplam maliyetine bakın."
       },
       {
         "h": "7. Yayından sonra ne yapılır?"
@@ -2981,7 +2788,6 @@ export const posts = [
       }
     ],
     "related": [
-      "web-sitesi-fiyatlari-2026",
       "web-sitesi-sozlesmesinde-olmasi-gerekenler",
       "freelance-mi-ajans-mi"
     ],
@@ -3035,7 +2841,7 @@ export const posts = [
         "note": "Bionluk için güvenilir, güncel bir rakam bulamadık; o yüzden burada sayı yazmıyoruz. Platformdaki ilanlar satıcıdan satıcıya çok değişiyor. Tüm aralıklar tahminidir ve kapsama göre değişir."
       },
       {
-        "p": "Genel eğilim: freelancer teklifleri çoğu zaman ajans tekliflerinin altında kalıyor. Ama ucuz teklif aynı kapsamı vermeyebilir. Önce neyin dâhil olduğunu eşitleyin. Kalemler [web sitesi fiyatları 2026](/blog/web-sitesi-fiyatlari-2026/) yazısında."
+        "p": "Genel eğilim: freelancer teklifleri çoğu zaman ajans tekliflerinin altında kalıyor. Ama ucuz teklif aynı kapsamı vermeyebilir. Önce neyin dâhil olduğunu eşitleyin. Kalemler [web sitesi fiyatları](/web-sitesi-fiyatlari/) sayfasında."
       },
       {
         "h": "Hız ve iletişim"
@@ -3144,7 +2950,6 @@ export const posts = [
     ],
     "related": [
       "web-sitesi-yaptirmak-istiyorum",
-      "web-sitesi-fiyatlari-2026",
       "web-sitesi-sozlesmesinde-olmasi-gerekenler"
     ],
     "cta": {
@@ -3282,7 +3087,7 @@ export const posts = [
         "p": "Yıllık ödeme seçeneği genelde aylık rakamı düşürür. Sözleşme süresini ve yenileme fiyatını sorun. Kampanyalı fiyatlar zamanla değişir."
       },
       {
-        "p": "**Özel yazılım.** Ajansa ya da yazılımcıya yaptırılan e-ticaret sitesi için 2026 rehberlerinden derlenen aralık 40.000-450.000 TL. Ayrıntısı [web sitesi fiyatları 2026](/blog/web-sitesi-fiyatlari-2026/) yazısında. Özel yazılım, hazır altyapının yetmediği durumlarda mantıklıdır."
+        "p": "**Özel yazılım.** Ajansa ya da yazılımcıya yaptırılan e-ticaret sitesi için 2026 rehberlerinden derlenen aralık 40.000-450.000 TL; bizde 30.000 TL'den başlar. Ayrıntısı [web sitesi fiyatları](/web-sitesi-fiyatlari/) sayfasında. Özel yazılım, hazır altyapının yetmediği durumlarda mantıklıdır."
       },
       {
         "p": "**Sanal POS komisyonu.** iyzico'nun yardım sayfasında her başarılı işlem için yüzde 4,29 ve 0,25 TL ücret (BSMV dâhil) yazıyor, başlangıç ya da sabit ücret yok. Sayfada tarih bulunmadığından güncel oranı paneliniz ya da satış temsilcinizden teyit edin. Taksit için bankaya göre vade farkı ayrıca uygulanır."
@@ -3396,7 +3201,6 @@ export const posts = [
       }
     ],
     "related": [
-      "web-sitesi-fiyatlari-2026",
       "web-sitesi-yaptirmak-istiyorum",
       "web-sitesi-sozlesmesinde-olmasi-gerekenler"
     ],
@@ -4119,7 +3923,7 @@ export const posts = [
       ]
     },
     {
-      "note": "Bu sitede uydurma istatistik ve sahte referans yok. Fiyat aralıkları yayımlanmış sektör rehberlerinden derlenir ve kaynağıyla [fiyat yazısında](/blog/web-sitesi-fiyatlari-2026/) durur."
+      "note": "Bu sitede uydurma istatistik ve sahte referans yok. Fiyat aralıkları yayımlanmış sektör rehberlerinden derlenir ve kaynağıyla [fiyat sayfasında](/web-sitesi-fiyatlari/) durur."
     },
     {
       "h": "Ajans türleri: hangisi kime uyar?"
@@ -4199,7 +4003,7 @@ export const posts = [
       ]
     },
     {
-      "p": "Teklifleri bu yedi başlıkla karşılaştırın. Fark kendiliğinden görünür. Aralıkların piyasadaki karşılığı [2026 fiyat rehberinde](/blog/web-sitesi-fiyatlari-2026/), kalem kalem açıklaması [fiyatı ne belirler](/blog/web-sitesi-fiyatini-ne-belirler/) yazısında."
+      "p": "Teklifleri bu yedi başlıkla karşılaştırın. Fark kendiliğinden görünür. Aralıkların piyasadaki karşılığı [fiyat sayfasında](/web-sitesi-fiyatlari/), kalem kalem açıklaması [fiyatı ne belirler](/blog/web-sitesi-fiyatini-ne-belirler/) yazısında."
     },
     {
       "h": "Firma seçerken sorulacak 8 soru"
@@ -4256,7 +4060,6 @@ export const posts = [
     "freelance-mi-ajans-mi",
     "web-sitesi-sozlesmesinde-olmasi-gerekenler",
     "web-sitesi-fiyatini-ne-belirler",
-    "web-sitesi-fiyatlari-2026",
     "yapay-zeka-ile-web-sitesi-yapmak",
     "web-sitesi-yaptirmak-istiyorum"
   ],
