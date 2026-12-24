@@ -43,3 +43,6 @@
 .wk-cta p{max-width:44rem;color:var(--soft)}
 .wk-cta .btn{display:inline-flex;margin-top:.5rem;min-height:44px;align-items:center}
 @media (max-width:860px){.wk-item{padding:1.4rem 1.3rem}.wk-head{gap:.4rem}.wk-article a,.wk-article a:hover{transform:none}}
+/* /kaynaklar/: prompt blocks reuse the work cards. */
+.kz-text{margin:.3rem 0 0;padding:1rem 1.1rem;border-radius:12px;border:1px solid var(--line);background:rgba(17,17,17,.03);font:400 .88rem/1.6 var(--mono);color:var(--soft);white-space:pre-wrap;overflow-wrap:anywhere}
+.kz-copy{align-self:flex-start;border:0;cursor:pointer}
