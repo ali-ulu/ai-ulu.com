@@ -820,16 +820,31 @@ const processHtml = `<h2>Nasıl çalışıyoruz?</h2>
 
 const kurumsalFaq = [
   { q: "Kurumsal web sitesi kaç sayfa olur?", a: "Çoğu işletme için 5-8 sayfa yeter: ana sayfa, hakkımızda, hizmetler, referanslar, iletişim ve gerekirse blog. Sayfa adları teklifte tek tek yazılır." },
-  { q: "Kurumsal web tasarım fiyatı ne kadar?", a: "5-8 sayfalık kurumsal site 15.000 ₺'den başlar. Sayfa sayısı, özgün metin ve görsel ihtiyacı, dil seçenekleri, ürün kataloğu ve özel entegrasyonlar fiyatı belirler. Piyasa aralıkları kaynaklarıyla birlikte fiyat sayfasında." },
+  { q: "Kurumsal web tasarım fiyatı ne kadar?", a: "5-8 sayfalık kurumsal site 15.000 ₺'den başlar, KDV hariç. Sayfa sayısı, özgün metin ve görsel ihtiyacı, dil seçenekleri, ürün kataloğu ve özel entegrasyonlar fiyatı belirler. Piyasa aralıkları kaynaklarıyla birlikte fiyat sayfasında." },
   { q: "Teklif almak için neler gerekli?", a: "İşletmenizin faaliyet alanı, istediğiniz sayfalar, varsa örnek aldığınız siteler ve mevcut alan adınız başlangıç için yeterli. İlk görüşme ücretsiz; kapsam, takvim ve ücret yazılı teklifte kalem kalem belirtilir." },
   { q: "Site yayına girdikten sonra kod ve alan adı kimin olur?", a: "Teslim koşulları teklifte yazılır. Proje kapsamında üretilen kod ve alan adı müşteriye teslim edilir. Üçüncü taraf abonelikleri ve lisanslar ayrıca belirtilir." },
   { q: "SEO çalışması fiyata dâhil mi?", a: "Teknik başlangıç ayarları, sayfa başlıkları ve indekslenebilir yapı kurulum kapsamındadır. Sürekli içerik üretimi, rakip takibi ve kapsamlı SEO çalışması ayrı hizmettir." },
   { q: "Kurumsal e-posta da kuruluyor mu?", a: "Alan adınıza bağlı ad@firmaniz.com adresleri kurulabilir. E-posta hizmeti çoğu zaman ayrı bir abonelik ister. Bu maliyet teklifte ayrıca yazılır." },
+  { q: "Sitemizi yenilersek Google'daki yerimizi kaybeder miyiz?", a: "Sıralama garantisi verilemez, ama risk azaltılır: değişen adresler yeni sayfalara kalıcı yönlendirilir, tıklama alan sayfaların konusu yeni sitede korunur." },
   { q: "Hazır şablon mu kullanılıyor?", a: "Tasarım işletmenizin ihtiyaçlarına göre hazırlanır. Hazır tema veya özel tasarım tercihi, bütçe ve ihtiyaçla birlikte değerlendirilir." },
 ];
 
+const kurumsalPlan = {
+  head: ["Sayfa", "Ziyaretçi ne arar?", "Sizden ne gerekir?"],
+  rows: [
+    ["Ana sayfa", "Ne yapıyorsunuz, kime çalışıyorsunuz?", "Firmayı anlatan birkaç cümle"],
+    ["Hakkımızda", "Karşımda kim var?", "Kuruluş yılı, ekip, tesis fotoğrafı"],
+    ["Hizmetler ya da ürünler", "Aradığım iş burada var mı?", "Hizmet listesi, varsa katalog"],
+    ["Hizmet detayları", "Kapsam ne, nasıl çalışılıyor?", "Sık gelen müşteri soruları"],
+    ["Belgeler ve kapasite", "Bu işi kaldırabilir mi?", "Sertifika, makine parkı, kapasite"],
+    ["Referanslar", "Daha önce kime yapmış?", "Adını yazmaya izin aldığınız işler"],
+    ["İletişim ve teklif", "Kime, nasıl ulaşırım?", "Adres, telefon, yetkili kişi"],
+  ],
+};
+
 const kurumsal = {
   slug: "kurumsal-web-tasarim",
+  styles: ["/blog.css"],
   name: "Kurumsal web tasarım",
   area: "TR",
   priceFromAmount: site.corporatePriceFromAmount,
@@ -843,16 +858,13 @@ kurumsal.body = landingBody({
   wa: "Merhaba, firmam için kurumsal web sitesi teklifi almak istiyorum. Faaliyet alanım: ... İhtiyacım olan sayfalar: ... Mevcut sitem/alan adım: ...",
   ctaLabel: "Kurumsal web sitesi için teklif isteyin",
   faq: kurumsalFaq,
-  prose: `<h2>Kurumsal web sitesi kimler için?</h2>
+  prose: `<h2>Kurumsal web sitesi nedir, kimler için?</h2>
+    <p>Firmanın kim olduğunu, ne yaptığını ve nasıl teklif alınacağını ayrı sayfalarda anlatan sitedir. Tek sayfalık tanıtımdan farkı, her hizmetin kendi adresi olmasıdır; Google'da da o hizmeti arayan kişi doğrudan ilgili sayfaya gelebilir.</p>
     <p>Hizmet firmaları, danışmanlar, klinikler, üreticiler, ihracatçılar ve B2B tedarikçiler için site, satın alma öncesi güven ve teklif toplama noktasıdır. Ziyaretçi faaliyet alanınızı, kapasitenizi, hizmet bölgenizi ve doğru iletişim kişisini kolayca bulmalıdır.</p>
     <h2>Kurumsal web sitesi neleri içermeli?</h2>
-    <ul>
-      <li><strong>Açık bir ana sayfa:</strong> ne yaptığınız, kime hizmet verdiğiniz ve teklif için atılacak ilk adım.</li>
-      <li><strong>Hizmet ve ürün sayfaları:</strong> her hizmetin kapsamı; üreticiyseniz kategori, ürün bilgisi, teknik özellik ve katalog.</li>
-      <li><strong>Güven bilgileri:</strong> firma geçmişi, ekip, belgeler, üretim kapasitesi ve gerçek referanslar.</li>
-      <li><strong>Teklif yolu:</strong> kısa iletişim formu, WhatsApp ve telefon bağlantısı; talebin doğru adrese ulaşması.</li>
-      <li><strong>Teknik temel:</strong> mobil uyum, HTTPS, hızlı sayfa, temel SEO alanları, indekslenebilir içerik ve yapılandırılmış veri.</li>
-    </ul>
+    <p>5-8 sayfa çoğu firmaya yeter. Tipik bir plan şöyle; sizinkini görüşmede birlikte çıkarırız.</p>
+    ${block({ table: kurumsalPlan })}
+    <p>Her sayfada teklif yolu bulunur: kısa iletişim formu, WhatsApp ve telefon bağlantısı. Altyapı tarafında mobil uyum, HTTPS, hızlı açılış, sayfa başlıkları ve yapılandırılmış veri kurulumla gelir.</p>
     <h2>Web sitesi yapan firmalar nasıl karşılaştırılır?</h2>
     <p>Teklif alırken yalnızca toplam rakama bakmayın. Aynı kapsamı karşılaştırmak için her firmaya aynı soruları sorun:</p>
     <ul>
@@ -864,6 +876,7 @@ kurumsal.body = landingBody({
     </ul>
     <p>AI-ULU'nun <a href="/calismalar/">çalışmalar sayfasındaki</a> HUQAN, LEVH ve LeadScout müşteri referansı değil, kendi geliştirdiğim ürünlerdir. Bir web sitesi teklifi değerlendirirken bu ayrımı ve örnek işlerin gerçek kapsamını sorun.</p>
     <h2>Kurumsal web tasarım fiyatı nasıl belirlenir?</h2>
+    ${block({ table: priceTable })}
     <p>5-8 sayfalık kurumsal site ${escapeHtml(site.corporatePriceFrom)} başlar; tek sayfalık tanıtım sitesi ${escapeHtml(site.priceFrom)}. Fiyatlara KDV dâhil değildir. Net teklif sayfa sayısı, metin ve görsel üretimi, dil seçenekleri, ürün kataloğu, form alanları ve özel entegrasyonlara göre hazırlanır. Alan adı, hosting, e-posta ve lisans gibi yenilenen üçüncü taraf ücretleri teklifte ayrı gösterilir. <a href="/web-sitesi-fiyatlari/">Web sitesi fiyatları</a> sayfası bütün başlangıç fiyatlarını ve piyasa aralıklarını; <a href="/blog/web-sitesi-fiyatini-ne-belirler/">fiyatı belirleyen kalemler</a> ise kapsam farklarını açıklar.</p>
     <p>İlk kez site yaptıranlar için hazırlık, sağlayıcı seçimi ve teklif kontrolünü <a href="/blog/web-sitesi-yaptirmak-istiyorum/">web sitesi yaptırma rehberinde</a> adım adım anlattım.</p>
     <h2>Sektöre göre kurumsal site ne göstermeli?</h2>
@@ -883,7 +896,25 @@ kurumsal.body = landingBody({
     </ul>
     <h2>Hazır tema mı, özel tasarım mı?</h2>
     <p>Hazır altyapı, standart ihtiyaçlarda daha ekonomik olabilir. Özel tasarım ise marka kimliği, içerik ve kullanıcı akışını işletmenize göre şekillendirir. Kararı görselle birlikte güncelleme kolaylığı, hız, sahiplik ve toplam maliyete bakarak verin. Sözleşmede neye bakılacağı <a href="/blog/web-sitesi-sozlesmesinde-olmasi-gerekenler/">bu yazıda</a>.</p>
-    ${processHtml}`,
+    <h2>Kurumsal web sitesi nasıl yapılır?</h2>
+    <ol>
+      <li><strong>Görüşme:</strong> ücretsiz, görüntülü ya da telefonla. Ne sattığınızı, alıcının kim olduğunu ve mevcut sitenizi konuşuruz.</li>
+      <li><strong>Sayfa listesi ve yazılı teklif:</strong> 24 saat içinde. Sayfalar adlarıyla, takvim ve ücret kalem kalem yazılır. Teklifte yazmayan iş kapsam dışıdır.</li>
+      <li><strong>Metin ve tasarım:</strong> belgelerinizden ve fotoğraflarınızdan sayfaları kurarız.</li>
+      <li><strong>Ara sürüm:</strong> site yapılırken canlı bağlantıdan izler, düzeltmeleri yazarsınız.</li>
+      <li><strong>Yayın:</strong> formlar ve telefon görünümü denenir, site açılır. Alan adı ve dosyalar sizin adınıza.</li>
+    </ol>
+    <h2>Eski siteniz varsa: yenilerken neye dikkat etmeli?</h2>
+    <p>Yenilemede en pahalı hata, eski adresleri silip geçmektir. Google'da bulunan sayfalar bir anda hata vermeye başlar. Teklif aldığınız herkese şu dördünü sorun:</p>
+    <ul>
+      <li><strong>Adresler:</strong> Değişen her sayfa, yeni karşılığına kalıcı olarak yönlendirilecek mi?</li>
+      <li><strong>İş getiren sayfalar:</strong> Search Console'da tıklama alan sayfalar belirlendi mi? Bunların konusu yeni sitede kalmalı.</li>
+      <li><strong>E-posta:</strong> Alan adı taşınırken kurumsal posta kayıtları korunacak mı?</li>
+      <li><strong>Erişim:</strong> Alan adı ve hosting şifreleri kimde? Eski firmadaysa işe buradan başlanır.</li>
+    </ul>
+    <p>Yayından sonraki güncelleme ve yedek işi için <a href="/web-sitesi-bakim/">web sitesi bakımı</a> sayfasına bakabilirsiniz.</p>
+    <h2>Hangi şehirlerle çalışıyoruz?</h2>
+    <p>Süreç online yürür, şehir fiyatı değiştirmez. Değişen, alıcının sitede ne aradığıdır: <a href="/istanbul-web-tasarim/">İstanbul</a>, <a href="/ankara-web-tasarim/">Ankara</a>, <a href="/izmir-web-tasarim/">İzmir</a>, <a href="/antalya-web-tasarim/">Antalya</a>, <a href="/bursa-web-tasarim/">Bursa</a>, <a href="/mersin-web-tasarim/">Mersin</a> ve <a href="/gaziantep-web-tasarim/">Gaziantep</a> sayfalarında ayrı ayrı yazdık.</p>`,
 });
 
 const antalyaFaq = [
@@ -1721,6 +1752,7 @@ const landings = [
   title: l.title,
   description: l.description,
   jsonLd: [landingLd(l), faqLd(l.faq)],
+  ...(l.styles ? { styles: l.styles } : {}),
   crumbs: [{ href: "/", label: "Ana sayfa" }, { href: `/${l.slug}/`, label: l.name }],
   body: l.body,
 }));
