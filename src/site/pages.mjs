@@ -669,7 +669,7 @@ const afyonBody = () => `<section class="s">
   <span class="eyebrow">Afyonkarahisar · Web tasarım</span>
   <h1>Afyon web tasarım: işletmenize müşteri kazandıran web sitesi</h1>
   <p class="lead">Afyonkarahisar'daki işletmeniz için hizmetinizi anlatan, güven oluşturan ve ziyaretçiyi arama, WhatsApp veya teklif talebine yönlendiren web sitesi hazırlıyorum. Tasarım, kod ve içerik tek elden ilerler.</p>
-  <p class="answer"><strong>Kısa cevap:</strong> Afyonkarahisar'da tanıtım sitesi ${site.priceFrom} başlar ve en fazla 3 günde yayına girer; tasarım, kod ve metin tek elden çıkar, yayın sonrası iletişim aynı kişide kalır.</p>
+  <p class="answer"><strong>Kısa cevap:</strong> Afyonkarahisar'da tanıtım sitesi ${site.priceFrom} başlar ve en fazla 3 günde yayına girer; tasarım, kod ve metin tek elden çıkar, yayın sonrası iletişim aynı kişide kalır. Fiyata KDV dâhil değildir.</p>
   <p><a class="btn" href="${waLink("Merhaba, Afyonkarahisar'daki işletmem için web sitesi teklifi almak istiyorum. İşletmemin faaliyet alanı: ____. İhtiyacım: ____. Mevcut web sitem: ____.")}" rel="noopener">Web sitesi için teklif isteyin <span class="dot" aria-hidden="true"></span></a> <a class="btn ghost" href="/checkup/">Mevcut sitenizi ücretsiz test edin</a></p>
   <div class="prose">
     <h2>Afyon'daki işletmeler için hangi web sitesi?</h2>
@@ -760,7 +760,7 @@ const onlineBody = () => `<section class="s">
   <span class="eyebrow">Türkiye geneli</span>
   <h1>İstanbul, Ankara, İzmir'de <em>online</em> web tasarım</h1>
   <p class="lead">Büyük şehirlerdeki işletmelere uzaktan web sitesi yapıyorum. Görüşme online, teklif yazılı, tanıtım sitesi en fazla 3 günde yayında.</p>
-  <p class="answer"><strong>Kısa cevap:</strong> Tanıtım sitesi ${site.priceFrom} başlar ve en fazla 3 günde yayına girer; görüşme görüntülü yapılır, alan adı ve dosyalar sizin adınıza kaydedilir.</p>
+  <p class="answer"><strong>Kısa cevap:</strong> Tanıtım sitesi ${site.priceFrom} başlar ve en fazla 3 günde yayına girer; görüşme görüntülü yapılır, alan adı ve dosyalar sizin adınıza kaydedilir. Fiyata KDV dâhil değildir.</p>
   <p><a class="btn" href="${waLink("Merhaba, işletmem için online web sitesi yaptırmak istiyorum.")}" rel="noopener">WhatsApp'tan yazın <span class="dot" aria-hidden="true"></span></a> <a class="btn ghost" href="/checkup/">Mevcut sitenizi ücretsiz test edin</a></p>
   <div class="prose">
     <h2>Uzaktan nasıl çalışıyoruz?</h2>
@@ -801,7 +801,7 @@ const landingBody = ({ eyebrow, h1, lead, bluf, wa, prose, faq, ctaLabel = "What
   <span class="eyebrow">${eyebrow}</span>
   <h1>${h1}</h1>
   <p class="lead">${lead}</p>
-  ${bluf ? `<p class="answer"><strong>Kısa cevap:</strong> ${escapeHtml(bluf)}</p>` : ""}
+  ${bluf ? `<p class="answer"><strong>Kısa cevap:</strong> ${escapeHtml(bluf)} Fiyata KDV dâhil değildir.</p>` : ""}
   <p><a class="btn" href="${waLink(wa)}" rel="noopener">${escapeHtml(ctaLabel)} <span class="dot" aria-hidden="true"></span></a> <a class="btn ghost" href="/checkup/">Mevcut sitenizi ücretsiz test edin</a></p>
   <div class="prose">
     ${prose}
