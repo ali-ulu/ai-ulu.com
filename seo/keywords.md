@@ -120,7 +120,7 @@ Amaç: trafik değil **müşteri/lead** getiren sorguları bulmak. Bu bölüm bi
 
 | Sorgu | Hacim/ay | KD |
 |---|---|---|
-| web sitesi fiyatları | 1.900 | 22 (CPC ### Sorgu → niyet → sayfa → CTA eşlemesi,28) |
+| web sitesi fiyatları | 1.900 | 22 (CPC $3,28) |
 | e ticaret web sitesi fiyatları | 210 | 5 |
 | profesyonel web sitesi fiyatları | 210 | 7 |
 | web sitesi kurma fiyatları | 210 | 18 |
