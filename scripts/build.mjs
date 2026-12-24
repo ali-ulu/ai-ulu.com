@@ -47,6 +47,7 @@ const SOURCES = {
   "/blog/": ["src/site/components/blog.mjs", "src/site/content/blog.mjs"],
   "/calismalar/": ["src/site/components/work.mjs", "src/site/content/work.mjs"],
   "/checkup/": ["src/site/pages.mjs", "src/checkup.js"],
+  "/kaynaklar/": ["src/site/content/kaynaklar.mjs", "src/site/components/kaynaklar.mjs", "src/site/assets/kaynaklar.js"],
   "/teklif-hesapla/": ["src/site/content/quote-wizard.mjs", "src/site/components/quote-wizard.mjs", "src/site/assets/quote-wizard.js"],
   "/hizmetler/": ["src/site/content/services.mjs"],
   "/seo-hizmeti/": ["src/site/content/services.mjs"],

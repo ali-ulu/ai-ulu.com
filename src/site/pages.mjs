@@ -5,6 +5,7 @@ import { editorialPolicyBody, contactBody } from "./content/trust.mjs";
 import { faqSection } from "./components/faq.mjs";
 import { block, blogCategoryBody, blogIndexBody, byDateDesc, postBody } from "./components/blog.mjs";
 import { workBody, workLd } from "./components/work.mjs";
+import { kaynaklarBody } from "./components/kaynaklar.mjs";
 import { site, waLink } from "./config.mjs";
 import { AI_CRAWLERS } from "./robots.mjs";
 import { escapeHtml } from "./lib/html.mjs";
@@ -2070,6 +2071,16 @@ export const pages = [
     scripts: ["/checkup.js"],
     crumbs: [{ href: "/", label: "Ana sayfa" }, { href: "/checkup/", label: "Checkup" }],
     body: checkupBody,
+  },
+  {
+    path: "/kaynaklar/",
+    file: "kaynaklar/index.html",
+    title: "Ücretsiz promptlar ve araçlar",
+    description: "Instagram videolarında verilen promptlar ve araçlar tek sayfada: yapay zekâyla uygulama yaparken prompt şablonları, komut piramidi ve ücretsiz site testi.",
+    styles: ["/work.css"],
+    scripts: ["/kaynaklar.js"],
+    crumbs: [{ href: "/", label: "Ana sayfa" }, { href: "/kaynaklar/", label: "Ücretsiz kaynaklar" }],
+    body: kaynaklarBody,
   },
   {
     path: "/teklif-hesapla/",
