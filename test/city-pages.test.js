@@ -197,3 +197,14 @@ test("custom web software page explains fit, use cases and delivery before reque
   assert.ok(html.includes('href="/calismalar/"'), "page links to the owner's actual product work");
   assert.equal((html.match(/<h1[\s>]/g) ?? []).length, 1, "page has exactly one h1");
 });
+
+test("every short answer that quotes a price says VAT is excluded", () => {
+  let checked = 0;
+  for (const page of pages) {
+    const answer = renderPage(page).match(/<p class="answer">.*?<\/p>/s)?.[0];
+    if (!answer?.includes("₺")) continue;
+    checked += 1;
+    assert.match(answer, /KDV/, `${page.path} quotes a price without the VAT note`);
+  }
+  assert.ok(checked >= 20, `only ${checked} priced answers found`);
+});

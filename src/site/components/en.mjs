@@ -10,7 +10,7 @@ const waQuote = waLink("Hi Lara, I would like a quote for a website.");
 export const enHomeBody = () => `<section class="s" id="top">
   <span class="eyebrow">Independent web studio · Türkiye</span>
   <h1>Websites that bring you <em>customers</em></h1>
-  <p class="lead">Lara designs and builds original, fast websites for small businesses: visible on Google, readable by AI assistants and connected to WhatsApp in one tap. Brochure sites start at 5,000 ₺ and go live in three days.</p>
+  <p class="lead">Lara designs and builds original, fast websites for small businesses: visible on Google, readable by AI assistants and connected to WhatsApp in one tap. Brochure sites start at 5,000 ₺, excluding VAT, and go live in three days.</p>
   <p class="cta"><a class="btn" href="${waTalk}" rel="noopener">Free 30-minute call <span class="dot" aria-hidden="true"></span></a> <a class="btn ghost" href="/en/#contact">Get a written quote in 24 hours</a></p>
 </section>
 
