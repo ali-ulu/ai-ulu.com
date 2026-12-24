@@ -115,6 +115,19 @@ Amaç: trafik değil **müşteri/lead** getiren sorguları bulmak. Bu bölüm bi
 8. **Büyük şehir sayfaları (ince, derinleştir):** `istanbul/ankara/izmir/bursa/antalya/konya/kayseri/adana/mersin/gaziantep/denizli/diyarbakır web tasarım`. 14 sayfa var ama **250-413 kelime**; GSC'de henüz veri yok. keywords.md notu: "yeni il açmadan önce bunları derinleştirmek öncelikli."
 9. **Business Hub / AI görünürlük (otorite, düşük doğrudan alıcı):** `chatgpt business hub`, `chatgpt kurumsal üyelik`, `business hub`, `chatgpt işletme ekleme`, `yapay zeka aramalarında görünmek`. Yüksek gösterim ama **düşük tık** — çünkü çoğu OpenAI ürünü arıyor (navigasyonel). Dönüşüm yolu: yazı → `/checkup/` + `/geo-hizmeti/` köprüsü (21 Ara'da eklendi).
 
+### 24 Aralık 2026: fiyat sayfası ölçümü
+`/blog/web-sitesi-fiyatlari-2026/` yazısı `/web-sitesi-fiyatlari/` sayfasına taşındı (301). Kaynak: Semrush, TR.
+
+| Sorgu | Hacim/ay | KD |
+|---|---|---|
+| web sitesi fiyatları | 1.900 | 22 (CPC ### Sorgu → niyet → sayfa → CTA eşlemesi,28) |
+| e ticaret web sitesi fiyatları | 210 | 5 |
+| profesyonel web sitesi fiyatları | 210 | 7 |
+| web sitesi kurma fiyatları | 210 | 18 |
+| hazır web sitesi fiyatları | 210 | 28 |
+
+Otorite puanı: ai-ulu.com 4, marinosajans 12, rubermedia 24. İlk sayfadaki rakiplerin hepsi sabit fiyat yazıyor.
+
 ### Sorgu → niyet → sayfa → CTA eşlemesi
 | Sorgu (temsilî) | Niyet | Mevcut sayfa | Dönüşüm yolu | Durum |
 |---|---|---|---|---|

@@ -50,6 +50,10 @@
 .bl-table--num :is(th,td):nth-child(2){white-space:nowrap}
 .bl-table tbody tr:last-child th,.bl-table tbody tr:last-child td{border-bottom:0}
 .bl-note{margin-top:1.6rem;padding:1.1rem 1.3rem;border-left:2px solid var(--amber);background:rgba(17,17,17,.04);border-radius:0 12px 12px 0;color:var(--soft)}
+/* Price page: what is included beside what is quoted separately. */
+.pr-post{margin-top:1.4rem}
+.pr-post>.bl-table-wrap:first-child tbody td:nth-child(2){color:var(--bone);font-weight:600;font-size:1.1rem}
+.pr-split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:0 2.5rem}
 .bl-cta{margin-top:2.4rem;display:flex;flex-wrap:wrap;gap:.8rem}
 /* Author box: the byline at the top is a name; this is the proof behind it. */
 .bl-authorbox{margin-top:3rem;padding:1.4rem 1.5rem;border:1px solid var(--line);border-radius:16px;background:rgba(17,17,17,.03)}

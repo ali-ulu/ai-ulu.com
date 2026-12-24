@@ -49,7 +49,6 @@ export const blogCategories = [
     intro:
       "Site yaptırmadan önce fiyatı neyin belirlediğini, teklifin nasıl okunacağını ve doğru ekibi nasıl seçeceğinizi anlatıyorum.",
     posts: [
-      "web-sitesi-fiyatlari-2026",
       "web-sitesi-fiyatini-ne-belirler",
       "instagram-varken-web-sitesi-gerekli-mi",
       "web-sitesi-sozlesmesinde-olmasi-gerekenler",

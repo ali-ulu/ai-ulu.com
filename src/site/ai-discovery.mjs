@@ -31,6 +31,11 @@ export function aiSummary() {
       currency: "TRY",
       scope: "Tanıtım sitesi başlangıç fiyatı. Kesin kapsam ve ücret yazılı teklifte belirlenir.",
     },
+    startingPrices: [
+      { name: "Tanıtım sitesi", amount: site.priceFromAmount, currency: "TRY" },
+      { name: "Kurumsal site", amount: site.corporatePriceFromAmount, currency: "TRY" },
+      { name: "E-ticaret sitesi", amount: site.ecommercePriceFromAmount, currency: "TRY" },
+    ],
     services: publicServices.map((s) => ({
       name: s.name,
       url: serviceUrl(s.slug),
@@ -39,7 +44,7 @@ export function aiSummary() {
     keyPages: {
       home: `${site.url}/`,
       services: `${site.url}/hizmetler/`,
-      pricing: `${site.url}/blog/web-sitesi-fiyatlari-2026/`,
+      pricing: `${site.url}/web-sitesi-fiyatlari/`,
       seo: `${site.url}/seo-hizmeti/`,
       geo: `${site.url}/geo-hizmeti/`,
       faq: `${site.url}/sss/`,

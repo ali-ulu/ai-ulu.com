@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, "test-results", "mobile");
-const PAGES = ["/", "/sss/", "/blog/", "/blog/web-sitesi-fiyatlari-2026/", "/calismalar/", "/hakkimizda/", "/checkup/", "/sablonlar/"];
+const PAGES = ["/", "/sss/", "/blog/", "/web-sitesi-fiyatlari/", "/calismalar/", "/hakkimizda/", "/checkup/", "/sablonlar/"];
 const WIDTHS = [360, 390, 412];
 const TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".avif": "image/avif", ".jpg": "image/jpeg", ".woff2": "font/woff2", ".json": "application/json" };
 

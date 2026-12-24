@@ -20,7 +20,7 @@ function inline(text) {
     .replace(/\[([^\]]+)\]\((\/[^)\s"'<>]*)\)/g, '<a href="$2">$1</a>');
 }
 
-function block(b) {
+export function block(b) {
   if (b.h) return `<h2>${inline(b.h)}</h2>`;
   if (b.h3) return `<h3>${inline(b.h3)}</h3>`;
   if (b.ul) return `<ul>${b.ul.map((li) => `<li>${inline(li)}</li>`).join("")}</ul>`;
@@ -59,7 +59,6 @@ const serviceByPost = {
   "chatgpt-business-hub-domain-dogrulama": ["/geo-hizmeti/", "GEO / AEO hizmeti", "geo-aeo"],
   "chatgpt-business-hub-persona-dogrulama": ["/geo-hizmeti/", "GEO / AEO hizmeti", "geo-aeo"],
   "chatgpt-isletmemi-gostermiyor": ["/geo-hizmeti/", "GEO / AEO hizmeti", "geo-aeo"],
-  "web-sitesi-fiyatlari-2026": ["/kurumsal-web-tasarim/", "kurumsal web tasarım", "kurumsal-web"],
   "web-sitesi-fiyatini-ne-belirler": ["/kurumsal-web-tasarim/", "kurumsal web tasarım", "kurumsal-web"],
   "yapay-zeka-ile-web-sitesi-yapmak": ["/kurumsal-web-tasarim/", "kurumsal web tasarım", "web-tasarim"],
   "instagram-varken-web-sitesi-gerekli-mi": ["/kurumsal-web-tasarim/", "kurumsal web tasarım", "web-tasarim"],
@@ -74,7 +73,6 @@ const serviceByPost = {
 // posts that do not already link it in-body. Keep this list tight: only pages
 // where a reader may own (or be about to replace) a site they can measure.
 const checkupByPost = new Set([
-  "web-sitesi-fiyatlari-2026",
   "web-sitesi-yaptirmak-istiyorum",
   "haritada-gorunmuyor",
   "yerel-seo-nedir",
@@ -121,7 +119,7 @@ export function postBody(slug) {
   const cta = post.cta;
   const service = serviceByPost[slug];
   const serviceLink = service
-    ? `<p class="bl-service-link">Bu konuyu sitenizde uygulamak istiyorsanız: <a href="${service[0]}">${service[1]}</a> veya <a href="/teklif-hesapla/?hizmet=${service[2]}">teklif sihirbazı</a>.</p>`
+    ? `<p class="bl-service-link">Bu konuyu sitenizde uygulamak istiyorsanız: <a href="${service[0]}">${service[1]}</a> veya <a href="/teklif-hesapla/?hizmet=${service[2]}">teklif sihirbazı</a>.${/kurumsal|e-ticaret/.test(service[0]) ? ' Başlangıç rakamları <a href="/web-sitesi-fiyatlari/">web sitesi fiyatları</a> sayfasında.' : ""}</p>`
     : "";
   const checkupLink = checkupByPost.has(slug)
     ? `<p class="bl-checkup-link">Karar vermeden önce mevcut sitenizin teknik ve arama sinyallerini ücretsiz <a href="/checkup/">site checkup</a> aracıyla ölçebilirsiniz.</p>`

@@ -99,6 +99,8 @@ async function build() {
 /ai.txt              /.well-known/ai.txt  301
 # /iletisim/ is a real page now; the bare and English spellings land on it
 /iletisim            /iletisim/     301
+/blog/web-sitesi-fiyatlari-2026   /web-sitesi-fiyatlari/  301
+/blog/web-sitesi-fiyatlari-2026/  /web-sitesi-fiyatlari/  301
 /contact             /iletisim/     301
 /contact/            /iletisim/     301
 # old service pages → the packages section on the home page
@@ -323,6 +325,7 @@ ${feedItems}
 - [Örnek tasarımlar](${site.url}/sablonlar/): sektöre göre site tarzı örnekleri
 - [Blog](${site.url}/blog/): web sitesi fiyatı, arama görünürlüğü ve müşteri kazanma üzerine yazılar
 - [Ücretsiz test](${site.url}/checkup/): bir sitenin arama motorları ve yapay zekâ asistanları için hazırlığını ölçen ücretsiz araç; GEO ve teknik maddeler, kayıt gerekmez
+- [Web sitesi fiyatları](${site.url}/web-sitesi-fiyatlari/): tanıtım sitesi ${site.priceFrom}, kurumsal site ${site.corporatePriceFrom}, e-ticaret sitesi ${site.ecommercePriceFrom}; piyasa aralıkları ve yıllık giderler
 - [Teklif sihirbazı](${site.url}/teklif-hesapla/): kapsamı adım adım seçip yazılı teklif isteyin; kesin fiyat görüşmeden sonra teklifte netleşir
 - [Afyon web tasarım](${site.url}/afyon-web-tasarim/): Afyonkarahisar'da yüz yüze görüşmeyle web sitesi
 - [Online web tasarım](${site.url}/online-web-tasarim/): İstanbul, Ankara, İzmir, Bursa, Antalya ve diğer şehirlere uzaktan web sitesi
@@ -366,7 +369,7 @@ ${byDateDesc.map((p) => `- [${p.title}](${site.url}/blog/${p.slug}/): ${p.descri
 - Tanıtım sitesi: markaya özel tasarım, hızlı açılış, Google ve yapay zekâ aramalarına hazır yapı
 - Özel web uygulaması: panel, portal, randevu, sipariş, otomasyon
 - Site + uygulama: tek tasarım dili, tek ekip
-- ${site.priceFrom ? `Tanıtım siteleri ${site.priceFrom} başlar; kesin fiyat görüşmeden sonra yazılı teklifte netleşir` : "Fiyat listesi yok; ücretsiz görüşmeden sonra 24 saat içinde yazılı teklif"}
+- ${site.priceFrom ? `Tanıtım sitesi ${site.priceFrom}, kurumsal site ${site.corporatePriceFrom}, e-ticaret sitesi ${site.ecommercePriceFrom} başlar (KDV hariç); kesin fiyat görüşmeden sonra yazılı teklifte netleşir` : "Fiyat listesi yok; ücretsiz görüşmeden sonra 24 saat içinde yazılı teklif"}
 
 ## İletişim
 - E-posta: ${site.email}

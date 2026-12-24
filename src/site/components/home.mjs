@@ -131,7 +131,7 @@ const packages = `<section class="s" id="paketler" aria-labelledby="paketler-tit
   <div class="pk-head">
     <h2 id="paketler-title">Paketi seçin, <em>net teklif</em> alın.</h2>
     <p class="lead"><a href="/hizmetler/">Tüm hizmetleri inceleyin</a>: SEO, GEO, e-ticaret, özel yazılım ve bakım.</p>
-    <p class="lead">${site.priceFrom ? `Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; kalan kapsam projeye göre netleşir.` : "Fiyat listesi yok. Her proje kendi kapsamıyla fiyatlanır."} Fiyatı neyin belirlediğini <a href="/blog/web-sitesi-fiyatini-ne-belirler/">rehberde</a> anlattık.</p>${site.serviceAreas.length ? `
+    <p class="lead">${site.priceFrom ? `Tanıtım sitesi ${escapeHtml(site.priceFrom)}, kurumsal site ${escapeHtml(site.corporatePriceFrom)}, e-ticaret ${escapeHtml(site.ecommercePriceFrom)} başlar: <a href="/web-sitesi-fiyatlari/">web sitesi fiyatları</a>. Fiyatlara KDV dâhil değildir.` : "Fiyat listesi yok. Her proje kendi kapsamıyla fiyatlanır."} Fiyatı neyin belirlediğini <a href="/blog/web-sitesi-fiyatini-ne-belirler/">rehberde</a> anlattık.</p>${site.serviceAreas.length ? `
     <p class="pk-areas">Firmalar için <a href="/kurumsal-web-tasarim/">kurumsal web tasarım</a>. Şehrinize göre: <a href="/afyon-web-tasarim/">Afyon web tasarım</a>, <a href="/istanbul-web-tasarim/">İstanbul web tasarım</a>, <a href="/izmir-web-tasarim/">İzmir web tasarım</a>, <a href="/antalya-web-tasarim/">Antalya web tasarım</a>, <a href="/mersin-web-tasarim/">Mersin web tasarım</a>, <a href="/gaziantep-web-tasarim/">Gaziantep web tasarım</a>. Diğer şehirler <a href="/online-web-tasarim/">online web tasarım</a> sayfasında.</p>` : ""}
   </div>
   <div class="grid g3">

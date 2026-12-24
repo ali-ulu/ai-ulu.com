@@ -59,7 +59,10 @@ test("pricing engine exposes only verified rules and falls back to written-quote
   assert.equal(webPrice.startingFromAmount, 5000);
   assert.match(webPrice.note, /5\.000/);
 
-  for (const svc of ALL_WIZARD_SERVICES.filter((s) => s.id !== "web-tasarim")) {
+  assert.equal(resolvePricingGuidance("kurumsal-web", DEFAULT_PRICING_RULES).startingFromAmount, 15000);
+  assert.equal(resolvePricingGuidance("e-ticaret", DEFAULT_PRICING_RULES).startingFromAmount, 30000);
+
+  for (const svc of ALL_WIZARD_SERVICES.filter((s) => !(s.id in DEFAULT_PRICING_RULES))) {
     const guidance = resolvePricingGuidance(svc.id, DEFAULT_PRICING_RULES);
     assert.equal(guidance.verified, false, `${svc.id} must not invent pricing`);
     assert.equal(guidance.startingFromAmount, null);

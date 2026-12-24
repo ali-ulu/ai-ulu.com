@@ -29,7 +29,7 @@
 
 | Sayfa | Doğrulanan | Eksik kalan |
 |---|---|---|
-| `/blog/web-sitesi-fiyatlari-2026/` | TL aralıkları, "Güncellendi: 12 Aralık 2026", kısa cevap, teklif kontrolü, sağlayıcı adları (Kod16, Tasarlab, Comsuite, İşinn, Piksel & Co) notta | Aralıkların satır bazında dayanak bağlantısı yok |
+| `/web-sitesi-fiyatlari/` (24 Aralık 2026'ya kadar blog yazısıydı) | TL aralıkları, "Güncellendi: 12 Aralık 2026", kısa cevap, teklif kontrolü, sağlayıcı adları (Kod16, Tasarlab, Comsuite, İşinn, Piksel & Co) notta | Aralıkların satır bazında dayanak bağlantısı yok |
 | `/` ve `/kurumsal-web-tasarim/` | 5.000 ₺ zaten "tanıtım sitesi" olarak etiketli; yenilenen ücretler ayrı gösteriliyor | Karşılaştırma tablosu yok |
 | `/blog/web-sitesi-fiyatini-ne-belirler/` | 7 ölçütün tamamı + kırmızı bayraklar | Yan yana doldurulabilir tablo yoktu |
 | `/seo-hizmeti/` | Tek seferlik ile devam eden çalışma ayrı kapsam olarak yazılı | Teslimat listesi yoktu |

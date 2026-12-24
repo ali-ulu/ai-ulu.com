@@ -38,6 +38,11 @@ export const site = {
   // The same number as an integer: schema.org Offer.price must be numeric, so it
   // cannot reuse the display string.
   priceFromAmount: 5000,
+  // Owner-approved starting prices, 2026-12-24.
+  corporatePriceFrom: "15.000 ₺'den",
+  corporatePriceFromAmount: 15000,
+  ecommercePriceFrom: "30.000 ₺'den",
+  ecommercePriceFromAmount: 30000,
   // What the owner does, in the words used on the about page and in the Person
   // schema. Kept short so it reads the same everywhere.
   ownerTitle: "Web sitesi tasarımcısı ve geliştiricisi",

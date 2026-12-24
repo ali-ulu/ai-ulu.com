@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { pages, renderPage } from "../src/site/pages.mjs";
 import { posts } from "../src/site/content/blog.mjs";
 import { postBody } from "../src/site/components/blog.mjs";
+import { site } from "../src/site/config.mjs";
 
 const expected = [
   "/hizmetler/",
@@ -66,7 +67,9 @@ test("SEO and GEO pages split one-time and ongoing deliverables", () => {
 test("service pages do not publish unapproved fixed package prices or rankings guarantees", () => {
   for (const path of expected) {
     const html = renderPage(pages.find((item) => item.path === path));
-    assert.doesNotMatch(html, /\d[.]?\d{0,3}\s*(₺|TL)/, path + " must not publish an unapproved price");
+    // The e-commerce starting price is owner-approved; nothing else may carry one.
+    const rest = path === "/e-ticaret-sitesi/" ? html.replaceAll(site.ecommercePriceFrom.split("'")[0], "") : html;
+    assert.doesNotMatch(rest, /\d[.]?\d{0,3}\s*(₺|TL)/, path + " must not publish an unapproved price");
     assert.doesNotMatch(html, /ilk sırayı garanti ediyorum|ChatGPT'de görünmeyi garanti ediyorum/i, path + " must not promise rankings");
   }
 });
@@ -74,7 +77,6 @@ test("service pages do not publish unapproved fixed package prices or rankings g
 
 test("commercial blog posts link contextually to the matching service pages", () => {
   const links = {
-    "web-sitesi-fiyatlari-2026": ["/e-ticaret-sitesi/", "/ozel-web-yazilimi/"],
     "web-sitesi-fiyatini-ne-belirler": ["/ozel-web-yazilimi/"],
     "yapay-zeka-aramalarinda-gorunmek": ["/geo-hizmeti/"],
     "web-sitem-var-musteri-gelmiyor": ["/seo-hizmeti/"],

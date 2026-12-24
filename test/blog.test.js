@@ -61,10 +61,12 @@ test("each post renders as a BlogPosting with its own meta", () => {
   }
 });
 
-test("the price guide publishes the ranges as a table with recurring costs apart", () => {
-  // Ranges must stay byte-identical to what the post has always published; the
+const pricePage = () => renderPage(pages.find((p) => p.path === "/web-sitesi-fiyatlari/"));
+
+test("the price page publishes the ranges as a table with recurring costs apart", () => {
+  // Ranges must stay byte-identical to what the old post published; the
   // table only moves them, it does not re-price them.
-  const html = postBody("web-sitesi-fiyatlari-2026");
+  const html = pricePage();
   assert.match(html, /<table class="bl-table bl-table--num">/);
   assert.match(html, /<th scope="col">Yenilenen giderler<\/th>/);
   assert.match(html, /<th scope="row">E-ticaret sitesi<\/th>/);
@@ -97,12 +99,17 @@ test("meta descriptions fit the search snippet limit", () => {
   }
 });
 
-test("web design pricing guide targets design-price intent and explains comparable scope", () => {
-  const post = posts.find((p) => p.slug === "web-sitesi-fiyatlari-2026");
-  assert.ok(post, "pricing guide is registered");
-  assert.ok(post.metaTitle.includes("Web sitesi fiyatları 2026"), "meta title targets the pricing query");
-  assert.ok(post.targetQuery.includes("web site tasarımı fiyatları"), "target queries include the supplied wording");
-  const html = postBody(post.slug);
+test("the price page leads with our own starting prices and replaces the old post", async () => {
+  const html = pricePage();
+  assert.match(html, /<title>Web sitesi fiyatları 2026/);
+  for (const price of [site.priceFrom, site.corporatePriceFrom, site.ecommercePriceFrom]) {
+    assert.ok(html.includes(`<td>${escapeHtml(price)}</td>`), `price table shows ${price}`);
+  }
+  for (const amount of [5000, 15000, 30000]) assert.ok(html.includes(`"lowPrice":${amount}`), `schema carries ${amount}`);
+  const redirects = await read("dist/_redirects");
+  for (const from of ["/blog/web-sitesi-fiyatlari-2026", "/blog/web-sitesi-fiyatlari-2026/"]) {
+    assert.match(redirects, new RegExp(`^${from}\\s+/web-sitesi-fiyatlari/\\s+301$`, "m"));
+  }
   assert.match(html, /Web sitesi yaptırmak kaç TL\?/);
   assert.ok(html.indexOf("5.000\u00a0₺&#39;den") < html.indexOf("5.000-40.000"), "own price comes before the market ranges");
   assert.match(html, /Web site tasarımı fiyatları;/);

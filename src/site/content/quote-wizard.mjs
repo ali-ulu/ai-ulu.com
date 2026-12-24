@@ -8,7 +8,19 @@ export const DEFAULT_PRICING_RULES = Object.freeze({
     verified: true,
     startingFromAmount: site.priceFromAmount,
     startingFromLabel: site.priceFrom,
-    note: `Tanıtım siteleri ${site.priceFrom} başlar. Kesin ücret, kapsam görüşmesinden sonra yazılı teklifte netleşir.`,
+    note: `Tanıtım siteleri ${site.priceFrom} başlar, KDV hariç. Kesin ücret, kapsam görüşmesinden sonra yazılı teklifte netleşir.`,
+  }),
+  "kurumsal-web": Object.freeze({
+    verified: true,
+    startingFromAmount: site.corporatePriceFromAmount,
+    startingFromLabel: site.corporatePriceFrom,
+    note: `5-8 sayfalık kurumsal site ${site.corporatePriceFrom} başlar, KDV hariç. Kesin ücret, kapsam görüşmesinden sonra yazılı teklifte netleşir.`,
+  }),
+  "e-ticaret": Object.freeze({
+    verified: true,
+    startingFromAmount: site.ecommercePriceFromAmount,
+    startingFromLabel: site.ecommercePriceFrom,
+    note: `E-ticaret sitesi ${site.ecommercePriceFrom} başlar, KDV hariç. Kesin ücret, kapsam görüşmesinden sonra yazılı teklifte netleşir.`,
   }),
 });
 

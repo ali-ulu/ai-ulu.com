@@ -105,14 +105,16 @@ export const services = [
   },
   {
     slug: "e-ticaret-sitesi",
-    answer: "Ürün kataloğu, sepet, ödeme, kargo ve sipariş bildirimi birlikte kurulur. Hazır platform yeterliyse özel yazılım önerilmez; kapsam ve ücret yazılı teklifte yazılır.",
+    priceFrom: site.ecommercePriceFrom,
+    priceFromAmount: site.ecommercePriceFromAmount,
+    answer: `E-ticaret sitesi ${site.ecommercePriceFrom} başlar, KDV hariç. Ürün kataloğu, sepet, ödeme, kargo ve sipariş bildirimi birlikte kurulur. Hazır platform yeterliyse özel yazılım önerilmez; kapsam ve kesin ücret yazılı teklifte yazılır.`,
     notFor: [
       "Ödeme kuruluşu hesabınız yoksa ve başvuruyu bizim yapmamızı bekliyorsanız: hesap işletme adına açılır.",
       "Ürün fotoğrafı, açıklaması ve fiyatı hazır değilse: mağaza boş açılır, bu iş ayrı bir kapsamdır.",
       "Aynı gün açılış bekliyorsanız: ürün sayısı ve entegrasyonlara göre takvim teklifte yazılır; e-ticaret 3 günlük tanıtım süresine sığmaz.",
     ],
     title: "E-ticaret sitesi kurulumu ve geliştirme",
-    description: "İşletmeniz için ürün kataloğu, sepet, ödeme, kargo ve sipariş yönetimi içeren e-ticaret sitesi. Ürün ve operasyon modeline göre kapsam yazılı teklifte.",
+    description: `E-ticaret sitesi ${site.ecommercePriceFrom} başlar: ürün kataloğu, sepet, ödeme, kargo ve sipariş yönetimi. Kapsam ve kesin ücret yazılı teklifte.`,
     name: "E-ticaret sitesi",
     h1: "E-ticaret sitesi: <em>üründen siparişe çalışan mağaza</em>",
     lead: "Ürün bilgisi, sepet, ödeme, kargo, sipariş bildirimi ve iade süreci birlikte tasarlanmalıdır.",
@@ -217,6 +219,7 @@ const serviceLd = (service) => ({
   url: `${site.url}/${service.slug}/`,
   provider: { "@id": `${site.url}/#organization` },
   areaServed: "TR",
+  ...(service.priceFromAmount ? { offers: { "@type": "AggregateOffer", lowPrice: service.priceFromAmount, priceCurrency: "TRY", availability: "https://schema.org/InStock" } } : {}),
 });
 
 const faqLd = (items) => ({
@@ -283,7 +286,7 @@ const renderBody = (service) => () => {
       <li><strong>Kontrol ve devir:</strong> kabul ölçütleri kontrol edilir, kararlaştırılan erişim ve dosyalar teslim edilir.</li>
     </ol>${extrasHtml}
     <h2>Fiyatlandırma</h2>
-    <p>Bu hizmet için sabit bir fiyatı her projeye uygulamak doğru olmaz. Mevcut sistem, iş kapsamı, entegrasyon ve içerik ihtiyacı incelendikten sonra kalem kalem yazılı teklif verilir. Teklifte bulunmayan işler kapsam dışıdır.</p>
+    <p>${service.priceFrom ? `Bu hizmet ${escapeHtml(service.priceFrom)} başlar; diğer site türleri <a href="/web-sitesi-fiyatlari/">web sitesi fiyatları</a> sayfasında.` : "Bu hizmet için sabit bir fiyatı her projeye uygulamak doğru olmaz."} Mevcut sistem, iş kapsamı, entegrasyon ve içerik ihtiyacı incelendikten sonra kalem kalem yazılı teklif verilir. Teklifte bulunmayan işler kapsam dışıdır.</p>
     <h2>Sık sorulanlar</h2>
     ${service.faq.map(([q, a]) => `<h3>${escapeHtml(q)}</h3><p>${escapeHtml(a)}</p>`).join("\n")}
 ${service.related?.length ? `<nav aria-label="İlgili hizmetler"><h2>İlgili sayfalar</h2><ul>${service.related.map(([label, href]) => `<li><a href="${href}">${escapeHtml(label)}</a></li>`).join("\n")}</ul></nav>` : service.slug === "hizmetler" ? "" : `<nav aria-label="Hizmet sayfaları"><h2>Hizmet sayfaları</h2><ul>${services.filter((s) => s.slug !== "hizmetler").map((s) => `<li><a href="/${s.slug}/">${escapeHtml(s.name)}</a></li>`).join("\n")}</ul></nav>`}
