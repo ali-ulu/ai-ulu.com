@@ -1479,41 +1479,67 @@ diyarbakir.body = landingBody({
 // firmalar için katalog + çok dilli + teklif toplayan site. Hedef niyet: mermer
 // FIRMASI site arıyor, mermer ALICISI değil.
 const mermerFaq = [
-  { q: "Mermer firması için web sitesi ne kadar?", a: "Tanıtım sitesi 5.000 ₺'den başlar. Ürün kataloğu, çok dilli sayfalar ve teklif/RFQ formu kapsamı büyütür; kesin ücret görüşme sonrası yazılı teklifte kalem kalem yazılır." },
-  { q: "İhracat yapıyoruz, hangi diller olmalı?", a: "Hedef pazara göre İngilizce tabanda; Arapça, Almanca, Rusça ve Fransızca eklenir. Ürün adı, ölçü ve teknik özellik her dilde aynı doğrulukta gösterilir." },
-  { q: "Ürün kataloğu nasıl işler?", a: "Taş cinsi, ok/ka, kalınlık, yüzey işlemi, ebat ve stok ürün ürün listelenir; alıcının metraj ve teslim yerini sorduğu teklif formu siteye düşer. Güncelleme yöntemi teklifte belirlenir." },
-  { q: "Ocak ve işleme tesisi için site farklı mı?", a: "Evet. Kapasite, üretim hattı, belge ve sevk bilgisi öne çıkar; alıcı proje bazlı teklif ister. Bu kapsam teklifte ayrıca yazılır." },
-  { q: "Mevcut sitemiz var, yenilemek mi güncellemek mi?", a: "Önce ücretsiz site checkup ile mevcut durum ölçülür; rapor ve görüşme ihtiyacın SEO, GEO, katalog veya bakım olup olmadığını netleştirir." },
+  { q: "Mermer firması web sitesi ne kadar?", a: "Tek sayfalık tanıtım sitesi 5.000 ₺'den, 5-8 sayfalık kurumsal site 15.000 ₺'den başlar; KDV hariç. Taş kataloğunun büyüklüğü, ek dil ve teklif formu tutarı değiştirir, hepsi yazılı teklifte ayrı satırdır." },
+  { q: "Taş fotoğraflarını kim çekiyor?", a: "Fotoğrafı siz gönderirsiniz, ben siteye yerleştiririm. Plakayı gün ışığında, karşıdan ve ıslatmadan çekmek yeter; yanına bir de uygulama fotoğrafı ekleyin." },
+  { q: "Fiyat listesi yayımlamalı mıyım?", a: "Şart değil. Mermerde fiyat seçkiye, kalınlığa ve metraja göre değişir. Fiyat yerine kısa bir teklif formu koymak, size metrajı ve teslim yeri belli bir talep getirir." },
+  { q: "İhracat için hangi diller gerekir?", a: "İngilizce ile başlamak çoğu firmaya yeter. Arapça, Rusça ya da Fransızca, o pazardan gerçekten talep alıyorsanız eklenir. Her dil teklifte ayrı yazılır." },
+  { q: "Yeni taş geldiğinde kataloğu nasıl güncellerim?", a: "İki yol var: taşı bana gönderirsiniz ben eklerim ya da siteye yönetim paneli kurulur. Hangisinin uygun olduğu taş sayınıza bağlıdır ve teklifte yazar." },
+  { q: "Eski sitemizi yenilemek mi gerekir?", a: "Önce ücretsiz site testinden geçirin. Site telefonda açılıyor ve taşlar güncelse birkaç düzeltme yetebilir." },
 ];
+
+const mermerKatalog = {
+  head: ["Alıcı neye bakar?", "Taş sayfasında ne yazar?"],
+  rows: [
+    ["Taşın adı ve ocağı", "Ticari adı, renk, damar, çıktığı yer"],
+    ["Ürün biçimi", "Blok, plaka, ebatlı ya da özel kesim"],
+    ["Kalınlık", "2 cm, 3 cm ve istenirse diğer ölçüler"],
+    ["Yüzey", "Cilalı, honlu, eskitme, kumlama"],
+    ["Ağırlık", "2 cm plakada m² başına yaklaşık 54 kg"],
+    ["Kullanım yeri", "Zemin, cephe, tezgâh, banyo"],
+  ],
+};
 
 const mermer = {
   slug: "mermer-web-tasarim",
-  name: "Mermer web tasarım",
+  styles: ["/blog.css"],
+  name: "Mermer firması web sitesi tasarımı",
   area: "TR",
   faq: mermerFaq,
 };
 mermer.body = landingBody({
   eyebrow: "Mermer ve doğal taş",
-  bluf: "Mermer, granit, travertin ve doğal taş işleyen ocak, işleme tesisi ve üreticiler için ürün kataloğulu, çok dilli, teklif toplayan web sitesi. Tanıtım siteleri 5.000 ₺'den başlar; katalog ve ek diller teklifte ayrı yazılır.",
-  h1: "Mermer <em>web tasarım</em>: üretici, işleme ve ihracat firmaları",
-  lead: "Mermer, granit, travertin, oniks ve doğal taş işleyen ocak, işleme tesisi ve üreticiler için web sitesi. Yurt içi alıcı ve ihracatçı firmayı teklif öncesi araştırır; site ürünü, tonajı, belgeleri ve teklif yolunu net göstermeli.",
-  wa: "Merhaba, mermer/doğal taş firmamız için web sitesi teklifi almak istiyorum. Faaliyetimiz: [ocak / işleme / ihracat]. Ürünler: .... İhracat yapıyoruz mı: ....",
+  bluf: "ai-ulu, mermer ocağı, fabrika, ihracatçı ve atölyeler için web sitesi hazırlar: taş kataloğu, İngilizce sayfa ve metrajı baştan soran teklif formu. Tanıtım sitesi 5.000 ₺'den, 5-8 sayfalık kurumsal site 15.000 ₺'den başlar.",
+  h1: "Mermer firması <em>web sitesi tasarımı</em>",
+  lead: "Alıcı taşı telefonda görür, kalınlığını seçer, metrajını yazıp teklif ister. Mermer, granit, traverten ve oniks satan firmalar için bu yolu kuruyorum.",
+  wa: "Merhaba, mermer/doğal taş firmamız için web sitesi teklifi almak istiyorum. Faaliyetimiz: [ocak / fabrika / ihracat / atölye]. Taş çeşidi sayısı: .... İstediğimiz diller: ....",
   ctaLabel: "Mermer sitesi için teklif isteyin",
   faq: mermerFaq,
-  prose: `<h2>Mermer ve doğal taş firmaları için site ne işe yarar?</h2>
-    <p>Mermer, granit, travertin ve doğal taşta karar veren alıcı — mimar, müteahhit, distribütör veya ihracatçı — teklif öncesi firmayı arar ve inceler. Site; taş cinsini, ürünten ürüne ebat ve yüzey işlemini, kapasiteyi ve belgeleri tek yerde gösterir, teklif isteğini WhatsApp veya forma düşürür. Kapsam <a href="/kurumsal-web-tasarim/">kurumsal web tasarım</a> çerçevesinin mermer sektörüne uyarlanmışıdır.</p>
-    <h2>Sitede ne olur?</h2>
+  prose: `<h2>Çalışan örnek: mermer ihracatçısı sitesi</h2>
+    <p><a href="https://mermer.ai-ulu.com" rel="noopener"><img src="/img/mermer-demo.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Mermer ihracatçısı için örnek web sitesi: dilimlenen blok, kalınlık ve yüzey seçimi"></a></p>
+    <p>Bu siteyi mermer ihracatçısı için konsept olarak hazırladım. Ziyaretçi bloğu plakalara böler, kalınlık ve yüzey seçer, konteynere ne kadar sığdığını görür, teklifi WhatsApp'tan ister. Türkçe ve İngilizce çalışır. Sinada kurgusal bir marka, müşteri işi değil. <a href="https://mermer.ai-ulu.com" rel="noopener">Örnek siteyi açıp deneyin</a>.</p>
+    <h2>Hangi mermer firmasına nasıl site?</h2>
+    <h3>Ocak ve fabrika</h3>
+    <p>Büyük alıcı önce "bu işi kaldırabilir mi?" diye bakar. Yıllık kapasite, makine parkı, stok sahası fotoğrafı ve test belgeleri ana sayfadan bir dokunuş uzakta durmalı. Ürün tarafında blok ile plaka ayrı sayfalara bölünür.</p>
+    <h3>Mermer ihracatçısı</h3>
+    <p>Yurt dışındaki alıcı liman, teslim şekli ve konteyner başına metraj sorar. İngilizce sayfada bu üç bilgi taşın yanında yazar. Çeviride "honlu", "ebatlı", "seçki" gibi sözcüklerin sektördeki karşılığı kullanılır: honed, cut-to-size, selection.</p>
+    <h3>Tezgâh, merdiven ve mezar taşı atölyesi</h3>
+    <p>Burada müşteri komşu mahalleden gelir. Yaptığınız mutfak tezgâhının fotoğrafı, çalıştığınız bölge ve ölçüyü WhatsApp'tan gönderebileceği bir düğme yeter. Tek sayfalık tanıtım sitesi çoğu atölyenin işini görür.</p>
+    <h2>Mermer kataloğunda ne yazmalı?</h2>
+    ${block({ table: mermerKatalog })}
+    <p>Ağırlık, mermerin yaklaşık 2,7 ton/m³ yoğunluğuyla hesaplandı; kendi taşınızın test raporundaki değeri kullanın.</p>
+    <h2>Teklif formu neyi sormalı?</h2>
+    <p>"Fiyat nedir?" mesajına cevap vermek için geri dönüp dört soru sormanız gerekir. Form bunları baştan alır:</p>
     <ul>
-      <li><strong>Ürün kataloğu:</strong> taş cinsi, ok/ka, kalınlık, yüzey işlemi (zımpara, lazer, antiquo, brush) ebat ve stok. Her ürünün yanına uygulama fotoğrafı; alıcı taşı yerinde görmeden de karşılaştırma yapabilir.</li>
-      <li><strong>Çok dilli ihracat sayfası:</strong> İngilizce tabanda Arapça, Almanca, Rusça ve Fransızca. Ürün adı, ölçü ve teknik özellik her dilde aynı doğrulukta.</li>
-      <li><strong>Teklif / RFQ:</strong> metraj, kalınlık ve teslim yerini baştan soran form; talep WhatsApp'a düşer. İhracatta incoterm ve sevk bilgisi sorulabilir.</li>
-      <li><strong>Belge ve kapasite:</strong> sertifika, laboratuvar değeri, üretim kapasitesi ve sevk bilgisi; büyük alıcı ve kamu ihalesi bu veriyi arar.</li>
+      <li>Hangi taş, hangi yüzey?</li>
+      <li>Kalınlık ve ebat ne?</li>
+      <li>Kaç metrekare ya da kaç ton?</li>
+      <li>Teslim yeri neresi, ihracatsa hangi liman?</li>
     </ul>
-    <h2>İhracat yapıyorsanız</h2>
-    <p>Yurt dışı alıcı hedef pazarın dilinde arar, yerel alıcı Türkçe. İki taraf da aynı sitede ürün, ölçü ve teklif bulmalı. Ek diller ve katalog kapsamı teklifte ayrı kalem yazılır; süreç <a href="/teklif-hesapla/?hizmet=web-tasarim">teklif sihirbazında</a> netleşir, mevcut sitenizin durumunu <a href="/checkup/">ücretsiz checkup</a> ile ölçebilirsiniz.</p>
+    <p>Talep WhatsApp'ınıza hazır mesaj olarak düşer. Bayi girişi, stok programı bağlantısı gibi işler <a href="/ozel-web-yazilimi/">özel web yazılımı</a> kapsamında ayrıca fiyatlanır.</p>
+    <h2>Mermer web sitesi fiyatları</h2>
+    <p>Tek sayfalık tanıtım sitesi ${escapeHtml(site.priceFrom)}, 5-8 sayfalık <a href="/kurumsal-web-tasarim/">kurumsal site</a> ${escapeHtml(site.corporatePriceFrom)} başlar. Taş kataloğu ve ek dil teklifte ayrı satırdır. Paketlerin farkı ve piyasa aralıkları <a href="/web-sitesi-fiyatlari/">web sitesi fiyatları</a> sayfasında.</p>
     ${processHtml}
-    <h2>Fiyat</h2>
-    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; ürün kataloğu, ek dil ve özel modüller teklifte ayrı yazılır. Piyasa aralıkları <a href="/web-sitesi-fiyatlari/">fiyat sayfasında</a>, teklifi nasıl okuyacağınız <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>.</p>`,
+    <p>Firmanız İscehisar'da ya da merkezdeyse <a href="/afyon-web-tasarim/">Afyon web tasarım</a> sayfasına da bakın.</p>`,
 });
 
 // Tekstil / konfeksiyon / hazır giyim sektör sayfası. Mermer ile aynı mantık:
@@ -1762,7 +1788,7 @@ const landings = [
   { ...eskisehir, title: "Eskişehir web tasarım: kafe, kurs ve küçük işletmeler", description: "Eskişehir web tasarım: kafe, kurs ve küçük işletmeler için telefonda hızlı açılan, WhatsApp'a bağlı tek sayfa site. 5.000 ₺'den." },
   { ...denizli, title: "Denizli web tasarım: tekstil ve otel siteleri", description: "Denizli web tasarım: havlu tekstili ihracatçıları ve Pamukkale otelleri için çok dilli katalog ve rezervasyon sitesi. 5.000 ₺'den." },
   { ...diyarbakir, title: "Diyarbakır web tasarım: taş, gıda ve turizm siteleri", description: "Diyarbakır web tasarım: mermer ve gıda firmaları, Sur'daki otel ve restoranlar için katalog, teklif ve rezervasyon sitesi. 5.000 ₺'den." },
-  { ...mermer, title: "Mermer web tasarım: üretici ve ihracat firmaları", description: "Mermer ve doğal taş firmaları için web sitesi: ürün kataloğu, çok dilli ihracat sayfası, teklif/RFQ formu ve WhatsApp. Tanıtım sitesi 5.000 ₺'den." },
+  { ...mermer, title: "Mermer firması web sitesi tasarımı ve fiyatı", description: "Mermer ocağı, fabrika, ihracatçı ve atölyeler için web sitesi: taş kataloğu, İngilizce sayfa, metraj soran teklif formu. Çalışan örneği deneyin. 5.000 ₺'den." },
   { ...tekstil, title: "Tekstil web tasarım: üretici ve ihracat firmaları", description: "Tekstil, konfeksiyon ve hazır giyim firmaları için web sitesi: ürün kataloğu, çok dilli ihracat sayfası, teklif/RFQ formu ve WhatsApp. 5.000 ₺'den." },
   { ...sanayi, title: "Sanayi web tasarım: üretici ve tedarikçi firmalar", description: "Sanayi, üretici ve yan sanayi firmaları için web sitesi: teknik ürün kataloğu, makine parkı ve kapasite, sertifika, teklif/RFQ formu. 5.000 ₺'den." },
   { ...tarim, title: "Tarım web tasarım: makine, girdi ve ürün firmaları", description: "Tarım firmaları için web sitesi: tarım makinesi kataloğu, zirai girdi ve ürün bilgisi, hasat-sevkiyat, teklif/bayi formu ve çok dilli ihracat. 5.000 ₺'den." },
