@@ -41,6 +41,8 @@ export const site = {
   // Owner-approved starting prices, 2026-12-24.
   corporatePriceFrom: "15.000 ₺'den",
   corporatePriceFromAmount: 15000,
+  geoPriceFrom: "15.000 ₺'den",
+  geoPriceFromAmount: 15000,
   ecommercePriceFrom: "30.000 ₺'den",
   ecommercePriceFromAmount: 30000,
   // What the owner does, in the words used on the about page and in the Person

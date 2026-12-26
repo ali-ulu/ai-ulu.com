@@ -22,6 +22,12 @@ export const DEFAULT_PRICING_RULES = Object.freeze({
     startingFromLabel: site.ecommercePriceFrom,
     note: `E-ticaret sitesi ${site.ecommercePriceFrom} başlar, KDV hariç. Kesin ücret, kapsam görüşmesinden sonra yazılı teklifte netleşir.`,
   }),
+  "geo-aeo": Object.freeze({
+    verified: true,
+    startingFromAmount: site.geoPriceFromAmount,
+    startingFromLabel: site.geoPriceFrom,
+    note: `GEO çalışması ${site.geoPriceFrom} başlar, KDV hariç. Kesin ücret, kapsam görüşmesinden sonra yazılı teklifte netleşir.`,
+  }),
 });
 
 export const UNVERIFIED_PRICING_NOTE = "Kapsam görüşmesinden sonra yazılı teklif.";

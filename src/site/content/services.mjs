@@ -71,37 +71,48 @@ export const services = [
   },
   {
     slug: "geo-hizmeti",
-    answer: "Yapay zekâ tarayıcılarının erişimi, sayfanın okunabilirliği ve marka bilgisinin tutarlılığı ölçülür; eksikler düzeltilir ve aynı soru setiyle tekrar ölçülür. Belirli bir yanıtta çıkma garantisi yoktur.",
-    notFor: [
-      "ChatGPT'de veya Perplexity'de belirli bir yerde çıkma garantisi arıyorsanız: üretken sistemlerin kaynak seçimi kontrol edilemez.",
-      "Sitenizde yayımlanmış, doğrulanabilir içerik yoksa: yapay zekâ yanıtlarına kaynak olacak metin olmadan GEO çalışması boşta kalır.",
-      "Tek seferlik bir “hile” veya eklenti arıyorsanız: llms.txt gibi dosyalar tek başına görünürlük getirmez.",
-    ],
-    title: "GEO ve AEO hizmeti: yapay zekâ aramalarına hazırlık",
-    description: "GEO/AEO incelemesi: yapay zekâ tarayıcı erişimi, kaynak kalitesi, içerik yapısı ve varlık bilgilerinin tutarlılığı. Ölçüm ve öncelikli düzeltme.",
+    priceFrom: site.geoPriceFrom,
+    priceFromAmount: site.geoPriceFromAmount,
+    answer: `GEO, işletmenizin ChatGPT, Gemini ve Google AI Modu gibi araçların yanıtlarında yer alma ihtimalini artırmak için yapılan çalışmadır. ${site.geoPriceFrom} başlar, KDV hariç.`,
+    title: "GEO hizmeti ve fiyatı: ChatGPT'ye hazır site",
+    description: "ChatGPT'de işletmeniz çıkmıyor mu? GEO hizmeti: soru listesi, ilk ölçüm, sitede düzeltme ve ikinci ölçüm. 15.000 ₺'den başlar, KDV hariç.",
     name: "GEO / AEO hizmeti",
-    h1: "GEO / AEO: <em>yapay zekâ aramalarında anlaşılır olun</em>",
-    lead: "ChatGPT, Gemini, Perplexity ve diğer asistanların sitenizi okuyabilmesi önemlidir; ancak hiçbir teknik ayar belirli bir yanıtta önerilmeyi garanti etmez.",
-    intro: "GEO çalışmasını görünürlük vaadi olarak değil, erişim ve kaynak kalitesi incelemesi olarak ele alırım. Önce bot erişimini ve sayfa içeriğini kontrol eder, sonra yanlış veya eksik sinyalleri düzeltirim.",
-    scope: [
-      ["Bot erişimi", "robots.txt, sunucu yanıtları ve güvenlik katmanlarının meşru tarayıcı erişimine etkisi."],
-      ["Kaynak olarak okunabilirlik", "Önemli bilgilerin HTML içinde sunulması, sayfa başlıkları, bölüm yapısı ve içerik netliği."],
-      ["Varlık tutarlılığı", "Marka, hizmet, kişi ve iletişim bilgilerinin sayfalar arasında tutarlı olması."],
-      ["Yapılandırılmış veri", "Görünür içerikle eşleşen Organization, Service ve uygun sayfa şemalarının doğrulanması."],
-      ["İçerik ve kaynak bağlantıları", "Özgün uzmanlık, kanıt, tarih ve ilgili sayfalar arasındaki bağlantıların iyileştirilmesi."],
-    ],
-    deliverables: [
-      ["Tek seferlik denetim", "Bot erişimi, sayfa okunabilirliği, şema ve varlık tutarlılığı kontrolü; önceliklendirilmiş bulgu listesi."],
-      ["İçerik ve yapı iyileştirmesi", "Bulgulara göre başlık, bölüm, şema ve iç bağlantı düzeltmeleri."],
-      ["Tekrar ölçüm", "Aynı motor ve soru setiyle sınırlı örneklemde önce/sonra karşılaştırması."],
-    ],
-    limits: "Ölçüm sabit bir motor ve soru setiyle yapılır. Örneklem küçüktür. Bir soruda alınan yanıt, başka sorularda veya motorlarda aynı sonucu vermez ve tek yanıt genellenemez.",
+    h1: "ChatGPT'de işletmeniz çıkmıyor mu? <em>GEO hizmeti</em>",
+    lead: "Müşteri artık “bana iyi bir … öner” diye yapay zekâya da soruyor. Yanıt veren sistem sitenizi okuyup ne yaptığınızı anlayabilmeli. Eksikleri bulur, sitenizde düzeltirim.",
+    ctaLabel: "Sitenizi WhatsApp'tan gönderin",
+    inquiry: "Merhaba, GEO hizmeti hakkında bilgi almak istiyorum. Sitem: ____. İşim: ____. Müşterim yapay zekâya şunu sorar: ____.",
+    prose: `<h2>Ne alırsınız?</h2>
+    <ol>
+      <li><strong>Soru listesi:</strong> müşterinizin gerçekten soracağı sorular.</li>
+      <li><strong>İlk ölçüm:</strong> her soruda kim öneriliyor, hangi site kaynak gösteriliyor.</li>
+      <li><strong>Düzeltme:</strong> erişim engelleri, hizmet sayfaları, işletme bilgileri.</li>
+      <li><strong>İkinci ölçüm:</strong> aynı sorularla önce ve sonra karşılaştırması.</li>
+    </ol>
+    <h2>Yapay zekâ kimi öneriyor?</h2>
+    <p>27 Aralık 2026'da Google AI Modu'na web tasarım alıcılarının soracağı 14 soruyu birer kez sordum. Kaynak gösterilenler arasında üç sayfa türü öne çıktı:</p>
+    <ul>
+      <li>tek konuyu anlatan hizmet sayfaları,</li>
+      <li>firma listeleri,</li>
+      <li>kişisel portfolyolar.</li>
+    </ul>
+    <p>Çalışmaya bu yüzden hizmet sayfalarınızdan başlarım.</p>
+    <h2>Sitenizde neleri düzeltirim?</h2>
+    <ul>
+      <li><strong>Bot erişimi:</strong> robots.txt, sunucu yanıtları ve güvenlik duvarının yapay zekâ tarayıcılarını engelleyip engellemediği.</li>
+      <li><strong>Okunabilirlik:</strong> önemli bilgilerin HTML içinde durması, başlıklar ve bölüm yapısı.</li>
+      <li><strong>İşletme bilgileri:</strong> marka, hizmet, kişi ve iletişim bilgilerinin her sayfada aynı olması.</li>
+      <li><strong>Yapılandırılmış veri:</strong> sayfada görünen içerikle eşleşen Organization ve Service şemaları.</li>
+      <li><strong>İçerik:</strong> uzmanlığınızı gösteren bilgi, kaynak, tarih ve sayfalar arası bağlantılar.</li>
+    </ul>
+    <h2>GEO hizmeti fiyatı</h2>
+    <p>${site.geoPriceFrom} başlar, KDV hariç. Tutarı sayfa sayısı ve sitenin bugünkü durumu belirler. Kalemler yazılı teklifte tek tek yazılır.</p>`,
     faq: [
-      ["ChatGPT'de görünmeyi garanti ediyor musunuz?", "Hayır. Üretken yapay zekâ sistemlerinin kaynak seçimini kontrol etmek mümkün değildir. Erişim, okunabilirlik ve doğrulanabilir içerik üzerinde çalışılır."],
-      ["llms.txt tek başına yeterli mi?", "Hayır. Bu dosya yardımcı bir içerik özeti olabilir. Tek başına Google sıralaması veya yapay zekâ yanıtlarında görünürlük sağlamaz."],
-      ["GEO ile SEO aynı mı?", "Teknik temellerin bir bölümü ortaktır. SEO klasik arama görünürlüğünü; GEO/AEO ise üretken sistemlerin kaynakları bulup anlamasını da kapsayan daha geniş bir hazırlığı ele alır."],
+      ["GEO'nun SEO'dan farkı ne?", "Temeli ortak. SEO arama sonuçlarına, GEO yapay zekânın verdiği yanıta odaklanır."],
+      ["ChatGPT'de çıkma garantisi var mı?", "Yanıtı yapay zekâ seçtiği için kimse garanti edemez. Ben yapılan işi ve iki ölçümü önünüze koyarım."],
+      ["Sitem yok, olur mu?", "Önce siteyi kurarız; yapıyı baştan buna göre hazırlarım."],
+      ["llms.txt dosyası yeterli mi?", "Hayır. Yardımcı bir özet olabilir ama tek başına görünürlük sağlamaz. Asıl iş hizmet sayfalarında."],
     ],
-    related: [["SEO hizmeti", "/seo-hizmeti/"], ["Çalışmalar", "/calismalar/"], ["Yapay zekâ görünürlüğü yazıları", "/blog/"], ["Web sitesi bakımı", "/web-sitesi-bakim/"], ["Tüm hizmetler", "/hizmetler/"]],
+    related: [["ChatGPT işletmemi neden göstermiyor?", "/blog/chatgpt-isletmemi-gostermiyor/"], ["Yapay zekâ aramalarında görünmek", "/blog/yapay-zeka-aramalarinda-gorunmek/"], ["SEO hizmeti", "/seo-hizmeti/"], ["Tüm hizmetler", "/hizmetler/"]],
   },
   {
     slug: "e-ticaret-sitesi",
@@ -243,7 +254,7 @@ const WIZARD_SLUG = {
 const renderBody = (service) => () => {
   const inquiry = service.slug === "ozel-web-yazilimi"
     ? "Merhaba, özel web yazılımı için teklif almak istiyorum. İş sürecim: [hangi işi yönetmek istiyorsunuz?]. Kullanıcı rolleri: [kimler kullanacak?]. Mevcut araçlar: [varsa]. İhtiyaç duyduğum ekranlar veya entegrasyonlar: [kısaca]."
-    : `Merhaba, ${service.name.toLocaleLowerCase("tr-TR")} hakkında bilgi ve teklif almak istiyorum.`;
+    : service.inquiry || `Merhaba, ${service.name.toLocaleLowerCase("tr-TR")} hakkında bilgi ve teklif almak istiyorum.`;
   const wizardHref = WIZARD_SLUG[service.slug]
     ? `/teklif-hesapla/?hizmet=${WIZARD_SLUG[service.slug]}`
     : "/teklif-hesapla/";
@@ -257,14 +268,18 @@ const renderBody = (service) => () => {
       : "",
   ].filter(Boolean);
   const extrasHtml = extras.length ? `\n    ${extras.join("\n    ")}` : "";
+  const tail = `    <h2>Sık sorulanlar</h2>
+    ${service.faq.map(([q, a]) => `<h3>${escapeHtml(q)}</h3><p>${escapeHtml(a)}</p>`).join("\n")}
+${service.related?.length ? `<nav aria-label="İlgili hizmetler"><h2>İlgili sayfalar</h2><ul>${service.related.map(([label, href]) => `<li><a href="${href}">${escapeHtml(label)}</a></li>`).join("\n")}</ul></nav>` : service.slug === "hizmetler" ? "" : `<nav aria-label="Hizmet sayfaları"><h2>Hizmet sayfaları</h2><ul>${services.filter((s) => s.slug !== "hizmetler").map((s) => `<li><a href="/${s.slug}/">${escapeHtml(s.name)}</a></li>`).join("\n")}</ul></nav>`}`;
   return `<section class="s">
   <span class="eyebrow">Lara · Hizmet</span>
   <h1>${service.h1}</h1>
   <p class="lead">${service.lead}</p>
   ${service.answer ? `<p class="answer"><strong>Kısa cevap:</strong> ${escapeHtml(service.answer)}</p>` : ""}
-  <p><a class="btn" href="${waLink(inquiry)}" rel="noopener">${service.slug === "ozel-web-yazilimi" ? "Özel yazılım için teklif isteyin" : "Kapsamı konuşalım"} <span class="dot" aria-hidden="true"></span></a> <a class="btn ghost" href="${wizardHref}">Adım adım teklif iste</a></p>
+  <p><a class="btn" href="${waLink(inquiry)}" rel="noopener">${service.slug === "ozel-web-yazilimi" ? "Özel yazılım için teklif isteyin" : escapeHtml(service.ctaLabel || "Kapsamı konuşalım")} <span class="dot" aria-hidden="true"></span></a> <a class="btn ghost" href="${wizardHref}">Adım adım teklif iste</a></p>
   <div class="prose">
-    <p>${service.intro}</p>
+${service.prose ? `    ${service.prose}
+` : `    <p>${service.intro}</p>
     ${service.useCases?.length ? `<h2>Hangi işler için özel web yazılımı gerekir?</h2>
     <ul>${service.useCases.map(([name, detail]) => `<li><strong>${escapeHtml(name)}:</strong> ${escapeHtml(detail)}</li>`).join("\n")}</ul>
     <h2>Özel yazılım mı, hazır araç mı?</h2>
@@ -287,9 +302,7 @@ const renderBody = (service) => () => {
     </ol>${extrasHtml}
     <h2>Fiyatlandırma</h2>
     <p>${service.priceFrom ? `Bu hizmet ${escapeHtml(service.priceFrom)} başlar; diğer site türleri <a href="/web-sitesi-fiyatlari/">web sitesi fiyatları</a> sayfasında.` : "Bu hizmet için sabit bir fiyatı her projeye uygulamak doğru olmaz."} Mevcut sistem, iş kapsamı, entegrasyon ve içerik ihtiyacı incelendikten sonra kalem kalem yazılı teklif verilir. Teklifte bulunmayan işler kapsam dışıdır.</p>
-    <h2>Sık sorulanlar</h2>
-    ${service.faq.map(([q, a]) => `<h3>${escapeHtml(q)}</h3><p>${escapeHtml(a)}</p>`).join("\n")}
-${service.related?.length ? `<nav aria-label="İlgili hizmetler"><h2>İlgili sayfalar</h2><ul>${service.related.map(([label, href]) => `<li><a href="${href}">${escapeHtml(label)}</a></li>`).join("\n")}</ul></nav>` : service.slug === "hizmetler" ? "" : `<nav aria-label="Hizmet sayfaları"><h2>Hizmet sayfaları</h2><ul>${services.filter((s) => s.slug !== "hizmetler").map((s) => `<li><a href="/${s.slug}/">${escapeHtml(s.name)}</a></li>`).join("\n")}</ul></nav>`}
+`}${tail}
   </div>
 </section>`;
 };

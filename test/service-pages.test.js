@@ -33,7 +33,7 @@ test("service pages have unique titles, descriptions, canonical URLs and one H1"
     assert.equal((html.match(/<h1\b/g) || []).length, 1, path + " H1 count");
     assert.ok(html.includes('"@type":"Service"'), path + " Service schema");
     assert.ok(html.includes('"@type":"FAQPage"'), path + " visible FAQ schema");
-    assert.ok(html.includes("Fiyatlandırma"), path + " price scope");
+    assert.ok(/<h2>(Fiyatlandırma|GEO hizmeti fiyatı)<\/h2>/.test(html), path + " price scope");
   }
 });
 
@@ -53,21 +53,19 @@ test("the service hub links to all five commercial service pages in the service 
   assert.doesNotMatch(html, /aria-label="Hizmet sayfaları"/, "do not repeat the same service links below the hub list");
 });
 
-test("SEO and GEO pages split one-time and ongoing deliverables", () => {
-  for (const path of ["/seo-hizmeti/", "/geo-hizmeti/"]) {
-    const html = renderPage(pages.find((item) => item.path === path));
-    assert.ok(html.includes("<h2>Teslimatlar</h2>"), path + " needs a deliverables section");
-  }
+test("SEO page lists deliverables; GEO page shows the steps, price and no guarantee", () => {
+  const seo = renderPage(pages.find((item) => item.path === "/seo-hizmeti/"));
+  assert.ok(seo.includes("<h2>Teslimatlar</h2>"));
   const geo = renderPage(pages.find((item) => item.path === "/geo-hizmeti/"));
-  assert.ok(geo.includes("<h2>Ölçümün sınırları</h2>"), "GEO page must state the measurement limits");
-  assert.ok(geo.includes("tek yanıt genellenemez"), "GEO page must say one answer is not a sample");
+  for (const text of ["İkinci ölçüm", site.geoPriceFrom, "birer kez sordum", "kimse garanti edemez"]) assert.ok(geo.includes(text), text);
 });
 
 test("service pages do not publish unapproved fixed package prices or rankings guarantees", () => {
   for (const path of expected) {
     const html = renderPage(pages.find((item) => item.path === path));
-    // The e-commerce starting price is owner-approved; nothing else may carry one.
-    const rest = path === "/e-ticaret-sitesi/" ? html.replaceAll(site.ecommercePriceFrom.split("'")[0], "") : html;
+    // The e-commerce and GEO starting prices are owner-approved; nothing else may carry one.
+    const approved = { "/e-ticaret-sitesi/": site.ecommercePriceFrom, "/geo-hizmeti/": site.geoPriceFrom }[path];
+    const rest = approved ? html.replaceAll(approved.split("'")[0], "") : html;
     assert.doesNotMatch(rest, /\d[.]?\d{0,3}\s*(₺|TL)/, path + " must not publish an unapproved price");
     assert.doesNotMatch(html, /ilk sırayı garanti ediyorum|ChatGPT'de görünmeyi garanti ediyorum/i, path + " must not promise rankings");
   }
