@@ -19,7 +19,7 @@ export const editorialPolicyBody = () => `<section class="s">
     <h2>Bilgi nasıl doğrulanıyor?</h2>
     <ul>
       <li><strong>Resmî kaynak:</strong> Arama motoru ve platform davranışı iddia ediliyorsa Google Search Central, schema.org veya ilgili platformun kendi yardım dokümanı okunur. Yazının sonundaki kaynak listesi bu bağlantıları verir.</li>
-      <li><strong>Kendi ölçümümüz:</strong> Bu sitenin hızı, sayfa ağırlığı ve yapay zekâ erişimi <a href="/checkup/">checkup aracıyla</a> ve depodaki <code>geo-audit</code> betiğiyle ölçülür. Sonuçlar tarihiyle birlikte <a href="/hakkimizda/#kanit">Hakkında</a> sayfasında durur.</li>
+      <li><strong>Kendi ölçümümüz:</strong> Bu sitenin hızı, sayfa ağırlığı ve yapay zekâ erişimi depodaki <code>geo-audit</code> betiğiyle ölçülür. Sonuçlar tarihiyle birlikte <a href="/hakkimizda/#kanit">Hakkında</a> sayfasında durur.</li>
       <li><strong>Canlı test:</strong> Bir aracı veya yöntemi öneriyorsak önce kendimiz kullanırız. Kullanmadığımız bir aracı "en iyi" diye yazmayız.</li>
       <li><strong>Fiyat aralıkları:</strong> Piyasa aralıkları uydurulmaz; kaynağı ve derleme tarihi <a href="/web-sitesi-fiyatlari/">fiyat sayfasında</a> yazılıdır. Lara'nın kendi fiyatı teklifte kalem kalem belirtilir.</li>
     </ul>

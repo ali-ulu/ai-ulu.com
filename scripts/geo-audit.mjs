@@ -23,7 +23,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const VERSION = "1.0.0";
-const DEFAULT_UA = `Mozilla/5.0 (compatible; ai-ulu-geo-audit/${VERSION}; +https://ai-ulu.com/checkup/)`;
+const DEFAULT_UA = `Mozilla/5.0 (compatible; ai-ulu-geo-audit/${VERSION}; +https://ai-ulu.com/)`;
 const DEFAULT_TIMEOUT = 10_000;
 const DEFAULT_MAX_BYTES = 1_500_000;
 const DEFAULT_MAX_PAGES = 5;

@@ -122,9 +122,6 @@ test("llms.txt carries the identity and profile block", async () => {
 test("llms.txt lists every page an assistant should know about", async () => {
   if (!built) return;
   const txt = await read("dist/llms.txt");
-  // The checkup tool is the product's front door and /sss/ is the answer-shaped
-  // copy assistants quote; both were missing from the page list.
-  assert.ok(txt.includes(`${site.url}/checkup/`), "checkup tool");
   assert.ok(txt.includes(`${site.url}/sss/`), "FAQ page");
   for (const path of ["/", "/calismalar/", "/hakkimizda/", "/sablonlar/", "/blog/", "/gizlilik/", "/kullanim-sartlari/"]) {
     assert.ok(txt.includes(`${site.url}${path}`), `llms.txt lists ${path}`);

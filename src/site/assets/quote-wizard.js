@@ -34,7 +34,6 @@
   const doneMsg = document.getElementById("qw-done-msg");
   const doneSummary = document.getElementById("qw-done-summary");
   const waSummaryLink = document.getElementById("qw-wa-summary");
-  const checkupBanner = document.getElementById("qw-checkup-banner");
   const appShell = document.getElementById("qw-app");
 
   const el = (tag, cls, text) => {
@@ -70,26 +69,10 @@
     return unverifiedPricingNote;
   }
 
-  // Read safe URL parameters (service preset, UTM attribution, optional checkup handoff).
+  // Read safe URL parameters (service preset, UTM attribution).
   const params = new URLSearchParams(location.search);
   const presetService = findService(params.get("hizmet")) ? params.get("hizmet") : "";
   const presetSite = (params.get("site") || "").trim().slice(0, 253);
-  const rawFindings = (params.get("findings") || "")
-    .split("|")
-    .map((s) => s.trim().slice(0, 120))
-    .filter(Boolean)
-    .slice(0, 5);
-  const parsedSiteScore = params.get("site_score") ? Number(params.get("site_score")) : null;
-  const parsedGeoScore = params.get("geo_score") ? Number(params.get("geo_score")) : null;
-  const checkup = params.get("from") === "checkup" && presetSite
-    ? {
-        url: presetSite,
-        site_score: Number.isFinite(parsedSiteScore) ? parsedSiteScore : null,
-        geo_score: Number.isFinite(parsedGeoScore) ? parsedGeoScore : null,
-        findings: rawFindings,
-      }
-    : null;
-
   const utm = {
     utm_source: (params.get("utm_source") || "").trim().slice(0, 120),
     utm_medium: (params.get("utm_medium") || "").trim().slice(0, 120),
@@ -112,22 +95,6 @@
     reach: "",
     company: "",
   };
-
-  if (checkup && checkupBanner) {
-    const bits = [checkup.url];
-    if (checkup.site_score !== null) bits.push(`Site puanı ${checkup.site_score}/100`);
-    if (checkup.geo_score !== null) bits.push(`GEO puanı ${checkup.geo_score}/100`);
-    checkupBanner.replaceChildren(
-      el("strong", "", "Checkup verisi aktarıldı: "),
-      document.createTextNode(bits.join(" · ")),
-    );
-    if (checkup.findings.length) {
-      checkupBanner.append(
-        document.createTextNode(`. Öne çıkan bulgular: ${checkup.findings.join(", ")}.`),
-      );
-    }
-    checkupBanner.hidden = false;
-  }
 
   function showError(msg) {
     errBox.textContent = msg;
@@ -165,13 +132,6 @@
       items.push(["Bütçe", b ? b.label : state.budget]);
     }
     if (state.siteUrl) items.push(["Mevcut site", state.siteUrl]);
-    if (checkup) {
-      const scoreText = [
-        checkup.site_score !== null ? `Site ${checkup.site_score}/100` : "",
-        checkup.geo_score !== null ? `GEO ${checkup.geo_score}/100` : "",
-      ].filter(Boolean).join(", ");
-      items.push(["Checkup", `${checkup.url}${scoreText ? ` (${scoreText})` : ""}`]);
-    }
     return items;
   }
 
@@ -595,7 +555,6 @@
         site_url: state.siteUrl,
         ...state.answers,
       },
-      checkup,
       page: location.pathname,
       ...utm,
     };
@@ -624,7 +583,6 @@
       renderSummaryBox(doneSummary, "Gönderilen kapsam özeti");
       const waText = `Merhaba, teklif sihirbazı üzerinden talep oluşturdum.\n${scopeSummary}`;
       waSummaryLink.href = `${whatsappBase}?text=${encodeURIComponent(waText)}`;
-      waSummaryLink.addEventListener("click", () => track("wa_click", "source=wizard_done"), { once: true });
       doneBox.focus?.();
     } catch {
       showError("Bağlantı hatası. Lütfen tekrar deneyin veya WhatsApp'tan yazın.");
@@ -633,9 +591,5 @@
     }
   });
 
-  if (presetService && checkup) {
-    state.started = true;
-    track("wizard_start", `service=${presetService}`);
-  }
   renderStep(false);
 })();

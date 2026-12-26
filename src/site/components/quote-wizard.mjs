@@ -38,7 +38,6 @@ export function quoteWizardBody() {
     <h1 id="qw-heading">İhtiyacınızı <em>6 kısa adımda</em> netleştirin</h1>
     <p class="lead">İlk adımda form doldurmanız gerekmez. Önce ihtiyacınızı ve kapsamı seçin. İletişim bilginizi yalnızca en sonda isteyelim.</p>
 
-    <div id="qw-checkup-banner" class="qw-banner" hidden role="status" aria-live="polite"></div>
 
     <div class="qw-shell" id="qw-app" data-step="1">
       <div class="qw-top">

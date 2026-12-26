@@ -9,7 +9,6 @@ import {
   buildScopeSummary,
   findWizardService,
   resolvePricingGuidance,
-  suggestServiceFromCheckup,
 } from "../src/site/content/quote-wizard.mjs";
 
 const REQUIRED_SERVICE_IDS = [
@@ -79,15 +78,7 @@ test("pricing engine exposes only verified rules and falls back to written-quote
   assert.match(custom.note, /9000/);
 });
 
-test("suggestServiceFromCheckup routes checkup findings to the most relevant service", () => {
-  assert.equal(suggestServiceFromCheckup(null), "web-tasarim");
-  assert.equal(suggestServiceFromCheckup({ reachable: false, site_score: null }), "site-yenileme");
-  assert.equal(suggestServiceFromCheckup({ reachable: true, site_score: 48, geo_score: 50 }), "site-yenileme");
-  assert.equal(suggestServiceFromCheckup({ reachable: true, site_score: 82, geo_score: 45 }), "geo-aeo");
-  assert.equal(suggestServiceFromCheckup({ reachable: true, site_score: 76, geo_score: 74 }), "seo");
-});
-
-test("buildScopeSummary formats single, multi-select, timeline, budget, URL and checkup details", () => {
+test("buildScopeSummary formats single, multi-select, timeline, budget and URL details", () => {
   const summary = buildScopeSummary({
     serviceId: "e-ticaret",
     goal: ["yeni-magaza", "donusum-iyilestirme"],
@@ -99,7 +90,6 @@ test("buildScopeSummary formats single, multi-select, timeline, budget, URL and 
     timeline: "1-ay",
     budget: "15-30",
     siteUrl: "ornek.com",
-    checkup: { url: "ornek.com", site_score: 71, geo_score: 60 },
   });
   assert.match(summary, /Hizmet: E-ticaret/);
   assert.match(summary, /Hedefler: Sıfırdan online satış mağazası açmak, Sepet, ödeme veya mobil satış akışını düzeltmek/);
@@ -107,7 +97,6 @@ test("buildScopeSummary formats single, multi-select, timeline, budget, URL and 
   assert.match(summary, /Sanal POS \/ Online ödeme, Kargo entegrasyonu/);
   assert.match(summary, /1 ay içinde/);
   assert.match(summary, /15\.000-30\.000/);
-  assert.match(summary, /Checkup: ornek\.com \(Site 71\/100, GEO 60\/100\)/);
   assert.ok(WIZARD_SERVICES.length === 9);
 
   const legacySummary = buildScopeSummary({ serviceId: "e-ticaret", goal: "yeni-magaza" });
@@ -121,4 +110,24 @@ test("privacy policy documents anonymous wizard analytics metadata", () => {
   const html = renderPage(privacyPage);
   assert.match(html, /hizmet kategorisi, adım numarası veya kaynak etiketi/);
   assert.match(html, /Adım cevapları ve iletişim bilgileriniz bu sayaçlara yazılmaz/);
+});
+
+test("each WhatsApp click is counted once: only app.js sends wa_click", async () => {
+  const { readdir, readFile } = await import("node:fs/promises");
+  const dir = new URL("../src/site/assets/", import.meta.url);
+  const senders = [];
+  for (const f of await readdir(dir)) {
+    if (f.endsWith(".js") && /"wa_click"/.test(await readFile(new URL(f, dir), "utf8"))) senders.push(f);
+  }
+  assert.deepEqual(senders, ["app.js"]);
+});
+
+test("no published page still points at the removed /checkup/ tool", async () => {
+  const { readdir, readFile } = await import("node:fs/promises");
+  const dist = new URL("../dist/", import.meta.url);
+  const pages = (await readdir(dist, { recursive: true })).filter((f) => /\.(html|xml|txt)$/.test(f));
+  assert.ok(pages.length > 50);
+  for (const f of pages) {
+    assert.ok(!(await readFile(new URL(f.replaceAll("\\", "/"), dist), "utf8")).includes("/checkup"), f);
+  }
 });

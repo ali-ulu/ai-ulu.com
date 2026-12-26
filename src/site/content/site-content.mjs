@@ -9,7 +9,7 @@ export const nav = [
   { href: "/#paketler", label: "Paketler" },
   { href: "/blog/", label: "Blog", keep: true },
   { href: "/hakkimizda/", label: "Hakkında" },
-  { href: "/checkup/", label: "Ücretsiz test" },
+  { href: "/web-sitesi-fiyatlari/", label: "Fiyatlar" },
   { href: "/sss/", label: "SSS" },
 ];
 
@@ -133,7 +133,6 @@ export const footerLinks = [
   { href: "/istanbul-web-tasarim/", label: "İstanbul web tasarım" },
   { href: "/kurumsal-web-tasarim/", label: "Kurumsal web tasarım" },
   { href: "/online-web-tasarim/", label: "Online web tasarım" },
-  { href: "/checkup/", label: "Ücretsiz SEO analizi" },
   { href: "/kaynaklar/", label: "Ücretsiz kaynaklar" },
   { href: "/sss/", label: "SSS" },
   { href: "/iletisim/", label: "İletişim" },

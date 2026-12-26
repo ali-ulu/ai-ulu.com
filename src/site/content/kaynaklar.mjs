@@ -45,11 +45,4 @@ export const resources = [
 Dördü bir arada:
 "Kuaförüm için online randevu alan tek sayfalık bir site istiyorum. Başlamadan önce bu tür sitelerin en iyi nasıl yapıldığını araştır. Sonra ne istediğimi netleştirene kadar bana tek tek soru sor. Beğendiğim siteler: ___. Neyi beğendiğimi çıkar, aynı tarzda yap."`,
   },
-  {
-    id: "site-testi",
-    source: "Araç · ai-ulu.com",
-    title: "Ücretsiz site testi",
-    lead: "Google ve ChatGPT sitenizi okuyabiliyor mu? Adresi yazın, puanınızı ve düzeltilecekleri 10-20 saniyede görün. Kayıt gerekmez.",
-    link: { href: "/checkup/", label: "Testi açın" },
-  },
 ];
