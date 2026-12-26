@@ -2822,7 +2822,7 @@ export const posts = [
         "p": "Freelancer'da tasarımı, kodu ve size gelen mesajı çoğu zaman aynı kişi yürütür. Muhatabınız işi yapan kişidir. Ajansta işi bir ekip bölüşür: satış, proje yöneticisi, tasarımcı, yazılımcı."
       },
       {
-        "p": "Bu ayrım iyi ya da kötü değil. Tek kişide iletişim kısadır ama kişi hastalanırsa ya da başka işe girerse her şey durur. Ekipte iş sürer ama sizinle konuşan kişi işi yapan kişi olmayabilir."
+        "p": "Bu ayrım iyi ya da kötü değil. Tek kişide iletişim kısadır: isteğinizi doğrudan işi yapana söylersiniz. Alan adı ve kod sizin adınıza olduğu sürece kimseye bağımlı kalmazsınız. Ekipte iş sürer ama sizinle konuşan kişi işi yapan kişi olmayabilir."
       },
       {
         "h": "Fiyat: rakamlar nerede duruyor?"
