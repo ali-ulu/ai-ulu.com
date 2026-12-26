@@ -7,6 +7,27 @@
   addEventListener("scroll", onScroll, { passive: true });
 })();
 
+// Phone menu: the button opens the full link list (CSS shows the button up to 767px).
+(function () {
+  const toggle = document.querySelector(".nav-toggle");
+  const nav = document.getElementById("site-nav");
+  if (!toggle || !nav) return;
+  const set = (open) => {
+    toggle.setAttribute("aria-expanded", String(open));
+    nav.classList.toggle("open", open);
+  };
+  toggle.addEventListener("click", () => set(!nav.classList.contains("open")));
+  document.addEventListener("click", (e) => {
+    // A link may only jump within this page, so close on links as well as outside taps.
+    if (!toggle.contains(e.target) && (e.target.closest("#site-nav a") || !nav.contains(e.target))) set(false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !nav.classList.contains("open")) return;
+    set(false);
+    toggle.focus();
+  });
+})();
+
 // Phone call bar: keep it off the first screen. On the home page it appears once
 // the hero has scrolled away, so it never covers the headline or the hero CTA;
 // elsewhere a short scroll is enough. It also steps aside while the contact form
