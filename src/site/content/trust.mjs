@@ -76,7 +76,7 @@ export const contactBody = () => `<section class="s">
     </ul>
     <p>Bu dört satır, ilk görüşmeyi kısaltır ve teklifin daha net çıkmasını sağlar. Kapsam ve fiyatın nasıl belirlendiğini <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>, çalışma adımlarını <a href="/hakkimizda/">Hakkında</a> sayfasında bulabilirsiniz.</p>
     <h2>Nerede çalışıyoruz?</h2>
-    <p>Stüdyo Türkiye'de, Afyonkarahisar merkezli. Görüşme, tasarım ve teslim online yürür; Türkiye'nin her ilinden ve yurt dışından müşteriyle çalışılır. Yüz yüze görüşme gerektiren işlerde önce konuşulur.</p>
+    <p>Stüdyo Türkiye'de, Afyonkarahisar merkezli. Görüşme, tasarım ve teslim online yürür; Türkiye'nin her ilinden ve yurt dışından müşteriyle çalışılır.</p>
     <h2>Gizlilik</h2>
     <p>Formda verdiğiniz bilgiler yalnızca size dönüş yapmak ve teklif hazırlamak için kullanılır; reklam amacıyla paylaşılmaz. Ayrıntılar <a href="/gizlilik/">Gizlilik ve KVKK</a> sayfasında, çalışma koşulları <a href="/kullanim-sartlari/">Kullanım şartları</a> sayfasında.</p>
   </div>

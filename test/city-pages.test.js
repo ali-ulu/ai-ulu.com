@@ -224,3 +224,12 @@ test("no page claims a catalogue site at the brochure price, and the big-city pa
     assert.ok(html.includes("/blog.css"), `${slug} needs the table styles`);
   }
 });
+
+test("no page promises in-person meetings", () => {
+  // Owner decision 2026-12-26: meetings are by phone or video. The one allowed
+  // page explains Google's own eligibility rule for business profiles.
+  for (const page of pages) {
+    if (page.path === "/blog/google-isletme-profili-nedir/") continue;
+    assert.doesNotMatch(renderPage(page), /yüz ?yüze/i, page.path);
+  }
+});

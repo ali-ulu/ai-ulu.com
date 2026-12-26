@@ -63,7 +63,7 @@ export const services = [
       ["SEO çalışması ne kadar sürer?", "Teknik inceleme ve düzeltme süresi kapsamla belirlenir. Organik görünürlükteki değişim için sabit bir süre veya sonuç garantisi verilemez."],
       ["Profesyonel SEO hizmeti alırken neye bakmalıyım?", "Yapılacak işlerin listesi, erişimlerin kimde kalacağı ve raporun hangi veriye dayandığı yazılı olmalı. Search Console hesabı sizin adınıza açılmalı. Sıra garantisi ya da toplu bağlantı paketi önerilirse uzak durun."],
       ["Kurumsal SEO hizmetinin farkı ne?", "Sayfa ve ürün sayısı arttıkça iş tek tek başlık düzeltmekten çıkar: kategori yapısı, tekrar eden sayfalar, dil sürümleri ve şablon hataları birlikte ele alınır. Bir şablonda yapılan düzeltme yüzlerce sayfaya yansır."],
-      ["İzmir, Ankara ya da Bursa'daki firmaya SEO hizmeti veriyor musunuz?", "Evet, çalışma online yürür ve şehir fark etmez. Yüz yüze görüşme yalnızca Afyonkarahisar'da yapılır."],
+      ["İzmir, Ankara ya da Bursa'daki firmaya SEO hizmeti veriyor musunuz?", "Evet, çalışma online yürür ve şehir fark etmez."],
       ["Aylık çalışma zorunlu mu?", "Hayır. Tek seferlik teknik çalışma veya devam eden takip ayrı kapsamlar olarak teklif edilir."],
       ["Yerel SEO çalışması neleri kapsar?", "Google İşletme Profili, işletme bilgilerinin tutarlılığı, gerçek hizmet bölgeleri, yerel sayfa yapısı ve sitenin yerel arama sinyalleri birlikte incelenir. Harita sıralaması veya belirli bir sıra garanti edilmez."],
     ],
