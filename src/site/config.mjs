@@ -58,7 +58,6 @@ export const site = {
   ownerSameAs: [
     "https://www.linkedin.com/in/aliulu777/",
     "https://github.com/ali-ulu",
-    "https://www.fiverr.com/ali_ulu_",
   ],
   // Cloudflare Turnstile site key. Empty = the widget is not rendered and the CSP
   // stays 'self'-only. Set it (and the worker's TURNSTILE_SECRET) to switch on
