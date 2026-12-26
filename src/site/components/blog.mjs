@@ -64,7 +64,7 @@ const serviceByPost = {
   "instagram-varken-web-sitesi-gerekli-mi": ["/kurumsal-web-tasarim/", "kurumsal web tasarım", "web-tasarim"],
   "web-sitesi-sozlesmesinde-olmasi-gerekenler": ["/kurumsal-web-tasarim/", "kurumsal web tasarım", "kurumsal-web"],
   "web-sitesi-yaptirmak-istiyorum": ["/kurumsal-web-tasarim/", "kurumsal web tasarım", "web-tasarim"],
-  "freelance-mi-ajans-mi": ["/kurumsal-web-tasarim/", "kurumsal web tasarım", "kurumsal-web"],
+  "freelance-mi-ajans-mi": ["/freelance-web-tasarim/", "freelance web tasarım", "web-tasarim"],
   "web-tasarim-ajansi-nedir": ["/kurumsal-web-tasarim/", "kurumsal web tasarım", "kurumsal-web"],
   "e-ticaret-sitesi-kurmak": ["/e-ticaret-sitesi/", "e-ticaret sitesi kapsamı ve teklifi", "e-ticaret"],
 };

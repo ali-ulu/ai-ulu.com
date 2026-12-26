@@ -101,6 +101,8 @@ async function build() {
 /iletisim            /iletisim/     301
 /blog/web-sitesi-fiyatlari-2026   /web-sitesi-fiyatlari/  301
 /blog/web-sitesi-fiyatlari-2026/  /web-sitesi-fiyatlari/  301
+/online-web-tasarim  /freelance-web-tasarim/  301
+/online-web-tasarim/ /freelance-web-tasarim/  301
 /checkup             /seo-hizmeti/  301
 /checkup/            /seo-hizmeti/  301
 /contact             /iletisim/     301
@@ -328,7 +330,7 @@ ${feedItems}
 - [Web sitesi fiyatları](${site.url}/web-sitesi-fiyatlari/): tanıtım sitesi ${site.priceFrom}, kurumsal site ${site.corporatePriceFrom}, e-ticaret sitesi ${site.ecommercePriceFrom}; piyasa aralıkları ve yıllık giderler
 - [Teklif sihirbazı](${site.url}/teklif-hesapla/): kapsamı adım adım seçip yazılı teklif isteyin; kesin fiyat görüşmeden sonra teklifte netleşir
 - [Afyon web tasarım](${site.url}/afyon-web-tasarim/): Afyonkarahisar'daki işletmeler için web sitesi
-- [Online web tasarım](${site.url}/online-web-tasarim/): İstanbul, Ankara, İzmir, Bursa, Antalya ve diğer şehirlere uzaktan web sitesi
+- [Freelance web tasarım](${site.url}/freelance-web-tasarim/): siteyi yapan kişiyle doğrudan çalışma; fiyatlar, hangi işe uygun, ödeme öncesi sorular
 - [İstanbul web tasarım](${site.url}/istanbul-web-tasarim/): ilçe bazlı hizmet işletmeleri ve e-ticaret için online web sitesi
 - [Ankara web tasarım](${site.url}/ankara-web-tasarim/): avukat, danışman, klinik ve tedarikçiler için online web sitesi
 - [İzmir web tasarım](${site.url}/izmir-web-tasarim/): ihracatçı, üretici ve turizm işletmeleri için katalog ve teklif sitesi

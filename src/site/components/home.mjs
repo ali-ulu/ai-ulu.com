@@ -142,7 +142,7 @@ const packages = `<section class="s" id="paketler" aria-labelledby="paketler-tit
     <p>Görüşmeden sonra 24 saat içinde yazılı teklif.</p>
     <a class="btn" href="${waQuote}" rel="noopener">WhatsApp'tan teklif al <span class="dot" aria-hidden="true"></span></a>
   </div>${site.serviceAreas.length ? `
-  <p class="pk-areas">Firmalar için <a href="/kurumsal-web-tasarim/">kurumsal web tasarım</a>. Şehrinize göre: <a href="/afyon-web-tasarim/">Afyon web tasarım</a>, <a href="/istanbul-web-tasarim/">İstanbul web tasarım</a>, <a href="/izmir-web-tasarim/">İzmir web tasarım</a>, <a href="/antalya-web-tasarim/">Antalya web tasarım</a>, <a href="/mersin-web-tasarim/">Mersin web tasarım</a>, <a href="/gaziantep-web-tasarim/">Gaziantep web tasarım</a>. Diğer şehirler <a href="/online-web-tasarim/">online web tasarım</a> sayfasında.</p>` : ""}
+  <p class="pk-areas">Firmalar için <a href="/kurumsal-web-tasarim/">kurumsal web tasarım</a>. Şehrinize göre: <a href="/afyon-web-tasarim/">Afyon web tasarım</a>, <a href="/istanbul-web-tasarim/">İstanbul web tasarım</a>, <a href="/izmir-web-tasarim/">İzmir web tasarım</a>, <a href="/antalya-web-tasarim/">Antalya web tasarım</a>, <a href="/mersin-web-tasarim/">Mersin web tasarım</a>, <a href="/gaziantep-web-tasarim/">Gaziantep web tasarım</a>. Tek kişiyle çalışmak ve diğer şehirler: <a href="/freelance-web-tasarim/">freelance web tasarım</a>.</p>` : ""}
 </section>`;
 
 
