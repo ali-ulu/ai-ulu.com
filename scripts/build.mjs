@@ -330,7 +330,7 @@ ${feedItems}
 - [Web sitesi fiyatları](${site.url}/web-sitesi-fiyatlari/): tanıtım sitesi ${site.priceFrom}, kurumsal site ${site.corporatePriceFrom}, e-ticaret sitesi ${site.ecommercePriceFrom}; piyasa aralıkları ve yıllık giderler
 - [Teklif sihirbazı](${site.url}/teklif-hesapla/): kapsamı adım adım seçip yazılı teklif isteyin; kesin fiyat görüşmeden sonra teklifte netleşir
 - [Afyon web tasarım](${site.url}/afyon-web-tasarim/): Afyonkarahisar'daki işletmeler için web sitesi
-- [Freelance web tasarım](${site.url}/freelance-web-tasarim/): siteyi yapan kişiyle doğrudan çalışma; fiyatlar, hangi işe uygun, ödeme öncesi sorular
+- [Freelance web tasarım](${site.url}/freelance-web-tasarim/): siteyi yapan kişiyle doğrudan çalışma; fiyatlar, örnekler, ödeme öncesi sorular
 - [İstanbul web tasarım](${site.url}/istanbul-web-tasarim/): ilçe bazlı hizmet işletmeleri ve e-ticaret için online web sitesi
 - [Ankara web tasarım](${site.url}/ankara-web-tasarim/): avukat, danışman, klinik ve tedarikçiler için online web sitesi
 - [İzmir web tasarım](${site.url}/izmir-web-tasarim/): ihracatçı, üretici ve turizm işletmeleri için katalog ve teklif sitesi
