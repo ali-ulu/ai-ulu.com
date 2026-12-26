@@ -127,17 +127,31 @@ const shortFaq = `<section class="s split" id="sorular" aria-labelledby="sorular
   </ul>
 </section>`;
 
+const sitePackages = [
+  { name: "Tanıtım sitesi", href: "/web-sitesi-fiyatlari/", price: `${site.priceFrom}, en fazla 3 günde yayında`, items: ["Tek sayfa, size özel tasarım", "Metinleri biz yazarız", "Tek dokunuşla WhatsApp ve arama"], wizard: "web-tasarim", cta: "Tanıtım sitesi teklifi al" },
+  { name: "Kurumsal site", href: "/kurumsal-web-tasarim/", price: site.corporatePriceFrom, items: ["5-8 sayfa", "Her hizmetinize ayrı sayfa", "WhatsApp, telefon ve teklif formu"], wizard: "kurumsal-web", cta: "Kurumsal site teklifi al" },
+  { name: "E-ticaret sitesi", href: "/e-ticaret-sitesi/", price: site.ecommercePriceFrom, items: ["Ürün kataloğu ve sepet", "Online ödeme", "Kargo ve sipariş bildirimi"], wizard: "e-ticaret", cta: "E-ticaret teklifi al" },
+];
+
+const otherServices = [
+  { name: "SEO hizmeti", href: "/seo-hizmeti/", what: "Google'da çıkmayan sayfaları bulur, düzeltiriz.", price: "Yazılı teklif" },
+  { name: "GEO hizmeti", href: "/geo-hizmeti/", what: "Sitenizi ChatGPT ve Gemini'nin yanıtlarına hazırlarız.", price: site.geoPriceFrom },
+  { name: "Web sitesi bakımı", href: "/web-sitesi-bakim/", what: "Formları, yedekleri ve sertifikayı her ay kontrol ederiz.", price: "Yazılı teklif" },
+  { name: "Özel web yazılımı", href: "/ozel-web-yazilimi/", what: "Panel, portal, randevu ve sipariş sistemi kurarız.", price: "Yazılı teklif" },
+];
+
 const packages = `<section class="s" id="paketler" aria-labelledby="paketler-title">
   <div class="pk-head">
     <h2 id="paketler-title">Paketi seçin, <em>net teklif</em> alın.</h2>
-    <p class="lead"><a href="/hizmetler/">Tüm hizmetleri inceleyin</a>: SEO, GEO, e-ticaret, özel yazılım ve bakım.</p>
-    <p class="lead">${site.priceFrom ? `Tanıtım sitesi ${escapeHtml(site.priceFrom)}, kurumsal site ${escapeHtml(site.corporatePriceFrom)}, e-ticaret ${escapeHtml(site.ecommercePriceFrom)} başlar: <a href="/web-sitesi-fiyatlari/">web sitesi fiyatları</a>. Fiyatlara KDV dâhil değildir.` : "Fiyat listesi yok. Her proje kendi kapsamıyla fiyatlanır."} Fiyatı neyin belirlediğini <a href="/blog/web-sitesi-fiyatini-ne-belirler/">rehberde</a> anlattık.</p>
+    <p class="lead">Fiyatlara KDV dâhil değildir. Neyin dâhil olduğu ve yıllık giderler <a href="/web-sitesi-fiyatlari/">web sitesi fiyatları</a> sayfasında.</p>
   </div>
   <div class="grid g3">
-    <div class="card"><h3>Tanıtım sitesi</h3><p class="pk-price">${site.priceFrom ? `${escapeHtml(site.priceFrom)}, en fazla 3 günde yayında` : "Kapsama göre yazılı teklif"}</p><ul><li>Markanıza özel tasarım</li><li>Hızlı açılış</li><li>Google ve yapay zekâ aramalarına hazır</li><li>Yayın ve sonrası destek</li></ul><a class="btn" href="/teklif-hesapla/?hizmet=web-tasarim">Tanıtım sitesi teklifi al</a></div>
-    <div class="card"><h3>Özel web uygulaması</h3><p class="pk-price">Kapsama göre yazılı teklif</p><ul><li>Panel, portal, otomasyon</li><li>İş akışınıza göre kurulur</li><li>Randevu, sipariş, form</li><li>Yayın ve sonrası destek</li></ul><a class="btn" href="/teklif-hesapla/?hizmet=ozel-yazilim">Uygulama teklifi al</a></div>
-    <div class="card hi"><p class="flag">En kapsamlı</p><h3>Site + uygulama</h3><p class="pk-price">Kapsama göre yazılı teklif</p><ul><li>İkisinde tek tasarım dili</li><li>Tanıtım ve ürün bir arada</li><li>Tek kişi, tek muhatap</li><li>Yayın ve sonrası destek</li></ul><a class="btn" href="/teklif-hesapla/">Site + uygulama teklifi al</a></div>
+    ${sitePackages.map((p) => `<div class="card"><h3><a href="${p.href}">${p.name}</a></h3><p class="pk-price">${escapeHtml(p.price)}</p><ul>${p.items.map((i) => `<li>${i}</li>`).join("")}</ul><a class="btn" href="/teklif-hesapla/?hizmet=${p.wizard}">${p.cta}</a></div>`).join("\n    ")}
   </div>
+  <h3 class="pk-sub" id="diger-hizmetler">Diğer hizmetler</h3>
+  <ul class="pk-rows" aria-labelledby="diger-hizmetler">
+    ${otherServices.map((x) => `<li><a href="${x.href}">${x.name}</a><span>${x.what}</span><b>${escapeHtml(x.price)}</b></li>`).join("\n    ")}
+  </ul>
   <div class="pk-band">
     <p>Görüşmeden sonra 24 saat içinde yazılı teklif.</p>
     <a class="btn" href="${waQuote}" rel="noopener">WhatsApp'tan teklif al <span class="dot" aria-hidden="true"></span></a>

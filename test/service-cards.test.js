@@ -21,10 +21,3 @@ test("home cards carry no index numbers or mono labels", async () => {
   assert.doesNotMatch(home, /class="eyebrow"/, "no eyebrow labels");
 });
 
-test("the highlighted package names itself in amber text", async () => {
-  const css = await read("src/site/assets/site.css");
-  assert.match(css, /\.card \.flag\{[^}]*color:var\(--amber\)/, "flag text uses the accent");
-  const home = await read("dist/index.html");
-  assert.match(home, /<p class="flag">En kapsamlı<\/p>/, "the widest package is flagged");
-});
-
