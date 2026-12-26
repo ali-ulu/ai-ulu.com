@@ -132,7 +132,7 @@ export const footerLinks = [
   { href: "/afyon-web-tasarim/", label: "Afyon web tasarım" },
   { href: "/istanbul-web-tasarim/", label: "İstanbul web tasarım" },
   { href: "/kurumsal-web-tasarim/", label: "Kurumsal web tasarım" },
-  { href: "/online-web-tasarim/", label: "Online web tasarım" },
+  { href: "/freelance-web-tasarim/", label: "Freelance web tasarım" },
   { href: "/kaynaklar/", label: "Ücretsiz kaynaklar" },
   { href: "/sss/", label: "SSS" },
   { href: "/iletisim/", label: "İletişim" },
@@ -150,17 +150,15 @@ export const socials = [
   { href: "https://www.instagram.com/lara.cinematic/", label: "Instagram", icon: "instagram" },
 ];
 
-// City pages, in the order the home page links them. "Big cities" share one
-// hub page (/online-web-tasarim/) because a per-city clone would be a doorway
-// page; the rest have their own page and are listed beside the hub.
+// City pages; /freelance-web-tasarim/ links all of them.
 export const bigCities = [
-  { name: "İstanbul", href: "/istanbul-web-tasarim/", focus: "Rekabet en yoğun şehir. Fark yaratan, sitenin hızla açılması ve teklif isteğinin tek dokunuşla WhatsApp'a düşmesi. E-ticaret ve hizmet firmaları için uygun." },
-  { name: "Ankara", href: "/ankara-web-tasarim/", focus: "Hukuk, danışmanlık, sağlık ve eğitim gibi güven satan meslekler ağırlıkta. Bu işlerde site, uzmanlığı ve iletişimi sade biçimde göstermeli." },
-  { name: "İzmir", href: "/izmir-web-tasarim/", focus: "İhracat yapan üreticiler ve turizm işletmeleri çok. Katalog, teklif formu ve gerekirse İngilizce sayfa öne çıkar." },
-  { name: "Mersin", href: "/mersin-web-tasarim/", focus: "Liman, lojistik ve serbest bölge şehri; ilçelerde narenciye ve sera üreticileri. Hizmet türü, belge ve teklif formu net olan site işe yarar." },
-  { name: "Bursa", href: "/bursa-web-tasarim/", focus: "Tekstil, otomotiv yan sanayi ve üretim firmaları. Ürün kataloğu ve kurumsal güven veren tanıtım sitesi işe yarar." },
-  { name: "Gaziantep", href: "/gaziantep-web-tasarim/", focus: "Üretim ve ihracat şehri. Yabancı alıcı için İngilizce ve Arapça katalog, teklif formu ve güven veren firma sayfası." },
-  { name: "Antalya", href: "/antalya-web-tasarim/", focus: "Otel, pansiyon, tur ve restoranlar. Randevu/rezervasyon talebi ve haritada doğru görünmek öncelikli." },
+  { name: "İstanbul", href: "/istanbul-web-tasarim/" },
+  { name: "Ankara", href: "/ankara-web-tasarim/" },
+  { name: "İzmir", href: "/izmir-web-tasarim/" },
+  { name: "Mersin", href: "/mersin-web-tasarim/" },
+  { name: "Bursa", href: "/bursa-web-tasarim/" },
+  { name: "Gaziantep", href: "/gaziantep-web-tasarim/" },
+  { name: "Antalya", href: "/antalya-web-tasarim/" },
 ];
 
 export const moreCities = [

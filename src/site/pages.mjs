@@ -636,49 +636,6 @@ const afyonBody = () => `<section class="s">
   </div>
 </section>`;
 
-const onlineFaq = [
-  { q: "Uzaktan web sitesi yaptırılır mı?", a: "Evet. Görüşme görüntülü ya da telefonla yapılır, teklif yazılı gelir, ara sürümleri canlı bağlantıdan izlersiniz. Süreç ve fiyat her şehirde aynıdır." },
-  { q: "İstanbul'daki ajanslardan farkı ne?", a: "Tasarım, kod ve metin aynı kişiden çıkar; aradaki proje yöneticisi ve ofis gideri fiyata yansımaz. Tanıtım siteleri 5.000 ₺'den başlar." },
-  { q: "Ödeme ve teslim nasıl oluyor?", a: "Kapsam ve takvim yazılı teklifte yer alır. Alan adı ve dosyalar sizin adınıza kaydedilir." },
-];
-
-const onlineServiceLd = () => ({
-  "@context": "https://schema.org",
-  "@type": "Service",
-  "@id": `${site.url}/online-web-tasarim/#service`,
-  name: "İstanbul, Ankara, İzmir'de online web tasarım",
-  serviceType: "Web sitesi tasarımı ve geliştirme",
-  url: `${site.url}/online-web-tasarim/`,
-  provider: { "@id": `${site.url}/#organization` },
-  areaServed: [...bigCities.map((c) => ({ "@type": "City", name: c.name })), { "@type": "Country", name: "Türkiye" }],
-  offers: { "@type": "AggregateOffer", lowPrice: site.priceFromAmount, priceCurrency: "TRY", availability: "https://schema.org/InStock" },
-});
-
-const onlineBody = () => `<section class="s">
-  <span class="eyebrow">Türkiye geneli</span>
-  <h1>İstanbul, Ankara, İzmir'de <em>online</em> web tasarım</h1>
-  <p class="lead">Büyük şehirlerdeki işletmelere uzaktan web sitesi yapıyorum. Görüşme online, teklif yazılı, tanıtım sitesi en fazla 3 günde yayında.</p>
-  <p class="answer"><strong>Kısa cevap:</strong> Tanıtım sitesi ${site.priceFrom} başlar ve en fazla 3 günde yayına girer; görüşme görüntülü yapılır, alan adı ve dosyalar sizin adınıza kaydedilir. Fiyata KDV dâhil değildir.</p>
-  <p><a class="btn" href="${waLink("Merhaba, işletmem için online web sitesi yaptırmak istiyorum.")}" rel="noopener">WhatsApp'tan yazın <span class="dot" aria-hidden="true"></span></a> <a class="btn ghost" href="/teklif-hesapla/">Adım adım teklif iste</a></p>
-  <div class="prose">
-    <h2>Uzaktan nasıl çalışıyoruz?</h2>
-    <ol>
-      <li><strong>Görüşme:</strong> ücretsiz, görüntülü ya da telefonla.</li>
-      <li><strong>Yazılı teklif:</strong> 24 saat içinde. Teklifte yazmayan iş kapsam dışıdır.</li>
-      <li><strong>Ara sürüm:</strong> site yapılırken canlı bağlantıdan izlersiniz.</li>
-      <li><strong>Yayın:</strong> alan adı ve dosyalar sizin adınıza.</li>
-    </ol>
-    <h2>Şehre göre neye dikkat ediyorum?</h2>
-    ${bigCities.map((c) => `<h3>${c.href ? `<a href="${c.href}">${escapeHtml(c.name)}</a>` : escapeHtml(c.name)}</h3>\n    <p>${escapeHtml(c.focus)}</p>`).join("\n    ")}
-    <p>Listede olmayan bir şehirdeyseniz süreç aynıdır. Afyonkarahisar'daki işletmeler için kapsam <a href="/afyon-web-tasarim/">Afyon web tasarım</a> sayfasında.</p>
-    <p>Diğer şehir sayfaları: ${moreCities.map((c) => `<a href="${c.href}">${escapeHtml(c.name)}</a>`).join(", ")}.</p>
-    <h2>Fiyat</h2>
-    <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>, ajans ve serbest çalışan farkı <a href="/blog/freelance-mi-ajans-mi/">bu yazıda</a>.</p>
-    <h2>Sık sorulanlar</h2>
-    ${onlineFaq.map((f) => `<p><strong>${escapeHtml(f.q)}</strong> ${escapeHtml(f.a)}</p>`).join("\n    ")}
-  </div>
-</section>`;
-
 // Keyword-targeted landing pages (Ubersuggest, TR, Dec 2026): "kurumsal web
 // tasarım" 2.900/ay SD 7, "antalya web tasarım" 1.600 SD 9, "gaziantep web
 // tasarım" 1.300 SD 6. Each city page carries content specific to that city;
@@ -715,6 +672,76 @@ const processHtml = `<h2>Nasıl çalışıyoruz?</h2>
       <li><strong>Ara sürüm:</strong> site yapılırken canlı bağlantıdan izlersiniz.</li>
       <li><strong>Yayın:</strong> tanıtım sitesi en fazla 3 günde. Alan adı ve dosyalar sizin adınıza.</li>
     </ol>`;
+
+// Freelance / one-person intent. Took over /online-web-tasarim/ (301) and its city
+// links. Every "Bende" answer below is already promised elsewhere on this site.
+const freelanceFaq = [
+  { q: "Freelance web tasarım fiyatları ne kadar?", a: "Bende tanıtım sitesi 5.000 ₺'den, 5-8 sayfalık kurumsal site 15.000 ₺'den, e-ticaret sitesi 30.000 ₺'den başlar; KDV hariç. Piyasada aynı iş için çok farklı rakam duyarsınız, çünkü teklifin içindekiler farklıdır: metin, ek sayfa, ikinci dil ve bakım dâhil mi, onu sorun." },
+  { q: "Freelance çalışan biriyle uzaktan iş yürür mü?", a: "Yürür. Görüşme telefonla ya da görüntülü yapılır, teklif yazılı gelir, site hazırlanırken tıklanabilir önizlemeyi kendi telefonunuzda açarsınız. Hangi şehirde olduğunuz fiyatı değiştirmez." },
+  { q: "Sonradan başka biriyle devam edebilir miyim?", a: "Evet. Alan adı sizin adınıza kayıtlıdır, tasarım ve kod size teslim edilir. Başka bir yazılımcı dosyaları alıp devam edebilir." },
+  { q: "Freelance web tasarımcı mı, ajans mı?", a: "İş net ve küçükse, yapan kişiyle konuşmak istiyorsanız tek kişi yeter. Aynı anda reklam, sosyal medya ve çok kişilik üretim gerekiyorsa ajans daha uygundur." },
+];
+
+const freelanceFit = {
+  head: ["İş", "Tek kişi yeter mi?", "Bende başlangıç"],
+  rows: [
+    ["Tek sayfalık tanıtım sitesi", "Evet, en fazla 3 günde yayında", site.priceFrom],
+    ["5-8 sayfalık kurumsal site", "Evet, takvim teklifte yazar", site.corporatePriceFrom],
+    ["Ürün satan e-ticaret sitesi", "Ürün listesi ve ödeme yöntemi baştan belliyse evet", site.ecommercePriceFrom],
+    ["Panel, portal, özel yazılım", "Kapsama bağlı; önce görüşelim", "Yazılı teklif"],
+    ["Aylık reklam ve sosyal medya yönetimi", "Hayır, ajansla çalışın", "Hizmet listemde yok"],
+    ["Gece gündüz nöbetçi destek", "Hayır, ekip gerekir", "Hizmet listemde yok"],
+  ],
+};
+
+const freelanceChecks = {
+  head: ["Ödemeden önce sorun", "Neden önemli?", "Bende cevabı"],
+  rows: [
+    ["Alan adı kimin adına?", "Başkasının adınaysa siteyi taşıyamazsınız", "Sizin adınıza"],
+    ["Kodu bana verecek misin?", "Verilmezse ayrılırken sıfırdan başlarsınız", "Evet, tasarım ve kod sizin"],
+    ["Metni kim yazacak?", "Baştan belli değilse iş burada takılır", "Tanıtım sitesinde ben yazarım"],
+    ["Fiyata ne dâhil değil?", "Sonradan çıkan kalem bütçeyi bozar", "Teklifte ayrı ayrı yazar"],
+    ["Google'da birinci yapar mısın?", "Evet diyen, tutamayacağı söz veriyor", "Hayır, sıra garantisi vermem"],
+  ],
+};
+
+const freelance = {
+  slug: "freelance-web-tasarim",
+  styles: ["/blog.css"],
+  name: "Freelance web tasarım",
+  area: "TR",
+  faq: freelanceFaq,
+};
+freelance.body = landingBody({
+  eyebrow: "Tek kişilik stüdyo",
+  h1: "Freelance web tasarım: siteyi <em>yapan kişiyle</em> konuşun",
+  lead: "Ben Ali Ulu. Sitenizin tasarımını, kodunu ve metnini ben yapıyorum; mesajınıza da ben cevap veriyorum. Araya satış ekibi ya da proje yöneticisi girmiyor.",
+  bluf: "Tanıtım sitesi 5.000 ₺'den başlar ve en fazla 3 günde yayına girer. Kurumsal site 15.000 ₺'den, e-ticaret sitesi 30.000 ₺'den başlar. Alan adı ve kod sizin olur.",
+  wa: "Merhaba Ali Bey, web sitesi yaptırmak istiyorum. İşim: ____. Mevcut sitem: ____. Müşterinin yapmasını istediğim şey: ____.",
+  ctaLabel: "Ali'ye WhatsApp'tan yazın",
+  faq: freelanceFaq,
+  prose: `<h2>Freelance web tasarım fiyatları: hangi iş tek kişiye uygun?</h2>
+    <p>Her işi almıyorum. Tek kişinin iyi yapacağı işler de var, ekip isteyenler de. Yanlış eşleşme iki tarafa da zaman kaybettirir; tablo bu yüzden "hayır" da diyor.</p>
+    ${block({ table: freelanceFit })}
+    <p>Fiyatlara KDV dâhil değildir. Neyin dâhil olduğu, yıllık giderler ve piyasadaki aralıklar <a href="/web-sitesi-fiyatlari/">web sitesi fiyatları</a> sayfasında.</p>
+    <h2>İşimi görmeden güvenmeyin</h2>
+    <p>Bir freelancer'ı söylediğiyle değil, açıp deneyebildiğiniz işle tartın. Benimkiler:</p>
+    <p><a href="https://mermer.ai-ulu.com" rel="noopener"><img src="/img/mermer-demo.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Konsept site örneği: dilimlenen mermer bloğu, kalınlık ve yüzey seçenekleri"></a></p>
+    <ul>
+      <li><strong>Çalışan konsept:</strong> <a href="https://mermer.ai-ulu.com" rel="noopener">mermer.ai-ulu.com</a>. Müşteri işi değil, kurgusal bir marka için yaptığım örnek. Telefonunuzdan açıp deneyin.</li>
+      <li><strong>Örnek tasarımlar:</strong> sektöre göre site tarzları <a href="/sablonlar/">şu sayfada</a>.</li>
+      <li><strong>Açık kaynak kod:</strong> <a href="https://github.com/ali-ulu/huqan" rel="noopener">HUQAN</a>, <a href="https://github.com/ali-ulu/levh" rel="noopener">LEVH</a> ve <a href="https://github.com/ali-ulu/lead" rel="noopener">LeadScout</a>. Yazılımcı bir tanıdığınız varsa kodu ona baktırın.</li>
+      <li><strong>Bu site:</strong> okuduğunuz sayfayı da ben yazdım ve kodladım.</li>
+    </ul>
+    <h2>Freelancer'a ödeme yapmadan önce sorulacak beş soru</h2>
+    <p>Bana da sorun, başkasına da. Cevaplar yazılı teklifte durmalı.</p>
+    ${block({ table: freelanceChecks })}
+    <h2>Tek kişiyle çalışmanın riski</h2>
+    <p>Hastalanabilirim, yoğun olabilirim. Ajansta yerime biri geçer, burada geçmez. Bu riski yok sayamam ama küçültürüm: alan adı ilk günden sizin adınıza açılır, kod teslim edilir. Bir gün bana ulaşamazsanız ikisi de elinizdedir; başka bir yazılımcı kaldığı yerden sürdürebilir. İki modeli ayrıntılı karşılaştırdığım yazı: <a href="/blog/freelance-mi-ajans-mi/">freelancer mı, ajans mı?</a></p>
+    <h2>İlk mesajda ne yazmalısınız?</h2>
+    <p>Üç satır yeter: ne iş yapıyorsunuz, şu an siteniz var mı, siteye giren kişi ne yapsın? Arasın mı, randevu mu alsın, fiyat mı istesin? Görüşme ücretsiz. Sonrasında 24 saat içinde yazılı teklif gönderirim.</p>
+    <p>Uzaktan çalıştığım için şehir fark etmiyor. Şehrinize özel notlar: ${[...bigCities, ...moreCities].map((c) => `<a href="${c.href}">${escapeHtml(c.name)}</a>`).join(", ")} ve <a href="/afyon-web-tasarim/">Afyonkarahisar</a>.</p>`,
+});
 
 const kurumsalFaq = [
   { q: "Kurumsal web sitesi kaç sayfa olur?", a: "Çoğu işletme için 5-8 sayfa yeter: ana sayfa, hakkımızda, hizmetler, referanslar, iletişim ve gerekirse blog. Sayfa adları teklifte tek tek yazılır." },
@@ -1641,6 +1668,7 @@ const pricingBody = () => `<section class="s">
 </section>`;
 
 const landings = [
+  { ...freelance, title: "Freelance web tasarım: fiyatlar ve kime uygun?", description: "Freelance web tasarım: siteyi yapan kişiyle doğrudan konuşun. Tanıtım sitesi 5.000 ₺'den, 3 günde yayında. Alan adı ve kod sizin, teklif yazılı." },
   { ...doktor, title: "Doktor web sitesi tasarımı: yönetmeliğe uygun", description: "Doktor web sitesi tasarımı: sağlık tanıtım yönetmeliğine göre neler yazılır, neler yazılamaz? Muayenehane ve klinik sitesi 5.000 ₺'den." },
   { ...istanbul, title: "İstanbul web tasarım: ilçe ve e-ticaret odaklı site", description: "İstanbul web tasarım: ilçenizde aranınca bulunan, hızlı açılan ve WhatsApp'tan teklif alan web sitesi. Online süreç, tanıtım siteleri 5.000 ₺'den." },
   { ...ankara, title: "Ankara web tasarım: avukat ve klinik siteleri", description: "Ankara web tasarım: avukat, danışman, klinik ve tedarikçiler için güven veren, hızlı web sitesi. Online süreç, tanıtım siteleri 5.000 ₺'den." },
@@ -1898,15 +1926,6 @@ export const pages = [
     jsonLd: [afyonServiceLd(), faqLd(afyonFaq)],
     crumbs: [{ href: "/", label: "Ana sayfa" }, { href: "/afyon-web-tasarim/", label: "Afyon web tasarım" }],
     body: afyonBody,
-  },
-  {
-    path: "/online-web-tasarim/",
-    file: "online-web-tasarim/index.html",
-    title: "Online web tasarım: İstanbul, Ankara, İzmir",
-    description: "İstanbul, Ankara, İzmir, Bursa ve Antalya'daki işletmelere online web sitesi. Tanıtım siteleri 5.000 ₺'den, yazılı teklif 24 saat içinde.",
-    jsonLd: [onlineServiceLd(), faqLd(onlineFaq)],
-    crumbs: [{ href: "/", label: "Ana sayfa" }, { href: "/online-web-tasarim/", label: "Online web tasarım" }],
-    body: onlineBody,
   },
   {
     path: "/web-sitesi-fiyatlari/",

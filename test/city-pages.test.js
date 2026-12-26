@@ -80,13 +80,13 @@ test("city pages are not clones: each body is substantially its own", () => {
   }
 });
 
-test("city pages are linked from the online service directory and the sitemap", async () => {
-  const online = renderPage(pages.find((p) => p.path === "/online-web-tasarim/"));
+test("city pages are linked from the freelance page and the sitemap", async () => {
+  const directory = renderPage(pages.find((p) => p.path === "/freelance-web-tasarim/"));
   const home = renderPage(pages.find((p) => p.path === "/"));
   for (const slug of CITIES) {
     const href = `href="/${slug}-web-tasarim/"`;
-    assert.ok(online.includes(href), `online service page must link to ${slug}`);
-    assert.ok(!home.includes(href), `home page should keep city links in the online directory: ${slug}`);
+    assert.ok(directory.includes(href), `freelance page must link to ${slug}`);
+    assert.ok(!home.includes(href), `home page should keep city links on the freelance page: ${slug}`);
   }
   if (!built) return;
   const sitemap = await read("dist/sitemap.xml");
