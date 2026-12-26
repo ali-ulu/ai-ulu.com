@@ -112,14 +112,14 @@ export const projectTypes = [
 ];
 
 // The form asks for a range, never an exact number: business owners answer
-// ranges more readily, and it lets us route the lead. Edit the brackets to
-// match real pricing before this goes live.
+// ranges more readily, and it lets us route the lead. The brackets follow
+// the starting prices in config.mjs (5.000 / 15.000 / 30.000 ₺).
 export const budgets = [
   { value: "", label: "Belirtmek istemiyorum" },
-  { value: "0-25", label: "25.000 ₺ altı" },
-  { value: "25-50", label: "25.000-50.000 ₺" },
-  { value: "50-100", label: "50.000-100.000 ₺" },
-  { value: "100+", label: "100.000 ₺ üzeri" },
+  { value: "0-15", label: "15.000 ₺ altı" },
+  { value: "15-30", label: "15.000-30.000 ₺" },
+  { value: "30-60", label: "30.000-60.000 ₺" },
+  { value: "60+", label: "60.000 ₺ üzeri" },
 ];
 
 export const footerLinks = [
@@ -144,10 +144,10 @@ export const footerLinks = [
 // Profile links shown as icons in the footer. Kept in one place so the footer
 // and the JSON-LD sameAs stay in step. Only profiles the owner actually owns
 // belong here: a link to someone else's work under our name misleads visitors.
+// Fiverr is left out on purpose; it stays on the about page and in the Person sameAs.
 export const socials = [
   { href: "https://www.linkedin.com/in/aliulu777/", label: "LinkedIn", icon: "linkedin" },
   { href: "https://github.com/ali-ulu", label: "GitHub", icon: "github" },
-  { href: "https://www.fiverr.com/ali_ulu_", label: "Fiverr", icon: "fiverr" },
   { href: "https://www.instagram.com/lara.cinematic/", label: "Instagram", icon: "instagram" },
 ];
 

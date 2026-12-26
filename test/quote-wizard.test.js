@@ -97,7 +97,7 @@ test("buildScopeSummary formats single, multi-select, timeline, budget, URL and 
       existing_store: "yok",
     },
     timeline: "1-ay",
-    budget: "25-50",
+    budget: "15-30",
     siteUrl: "ornek.com",
     checkup: { url: "ornek.com", site_score: 71, geo_score: 60 },
   });
@@ -106,7 +106,7 @@ test("buildScopeSummary formats single, multi-select, timeline, budget, URL and 
   assert.match(summary, /51-500 ürün/);
   assert.match(summary, /Sanal POS \/ Online ödeme, Kargo entegrasyonu/);
   assert.match(summary, /1 ay içinde/);
-  assert.match(summary, /25\.000-50\.000/);
+  assert.match(summary, /15\.000-30\.000/);
   assert.match(summary, /Checkup: ornek\.com \(Site 71\/100, GEO 60\/100\)/);
   assert.ok(WIZARD_SERVICES.length === 9);
 

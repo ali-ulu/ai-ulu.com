@@ -93,10 +93,10 @@ export const enProjectTypes = [
 
 export const enBudgets = [
   { value: "", label: "Prefer not to say" },
-  { value: "0-25", label: "Under 25,000 ₺" },
-  { value: "25-50", label: "25,000–50,000 ₺" },
-  { value: "50-100", label: "50,000–100,000 ₺" },
-  { value: "100+", label: "Over 100,000 ₺" },
+  { value: "0-15", label: "Under 15,000 ₺" },
+  { value: "15-30", label: "15,000–30,000 ₺" },
+  { value: "30-60", label: "30,000–60,000 ₺" },
+  { value: "60+", label: "Over 60,000 ₺" },
 ];
 
 // Copy for the shared postcard form. The field names, ids and JSON shape are the

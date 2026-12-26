@@ -6,7 +6,10 @@ import { test, expect } from "@playwright/test";
 test("@crossbrowser home loads with a working lead form that submits and confirms", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveTitle(/Lara/);
+  const menu = page.locator(".nav-toggle");
+  if (await menu.isVisible()) await menu.click(); // phone: links sit behind the menu button
   await expect(page.getByRole("link", { name: "Teklif sihirbazı" })).toBeVisible();
+  if (await menu.isVisible()) await menu.click();
   await expect(page.getByRole("link", { name: "6 adımda teklifini oluştur" })).toBeVisible();
 
   const form = page.locator("#lead-form");
@@ -177,6 +180,20 @@ test("the mobile call bar appears after the first screen, clear of the hero", as
   await expect(bar.locator('a[href^="tel:"]')).toHaveAttribute("href", "tel:+905079581642");
 });
 
+test("the phone menu button opens every link and Escape closes it", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const toggle = page.locator(".nav-toggle");
+  const links = page.locator("#site-nav a");
+  await expect(links.first()).toBeHidden();
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  for (const link of await links.all()) await expect(link).toBeInViewport({ ratio: 1 });
+  await page.keyboard.press("Escape");
+  await expect(links.first()).toBeHidden();
+  await expect(toggle).toBeFocused();
+});
+
 test("@crossbrowser quote wizard completes 6 steps, preserves state on back, and posts structured lead", async ({ page }) => {
   let capturedLead = null;
   const capturedEvents = [];
@@ -223,7 +240,7 @@ test("@crossbrowser quote wizard completes 6 steps, preserves state on back, and
 
   await expect(page.locator("#qw-step-label")).toHaveText("Adım 4 / 6");
   await page.getByText("1 ay içinde").click();
-  await page.locator("#qw-budget").selectOption("0-25");
+  await page.locator("#qw-budget").selectOption("0-15");
   await page.locator("#qw-next").click();
 
   await expect(page.locator("#qw-step-label")).toHaveText("Adım 5 / 6");
