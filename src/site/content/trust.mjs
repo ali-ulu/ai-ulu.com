@@ -35,7 +35,7 @@ export const editorialPolicyBody = () => `<section class="s">
     </ul>
 
     <h2>Bağımsızlık, sponsorluk ve reklam</h2>
-    <p>Bu sitede sponsorlu yazı, ücretli bağlantı, komisyon karşılığı yerleştirilmiş öneri veya hediye ürün incelemesi yoktur. Bir iş birliği yapılırsa hem yazının başında hem bu sayfada açıkça belirtilir. Müşteri yorumları yalnızca teslimden sonra, gerçek müşteriden alındığında yayımlanır; <a href="/yorumlar/">yorumlar sayfası</a> bu yüzden şu an boş olabilir.</p>
+    <p>Bu sitede sponsorlu yazı, ücretli bağlantı, komisyon karşılığı yerleştirilmiş öneri veya hediye ürün incelemesi yoktur. Bir iş birliği yapılırsa hem yazının başında hem bu sayfada açıkça belirtilir. Müşteri yorumları yalnızca teslimden sonra, gerçek müşteriden alındığında yayımlanır.${site.reviews.length ? ' Yayımlanan yorumlar <a href="/yorumlar/">yorumlar sayfasında</a>.' : ""}</p>
 
     <h2>Kaynaklar</h2>
     <ul class="bl-sources">
