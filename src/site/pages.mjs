@@ -640,7 +640,7 @@ const checkupBody = () => `<section class="s ck">
 </section>
 ${checkupExplain()}`;
 
-// The studio's home city. No in-person meeting promise here without the owner's word.
+// The studio's home city. The owner does not meet clients in person (2026-12-26).
 const afyonFaq = [
   { q: "Afyon'da web sitesi kaç para?", a: "Tanıtım sitesi 5.000 ₺'den, 5-8 sayfalık kurumsal site 15.000 ₺'den, e-ticaret sitesi 30.000 ₺'den başlar; KDV hariç. Sayfa sayısı, ürün kataloğu, ikinci dil ve özel işlevler toplamı değiştirir. Kesin tutar yazılı teklifte yer alır." },
   { q: "Afyon'daki işletmem için nasıl bir site gerekir?", a: "Amaç müşterinin sizi aramasıysa hizmet ve iletişim sayfaları; ürünleri karşılaştırıp teklif alması gerekiyorsa katalog ve teklif formu; doğrudan sipariş vermesi gerekiyorsa e-ticaret altyapısı gerekir. Önce satış sürecini netleştirir, sonra doğru kapsamı seçeriz." },
@@ -742,7 +742,7 @@ const afyonBody = () => `<section class="s">
 </section>`;
 
 const onlineFaq = [
-  { q: "Yüz yüze görüşmeden web sitesi yaptırılır mı?", a: "Evet. Görüşme görüntülü ya da telefonla yapılır, teklif yazılı gelir, ara sürümleri canlı bağlantıdan izlersiniz. Süreç ve fiyat Afyon'daki müşterilerle aynıdır." },
+  { q: "Uzaktan web sitesi yaptırılır mı?", a: "Evet. Görüşme görüntülü ya da telefonla yapılır, teklif yazılı gelir, ara sürümleri canlı bağlantıdan izlersiniz. Süreç ve fiyat her şehirde aynıdır." },
   { q: "İstanbul'daki ajanslardan farkı ne?", a: "Tasarım, kod ve metin aynı kişiden çıkar; aradaki proje yöneticisi ve ofis gideri fiyata yansımaz. Tanıtım siteleri 5.000 ₺'den başlar." },
   { q: "Ödeme ve teslim nasıl oluyor?", a: "Kapsam ve takvim yazılı teklifte yer alır. Alan adı ve dosyalar sizin adınıza kaydedilir." },
 ];
@@ -775,7 +775,7 @@ const onlineBody = () => `<section class="s">
     </ol>
     <h2>Şehre göre neye dikkat ediyorum?</h2>
     ${bigCities.map((c) => `<h3>${c.href ? `<a href="${c.href}">${escapeHtml(c.name)}</a>` : escapeHtml(c.name)}</h3>\n    <p>${escapeHtml(c.focus)}</p>`).join("\n    ")}
-    <p>Listede olmayan bir şehirdeyseniz süreç aynıdır. Afyonkarahisar'da yüz yüze görüşme için <a href="/afyon-web-tasarim/">Afyon sayfasına</a> bakın.</p>
+    <p>Listede olmayan bir şehirdeyseniz süreç aynıdır. Afyonkarahisar'daki işletmeler için kapsam <a href="/afyon-web-tasarim/">Afyon web tasarım</a> sayfasında.</p>
     <p>Diğer şehir sayfaları: ${moreCities.map((c) => `<a href="${c.href}">${escapeHtml(c.name)}</a>`).join(", ")}.</p>
     <h2>Fiyat</h2>
     <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar. Fiyatı neyin belirlediği <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>, ajans ve serbest çalışan farkı <a href="/blog/freelance-mi-ajans-mi/">bu yazıda</a>.</p>
@@ -925,7 +925,7 @@ const antalyaFaq = [
   { q: "Sezon başlamadan ne kadar önce başlamalıyım?", a: "Sitenin kurulumu günler sürer, Google'ın yeni sayfaları tanıması ise haftalar alabilir. Bu yüzden siteyi sezonun ilk haftasında değil, kış aylarında yayına almak daha güvenlidir." },
   { q: "Otelim Booking'de var, ayrıca site gerekir mi?", a: "Gerekir. Platformlar her rezervasyondan komisyon alır. Kendi sitenizden gelen doğrudan talepte komisyon yoktur. Site, platformdaki misafirin sizi aratıp bulduğu yerdir." },
   { q: "Site birden fazla dilde olabilir mi?", a: "Evet. Türkçe yanında İngilizce, Almanca ya da Rusça sayfalar eklenebilir; her dil teklifte ayrı kalem olarak yazılır." },
-  { q: "Antalya'da yüz yüze görüşüyor musunuz?", a: "Görüşme ve teslim online yapılır. Süreç ve fiyat yüz yüze çalıştığım müşterilerle aynıdır." },
+  { q: "Antalya'da görüşme nasıl yapılıyor?", a: "Telefonla ya da görüntülü. Teklif yazılı gelir, ara sürümü canlı bağlantıdan izlersiniz. Süreç ve fiyat her şehirde aynıdır." },
 ];
 
 const antalya = {
@@ -973,7 +973,7 @@ const gaziantepFaq = [
   { q: "Gaziantep web tasarım fiyatları ne kadar?", a: "Tanıtım sitesi 5.000 ₺'den başlar. Katalogdaki ürün sayısı, İngilizce ve Arapça sayfalar ayrı kalemdir; toplamı işe başlamadan yazılı görürsünüz." },
   { q: "İhracat için İngilizce ya da Arapça site yapılır mı?", a: "Evet. Türkçe yanında İngilizce ve Arapça sayfalar eklenebilir. Arapça sayfalar sağdan sola düzenle hazırlanır. Her dil teklifte ayrı kalemdir." },
   { q: "Ürün kataloğu sitede nasıl gösterilir?", a: "Ürünler kategori ve ürün sayfaları olarak listelenir, her üründe teklif isteme düğmesi olur. Fiyat göstermek zorunlu değil." },
-  { q: "Gaziantep'te yüz yüze görüşüyor musunuz?", a: "Görüşme ve teslim online yapılır. Süreç ve fiyat yüz yüze çalıştığım müşterilerle aynıdır." },
+  { q: "Gaziantep'te görüşme nasıl yapılıyor?", a: "Telefonla ya da görüntülü. Teklif yazılı gelir, ara sürümü canlı bağlantıdan izlersiniz. Süreç ve fiyat her şehirde aynıdır." },
 ];
 
 const gaziantep = {
@@ -1024,7 +1024,7 @@ gaziantep.body = landingBody({
 // targeting and the map, not on claiming to be the biggest agency.
 const istanbulFaq = [
   { q: "İstanbul web tasarım fiyatları ne kadar?", a: "Bizde tanıtım sitesi 5.000 ₺'den, kurumsal site 15.000 ₺'den, e-ticaret sitesi 30.000 ₺'den başlar; şehir fiyatı değiştirmez. Piyasada ajans teklifleri çok daha yukarı çıkabiliyor, aralıklar fiyat sayfasında kaynağıyla duruyor." },
-  { q: "İstanbul'da yüz yüze görüşüyor musunuz?", a: "Hayır, görüşme ve teslim online yapılır: görüntülü görüşme, yazılı teklif ve canlı bağlantıdan izlenen ara sürüm. Yüz yüze görüşme yalnızca Afyonkarahisar'da." },
+  { q: "İstanbul'da görüşme nasıl yapılıyor?", a: "Görüşme ve teslim online yapılır: görüntülü görüşme, yazılı teklif ve canlı bağlantıdan izlenen ara sürüm." },
   { q: "Sitede ilçemi mi yazmalıyım, İstanbul'u mu?", a: "İkisini de. Müşteri çoğu zaman \"Kadıköy kuaför\" ya da \"Beşiktaş diş hekimi\" gibi ilçeyle arar. Hizmet verdiğiniz ilçeler sitede ve Google İşletme Profili'nde aynı biçimde yazmalı." },
   { q: "E-ticaret sitesi de yapılıyor mu?", a: "Evet, ama kapsamı tanıtım sitesinden büyüktür; süre ve fiyat ürün sayısına, ödeme ve kargo entegrasyonuna göre teklifte ayrıca yazılır. 3 günlük süre yalnızca tanıtım siteleri için geçerli." },
 ];
@@ -1061,7 +1061,7 @@ istanbul.body = landingBody({
 // map pack. Ankara's demand is trust-led professions and public-sector suppliers, so
 // the page is about proving expertise and being easy to verify, not about price.
 const ankaraFaq = [
-  { q: "Ankara'da yüz yüze görüşüyor musunuz?", a: "Hayır, görüşme ve teslim online yapılır: görüntülü görüşme, yazılı teklif ve canlı bağlantıdan izlenen ara sürüm. Yüz yüze görüşme yalnızca Afyonkarahisar'da." },
+  { q: "Ankara'da görüşme nasıl yapılıyor?", a: "Görüşme ve teslim online yapılır: görüntülü görüşme, yazılı teklif ve canlı bağlantıdan izlenen ara sürüm." },
   { q: "Avukat, doktor ya da danışman sitesinde neler olmalı?", a: "Uzmanlık alanları, çalışma şekli, iletişim ve randevu yolu sade ve doğrulanabilir biçimde yazılmalı. Avukat sitesinde müvekkil referansı ve iş elde etme amacıyla arama motorunda öne çıkmaya dönük anahtar kelime kullanımı yasaktır. Hekim sitesinde fiyat, kampanya ve reklam niteliğinde hasta teşekkürü yayımlanamaz. Metni bu sınırlara göre yazarım, son kontrolü baronuz ya da odanızla yaparsınız." },
   { q: "Kamuya ya da büyük firmalara tedarik yapıyoruz, site işe yarar mı?", a: "Yarar. Satın alma yapan kişi teklif öncesi firmayı arar. Faaliyet alanı, belgeler, iletişim ve yetkili bilgisi tek yerde, güncel olmalı. Kapsam büyüyorsa teklifte ayrı yazılır. 3 günlük süre yalnızca tanıtım siteleri için geçerli." },
 ];
@@ -1099,7 +1099,7 @@ ankara.body = landingBody({
 // and coastal tourism, so the page is about export catalogs and seasonal booking.
 const izmirFaq = [
   { q: "İzmir web tasarım fiyatları ne kadar?", a: "Tanıtım sitesi 5.000 ₺'den başlar. İngilizce sayfa, ürün kataloğu ya da rezervasyon modülü eklenince tutar değişir; hepsi yazılı teklifte ayrı ayrı görünür." },
-  { q: "İzmir'de yüz yüze görüşüyor musunuz?", a: "Hayır, görüşme ve teslim online yapılır: görüntülü görüşme, yazılı teklif ve canlı bağlantıdan izlenen ara sürüm. Yüz yüze görüşme yalnızca Afyonkarahisar'da." },
+  { q: "İzmir'de görüşme nasıl yapılıyor?", a: "Görüşme ve teslim online yapılır: görüntülü görüşme, yazılı teklif ve canlı bağlantıdan izlenen ara sürüm." },
   { q: "İhracat yapıyoruz, site İngilizce de olur mu?", a: "Evet. Türkçe yanında İngilizce ve gerekirse başka diller eklenebilir. Her dil teklifte ayrı kalem olarak yazılır. Ürün ve firma bilgisi her dilde aynı düzende durur." },
   { q: "Katalog sitesi de 3 günde biter mi?", a: "Hayır. 3 günlük süre yalnızca tanıtım siteleri için geçerli. Çok ürünlü katalog, çok dilli yapı ya da e-ticaret için süre teklifte ayrıca yazılır." },
 ];
@@ -1146,7 +1146,7 @@ izmir.body = landingBody({
 // producers in the districts, and coastal tourism, so the page covers those.
 const mersinFaq = [
   { q: "Mersin web tasarım fiyatları ne kadar?", a: "Başlangıç 5.000 ₺, bu tutar tanıtım sitesi içindir. Yabancı dil, ürün kataloğu ve özel formlar kapsamı büyütür; kesin rakam ücretsiz görüşmeden sonra yazılı gelir." },
-  { q: "Mersin'de yüz yüze görüşüyor musunuz?", a: "Hayır, görüşme ve teslim online yapılır: görüntülü görüşme, yazılı teklif ve canlı bağlantıdan izlenen ara sürüm. Yüz yüze görüşme yalnızca Afyonkarahisar'da." },
+  { q: "Mersin'de görüşme nasıl yapılıyor?", a: "Görüşme ve teslim online yapılır: görüntülü görüşme, yazılı teklif ve canlı bağlantıdan izlenen ara sürüm." },
   { q: "Lojistik ya da gümrük firmasıyız, hangi sayfalar gerekir?", a: "Hizmet türleri, çalışılan hatlar, belgeler ve teklif isteme formu yeterli bir başlangıçtır. Yabancı müşteri varsa İngilizce sayfa eklenir. Her dil teklifte ayrı kalem olarak yazılır." },
   { q: "Tanıtım sitesi 3 günde biter mi?", a: "Evet, yalnızca tanıtım siteleri için. Çok dilli yapı, ürün kataloğu ya da e-ticaret için süre teklifte ayrıca yazılır." },
 ];
@@ -1197,7 +1197,7 @@ mersin.body = landingBody({
 // added by copying another page and swapping the name would be a doorway page.
 const alanyaFaq = [
   { q: "Alanya web tasarım fiyatları ne kadar?", a: "Tek dilli tanıtım sitesi 5.000 ₺'den başlar. Rusça, Almanca ya da İngilizce sayfalar ile ilan paneli ayrı fiyatlanır ve teklifte tek tek yazılır." },
-  { q: "Alanya'da yüz yüze görüşüyor musunuz?", a: "Hayır, görüşme ve teslim online yapılır: görüntülü görüşme, yazılı teklif ve canlı bağlantıdan izlenen ara sürüm. Yüz yüze görüşme yalnızca Afyonkarahisar'da." },
+  { q: "Alanya'da görüşme nasıl yapılıyor?", a: "Görüşme ve teslim online yapılır: görüntülü görüşme, yazılı teklif ve canlı bağlantıdan izlenen ara sürüm." },
   { q: "Rusça, Almanca ve İngilizce sayfa eklenebilir mi?", a: "Evet. Her dil ayrı sayfa adresiyle kurulur ve teklifte ayrı kalem olarak yazılır. Metnin çevirisini kimin yapacağı da teklifte belirtilir." },
   { q: "Emlak ilanlarını kendim güncelleyebilir miyim?", a: "İlan sık değişiyorsa yönetim paneli gerekir. Bu, tanıtım sitesinden büyük bir iştir; süresi ve bedeli teklifte ayrıca yazılır." },
 ];
@@ -1233,7 +1233,7 @@ alanya.body = landingBody({
 
 const kayseriFaq = [
   { q: "Kayseri web tasarım fiyatları ne kadar?", a: "Başlangıç 5.000 ₺. Mobilya kataloğunda model ve kumaş sayısı arttıkça iş büyür; ürün listenizi gönderirseniz teklif daha isabetli çıkar." },
-  { q: "Kayseri'de yüz yüze görüşüyor musunuz?", a: "Görüşme ve teslim online: görüntülü görüşme, yazılı teklif, canlı bağlantıdan izlenen ara sürüm. Yüz yüze görüşme yalnızca Afyonkarahisar'da yapılıyor." },
+  { q: "Kayseri'de görüşme nasıl yapılıyor?", a: "Görüşme ve teslim online: görüntülü görüşme, yazılı teklif, canlı bağlantıdan izlenen ara sürüm." },
   { q: "Mobilya kataloğunda kaç ürün gösterilebilir?", a: "Ürün sayısında sert bir sınır yok. Sınırı katalog yapısı belirler. 30 ürüne kadar tek sayfada kategori blokları yeter, yüzlerce üründe kategori ve ürün sayfaları gerekir. Fiyat göstermek zorunlu değil, her ürüne teklif düğmesi konabilir." },
   { q: "Bayi listemizi sitede yayınlayabilir miyiz?", a: "Evet. İl bazlı bayi listesi, bayiye özel iletişim ve \"bayimiz olun\" formu eklenebilir. Bayi verisi sizden gelir. Olmayan bayi adı siteye yazılmaz." },
 ];
@@ -1267,7 +1267,7 @@ kayseri.body = landingBody({
 
 const bursaFaq = [
   { q: "Bursa web tasarım fiyatları ne kadar?", a: "Tanıtım sitesi 5.000 ₺'den başlar. Makine parkı ve parça listesi olan tedarikçi sitesinde fiyatı sayfa sayısı, yabancı dil ve katalog belirler." },
-  { q: "Bursa'da yüz yüze görüşüyor musunuz?", a: "Görüşme ve teslim online yürüyor; yazılı teklif 24 saat içinde gelir, site canlı bağlantıdan izlenir. Yüz yüze görüşme yalnızca Afyonkarahisar'da." },
+  { q: "Bursa'da görüşme nasıl yapılıyor?", a: "Görüşme ve teslim online yürüyor; yazılı teklif 24 saat içinde gelir, site canlı bağlantıdan izlenir." },
   { q: "Tedarikçi firmayız, sitede ne göstermeliyiz?", a: "Faaliyet alanı, üretim kapasitesi, makine parkı, sertifikalar ve yetkili iletişim. Satın almacı fiyat sormadan önce bunları arıyor. İngilizce sayfa yurt dışı müşteri için aynı düzende olmalı." },
   { q: "Tekstil ürünleri için katalog mu, e-ticaret mi?", a: "Toptan satıyorsanız katalog ve teklif formu yeterli, fiyat göstermek zorunda değilsiniz. Perakende satış hedefliyorsanız ürün, sepet, ödeme ve kargo gerekir; süre ve fiyat teklifte ayrı yazılır." },
 ];
@@ -1300,7 +1300,7 @@ bursa.body = landingBody({
 });
 
 const adanaFaq = [
-  { q: "Adana'da yüz yüze görüşüyor musunuz?", a: "Görüşme ve teslim online yapılıyor: görüntülü görüşme, yazılı teklif ve canlı bağlantı. Yüz yüze görüşme yalnızca Afyonkarahisar'da." },
+  { q: "Adana'da görüşme nasıl yapılıyor?", a: "Görüşme ve teslim online yapılıyor: görüntülü görüşme, yazılı teklif ve canlı bağlantı." },
   { q: "Tarım ürünü satıyoruz, site nasıl kurulur?", a: "Ürün grubu, hasat dönemi, paketleme ve sevkiyat bilgisi öne çıkar; alıcı numune istemeden önce bunları okur. Toptan teklif formu ve WhatsApp yeterli olur, fiyat göstermek zorunda değilsiniz." },
   { q: "Yabancı alıcı için hangi dil gerekir?", a: "İhracat yapılan ülkeye göre İngilizce, Arapça ya da Rusça eklenebilir. Çeviriyi siz verirseniz maliyet düşer. Her dil teklifte ayrı kalem olarak yazılır." },
 ];
@@ -1333,7 +1333,7 @@ adana.body = landingBody({
 });
 
 const konyaFaq = [
-  { q: "Konya'da yüz yüze görüşüyor musunuz?", a: "Hayır, görüşme ve teslim online: görüntülü görüşme, yazılı teklif, canlı bağlantıdan izlenen ara sürüm. Yüz yüze görüşme yalnızca Afyonkarahisar'da." },
+  { q: "Konya'da görüşme nasıl yapılıyor?", a: "Görüşme ve teslim online: görüntülü görüşme, yazılı teklif, canlı bağlantıdan izlenen ara sürüm." },
   { q: "Makine kataloğunda teknik özellikler nasıl gösterilir?", a: "Her makine için ayrı sayfa açılır: kapasite, güç, ölçü, kullanım alanı ve isteğe bağlı aksesuar tablo hâlinde yazılır. Teknik çizim ve video eklenebilir. Alıcı karşılaştırma yapabilsin diye ölçüler aynı düzende durur." },
   { q: "Yurt dışı bayi arıyoruz, site işe yarar mı?", a: "Yarar. İngilizce katalog, yetkili bölge listesi ve bayi başvuru formu yurt dışından gelen talebi toplar. Başvurular e-postanıza düşer, verdiğiniz bilgi dışında bir şey yayınlanmaz." },
 ];
@@ -1366,7 +1366,7 @@ konya.body = landingBody({
 });
 
 const eskisehirFaq = [
-  { q: "Eskişehir'de yüz yüze görüşüyor musunuz?", a: "Görüşme ve teslim online yürüyor. Yüz yüze görüşme yalnızca Afyonkarahisar'da. Süreç ve fiyat diğer şehirlerle aynı." },
+  { q: "Eskişehir'de görüşme nasıl yapılıyor?", a: "Görüşme ve teslim online yürüyor. Süreç ve fiyat diğer şehirlerle aynı." },
   { q: "Kafem için tek sayfalık site yeter mi?", a: "Çoğu zaman yeter. Menü, konum, çalışma saati ve Instagram bağlantısı olan tek sayfa, telefonda hızlı açıldığı sürece iş görür. Şube sayısı artarsa her şube için ayrı bölüm eklenir." },
   { q: "Öğrenciye satış yapıyorum, site neyi değiştirir?", a: "Bu kitle mobilde ve Instagram'da geziyor. Site, hesabınızın kapanma ya da erişim riskine karşı kendi adresiniz olur; ayrıca kampanya ve menüyü tek yerde tutar. Instagram'ın yeterli olup olmadığını blogdaki \"Instagram varken web sitesi gerekli mi\" yazısında anlattım." },
 ];
@@ -1399,7 +1399,7 @@ eskisehir.body = landingBody({
 });
 
 const denizliFaq = [
-  { q: "Denizli'de yüz yüze görüşüyor musunuz?", a: "Hayır, görüşme ve teslim online yapılıyor: görüntülü görüşme, yazılı teklif ve canlı bağlantıdan izlenen ara sürüm. Yüz yüze görüşme yalnızca Afyonkarahisar'da." },
+  { q: "Denizli'de görüşme nasıl yapılıyor?", a: "Görüşme ve teslim online yapılıyor: görüntülü görüşme, yazılı teklif ve canlı bağlantıdan izlenen ara sürüm." },
   { q: "Havlu ve bornoz ihraç ediyoruz, site ne göstermeli?", a: "Ürün grubu, gramaj, ölçü, kumaş ve paketleme bilgisi; İngilizce sayfada aynı düzende. Alıcı numune istemeden önce bunları okuyor, bu yüzden ürün fotoğrafı ve ölçü tablosu en çok işe yarayan kısım." },
   { q: "Pamukkale'deki otelim için ne gerekir?", a: "Doğrudan rezervasyon talebi (WhatsApp ya da form), çok dilli sayfa ve haritada doğru konum. Platform komisyonu ödenmeden gelen misafir, sitenin asıl getirisi." },
 ];
@@ -1434,7 +1434,7 @@ denizli.body = landingBody({
 // "diyarbakır web tasarım" 720/ay, SD 8 (Ubersuggest, TR, Dec 2026). Stone and food
 // producers, heritage tourism around Sur and regional private clinics.
 const diyarbakirFaq = [
-  { q: "Diyarbakır'da yüz yüze görüşüyor musunuz?", a: "Hayır, görüşme ve teslim online yapılır: görüntülü görüşme, yazılı teklif ve canlı bağlantıdan izlenen ara sürüm. Yüz yüze görüşme yalnızca Afyonkarahisar'da." },
+  { q: "Diyarbakır'da görüşme nasıl yapılıyor?", a: "Görüşme ve teslim online yapılır: görüntülü görüşme, yazılı teklif ve canlı bağlantıdan izlenen ara sürüm." },
   { q: "Arapça ya da İngilizce sayfa eklenebilir mi?", a: "Evet. Arapça sayfalar sağdan sola düzenle hazırlanır. Her dil teklifte ayrı kalemdir. Metni kimin çevireceği de teklifte yazılır." },
   { q: "Ürün fotoğrafım yoksa ne olur?", a: "Telefonla gün ışığında çekilmiş net fotoğraflar başlangıç için yeterli olabilir. Taş ve gıda ürünlerinde renk ve doku önemli olduğu için hangi karelerin gerektiğini liste olarak gönderirim." },
 ];

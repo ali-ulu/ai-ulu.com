@@ -98,10 +98,10 @@ Amaç: trafik değil **müşteri/lead** getiren sorguları bulmak. Bu bölüm bi
 - **Garanti yok:** aşağıdaki öncelikler sıralama/görünürlük garantisi vermez; doğru sayfaya doğru niyeti bağlama işidir.
 
 ### Ticari niyet kümeleri (önem sırasıyla)
-Öncelik = (alıcı niyeti × kazanılabilirlik × lead değeri). "Lead değeri" = bir müşterinin Lara'ya katkısı (yüz yüze, tekrarlayan bakım, referans).
+Öncelik = (alıcı niyeti × kazanılabilirlik × lead değeri). "Lead değeri" = bir müşterinin Lara'ya katkısı (tekrarlayan bakım, referans).
 
 **P1 — Şimdi kazanılabilir (en yüksek lead değeri)**
-1. **Afyon + ilçeler (yerel):** `afyon web tasarım`, `afyon web sitesi`, `afyon web tasarım fiyatları`, `afyon web tasarım ajansı`, `afyonkarahisar web tasarım`, `bolvadin web tasarım`. Neden P1: **ana pazar**, yüz yüze görüşme mümkün, sıra 22-36 (sayfa 3 → kazanılabilir), en yüksek lead değeri. Sayfa: `/afyon-web-tasarim/` (1.098 kelime, 2 wa, 2 checkup — 21 Ara'da iyileştirildi).
+1. **Afyon + ilçeler (yerel):** `afyon web tasarım`, `afyon web sitesi`, `afyon web tasarım fiyatları`, `afyon web tasarım ajansı`, `afyonkarahisar web tasarım`, `bolvadin web tasarım`. Neden P1: **ana pazar**, sıra 22-36 (sayfa 3 → kazanılabilir), en yüksek lead değeri. Sayfa: `/afyon-web-tasarim/` (1.098 kelime, 2 wa, 2 checkup — 21 Ara'da iyileştirildi).
 2. **"Yaptırmak istiyorum" + fiyat (saf alıcı niyeti):** `web sitesi yaptırmak istiyorum`, `site yaptırmak istiyorum`, `web sitesi kurdurmak istiyorum`, `web sitesi fiyatları` (US 1.900/ay), `web sitesi fiyatları 2026`, `web sitesi yaptırmak kaç para`, `web sitesi fiyat teklifi`. Neden P1: karar **verilmiş** alıcı. Sayfa: `/blog/web-sitesi-yaptirmak-istiyorum/`, `/blog/web-sitesi-fiyatlari-2026/`, `/teklif-hesapla/`.
 3. **Google görünürlük / işletme profili (sorun-farkında):** `google işletme profili`, `işletmem google'da görünmüyor`, `sitem google'da çıkmıyor`, `google haritalarda üst sırada çıkmak`, `yerel seo`. Neden P1: işletme sahibinin **belgeli bir sorunu** var; `/checkup/` ile en hızlı dönüşür. Sayfa: `/blog/haritada-gorunmuyor/` (79 gösterim sıra 8,4 ama 0 tık), `/blog/yerel-seo-nedir/`, `/seo-hizmeti/`.
 
