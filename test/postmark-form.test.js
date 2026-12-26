@@ -150,9 +150,8 @@ test("the footer carries the owner's profiles as labelled icons", async () => {
     assert.ok(html.includes(`href="${s.href}"`), `footer links ${s.label}`);
     assert.ok(html.includes(`aria-label="${s.label}"`), `${s.label} icon is labelled for screen readers`);
   }
-  assert.doesNotMatch(html, /<a class="social-btn"[^>]*fiverr/, "no Fiverr icon in the footer");
-  // The identity profiles feed the JSON-LD, so footer and schema cannot drift. Fiverr is the one exception.
-  for (const href of [...site.sameAs, ...site.ownerSameAs].filter((u) => !u.includes("fiverr.com"))) {
+  // The identity profiles feed the JSON-LD, so footer and schema cannot drift.
+  for (const href of [...site.sameAs, ...site.ownerSameAs]) {
     assert.ok(socials.some((s) => s.href === href), `footer shows the configured profile ${href}`);
   }
 });

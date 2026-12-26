@@ -144,7 +144,6 @@ export const footerLinks = [
 // Profile links shown as icons in the footer. Kept in one place so the footer
 // and the JSON-LD sameAs stay in step. Only profiles the owner actually owns
 // belong here: a link to someone else's work under our name misleads visitors.
-// Fiverr is left out on purpose; it stays on the about page and in the Person sameAs.
 export const socials = [
   { href: "https://www.linkedin.com/in/aliulu777/", label: "LinkedIn", icon: "linkedin" },
   { href: "https://github.com/ali-ulu", label: "GitHub", icon: "github" },

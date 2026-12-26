@@ -468,7 +468,7 @@ const aboutBody = () => `<section class="s">
     </table></div>
     <p>Site çerçevesiz HTML olarak üretilir: ana sayfa tek bir CSS ve tek bir JS dosyası yükler, harici yazı tipi isteği yoktur. Ölçüm aracı <a href="/checkup/">checkup</a> sayfasında herkese açıktır; kendi sitenizi aynı ölçütlerle test edebilirsiniz.</p>
     <h2>İletişim</h2>
-    <p>Bir sorunuz varsa <a href="mailto:${site.email}">${site.email}</a> adresine yazın, <a href="${site.whatsapp}" rel="noopener">WhatsApp'tan</a> yazın ya da <a href="/iletisim/">iletişim sayfasındaki formu</a> doldurun. Profiller: ${profileLink("linkedin.com", "LinkedIn")}, ${profileLink("github.com", "GitHub")}, ${profileLink("fiverr.com", "Fiverr")}.</p>
+    <p>Bir sorunuz varsa <a href="mailto:${site.email}">${site.email}</a> adresine yazın, <a href="${site.whatsapp}" rel="noopener">WhatsApp'tan</a> yazın ya da <a href="/iletisim/">iletişim sayfasındaki formu</a> doldurun. Profiller: ${profileLink("linkedin.com", "LinkedIn")}, ${profileLink("github.com", "GitHub")}.</p>
   </div>
 </section>`;
 

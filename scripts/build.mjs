@@ -307,7 +307,6 @@ ${feedItems}
   const profiles = [
     ["LinkedIn", allProfiles.find((u) => u.includes("linkedin.com"))],
     ["GitHub", allProfiles.find((u) => u.includes("github.com"))],
-    ["Fiverr", allProfiles.find((u) => u.includes("fiverr.com"))],
     ["Instagram", allProfiles.find((u) => u.includes("instagram.com"))],
   ].filter(([, href]) => href);
 
