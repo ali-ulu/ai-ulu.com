@@ -327,7 +327,7 @@ ${feedItems}
 - [Ücretsiz test](${site.url}/checkup/): bir sitenin arama motorları ve yapay zekâ asistanları için hazırlığını ölçen ücretsiz araç; GEO ve teknik maddeler, kayıt gerekmez
 - [Web sitesi fiyatları](${site.url}/web-sitesi-fiyatlari/): tanıtım sitesi ${site.priceFrom}, kurumsal site ${site.corporatePriceFrom}, e-ticaret sitesi ${site.ecommercePriceFrom}; piyasa aralıkları ve yıllık giderler
 - [Teklif sihirbazı](${site.url}/teklif-hesapla/): kapsamı adım adım seçip yazılı teklif isteyin; kesin fiyat görüşmeden sonra teklifte netleşir
-- [Afyon web tasarım](${site.url}/afyon-web-tasarim/): Afyonkarahisar'da yüz yüze görüşmeyle web sitesi
+- [Afyon web tasarım](${site.url}/afyon-web-tasarim/): Afyonkarahisar'daki işletmeler için web sitesi
 - [Online web tasarım](${site.url}/online-web-tasarim/): İstanbul, Ankara, İzmir, Bursa, Antalya ve diğer şehirlere uzaktan web sitesi
 - [İstanbul web tasarım](${site.url}/istanbul-web-tasarim/): ilçe bazlı hizmet işletmeleri ve e-ticaret için online web sitesi
 - [Ankara web tasarım](${site.url}/ankara-web-tasarim/): avukat, danışman, klinik ve tedarikçiler için online web sitesi
