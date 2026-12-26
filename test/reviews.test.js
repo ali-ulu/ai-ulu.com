@@ -15,6 +15,9 @@ test("an empty review list ships no rating and no reviews page", () => {
   assert.doesNotMatch(home, /"@type":"Review"/, "no review nodes");
   assert.ok(!pages.some((p) => p.path === "/yorumlar/"), "an empty reviews page must not be generated");
   assert.equal(reviewsPage(), null, "the factory returns null when there is nothing to show");
+  for (const page of pages) {
+    assert.doesNotMatch(renderPage(page), /href="\/yorumlar\/"/, `${page.path} links to the reviews page that is not built`);
+  }
 });
 
 test("the average is computed from the reviews, never typed in", () => {
