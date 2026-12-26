@@ -12,7 +12,7 @@ import { escapeHtml } from "./lib/html.mjs";
 import { trDate } from "./lib/date.mjs";
 import { faq, homeFaq, bigCities, moreCities, projectTypes, budgets } from "./content/site-content.mjs";
 import { servicePages } from "./content/services.mjs";
-import { blocks, included, priceTable, pricingFaq, separate, sources } from "./content/pricing.mjs";
+import { blocks, included, priceTable, packageTable, pricingFaq, separate, sources } from "./content/pricing.mjs";
 import { blogCategories } from "./content/blog-categories.mjs";
 import { quoteWizardBody, quoteWizardLd } from "./components/quote-wizard.mjs";
 import { enHomeBody, enServicesBody, enAboutBody, enWorkBody } from "./components/en.mjs";
@@ -640,10 +640,9 @@ const checkupBody = () => `<section class="s ck">
 </section>
 ${checkupExplain()}`;
 
-// The one city where meetings can be face to face. Everywhere else is online,
-// so only Afyon gets a local page; a page per city would be a doorway page.
+// The studio's home city. No in-person meeting promise here without the owner's word.
 const afyonFaq = [
-  { q: "Afyon'da web sitesi kaç para?", a: "Tanıtım sitesi fiyatları 5.000 ₺'den başlar. Sayfa sayısı, içerik ve fotoğraf ihtiyacı, ürün kataloğu, dil seçenekleri ve özel işlevler toplam fiyatı belirler. Kapsam netleşince yazılı teklif sunulur." },
+  { q: "Afyon'da web sitesi kaç para?", a: "Tanıtım sitesi 5.000 ₺'den, 5-8 sayfalık kurumsal site 15.000 ₺'den, e-ticaret sitesi 30.000 ₺'den başlar; KDV hariç. Sayfa sayısı, ürün kataloğu, ikinci dil ve özel işlevler toplamı değiştirir. Kesin tutar yazılı teklifte yer alır." },
   { q: "Afyon'daki işletmem için nasıl bir site gerekir?", a: "Amaç müşterinin sizi aramasıysa hizmet ve iletişim sayfaları; ürünleri karşılaştırıp teklif alması gerekiyorsa katalog ve teklif formu; doğrudan sipariş vermesi gerekiyorsa e-ticaret altyapısı gerekir. Önce satış sürecini netleştirir, sonra doğru kapsamı seçeriz." },
   { q: "Mermer, gıda ve üretim firmalarına katalog sitesi yapıyor musunuz?", a: "Evet. Ürünleri kategori, ölçü, teknik özellik ve fotoğraflarla sunan; alıcının ürün veya proje için teklif isteyebildiği katalog siteleri hazırlanabilir. Ürün sayısı, varyantlar ve dil ihtiyacı teklife dâhil edilir." },
   { q: "Otel, termal tesis ve turizm işletmeleri için ne yapılabilir?", a: "Oda ve hizmetleri tanıtan, konum ve iletişim bilgilerini görünür kılan; rezervasyon veya WhatsApp talebini kolaylaştıran siteler yapılabilir. Online ödeme ya da kanal yönetimi gerekiyorsa ayrıca kapsamlandırılır." },
@@ -651,7 +650,7 @@ const afyonFaq = [
   { q: "Mevcut web sitemi yenileyebilir misiniz?", a: "Evet. Önce mevcut sayfaları, mobil kullanımı, açılış hızını, Google görünürlüğünü ve iletişim akışını incelerim. İşe yarayan içerik ve URL'leri koruyarak yenileme kapsamını belirleriz." },
   { q: "Site ve alan adı kimin adına olur?", a: "Alan adı ve gerekli hesaplar sizin adınıza açılır. Ödeme tamamlandığında üzerinde anlaşılan tasarım, kod ve içerik teslim edilir. Sürekli bakım veya üçüncü taraf abonelikleri varsa teklif içinde ayrıca belirtilir." },
   { q: "Afyon dışındaki ilçelerden veya şehirlerden çalışabilir miyiz?", a: "Evet. Sandıklı, Bolvadin, Dinar, Emirdağ, Sinanpaşa, Çay, İscehisar ve Sultandağı dâhil Afyonkarahisar'ın tüm ilçelerindeki işletmelerle telefon veya görüntülü görüşmeyle çalışabiliriz. Diğer şehirlerde de süreç online yürür." },
-  { q: "Afyonkarahisar'da yüz yüze görüşme yapıyor musunuz?", a: "Evet. Afyonkarahisar merkezdeki işletmelerle yüz yüze görüşme yapabiliriz; ilçelerde ve diğer şehirlerde süreç telefon veya görüntülü görüşmeyle ilerler. İlk görüşme ücretsizdir." },
+  { q: "Teklif için ne hazırlamalıyım?", a: "Faaliyet alanınızı, varsa mevcut sitenizin adresini ve müşterinin sizden ne istemesini beklediğinizi yazmanız yeter. İlk görüşme ücretsizdir, yazılı teklif 24 saat içinde gelir." },
 ];
 
 const afyonServiceLd = () => ({
@@ -669,21 +668,35 @@ const afyonServiceLd = () => ({
 const afyonBody = () => `<section class="s">
   <span class="eyebrow">Afyonkarahisar · Web tasarım</span>
   <h1>Afyon web tasarım: işletmenize müşteri kazandıran web sitesi</h1>
-  <p class="lead">Afyonkarahisar'daki işletmeniz için hizmetinizi anlatan, güven oluşturan ve ziyaretçiyi arama, WhatsApp veya teklif talebine yönlendiren web sitesi hazırlıyorum. Tasarım, kod ve içerik tek elden ilerler.</p>
-  <p class="answer"><strong>Kısa cevap:</strong> Afyonkarahisar'da tanıtım sitesi ${site.priceFrom} başlar ve en fazla 3 günde yayına girer; tasarım, kod ve metin tek elden çıkar, yayın sonrası iletişim aynı kişide kalır. Fiyata KDV dâhil değildir.</p>
+  <p class="lead">Mermerci için katalog, termal otel için rezervasyon talebi, sucukçu için sipariş yolu: Afyonkarahisar'daki işinize göre web sitesi hazırlıyorum. Tasarım, kod ve metin tek elden çıkar.</p>
+  <p class="answer"><strong>Kısa cevap:</strong> Afyonkarahisar'da tanıtım sitesi ${site.priceFrom} başlar ve en fazla 3 günde yayına girer. 5-8 sayfalık kurumsal site ${site.corporatePriceFrom}, e-ticaret sitesi ${site.ecommercePriceFrom} başlar. Alan adı ve kod sizin adınıza olur. Fiyata KDV dâhil değildir.</p>
   <p><a class="btn" href="${waLink("Merhaba, Afyonkarahisar'daki işletmem için web sitesi teklifi almak istiyorum. İşletmemin faaliyet alanı: ____. İhtiyacım: ____. Mevcut web sitem: ____.")}" rel="noopener">Web sitesi için teklif isteyin <span class="dot" aria-hidden="true"></span></a> <a class="btn ghost" href="/checkup/">Mevcut sitenizi ücretsiz test edin</a></p>
-  <div class="prose">
-    <h2>Afyon'daki işletmeler için hangi web sitesi?</h2>
-    <p>Her işletmenin müşterisi aynı şeyi aramaz. Bu nedenle tasarıma başlamadan önce müşterinin sizi nasıl bulduğunu, hangi bilgiyi görmek istediğini ve nasıl iletişime geçtiğini belirleriz.</p>
+  <div class="prose bl-post">
+    <h2>Afyonkarahisar web sitesi fiyatları</h2>
+    ${block({ table: priceTable })}
+    <p>Fiyatlara KDV dâhil değildir. Kesin tutar, ihtiyaç görüşmesinden sonra 24 saat içinde gelen yazılı teklifte yer alır.</p>
+    <h3>Fiyatı ne belirler?</h3>
     <ul>
-      <li><strong>Mermer, doğal taş ve üretim:</strong> İscehisar ve Afyonkarahisar merkezdeki üreticiler için ürün ve uygulama fotoğrafları, ebat veya teknik özellikler, üretim kapasitesi ve alıcıların proje bazlı teklif isteyebileceği katalog yapısı. Mermer sektörü için hazırladığımız ayrı sayfa <a href="/mermer-web-tasarim/">burada</a>.</li>
-      <li><strong>Gıda, tarım ve hayvancılık:</strong> sucuk, kaymak, lokum gibi yöresel ürünler ve tarım ürünleri için ürün grupları, üretim ve kalite bilgileri, dağıtım bölgeleri, bayi veya toptan alıcı iletişim formu.</li>
-      <li><strong>Termal turizm, otel ve konaklama:</strong> Sandıklı, Gazlıgöl ve çevresindeki termal tesisler ile oteller için oda ve tesis bilgileri, konum, hizmetler, fotoğraflar ve rezervasyon talebine giden açık bir yol.</li>
-      <li><strong>Mağaza ve yerel hizmet işletmeleri:</strong> hizmet listesi, çalışma saatleri, konum, sık sorulan sorular ve tek dokunuşla arama veya WhatsApp.</li>
-      <li><strong>Profesyonel hizmetler:</strong> uzmanlık alanları, çalışma süreci, güven veren açıklamalar ve nitelikli başvuru formu.</li>
+      <li><strong>Sayfa ve içerik:</strong> sayfa sayısı, metin ve fotoğraf hazırlığı.</li>
+      <li><strong>Katalog ve dil:</strong> ürün kataloğunun büyüklüğü ve çoklu dil.</li>
+      <li><strong>İşlevler:</strong> rezervasyon veya teklif akışı ve dış sistem bağlantıları.</li>
+      <li><strong>Ayrıca ödenebilecekler:</strong> alan adı, e-posta ve bakım. Bunlar teklifte ayrı satırda yazar.</li>
     </ul>
+    <p>Paketlerin farkı, piyasa aralıkları ve yıllık yenileme örnekleri <a href="/web-sitesi-fiyatlari/">web sitesi fiyatları</a> sayfasında. Kapsamı etkileyen kalemleri <a href="/blog/web-sitesi-fiyatini-ne-belirler/">web sitesi fiyatını ne belirler?</a> yazısında anlattım.</p>
+    <h2>Afyon'daki işletmeler için hangi web sitesi?</h2>
+    <p>Mermer alıcısı ebat ve kalınlık sorar, termal otel arayan aile oda fotoğrafına bakar. İkisine aynı site olmaz.</p>
+    <h3>Mermer, doğal taş ve üretim</h3>
+    <p>İscehisar ve merkezdeki üreticide site bir katalogdur. Alıcı taşın cinsini, plaka mı ebatlı mı olduğunu, kalınlığını ve yüzey işlemini görmek ister; sonra metrajı ve teslim yerini yazıp teklif bekler. İhracat yapıyorsanız İngilizce sayfa da gerekir. Ayrıntısı <a href="/mermer-web-tasarim/">mermer web tasarım</a> sayfasında.</p>
+    <p><a href="https://mermer.ai-ulu.com" rel="noopener"><img src="/img/mermer-demo.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Mermer ihracatçısı için konsept site: dilimlenen mermer bloğu, kalınlık ve yüzey seçenekleri"></a></p>
+    <p>Yukarıdaki site bu iş için hazırladığım çalışan bir konsept: ziyaretçi bloğu dilimler, konteyner hesabını görür, teklifi WhatsApp'tan ister. Sinada kurgusal bir marka, müşteri işi değil. <a href="https://mermer.ai-ulu.com" rel="noopener">Konsept siteyi açın</a>.</p>
+    <h3>Gıda, tarım ve hayvancılık</h3>
+    <p>Sucuk, kaymak ya da lokum satan işletmenin iki ayrı müşterisi var. Evine sipariş veren kişi gramajı, fiyatı ve kargoyu sorar; onun için <a href="/e-ticaret-sitesi/">e-ticaret sitesi</a> gerekir. Bayi ve toptancı ise koli içi adet, raf ömrü ve sevkiyat bölgesine bakar, ona teklif formu yeter. Soğuk zincir isteyen üründe kargo koşulunu sepetten önce yazmak gerekir.</p>
+    <h3>Termal turizm, otel ve konaklama</h3>
+    <p>Gazlıgöl ve Sandıklı'daki termal tesiste ilk sorular bellidir: havuz aileye özel mi, odada termal su var mı, fiyata yemek dâhil mi? Cevaplar oda sayfasında, fotoğrafın yanında durmalı. Rezervasyon talebi de tarih ve kişi sayısı hazır yazılmış bir WhatsApp mesajıyla gelebilir.</p>
+    <h3>Mağaza, usta ve klinikler</h3>
+    <p>Telefondan arayan müşteri uzun metin okumaz. Hizmet listesi, çalışma saati, konum ve tek dokunuşla arama yeter; tek sayfalık tanıtım sitesi bu iş içindir. Muayenehane açıyorsanız yazılabilecekler yönetmelikle sınırlı, onu <a href="/doktor-web-sitesi/">doktor web sitesi</a> sayfasında topladım.</p>
     <h2>Afyonkarahisar merkez ve ilçelerde web tasarım</h2>
-    <p>Afyonkarahisar merkezde yüz yüze görüşerek çalışıyorum. Sandıklı, Bolvadin, Dinar, Emirdağ, Sinanpaşa, Çay, İscehisar ve Sultandağı'ndaki işletmelerle telefon veya görüntülü görüşmeyle aynı süreç yürür: ihtiyaç görüşmesi, yazılı teklif, canlı önizleme ve yayın sonrası destek. Yerel işletmeler için Google İşletme Profili bilgilerinin siteyle tutarlı olması, hizmet metninde ilçe ve hizmet adının açıkça geçmesi, telefon ve WhatsApp'ın tek dokunuşta ulaşılabilir olması özellikle önemlidir.</p>
+    <p>Stüdyo Afyonkarahisar merkezli. Sandıklı, Bolvadin, Dinar, Emirdağ, Sinanpaşa, Çay, İscehisar ve Sultandağı'ndaki işletmelerle de aynı süreç yürür: telefonla ya da görüntülü görüşme, yazılı teklif, canlı önizleme, yayın. İlçedeyseniz fiyat değişmez.</p>
     <h2>Afyon web tasarım hizmetine neler dâhil?</h2>
     <ul>
       <li><strong>Mobil öncelikli özgün tasarım:</strong> şablon kopyası değil, işletmenizin hizmetlerine ve müşteri kitlesine göre sayfa düzeni.</li>
@@ -692,26 +705,15 @@ const afyonBody = () => `<section class="s">
       <li><strong>Talep toplama:</strong> WhatsApp, tıklanabilir telefon, teklif formu ve gerekiyorsa ürün kataloğu veya rezervasyon akışı.</li>
       <li><strong>Yayın ve teslim:</strong> alan adı ve hesaplar sizin adınıza açılır; tanıtım sitesi en fazla 3 günde yayına girer.</li>
     </ul>
-    <p>Paketlerin kapsamını ve başlangıç fiyatlarını <a href="/#paketler">ana sayfadaki paketler</a> bölümünde görebilir, işletmenize hangi kapsamın uyduğunu görüşmede netleştirebiliriz.</p>
-    <h2>Site ziyaretçisini nasıl talebe dönüştürür?</h2>
-    <p>Ziyaretçi ilk ekranda ne sunduğunuzu anlamalı; ürün veya hizmet ayrıntılarına ulaşmalı; fiyat, randevu ya da teklif için ne yapacağını görmeli.</p>
-    <ul>
-      <li>Her hizmet veya ürün grubu için anlaşılır başlık ve açıklama.</li>
-      <li>Telefon ekranında kolay kullanılan arama, WhatsApp ve teklif bağlantıları.</li>
-      <li>İşletmenin gerçek adres, telefon, çalışma saati ve hizmet alanıyla tutarlı iletişim bilgileri.</li>
-      <li>Formlarda yalnızca teklif hazırlamak için gereken sorular; örneğin ürün grubu, adet, ölçü veya talep edilen hizmet.</li>
-    </ul>
-    <h2>Afyonkarahisar web sitesi fiyatları</h2>
-    <p><strong>Kısa cevap:</strong> tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar. Kesin tutar, ihtiyaç görüşmesinden sonra yazılı teklifte yer alır.</p>
-    <h3>Fiyatı ne belirler?</h3>
-    <ul>
-      <li><strong>Sayfa ve içerik:</strong> sayfa sayısı, metin ve fotoğraf hazırlığı.</li>
-      <li><strong>Katalog ve dil:</strong> ürün kataloğunun büyüklüğü ve çoklu dil.</li>
-      <li><strong>İşlevler:</strong> rezervasyon veya teklif akışı ve dış sistem entegrasyonları.</li>
-      <li><strong>Ayrıca ödenebilecekler:</strong> alan adı, e-posta, bakım ve üçüncü taraf abonelikleri; varsa teklifte ayrı kalem olarak belirtilir.</li>
-    </ul>
-    <p>Piyasa aralıklarını <a href="/web-sitesi-fiyatlari/">web sitesi fiyatları</a> sayfasında, kapsamı etkileyen kalemleri <a href="/blog/web-sitesi-fiyatini-ne-belirler/">web sitesi fiyatını ne belirler?</a> yazısında anlattım.</p>
-    <p>İlk kez web sitesi yaptırıyorsanız, hazırlık ve teklifleri karşılaştırma adımlarını <a href="/blog/web-sitesi-yaptirmak-istiyorum/">web sitesi yaptırma rehberinde</a> anlattım.</p>
+    <h2>Afyon'da web tasarımcı seçerken ne sormalı?</h2>
+    <ol>
+      <li>Alan adı kimin adına kaydedilecek?</li>
+      <li>İlk yıl ve ikinci yıl toplam ne ödeyeceğim?</li>
+      <li>Metni kim yazacak, fotoğrafı kim çekecek?</li>
+      <li>Site telefonda kaç saniyede açılıyor?</li>
+      <li>Çalışmayı bırakırsak siteyi alıp gidebilir miyim?</li>
+    </ol>
+    <p>Beş cevabı da yazılı isteyin, benden de. İlk kez yaptırıyorsanız teklifleri karşılaştırma adımları <a href="/blog/web-sitesi-yaptirmak-istiyorum/">web sitesi yaptırma rehberinde</a>.</p>
     <h2>Google'da yerel görünürlük</h2>
     <p>Afyon'da web tasarım aramalarında görünmek yalnızca sayfada şehir adının geçmesine bağlı değildir. Sayfanın gerçek hizmeti açıklaması, teknik olarak taranabilir olması, işletme iletişim bilgilerinin tutarlı olması ve Google İşletme Profili'nin doğru yönetilmesi gerekir. Yerel SEO çalışmasının kapsamını <a href="/seo-hizmeti/">SEO hizmeti</a> sayfasında, temel adımları <a href="/blog/yerel-seo-nedir/">yerel SEO rehberinde</a> bulabilirsiniz. Hiçbir çalışma belirli bir sıralama garantisi vermez.</p>
     <h2>Çalışma süreci ve teslim</h2>
@@ -722,7 +724,7 @@ const afyonBody = () => `<section class="s">
       <li><strong>Test ve yayın:</strong> formlar, bağlantılar ve farklı ekranlar kontrol edilir. Alan adı ve hesaplar sizin adınıza olur.</li>
     </ol>
     <h2>Örnek tasarımlar</h2>
-    <p>Butik konaklama, tatil köyü, restoran, kafe ve diş kliniği gibi sektörler için <a href="/sablonlar/">örnek tasarımlara</a> bakabilirsiniz. Bunlar tarz örneğidir, müşteri işi değildir; siteniz kendi içeriğinize göre tasarlanır.</p>
+    <p>Mermer konseptinin yanında butik konaklama, tatil köyü, restoran, kafe ve diş kliniği için <a href="/sablonlar/">örnek tasarımlara</a> bakabilirsiniz. Bunlar tarz örneğidir, müşteri işi değildir; siteniz kendi içeriğinize göre tasarlanır.</p>
     <h2>İhtiyacınıza göre doğru hizmet</h2>
     <ul>
       <li><strong>Kurumsal tanıtım ve hizmet sayfaları:</strong> <a href="/kurumsal-web-tasarim/">kurumsal web tasarım</a>.</li>
@@ -1715,7 +1717,7 @@ const pricingLd = () => ({
     offerFrom("E-ticaret sitesi", site.ecommercePriceFromAmount),
   ],
 });
-const pricingUpdated = "2026-12-24";
+const pricingUpdated = "2026-12-26";
 const pricingCta = () => `<p class="bl-cta"><a class="btn" href="${waLink("Merhaba, web sitesi fiyatı almak istiyorum. İşim: ____. Mevcut sitem: ____.")}" rel="noopener">WhatsApp'tan fiyat alın <span class="dot" aria-hidden="true"></span></a> <a class="btn ghost" href="/teklif-hesapla/">Adım adım teklif isteyin</a></p>`;
 const pricingBody = () => `<section class="s">
   <h1>Web sitesi fiyatları</h1>
@@ -1729,6 +1731,8 @@ const pricingBody = () => `<section class="s">
       <div><h3>Fiyata dâhil</h3>${block({ ul: included })}</div>
       <div><h3>Teklifte ayrı yazılır</h3>${block({ ul: separate })}</div>
     </div>
+    <h2>Üç paketin farkı</h2>
+    ${block({ table: packageTable })}
     ${blocks.map(block).join("\n    ")}
     <h2>Sık sorulanlar</h2>
     ${pricingFaq.map((f) => `<h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`).join("\n    ")}
@@ -1993,6 +1997,7 @@ export const pages = [
   {
     path: "/afyon-web-tasarim/",
     file: "afyon-web-tasarim/index.html",
+    styles: ["/blog.css"],
     title: "Afyon web tasarım: web sitesi 5.000 ₺'den",
     description: "Afyon web tasarım: Afyonkarahisar'daki işletmeler için müşteri getiren web sitesi. 5.000 ₺'den başlar, 3 günde yayında; yazılı teklif 24 saatte.",
     jsonLd: [afyonServiceLd(), faqLd(afyonFaq)],

@@ -13,6 +13,19 @@ export const priceTable = {
   ],
 };
 
+// Side by side, only what the site already promises elsewhere; no invented terms.
+export const packageTable = {
+  head: ["Kapsam", "Tanıtım sitesi", "Kurumsal site", "E-ticaret sitesi"],
+  rows: [
+    ["Sayfa", "Tek sayfa", "5-8 sayfa, her hizmete ayrı sayfa", "Ürün, kategori ve bilgi sayfaları"],
+    ["Teslim", "En fazla 3 gün", "Takvim teklifte yazar", "Takvim teklifte yazar"],
+    ["Müşteri nasıl ulaşır?", "Telefon ve WhatsApp", "Telefon, WhatsApp ve kısa iletişim formu", "Sepet ve online ödeme"],
+    ["Metin", "Dâhil", "Metin ihtiyacı teklifte yazar", "Ürün açıklaması ve fotoğrafı ayrı kapsam"],
+    ["Google hazırlığı", "Dâhil", "Dâhil", "Dâhil"],
+    ["Alan adı ve kod", "Sizin adınıza", "Sizin adınıza", "Sizin adınıza"],
+  ],
+};
+
 export const included = [
   "**Size özel tasarım:** telefonda rahat okunan, işletmenize göre çizilmiş sayfa düzeni.",
   "**Metin:** hizmetlerinizi müşterinin anlayacağı dille yazarız, fotoğraflarınızı yerleştiririz.",
@@ -31,14 +44,14 @@ export const separate = [
 
 export const blocks = [
   { p: "Kurumsal sitede her hizmetin kendi sayfası olur; kapsamı [kurumsal web tasarım](/kurumsal-web-tasarim/) sayfasında. [E-ticaret sitesinde](/e-ticaret-sitesi/) bunlara ürün kataloğu, sepet, ödeme ve kargo eklenir. Panel ya da entegrasyon mu gerekiyor? O iş [özel web yazılımı](/ozel-web-yazilimi/) olarak ayrıca fiyatlanır." },
-  { h: "Fiyatı ne artırır, ne düşürür?" },
+  { h: "Web sitesi tasarımı fiyatları neye göre değişir?" },
   {
     ul: [
       "**Artırır:** ek sayfa, ikinci dil, randevu, ödeme, ürün kataloğu, başka bir programla bağlantı.",
       "**Düşürür:** az sayfa, metni ve fotoğrafı sizin hazırlamanız, randevu ve ödemeyi sonraya bırakmak.",
     ],
   },
-  { p: "Şehir bizde fiyatı değiştirmez, ihtiyacı değiştirir. Örnekler: [İstanbul](/istanbul-web-tasarim/), [Ankara](/ankara-web-tasarim/), [İzmir](/izmir-web-tasarim/), [Antalya](/antalya-web-tasarim/), [Bursa](/bursa-web-tasarim/), [Mersin](/mersin-web-tasarim/) ve [Gaziantep](/gaziantep-web-tasarim/)." },
+  { p: "Şehir bizde fiyatı değiştirmez, ihtiyacı değiştirir. Örnekler: [İstanbul](/istanbul-web-tasarim/), [Ankara](/ankara-web-tasarim/), [İzmir](/izmir-web-tasarim/), [Antalya](/antalya-web-tasarim/), [Bursa](/bursa-web-tasarim/), [Mersin](/mersin-web-tasarim/) ve [Gaziantep](/gaziantep-web-tasarim/). İşletmeniz Afyonkarahisar'daysa sektörünüze göre kapsam [Afyon web tasarım](/afyon-web-tasarim/) sayfasında." },
   { h: "Web sitesi yaptırmak kaç TL? Piyasadaki aralıklar" },
   { p: "Aşağıdaki rakamlar bizim değil, piyasanın. 2026'da yayımlanan sektör rehberlerinden derledim ki elinizdeki teklifi kıyaslayabilesiniz. Web site tasarımı fiyatları; sayfa sayısı, hazır tema veya özel tasarım tercihi, içerik ve işlevlere göre değişir. Tek sayfalık tanıtımla e-ticaret sitesi aynı kapsamda değildir." },
   {
@@ -75,7 +88,24 @@ export const blocks = [
       "**Bakım:** güncelleme, yedek ve küçük değişiklikler. Kapsamı [web sitesi bakımı](/web-sitesi-bakim/) sayfasında.",
     ],
   },
-  { h: "Ucuz web sitesi ne zaman pahalıya gelir?" },
+  // Sources, not named on the page (comparative advertising): netawebsite.com/web-sitesi-kurma-fiyatlari,
+  // elmaweb.tr/web-sitesi-fiyatlari, bulutwebsite.com/fiyatlar.html, webtasarimji.com. Read 2026-12-26.
+  { h: "Yıllık yenileme ücreti ne kadar? Piyasadan dört örnek" },
+  { p: "Bunlar bizim fiyatımız değil. Dört web tasarım firmasının kendi fiyat sayfasında yazan tutarlar, 26 Aralık 2026'da baktım; ilk fiyatı düşük bir teklifin ikinci yılda kaça geldiğini görmeniz için." },
+  {
+    table: {
+      numeric: true,
+      head: ["Örnek", "Yıllık yenileme", "İçinde ne var?"],
+      rows: [
+        ["1. firma", "1.750-2.350 ₺", "Alan adı ve barındırma, KDV hariç"],
+        ["2. firma", "1.500-3.000 ₺", "Barındırma; ilk yıl pakete dâhil"],
+        ["3. firma", "2.790 ₺ + KDV", "Hazır site lisansı"],
+        ["4. firma", "3.000-10.000 ₺", "Kurumsal paketten e-ticarete göre artar"],
+      ],
+    },
+  },
+  { p: "Kalemler firmadan firmaya değişir, bu yüzden tutarı tek başına kıyaslamayın. Yenilemeye alan adı, barındırma, e-posta ve destekten hangilerinin girdiğini sorun." },
+  { h: "Ucuz web sitesi tasarımı ne zaman pahalıya gelir?" },
   { p: "Alan adı satıcının adına kayıtlıysa, kod teslim edilmiyorsa ya da ikinci yılın barındırma faturası ilk yılı katlıyorsa... Tek bir soru çoğunu açığa çıkarır: **\"Yarın başka biriyle çalışmak istersem siteyi alıp gidebilir miyim?\"** Cevap net bir \"evet\" değilse teklifi yeniden okuyun." },
   { h: "Teklif gelince sorulacak beş soru" },
   {
@@ -95,6 +125,8 @@ export const pricingFaq = [
   { q: "Kurumsal web sitesi fiyatı ne kadar?", a: `5-8 sayfalık kurumsal site ${site.corporatePriceFrom} başlar. Sayfa sayısı, metin, belgeler ve ikinci dil fiyatı büyütür.` },
   { q: "E-ticaret neden daha pahalı?", a: `E-ticaret sitesi ${site.ecommercePriceFrom} başlar. Tasarımın yanında ürün kataloğu, sepet, ödeme, kargo ve sipariş bildirimi de kurulup test edilir. Ürün sayısı ve entegrasyonlar fiyatı değiştirir.` },
   { q: "İkinci yıl ne öderim?", a: "Alan adı yenilemesini, kullanıyorsanız kurumsal e-posta ve barındırma aboneliğini ödersiniz. Bakım isteğe bağlıdır. Yenilenen giderler teklifte ayrı satırda yazar." },
+  { q: "Alan adı ve kurumsal e-posta fiyata dâhil mi?", a: "Hayır. Alan adı, kurumsal e-posta ve bakım başlangıç fiyatının dışındadır, teklifte ayrı satırda yazar. Alan adı doğrudan sizin adınıza açılır." },
+  { q: "Fiyata SEO dâhil mi?", a: "Sitenin Google hazırlığı dâhildir: hızlı açılan sayfalar, doğru başlıklar ve site haritası. Yayından sonraki düzenli SEO çalışması ayrı bir hizmettir." },
   { q: "Fiyatlara KDV dâhil mi?", a: "Hayır. Bu sayfadaki başlangıç fiyatlarımıza KDV dâhil değildir." },
   { q: "Kesin fiyatı ne zaman öğrenirim?", a: "Ücretsiz görüşmeden sonra 24 saat içinde yazılı teklif gelir. Kapsam, takvim ve ücret kalem kalem yazılıdır." },
 ];

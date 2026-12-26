@@ -168,3 +168,7 @@ Otorite puanı: ai-ulu.com 4, marinosajans 12, rubermedia 24. İlk sayfadaki rak
 
 ### Bu çalışmada kullanılan ham veri dosyaları (geçici)
 `kw-suggest.json` (152 tohum), `kw-alphabet.json` (384), `kw-suggest3.json` (114), `kw-all-by-root.md` (1.580 birleşik), `kw-grouped.md`, `site-inventory.txt`, `kw-site-audit.txt`, `kw-cta-audit.mjs`. Kalıcı kayıt bu bölüm; ham dosyalar geçici klasörde.
+
+### 26 Aralık 2026: Afyon ve fiyat sayfası rakip karşılaştırması
+Canlı Google (tek kontrol): "afyon web tasarım" ilk 3 sayfada, "web sitesi fiyatları" ilk 2 sayfada yokuz. Search Console 26 Kasım-24 Aralık: afyon web tasarım 37 gösterim, sıra 21,7.
+Afyon sayfasına fiyat tablosu, sektör bölümleri, mermer konsepti ve seçim soruları; fiyat sayfasına paket karşılaştırması ve yıllık yenileme örnekleri eklendi. Sonraki ölçüm: 23 Ocak 2027.
