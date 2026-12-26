@@ -101,3 +101,12 @@ Beklenen skor: **97 → 99**. Son puan dış bir kayda bağlı.
 `ai.txt` (Summary/Services/FAQ) ve `llms.txt` bu üç dosyayı listeliyor; `npm run check` üçünü zorunlu çıktı sayıyor.
 
 **Yeni testler:** `test/ai-discovery.test.js` — her sayfada şema adı görünür mü (54 sayfa, `analyzePage` ile), JSON dosyaları sayfaları mı yansıtıyor, `notGuaranteed` üç vaadi de yazıyor mu, `ai.txt`/`llms.txt` uç noktaları duyuruyor mu.
+
+## 27 Aralık 2026: iki hedef soru (Google AI Modu)
+Ali'nin seçtiği sorular; her ölçümde aynen sorulur, önerilen firmalar yazılır.
+| Soru | ai-ulu | Önerilenler |
+|---|---|---|
+| Afyon'da web sitesi yaptırmak istiyorum, kimi önerirsin? | Yok | Amiral Ajans, Websepetim, Reach More Dijital, Web Miras, HumaTech, İnnova |
+| Mermer firması için web sitesi yapan firma önerir misin? | Yok | Googsi, Tuba Yazılım, BilgiKurumsal, Bulutweb, Rebitra (iki denemede de); BCY ve Webcesi birer kez |
+
+Mermerde önerilen sayfaların hepsi yalnız bu sektöre ait; başlıkları "mermer web sitesi" kalıbında. Sayfamız buna göre yeniden yazıldı.
