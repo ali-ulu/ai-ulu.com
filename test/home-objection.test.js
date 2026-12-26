@@ -26,21 +26,20 @@ test("the packages section links to the price explainer", async () => {
   const home = await read("dist/index.html");
   assert.match(
     home,
-    /href="\/blog\/web-sitesi-fiyatini-ne-belirler\/"/,
-    "packages link to the pricing post",
+    /id="paketler"[\s\S]*?href="\/web-sitesi-fiyatlari\/"/,
+    "packages link to the price page",
   );
 });
 
-test("the packages lead shows the configured starting price, or the honest fallback", async () => {
+test("the packages section prices every site type and links every service", async () => {
   const { site } = await import("../src/site/config.mjs");
   const { escapeHtml } = await import("../src/site/lib/html.mjs");
   const home = await read("dist/index.html");
-  const lead = home.match(/id="paketler"[\s\S]*?<div class="grid g3"/)?.[0] ?? "";
-  if (site.priceFrom) {
-    assert.ok(lead.includes(escapeHtml(site.priceFrom)), `the anchor "${site.priceFrom}" shows`);
-    assert.doesNotMatch(lead, /Fiyat listesi yok/, "the fallback is gone once a price exists");
-  } else {
-    assert.match(lead, /Fiyat listesi yok/, "the honest fallback shows");
-    assert.doesNotMatch(lead, /₺/, "no currency symbol appears without a real number");
+  const section = home.match(/id="paketler"[\s\S]*?<\/section>/)?.[0] ?? "";
+  for (const price of [site.priceFrom, site.corporatePriceFrom, site.ecommercePriceFrom, site.geoPriceFrom]) {
+    assert.ok(section.includes(escapeHtml(price)), price);
+  }
+  for (const path of ["kurumsal-web-tasarim", "e-ticaret-sitesi", "seo-hizmeti", "geo-hizmeti", "web-sitesi-bakim", "ozel-web-yazilimi"]) {
+    assert.ok(section.includes(`href="/${path}/"`), path);
   }
 });
