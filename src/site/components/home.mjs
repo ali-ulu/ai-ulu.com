@@ -43,7 +43,7 @@ const hero = `<section class="hero" id="c0" data-enter aria-labelledby="hero-tit
       <div class="cta">
         <a class="btn" href="${waTalk}" rel="noopener">Ücretsiz 30 dakikalık görüşme <span class="dot" aria-hidden="true"></span></a>
         <a class="btn ghost" href="/teklif-hesapla/">6 adımda teklifini oluştur</a>
-        <a class="link" href="/checkup/">Siteniz bulunuyor mu? Ücretsiz test</a>
+        <a class="link" href="/web-sitesi-fiyatlari/">Fiyatları ve kapsamı görün</a>
       </div>
       <p class="hero-brand">Lara, Ali Ulu'nun bağımsız web tasarım stüdyosu.</p>
     </div>

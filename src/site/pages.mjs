@@ -467,7 +467,7 @@ const aboutBody = () => `<section class="s">
         <tr><th scope="row">Otomatik test</th><td>${proof.tests} birim testi + tarayıcı testleri</td><td><code>npm test</code> ve <code>npm run test:e2e</code></td></tr>
       </tbody>
     </table></div>
-    <p>Site çerçevesiz HTML olarak üretilir: ana sayfa tek bir CSS ve tek bir JS dosyası yükler, harici yazı tipi isteği yoktur. Ölçüm aracı <a href="/checkup/">checkup</a> sayfasında herkese açıktır; kendi sitenizi aynı ölçütlerle test edebilirsiniz.</p>
+    <p>Site çerçevesiz HTML olarak üretilir: ana sayfa tek bir CSS ve tek bir JS dosyası yükler, harici yazı tipi isteği yoktur.</p>
     <h2>İletişim</h2>
     <p>Bir sorunuz varsa <a href="mailto:${site.email}">${site.email}</a> adresine yazın, <a href="${site.whatsapp}" rel="noopener">WhatsApp'tan</a> yazın ya da <a href="/iletisim/">iletişim sayfasındaki formu</a> doldurun. Profiller: ${profileLink("linkedin.com", "LinkedIn")}, ${profileLink("github.com", "GitHub")}.</p>
   </div>
@@ -479,7 +479,7 @@ const privacyBody = () => `<section class="s">
   <div class="prose">
     <p>Bu sayfa, ${site.name} üzerinden ilettiğiniz bilgilerin nasıl işlendiğini açıklar.</p>
     <h2>Hangi verileri topluyoruz?</h2>
-    <p>İletişim formunda veya teklif sihirbazında gönderdiğiniz ad, e-posta/telefon, hizmet ve kapsam seçimleri, bütçe, proje açıklaması, varsa site adresi, Checkup özeti ve kampanya kaynak (UTM) bilgileri toplanır. Kötüye kullanımı önlemek için gönderimin IP adresi ve tarayıcı bilgisi de kaydedilir.</p>
+    <p>İletişim formunda veya teklif sihirbazında gönderdiğiniz ad, e-posta/telefon, hizmet ve kapsam seçimleri, bütçe, proje açıklaması, varsa site adresi ve kampanya kaynak (UTM) bilgileri toplanır. Kötüye kullanımı önlemek için gönderimin IP adresi ve tarayıcı bilgisi de kaydedilir.</p>
     <h2>Ne için kullanıyoruz?</h2>
     <p>Bu bilgiler yalnızca size dönüş yapmak ve teklif hazırlamak için kullanılır. Reklam amacıyla üçüncü taraflarla paylaşılmaz.</p>
     <h2>Nasıl saklanıyor?</h2>
@@ -536,110 +536,6 @@ const notFoundBody = () => `<section class="s nf">
   </div>
 </section>`;
 
-// Static explanation of the tool. The checker needs JavaScript; a crawler and a
-// first-time visitor do not, so the method lives in plain HTML below the form.
-const checkupExplain = () => `<section class="s">
-  <span class="eyebrow">Yöntem</span>
-  <h2>Bu test <em>ne ölçüyor?</em></h2>
-  <div class="prose">
-    <p>Test, sitenizi bir ziyaretçinin ve bir yapay zekâ asistanının gördüğü gibi okur. Sonuç, sitenin açılıp açılmadığını, içeriğin sunucudan gelip gelmediğini ve makinelerin siteyi anlayıp anlamadığını gösteren bir kontrol listesidir.</p>
-    <h2>Neye bakıyoruz?</h2>
-    <p><strong>Erişim.</strong> Sitenin https ile açılması, eski http adreslerinin güvenli adrese yönlenmesi, sunucunun ilk yanıtı ne kadar hızlı verdiği, sayfanın noindex ile gizlenip gizlenmediği ve telefonda doğru genişlikte çizilip çizilmediği.</p>
-    <p><strong>Yapay zekâ erişimi.</strong> robots.txt dosyasının GPTBot, OAI-SearchBot, ClaudeBot ve PerplexityBot gibi tarayıcılara izin verip vermediği; güvenlik duvarının bu tarayıcıları engelleyip engellemediği ve sitenin bir llms.txt özeti yayınlayıp yayınlamadığı.</p>
-    <p><strong>Okunabilirlik.</strong> Sayfa içeriğinin JavaScript çalışmadan gelip gelmediği, başlık ve açıklama etiketleri, tek bir ana başlık (H1) ve görsellerin alt metinleri. İçerik sonradan JavaScript ile çiziliyorsa Google ve asistanlar sayfayı neredeyse boş görür.</p>
-    <p><strong>Yapılandırılmış veri.</strong> İşletme bilgisini taşıyan JSON-LD, site haritası, paylaşım kartı (Open Graph) ve asıl adres (canonical) etiketi. Bunlar, sitenin ne olduğunu ve hangi sayfanın asıl sayfa olduğunu makineye söyler.</p>
-    <p><strong>Dönüşüm.</strong> Telefondan tek dokunuşla arama (tel:), WhatsApp bağlantısı ve çalışan bir iletişim formu. Ziyaretçi aklındayken size ulaşabiliyor mu?</p>
-    <p><strong>GEO skoru.</strong> Aynı sayfayı GeoReady tarzı beş kategoriyle ayrıca puanlıyoruz: yapılandırılmış veri, içerik kalitesi, teknik SEO, yapay zekâ erişimi ve marka/varlık. Organization, Service, FAQPage ve BreadcrumbList; görünür yazar/tarih; llms.txt, ai.txt ve RSS; GPTBot, ClaudeBot ve PerplexityBot erişimi. Bu skor ana sayfa üzerinden hesaplanır. Tam raporda iç sayfalar da taranır.</p>
-    <h2>Puan nasıl okunur?</h2>
-    <p>Her kontrolün bir ağırlığı vardır; puan, ölçülebilen kontrollerin toplamına göre hesaplanır. Ölçülemeyen bir kontrol sıfır puan alır ama toplamdan düşülmez; böylece "100", her şeyin gerçekten doğrulandığını gösterir. 90 ve üzeri A, 80-89 B, 70-79 C, 60-69 D, 50-59 E, altı F. Düşük puan, sırayla düzeltilecek maddeler listesidir.</p>
-    <h2>Neyi ölçmüyor?</h2>
-    <p>Google Haritalar puanınızı, ChatGPT'de adınızın geçip geçmediğini, rakiplerinizin durumunu ve WhatsApp'a ne kadar hızlı cevap verdiğinizi otomatik olarak ölçmez. Bunlar için tam raporu elle hazırlıyorum. Ayrıca güvenlik duvarı isteğimizi reddederse test "site ölü" demez; "ölçülemedi" der. Google'daki sıranızı ve sitenize verilen bağlantıları (backlink) da ölçmez.</p>
-    <h2>SEO analizi nasıl yapılır?</h2>
-    <p>Bir site SEO analizi üç soruya sırayla cevap arar. Bu araç ilkini ölçer, diğer ikisi için nereye bakacağınızı aşağıda yazdım.</p>
-    <ol>
-      <li><strong>Google siteyi okuyabiliyor mu?</strong> Erişim, başlıklar, site haritası, mobil görünüm ve yapılandırılmış veri. Yukarıdaki kutuya adresinizi yazmanız yeterli.</li>
-      <li><strong>Hangi aramalarda çıkıyorsunuz?</strong> Bunun cevabı <a href="https://search.google.com/search-console/about" rel="noopener" target="_blank">Google Search Console</a>'da. Ücretsizdir; sitenizin hangi kelimede, ortalama kaçıncı sırada göründüğünü Google'ın kendi verisiyle gösterir.</li>
-      <li><strong>Sayfa aranan şeye cevap veriyor mu?</strong> Kelimeyi Google'a yazın, ilk beş sonucu açın. Onların cevapladığı ama sizin sayfanızda bulunmayan soruları not edin.</li>
-    </ol>
-    <h2>Analizden sonra ne düzeltilmeli?</h2>
-    <p>Önce siteyi görünmez yapan hatalar: noindex etiketi, açılmayan sayfa, robots.txt engeli. Sonra başlık ve açıklamalar. Ardından eksik içerik. Hepsini aynı gün yapmaya çalışmayın, en üstteki maddeden başlayın. Site var ama arayan yoksa <a href="/blog/web-sitem-var-musteri-gelmiyor/">olası nedenleri bu yazıda</a> topladım. Düzeltmeyi bize bırakmak isterseniz kapsam <a href="/seo-hizmeti/">SEO hizmeti</a> sayfasında.</p>
-    <h2>Sık sorulanlar</h2>
-    <p><strong>SEO analizi ücretsiz mi?</strong> Bu test ücretsiz, kayıt da istemez. Elle hazırlanan ayrıntılı rapor ücretlidir.</p>
-    <p><strong>Rakibimin sitesini de test edebilir miyim?</strong> Evet. Test yalnızca herkese açık sayfaları okur. İki sonucu yan yana koyunca hangi maddede geride kaldığınız görünür.</p>
-    <p><strong>Site analizi hangi sayfaya bakar?</strong> Yazdığınız adresin ana sayfasına, robots.txt dosyasına ve site haritasına bakar. İç sayfaları tek tek taramaz.</p>
-    <p><strong>Test siteyi değiştirir mi?</strong> Hayır. Yalnızca herkese açık sayfaları okur; hiçbir şey yazmaz, kurmaz veya silmez.</p>
-    <p><strong>Kaç dakika sürer?</strong> Genellikle 10-20 saniye. Hız ölçümü açıksa bu süre bir dakikaya çıkabilir.</p>
-    <p><strong>Sonucu kim görür?</strong> Puan ve bulgular tarayıcınızda gösterilir. Tam raporu isterseniz iletişim bilginizi bırakırsınız. Bilgi yalnızca o raporu göndermek için kullanılır.</p>
-    <p>Yöntemin arkasındaki kişi ve çalışma şekli <a href="/hakkimizda/">Hakkında</a> sayfasında.</p>
-  </div>
-</section>`;
-
-const checkupBody = () => `<section class="s ck">
-  <div class="ck-wrap">
-    <p class="eyebrow">Ücretsiz checkup</p>
-    <h1>Ücretsiz SEO analizi: siteniz Google'da ve <em>ChatGPT'de</em> nasıl görünüyor?</h1>
-    <p class="lead">Adresi yazın; sitenin açılıp açılmadığını, telefonda ve arama motorlarında nasıl okunduğunu, yapay zekâ asistanlarının sizi bulup bulamadığını ölçelim. Kayıt yok.</p>
-    <p class="answer"><strong>Kısa cevap:</strong> SEO analizi ücretsiz ve kayıt istemez. Adresi yazdıktan 10-20 saniye sonra sitenin erişimi, yapay zekâ erişimi, okunabilirliği, yapılandırılmış verisi ve dönüşüm yolu puanıyla listelenir.</p>
-    <form id="ck-form" class="ck-form" novalidate>
-      <label for="ck-site">Site adresi</label>
-      <div class="ck-row">
-        <input id="ck-site" name="site" type="text" inputmode="url" autocomplete="url" required maxlength="253" placeholder="siteniz.com">
-        <button class="btn" type="submit">Test et</button>
-      </div>
-      <label for="ck-name">İşletme adı ve şehir <span class="ck-opt">(isteğe bağlı, Google Haritalar profiliniz için)</span></label>
-      <div class="ck-row">
-        <input id="ck-name" name="name" type="text" autocomplete="organization" maxlength="120" placeholder="Örnek: Gürel Diş Polikliniği Afyon">
-      </div>
-    </form>
-    <p id="ck-status" class="ck-status" role="status" aria-live="polite"></p>
-    <div id="ck-out" hidden>
-      <div class="ck-score">
-        <p class="ck-grade" id="ck-grade" aria-hidden="true"></p>
-        <div>
-          <p class="ck-num"><strong id="ck-num"></strong> / 100</p>
-          <p id="ck-sum" class="ck-sum"></p>
-          <p id="ck-basis" class="ck-more" hidden></p>
-          <p id="ck-when" class="ck-more" hidden></p>
-          <button type="button" class="ck-copy" id="ck-copy">Rapor linkini kopyala</button>
-          <button type="button" class="ck-copy" id="ck-rerun">Yeniden ölç</button>
-        </div>
-      </div>
-      <p class="ck-row">
-        <a class="btn" id="ck-quote" data-base="${site.whatsapp}" href="${waLink("Merhaba, web sitem için teklif almak istiyorum.")}" target="_blank" rel="noopener">WhatsApp’tan teklif iste</a>
-        <a class="btn ghost" id="ck-wizard" href="/teklif-hesapla/">Kapsamı adım adım belirle</a>
-      </p>
-      <ul id="ck-cats" class="ck-cats"></ul>
-      <p id="ck-speed" class="ck-more" hidden></p>
-      <p id="ck-maps" class="ck-more" hidden></p>
-      <section id="ck-geo" class="ck-geo" hidden>
-        <p class="eyebrow">GEO skoru</p>
-        <h2 class="ck-h">Yapay zekâ arama görünürlüğü</h2>
-        <div class="ck-score ck-geo-score">
-          <p class="ck-grade" id="ck-geo-grade" aria-hidden="true"></p>
-          <div>
-            <p class="ck-num"><strong id="ck-geo-num"></strong> / 100</p>
-            <p id="ck-geo-sum" class="ck-sum"></p>
-            <p id="ck-geo-basis" class="ck-more" hidden></p>
-          </div>
-        </div>
-        <ul id="ck-geo-cats" class="ck-cats"></ul>
-        <h3 class="ck-h">Öncelikli GEO düzeltmeleri</h3>
-        <ol id="ck-geo-fix" class="ck-list"></ol>
-      </section>
-      <h2 class="ck-h">Düzeltilecekler</h2>
-      <ol id="ck-fix" class="ck-list"></ol>
-      <p>Bu liste otomatik testten çıktı. Siteyi müşteri gibi gezip takıldığım her yeri çözümüyle yazdığım ayrıntılı rapor ise 690 TL’den başlıyor.</p>
-      <p class="ck-row"><a class="btn ghost" id="ck-paket" href="https://paketler.ai-ulu.com/">Ayrıntılı rapor al</a></p>
-      <details class="ck-passed"><summary id="ck-pass-sum"></summary><ul id="ck-ok" class="ck-list"></ul></details>
-      <div class="ck-cta">
-        <p><strong>Rapor yukarıda, e-posta beklemeniz gerekmiyor.</strong> Otomatik testin görmediği üç şeye de elle bakıyorum: Google Haritalar puanınız, ChatGPT'de adınızın geçip geçmediği ve WhatsApp cevap hızınız. WhatsApp'tan yazın, bu rapordaki ilk maddelerle başlayalım.</p>
-        <p class="ck-row"><a class="btn" id="ck-wa" data-base="${site.whatsapp}" href="${waLink("Merhaba, sitem hakkında 30 dakikalık görüşme yapmak istiyorum.")}" target="_blank" rel="noopener">WhatsApp’tan yazın: 30 dakika konuşalım</a></p>
-      </div>
-    </div>
-  </div>
-</section>
-${checkupExplain()}`;
-
 // The studio's home city. The owner does not meet clients in person (2026-12-26).
 const afyonFaq = [
   { q: "Afyon'da web sitesi kaç para?", a: "Tanıtım sitesi 5.000 ₺'den, 5-8 sayfalık kurumsal site 15.000 ₺'den, e-ticaret sitesi 30.000 ₺'den başlar; KDV hariç. Sayfa sayısı, ürün kataloğu, ikinci dil ve özel işlevler toplamı değiştirir. Kesin tutar yazılı teklifte yer alır." },
@@ -670,7 +566,7 @@ const afyonBody = () => `<section class="s">
   <h1>Afyon web tasarım: işletmenize müşteri kazandıran web sitesi</h1>
   <p class="lead">Mermerci için katalog, termal otel için rezervasyon talebi, sucukçu için sipariş yolu: Afyonkarahisar'daki işinize göre web sitesi hazırlıyorum. Tasarım, kod ve metin tek elden çıkar.</p>
   <p class="answer"><strong>Kısa cevap:</strong> Afyonkarahisar'da tanıtım sitesi ${site.priceFrom} başlar ve en fazla 3 günde yayına girer. 5-8 sayfalık kurumsal site ${site.corporatePriceFrom}, e-ticaret sitesi ${site.ecommercePriceFrom} başlar. Alan adı ve kod sizin adınıza olur. Fiyata KDV dâhil değildir.</p>
-  <p><a class="btn" href="${waLink("Merhaba, Afyonkarahisar'daki işletmem için web sitesi teklifi almak istiyorum. İşletmemin faaliyet alanı: ____. İhtiyacım: ____. Mevcut web sitem: ____.")}" rel="noopener">Web sitesi için teklif isteyin <span class="dot" aria-hidden="true"></span></a> <a class="btn ghost" href="/checkup/">Mevcut sitenizi ücretsiz test edin</a></p>
+  <p><a class="btn" href="${waLink("Merhaba, Afyonkarahisar'daki işletmem için web sitesi teklifi almak istiyorum. İşletmemin faaliyet alanı: ____. İhtiyacım: ____. Mevcut web sitem: ____.")}" rel="noopener">Web sitesi için teklif isteyin <span class="dot" aria-hidden="true"></span></a> <a class="btn ghost" href="/teklif-hesapla/">Adım adım teklif iste</a></p>
   <div class="prose bl-post">
     <h2>Afyonkarahisar web sitesi fiyatları</h2>
     ${block({ table: priceTable })}
@@ -731,7 +627,6 @@ const afyonBody = () => `<section class="s">
       <li><strong>Ürünleri internetten satmak:</strong> <a href="/e-ticaret-sitesi/">e-ticaret sitesi</a>.</li>
       <li><strong>Google ve yerel arama görünürlüğü:</strong> <a href="/seo-hizmeti/">SEO hizmeti</a>.</li>
       <li><strong>Yapay zekâ aramalarında görünürlük:</strong> <a href="/geo-hizmeti/">GEO / AEO hizmeti</a>.</li>
-      <li><strong>Mevcut sitenin teknik durumunu görmek:</strong> <a href="/checkup/">ücretsiz site checkup</a>.</li>
     </ul>
     <h2>Afyon web tasarım teklifi alın</h2>
     <p>İlk görüşme için işletmenizin faaliyet alanını, mevcut web sitenizi (varsa) ve müşterilerinizin sizden hangi ürün veya hizmet için teklif almasını istediğinizi paylaşmanız yeterli. İhtiyacı netleştirip kapsamı yazılı olarak sunarım.</p>
@@ -764,7 +659,7 @@ const onlineBody = () => `<section class="s">
   <h1>İstanbul, Ankara, İzmir'de <em>online</em> web tasarım</h1>
   <p class="lead">Büyük şehirlerdeki işletmelere uzaktan web sitesi yapıyorum. Görüşme online, teklif yazılı, tanıtım sitesi en fazla 3 günde yayında.</p>
   <p class="answer"><strong>Kısa cevap:</strong> Tanıtım sitesi ${site.priceFrom} başlar ve en fazla 3 günde yayına girer; görüşme görüntülü yapılır, alan adı ve dosyalar sizin adınıza kaydedilir. Fiyata KDV dâhil değildir.</p>
-  <p><a class="btn" href="${waLink("Merhaba, işletmem için online web sitesi yaptırmak istiyorum.")}" rel="noopener">WhatsApp'tan yazın <span class="dot" aria-hidden="true"></span></a> <a class="btn ghost" href="/checkup/">Mevcut sitenizi ücretsiz test edin</a></p>
+  <p><a class="btn" href="${waLink("Merhaba, işletmem için online web sitesi yaptırmak istiyorum.")}" rel="noopener">WhatsApp'tan yazın <span class="dot" aria-hidden="true"></span></a> <a class="btn ghost" href="/teklif-hesapla/">Adım adım teklif iste</a></p>
   <div class="prose">
     <h2>Uzaktan nasıl çalışıyoruz?</h2>
     <ol>
@@ -805,7 +700,7 @@ const landingBody = ({ eyebrow, h1, lead, bluf, wa, prose, faq, ctaLabel = "What
   <h1>${h1}</h1>
   <p class="lead">${lead}</p>
   ${bluf ? `<p class="answer"><strong>Kısa cevap:</strong> ${escapeHtml(bluf)} Fiyata KDV dâhil değildir.</p>` : ""}
-  <p><a class="btn" href="${waLink(wa)}" rel="noopener">${escapeHtml(ctaLabel)} <span class="dot" aria-hidden="true"></span></a> <a class="btn ghost" href="/checkup/">Mevcut sitenizi ücretsiz test edin</a></p>
+  <p><a class="btn" href="${waLink(wa)}" rel="noopener">${escapeHtml(ctaLabel)} <span class="dot" aria-hidden="true"></span></a> <a class="btn ghost" href="/teklif-hesapla/">Adım adım teklif iste</a></p>
   <div class="prose">
     ${prose}
     <h2>Sık sorulanlar</h2>
@@ -1483,7 +1378,7 @@ const mermerFaq = [
   { q: "İhracat yapıyoruz, hangi diller olmalı?", a: "Hedef pazara göre İngilizce tabanda; Arapça, Almanca, Rusça ve Fransızca eklenir. Ürün adı, ölçü ve teknik özellik her dilde aynı doğrulukta gösterilir." },
   { q: "Ürün kataloğu nasıl işler?", a: "Taş cinsi, ok/ka, kalınlık, yüzey işlemi, ebat ve stok ürün ürün listelenir; alıcının metraj ve teslim yerini sorduğu teklif formu siteye düşer. Güncelleme yöntemi teklifte belirlenir." },
   { q: "Ocak ve işleme tesisi için site farklı mı?", a: "Evet. Kapasite, üretim hattı, belge ve sevk bilgisi öne çıkar; alıcı proje bazlı teklif ister. Bu kapsam teklifte ayrıca yazılır." },
-  { q: "Mevcut sitemiz var, yenilemek mi güncellemek mi?", a: "Önce ücretsiz site checkup ile mevcut durum ölçülür; rapor ve görüşme ihtiyacın SEO, GEO, katalog veya bakım olup olmadığını netleştirir." },
+  { q: "Mevcut sitemiz var, yenilemek mi güncellemek mi?", a: "Site adresinizi yazın; ücretsiz görüşmede ihtiyacın yenileme, katalog, SEO veya bakım olup olmadığı netleşir." },
 ];
 
 const mermer = {
@@ -1510,7 +1405,7 @@ mermer.body = landingBody({
       <li><strong>Belge ve kapasite:</strong> sertifika, laboratuvar değeri, üretim kapasitesi ve sevk bilgisi; büyük alıcı ve kamu ihalesi bu veriyi arar.</li>
     </ul>
     <h2>İhracat yapıyorsanız</h2>
-    <p>Yurt dışı alıcı hedef pazarın dilinde arar, yerel alıcı Türkçe. İki taraf da aynı sitede ürün, ölçü ve teklif bulmalı. Ek diller ve katalog kapsamı teklifte ayrı kalem yazılır; süreç <a href="/teklif-hesapla/?hizmet=web-tasarim">teklif sihirbazında</a> netleşir, mevcut sitenizin durumunu <a href="/checkup/">ücretsiz checkup</a> ile ölçebilirsiniz.</p>
+    <p>Yurt dışı alıcı hedef pazarın dilinde arar, yerel alıcı Türkçe. İki taraf da aynı sitede ürün, ölçü ve teklif bulmalı. Ek diller ve katalog kapsamı teklifte ayrı kalem yazılır; süreç <a href="/teklif-hesapla/?hizmet=web-tasarim">teklif sihirbazında</a> netleşir.</p>
     ${processHtml}
     <h2>Fiyat</h2>
     <p>Tanıtım siteleri ${escapeHtml(site.priceFrom)} başlar; ürün kataloğu, ek dil ve özel modüller teklifte ayrı yazılır. Piyasa aralıkları <a href="/web-sitesi-fiyatlari/">fiyat sayfasında</a>, teklifi nasıl okuyacağınız <a href="/blog/web-sitesi-fiyatini-ne-belirler/">bu yazıda</a>.</p>`,
@@ -1525,7 +1420,7 @@ const tekstilFaq = [
   { q: "İhracat yapıyoruz, hangi diller olmalı?", a: "Hedef pazara göre İngilizce tabanda; Arapça, Almanca, Fransızca ve Rusça eklenir. Kumaş adı, gramaj, ölçü ve teknik özellik her dilde aynı doğrulukta gösterilir." },
   { q: "Ürün kataloğu nasıl işler?", a: "Kumaş/ürün türü, gramaj, eni, ölçü, renk ve minimum sipariş adedi (MOQ) ürün ürün listelenir; alıcının numune ve teklif istediği form siteye düşer. Fotoğraf ve ölçü tablosu en çok işe yarayan kısımdır." },
   { q: "Toptan mı perakende mi satıyoruz?", a: "Toptan satışta katalog ve teklif formu yeterli, fiyat göstermek zorunda değilsiniz. Perakende hedefliyorsanız ürün, sepet, ödeme ve kargo gerekir; ayrıntı e-ticaret sayfasında." },
-  { q: "Mevcut sitemiz var, yenilemek mi güncellemek mi?", a: "Önce ücretsiz site checkup ile mevcut durum ölçülür; rapor ve görüşme ihtiyacın SEO, GEO, katalog veya bakım olup olmadığını netleştirir." },
+  { q: "Mevcut sitemiz var, yenilemek mi güncellemek mi?", a: "Site adresinizi yazın; ücretsiz görüşmede ihtiyacın yenileme, katalog, SEO veya bakım olup olmadığı netleşir." },
 ];
 
 const tekstil = {
@@ -1569,7 +1464,7 @@ const sanayiFaq = [
   { q: "Yan sanayi tedarikçisiyiz, site ne göstermeli?", a: "Makine parkı, üretim kapasitesi, kalite belgesi (IATF, ISO, CE gibi) ve yetkili iletişim tek yerde, satın almacının teklif istemeden önce doğrulayacağı biçimde olmalı." },
   { q: "Ürün kataloğu nasıl işler?", a: "Teknik özellik, ölçü, malzeme ve tolerans ürün ürün listelenir; alıcının RFQ/teklif ve numune istediği form siteye düşer. Fiyat göstermek zorunda değilsiniz." },
   { q: "İhracat ve B2B için hangi diller olmalı?", a: "İngilizce tabanda; hedef pazara göre Arapça, Almanca, Fransızca ve Rusça. Aynı ürün tablosu her dilde kendi dilinde gösterilir." },
-  { q: "Mevcut sitemiz var, yenilemek mi güncellemek mi?", a: "Önce ücretsiz site checkup ile mevcut durum ölçülür; rapor ve görüşme ihtiyacın SEO, GEO, katalog veya bakım olup olmadığını netleştirir." },
+  { q: "Mevcut sitemiz var, yenilemek mi güncellemek mi?", a: "Site adresinizi yazın; ücretsiz görüşmede ihtiyacın yenileme, katalog, SEO veya bakım olup olmadığı netleşir." },
 ];
 
 const sanayi = {
@@ -1612,7 +1507,7 @@ const tarimFaq = [
   { q: "Tarım makinesi üretiyoruz, site ne göstermeli?", a: "Her makine kendi sayfasında teknik tabloyla durmalı: kapasite, güç, ölçü ve kullanım alanı. Alıcı iki modeli karşılaştırabilsin diye ölçüler aynı düzende yazılır; servis ve yedek parça yolu da belirtilir." },
   { q: "Tarım ürünü üretiyor veya ihraç ediyoruz?", a: "Ürün grubu, hasat dönemi, paketleme ve sevkiyat bilgisi öne çıkar. Toptan teklif formu ve WhatsApp yeterli; ihracatta İngilizce ve hedef pazar dili aynı düzende durur." },
   { q: "Zirai girdi firmasıyız (tohum, gübre, ilaç, sulama)?", a: "Kayıt ve sertifika bilgisi, kullanım dönemi ve dozu, bayi başvuru formu siteye girer. Ürün bilgileri resmî kayıtlarla tutarlı olmalı; etik dışı iddia ve vaatlerden kaçınılır." },
-  { q: "Mevcut sitemiz var, yenilemek mi güncellemek mi?", a: "Önce ücretsiz site checkup ile mevcut durum ölçülür; rapor ve görüşme ihtiyacın SEO, GEO, katalog veya bakım olup olmadığını netleştirir." },
+  { q: "Mevcut sitemiz var, yenilemek mi güncellemek mi?", a: "Site adresinizi yazın; ücretsiz görüşmede ihtiyacın yenileme, katalog, SEO veya bakım olup olmadığı netleşir." },
 ];
 
 const tarim = {
@@ -2069,19 +1964,10 @@ export const pages = [
     body: editorialPolicyBody,
   },
   {
-    path: "/checkup/",
-    file: "checkup/index.html",
-    title: "Ücretsiz SEO analizi: Google ve ChatGPT testi",
-    description: "Ücretsiz SEO analizi: Google ve ChatGPT sitenizi okuyabiliyor mu? Adresi yazın, puanınızı ve düzeltilecekleri 10-20 saniyede görün. Kayıt gerekmez.",
-    scripts: ["/checkup.js"],
-    crumbs: [{ href: "/", label: "Ana sayfa" }, { href: "/checkup/", label: "Checkup" }],
-    body: checkupBody,
-  },
-  {
     path: "/kaynaklar/",
     file: "kaynaklar/index.html",
     title: "Ücretsiz promptlar ve araçlar",
-    description: "Instagram videolarında verilen promptlar ve araçlar tek sayfada: yapay zekâyla uygulama yaparken prompt şablonları, komut piramidi ve ücretsiz site testi.",
+    description: "Instagram videolarında verilen promptlar ve araçlar tek sayfada: yapay zekâyla uygulama yaparken prompt şablonları ve komut piramidi.",
     styles: ["/work.css"],
     scripts: ["/kaynaklar.js"],
     crumbs: [{ href: "/", label: "Ana sayfa" }, { href: "/kaynaklar/", label: "Ücretsiz kaynaklar" }],

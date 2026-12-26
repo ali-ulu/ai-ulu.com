@@ -31,7 +31,7 @@ test("privacy page no longer claims the site sets no cookies", () => {
 test("every lead path reports generate_lead through the consent-gated helper", async () => {
   const read = (f) => readFile(new URL(`../src/site/assets/${f}`, import.meta.url), "utf8");
   assert.match(await read("consent.js"), /window\.aiuluEvent = .*if \(loaded\)/);
-  for (const [file, source] of [["app.js", "home_form"], ["quote-wizard.js", "quote_wizard"], ["checkup.js", "checkup"]]) {
+  for (const [file, source] of [["app.js", "home_form"], ["quote-wizard.js", "quote_wizard"]]) {
     assert.match(await read(file), new RegExp(`aiuluEvent\\?\\.\\("generate_lead", \\{ lead_source: "${source}"`), `${file} missing generate_lead`);
   }
 });

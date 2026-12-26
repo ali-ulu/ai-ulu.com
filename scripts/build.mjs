@@ -30,7 +30,7 @@ async function write(rel, content) {
 // (three.js, the Vite bundle) are left alone, as is fonts.css, whose @font-face
 // rules are tiny and read better unminified.
 const MINIFY_CSS = ["site.css", "blog.css", "faq-drawer.css", "postmark-form.css", "print.css", "work.css", "quote-wizard.css"];
-const MINIFY_JS = ["app.js", "ora.js", "checkup.js", "quote-wizard.js", "consent.js"];
+const MINIFY_JS = ["app.js", "ora.js", "quote-wizard.js", "consent.js"];
 
 async function minify(rel, loader) {
   const target = join(dist, rel);
@@ -46,7 +46,6 @@ const SOURCES = {
   "/sss/": ["src/site/components/faq.mjs", "src/site/content/site-content.mjs"],
   "/blog/": ["src/site/components/blog.mjs", "src/site/content/blog.mjs"],
   "/calismalar/": ["src/site/components/work.mjs", "src/site/content/work.mjs"],
-  "/checkup/": ["src/site/pages.mjs", "src/checkup.js"],
   "/kaynaklar/": ["src/site/content/kaynaklar.mjs", "src/site/components/kaynaklar.mjs", "src/site/assets/kaynaklar.js"],
   "/teklif-hesapla/": ["src/site/content/quote-wizard.mjs", "src/site/components/quote-wizard.mjs", "src/site/assets/quote-wizard.js"],
   "/hizmetler/": ["src/site/content/services.mjs"],
@@ -102,6 +101,8 @@ async function build() {
 /iletisim            /iletisim/     301
 /blog/web-sitesi-fiyatlari-2026   /web-sitesi-fiyatlari/  301
 /blog/web-sitesi-fiyatlari-2026/  /web-sitesi-fiyatlari/  301
+/checkup             /seo-hizmeti/  301
+/checkup/            /seo-hizmeti/  301
 /contact             /iletisim/     301
 /contact/            /iletisim/     301
 # old service pages → the packages section on the home page
@@ -324,7 +325,6 @@ ${feedItems}
 - [Editoryal politika](${site.url}/editoryal-politika/): yazıların nasıl hazırlandığı, doğrulama, düzeltme ve sponsorluk kuralları
 - [Örnek tasarımlar](${site.url}/sablonlar/): sektöre göre site tarzı örnekleri
 - [Blog](${site.url}/blog/): web sitesi fiyatı, arama görünürlüğü ve müşteri kazanma üzerine yazılar
-- [Ücretsiz test](${site.url}/checkup/): bir sitenin arama motorları ve yapay zekâ asistanları için hazırlığını ölçen ücretsiz araç; GEO ve teknik maddeler, kayıt gerekmez
 - [Web sitesi fiyatları](${site.url}/web-sitesi-fiyatlari/): tanıtım sitesi ${site.priceFrom}, kurumsal site ${site.corporatePriceFrom}, e-ticaret sitesi ${site.ecommercePriceFrom}; piyasa aralıkları ve yıllık giderler
 - [Teklif sihirbazı](${site.url}/teklif-hesapla/): kapsamı adım adım seçip yazılı teklif isteyin; kesin fiyat görüşmeden sonra teklifte netleşir
 - [Afyon web tasarım](${site.url}/afyon-web-tasarim/): Afyonkarahisar'daki işletmeler için web sitesi

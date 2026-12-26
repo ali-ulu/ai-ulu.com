@@ -545,7 +545,7 @@ export const posts = [
         "p": "Kendi cevaplarınızı yazarken bir ölçü kullanın: bir müşteri sizi bugün Google'da ararsa ne görür, Instagram'a ulaşmadan önce hangi bilgiye ihtiyaç duyar? Bu iki soru boş çıkıyorsa Instagram'ın yanında duran ikinci kanal eksik demektir."
       },
       {
-        "p": "İlk ve dördüncü soruda tereddüt ediyorsanız siteye büyük olasılıkla ihtiyacınız var. Maliyeti merak ediyorsanız [web sitesi fiyatları](/web-sitesi-fiyatlari/) sayfası aralıkları gösteriyor; mevcut durumunuzu ücretsiz [site checkup](/checkup/) aracıyla ölçebilirsiniz."
+        "p": "İlk ve dördüncü soruda tereddüt ediyorsanız siteye büyük olasılıkla ihtiyacınız var. Maliyeti merak ediyorsanız [web sitesi fiyatları](/web-sitesi-fiyatlari/) sayfası aralıkları gösteriyor."
       },
       {
         "h": "Kaynaklar"
@@ -718,7 +718,7 @@ export const posts = [
         ]
       },
       {
-        "p": "Her adımın ayrıntısı yukarıda. Bunların hiçbiri belirli bir cevapta görünmeyi garanti etmiyor; okunabilir ve tutarlı bir site sizi aday yapar. Sitenizin bugünkü durumunu [ücretsiz site checkup](/checkup/) ile görebilirsiniz."
+        "p": "Her adımın ayrıntısı yukarıda. Bunların hiçbiri belirli bir cevapta görünmeyi garanti etmiyor; okunabilir ve tutarlı bir site sizi aday yapar."
       },
       {
         "h": "Neler işe yaramaz?"
@@ -746,7 +746,7 @@ export const posts = [
         ]
       },
       {
-        "p": "Teknik tarafın kısa bir özetini görmek isterseniz ücretsiz [site checkup](/checkup/) aracını deneyin."
+        "p": "Teknik tarafta neye bakıldığını [SEO hizmeti](/seo-hizmeti/) sayfasında madde madde yazdım."
       },
       {
         "h": "Dürüst uyarı"
@@ -905,7 +905,7 @@ export const posts = [
         "h": "Aramada nasıl göründüğünüzü kendiniz ölçün"
       },
       {
-        "p": "Ücretsiz [site checkup](/checkup/) aracı sitenizin temel teknik ve arama sinyallerini tek sayfada gösterir. Yapay zekâ asistanlarının da sitenizi okuyabilmesi için [yapay zekâ aramalarında görünmek](/blog/yapay-zeka-aramalarinda-gorunmek/) yazısındaki maddeleri kontrol edin."
+        "p": "Yapay zekâ asistanlarının da sitenizi okuyabilmesi için [yapay zekâ aramalarında görünmek](/blog/yapay-zeka-aramalarinda-gorunmek/) yazısındaki maddeleri kontrol edin."
       },
       {
         "h": "Kaynaklar"
@@ -1059,7 +1059,7 @@ export const posts = [
         "p": "Görüşmede tek bir soru çoğunu açığa çıkarır: **\"Yarın başka biriyle çalışmak istersem siteyi alıp gidebilir miyim?\"** Cevap net bir \"evet\" değilse, diğer maddeleri tek tek sorun. Bütçeyi karşılaştırmak için [web sitesi fiyatları](/web-sitesi-fiyatlari/) sayfasındaki aralıklara, fiyatı neyin değiştirdiğini anlamak için [web sitesi fiyatını ne belirler](/blog/web-sitesi-fiyatini-ne-belirler/) yazısına bakabilirsiniz."
       },
       {
-        "p": "Sitenizi mevcut hâliyle görmek isterseniz ücretsiz [site checkup](/checkup/) aracı temel teknik sinyalleri tek sayfada gösterir."
+        "p": "Mevcut sitenizde nelerin düzeltileceğini konuşmak isterseniz [iletişim](/iletisim/) sayfasından yazabilirsiniz."
       },
       {
         "h": "Kaynaklar"
@@ -1242,7 +1242,7 @@ export const posts = [
         "note": "**ai-ulu'da:** Web sitenizin arama motorları ve yapay zekâ asistanları tarafından doğru okunabilmesi için teknik yapı, içerik ve işletme bilgilerini birlikte değerlendirebiliriz. Belirli bir platformda görünürlük veya sıralama garantisi vermiyoruz."
       },
       {
-        "p": "Profil talebi onaylansa bile işletmenin ChatGPT yanıtlarında kaynak olarak görünmesi ayrı bir iştir: sitenizin yapay zekâ tarayıcılarına açık olması, hizmetlerinizi açıkça anlatması ve yapılandırılmış verinin doğru olması gerekir. Sitenizin bu maddelerdeki durumunu [ücretsiz site checkup](/checkup/) ile görebilir, eksiklerin kapsamını [GEO / AEO hizmetinde](/geo-hizmeti/) inceleyebilirsiniz. Adımların özeti [yapay zekâ aramalarında görünmek](/blog/yapay-zeka-aramalarinda-gorunmek/) yazısında."
+        "p": "Profil talebi onaylansa bile işletmenin ChatGPT yanıtlarında kaynak olarak görünmesi ayrı bir iştir: sitenizin yapay zekâ tarayıcılarına açık olması, hizmetlerinizi açıkça anlatması ve yapılandırılmış verinin doğru olması gerekir. Eksiklerin kapsamını [GEO / AEO hizmetinde](/geo-hizmeti/) inceleyebilirsiniz. Adımların özeti [yapay zekâ aramalarında görünmek](/blog/yapay-zeka-aramalarinda-gorunmek/) yazısında."
       },
       {
         "h": "Resmî kaynaklar"
@@ -1405,7 +1405,7 @@ export const posts = [
         "note": "**ai-ulu'da:** Profil talebini sizin adınıza yapamayız. Sahiplik ve Persona doğrulaması işletme sahibinin kendi hesabından yürür. Yaptığımız iş, profilin dayandığı siteyi makinelerin okuyabildiği hâle getirmek: hızlı sayfalar, açık hizmet metinleri, doğru yapılandırılmış veri. Belirli bir platformda görünürlük garantisi vermiyoruz."
       },
       {
-        "p": "Kurulum tamamlandıktan sonra sitenizin durumunu görmek için [ücretsiz site checkup](/checkup/) aracını kullanabilirsiniz. Hangi eksiklerin öncelikli olduğunu ve kapsamını [GEO / AEO hizmetinde](/geo-hizmeti/), bağlantı adımlarını [ChatGPT Business Hub nedir?](/blog/chatgpt-business-hub-nedir/) yazısında bulabilirsiniz."
+        "p": "Kurulumdan sonra hangi eksiklerin öncelikli olduğunu ve kapsamını [GEO / AEO hizmetinde](/geo-hizmeti/), bağlantı adımlarını [ChatGPT Business Hub nedir?](/blog/chatgpt-business-hub-nedir/) yazısında bulabilirsiniz."
       },
       {
         "h": "Resmî kaynaklar"
@@ -1533,7 +1533,7 @@ export const posts = [
         "note": "**ai-ulu'da:** Web sitenizin yapay zekâ asistanları tarafından okunabilir olup olmadığını ölçüyoruz. Profil talebini sizin adınıza yapamayız. Ücretsiz görüşmede kapsamı konuşur, 24 saat içinde yazılı teklif göndeririz. Görünürlük garantisi vermiyoruz."
       },
       {
-        "p": "Profil talebi ücretsiz olsa da işletmenin ChatGPT yanıtlarında kaynak olarak görünmesi için sitenizin erişilebilir ve okunabilir olması gerekir. Mevcut durumu [ücretsiz site checkup](/checkup/) ile görebilir, düzeltme kapsamını [GEO / AEO hizmetinde](/geo-hizmeti/) inceleyebilirsiniz. Kurulum adımları [ChatGPT Business Hub kurulumu](/blog/chatgpt-business-hub-kurulumu/) yazısında."
+        "p": "Profil talebi ücretsiz olsa da işletmenin ChatGPT yanıtlarında kaynak olarak görünmesi için sitenizin erişilebilir ve okunabilir olması gerekir. Düzeltme kapsamını [GEO / AEO hizmetinde](/geo-hizmeti/) inceleyebilirsiniz. Kurulum adımları [ChatGPT Business Hub kurulumu](/blog/chatgpt-business-hub-kurulumu/) yazısında."
       },
       {
         "h": "Resmî kaynaklar"
@@ -2554,7 +2554,7 @@ export const posts = [
         ]
       },
       {
-        "p": "Asistanların ve arama motorlarının sizi nasıl okuduğunu yapay zekâ aramalarında görünmek yazısında altı adımda anlattım. Sitenizin temel teknik sinyallerini de ücretsiz site checkup aracıyla ölçebilirsiniz."
+        "p": "Asistanların ve arama motorlarının sizi nasıl okuduğunu yapay zekâ aramalarında görünmek yazısında altı adımda anlattım."
       },
       {
         "h": "Sık sorulan sorular"

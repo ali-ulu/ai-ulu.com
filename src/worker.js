@@ -2,7 +2,6 @@
 // other request is passed to the static assets binding (wrangler.jsonc sets
 // run_worker_first so the www redirect also covers page requests).
 
-import { parseHost, collect, evaluate, evaluateGeo } from "./checkup.js";
 import { aiCrawlerFromUserAgent } from "./site/robots.mjs";
 
 const JSON_HEADERS = {
@@ -147,101 +146,14 @@ const hitRateLimited = (env, ip) => overBudget(env, `hit:${ip}`, HOUR_MS, HIT_MA
 const ERROR_MAX_PER_HOUR = 60;
 const errorRateLimited = (env, ip) => overBudget(env, `err:${ip}`, HOUR_MS, ERROR_MAX_PER_HOUR);
 
-// Each checkup makes eight outbound requests, so it keeps its own per-IP budget,
-// separate from the lead form. Ten was too tight for the tool's own audience: a
-// single office trying three domains locks itself out, and someone comparing
-// their site with a competitor's hits the wall on the third try. Thirty still
-// bounds the outbound fan-out at 240 requests per IP per hour.
-const CHECKUP_MAX_PER_HOUR = 30;
-const checkupRateLimited = (env, ip) => overBudget(env, `chk:${ip}`, HOUR_MS, CHECKUP_MAX_PER_HOUR);
+// The public checkup tool was removed on 2026-12-27; the cron below empties what it saved.
+const CHECKUP_MAX_AGE_MS = 14 * 24 * HOUR_MS;
 
 // Token-guarded endpoints. The constant-time compare is what protects them; the
 // budget only slows a brute-force attempt down. 120/hour leaves room for the
 // report builder polling the queue every 30 seconds.
 const TOKEN_MAX_PER_HOUR = 120;
 const tokenRateLimited = (env, ip) => overBudget(env, `tok:${ip}`, HOUR_MS, TOKEN_MAX_PER_HOUR);
-
-// A shared /checkup/?site= link opens the saved result instead of running the
-// eight-request test again, so a business owner opening the link sees the report
-// at once. 14 days covers the time between sending an outreach message and the
-// reply; past that the site may have changed, so the link measures again. The
-// page always shows when the result was measured and offers a fresh run.
-const CHECKUP_MAX_AGE_DAYS = 14;
-const CHECKUP_MAX_AGE_MS = CHECKUP_MAX_AGE_DAYS * 24 * HOUR_MS;
-// A saved result costs one D1 read and no outbound request, so reading it has
-// its own budget and does not use up the 30 live tests above.
-const CHECKUP_READ_MAX_PER_HOUR = 120;
-const checkupReadRateLimited = (env, ip) => overBudget(env, `ckr:${ip}`, HOUR_MS, CHECKUP_READ_MAX_PER_HOUR);
-
-async function loadCheckup(env, host) {
-  const row = await env.DB.prepare(
-    "SELECT result_json, measured_at FROM checkup_results WHERE host = ?1"
-  ).bind(host).first();
-  if (!row || !row.result_json || !row.measured_at) return null;
-  const age = Date.now() - Date.parse(row.measured_at);
-  if (!(age >= 0 && age < CHECKUP_MAX_AGE_MS)) return null;
-  return { ...JSON.parse(row.result_json), measured_at: row.measured_at, cached: true };
-}
-
-async function saveCheckup(env, result, measuredAt) {
-  await env.DB.prepare(
-    `INSERT INTO checkup_results (host, result_json, site_score, geo_score, measured_at)
-     VALUES (?1, ?2, ?3, ?4, ?5)
-     ON CONFLICT(host) DO UPDATE SET
-       result_json = excluded.result_json,
-       site_score = excluded.site_score,
-       geo_score = excluded.geo_score,
-       measured_at = excluded.measured_at`
-  ).bind(result.host, JSON.stringify(result), result.score, result.geo?.score ?? null, measuredAt).run();
-}
-
-async function handleCheckup(request, env) {
-  if (request.method !== "GET") return json({ error: "Yöntem desteklenmiyor." }, 405);
-  const params = new URL(request.url).searchParams;
-  const host = parseHost(params.get("site"));
-  if (!host) return json({ error: "Geçerli bir site adresi yazın (örnek: siteniz.com)." }, 422);
-  const name = sanitize(params.get("name"), 120);
-  // Only results without a business name are saved: the name adds a Google Maps
-  // lookup, and Places data may not be stored. fresh=1 always measures again.
-  const reusable = !name;
-  if (reusable && params.get("fresh") !== "1") {
-    try {
-      if (!(await checkupReadRateLimited(env, clientIp(request)))) {
-        const saved = await loadCheckup(env, host);
-        if (saved) return json(saved);
-      }
-    } catch (err) {
-      // No table yet (migration not run) or D1 down: measure live as before.
-      console.warn("saved checkup unavailable", err);
-    }
-  }
-  let limited;
-  try {
-    limited = await checkupRateLimited(env, clientIp(request));
-  } catch (err) {
-    console.error("checkup rate limit failed", err);
-    return json({ error: "Şu anda test yapılamıyor. Lütfen biraz sonra tekrar deneyin." }, 503);
-  }
-  if (limited) return json({ error: `Bir saatte en fazla ${CHECKUP_MAX_PER_HOUR} test yapılabilir. Lütfen sonra tekrar deneyin.` }, 429);
-  const data = await collect(host, env, name);
-  // Cloudflare answers 530 when the hostname does not resolve: almost always a typo.
-  if (!data.page.ok && data.https.status === 530 && data.http.status === 530) {
-    return json({ error: `${host} adresi bulunamadı. Yazımı kontrol edin (örnek: siteniz.com).` }, 422);
-  }
-  const base = evaluate(data);
-  const result = { host, ...base, geo: base.reachable ? evaluateGeo(data) : null };
-  const measuredAt = new Date().toISOString();
-  // A site that could not be read (timeout, firewall) is not kept: the next
-  // open should try again rather than show "ölçülemedi" for two weeks.
-  if (reusable && base.reachable && typeof base.score === "number") {
-    try {
-      await saveCheckup(env, result, measuredAt);
-    } catch (err) {
-      console.warn("checkup result not saved", err);
-    }
-  }
-  return json({ ...result, measured_at: measuredAt, cached: false });
-}
 
 const MAX_BODY_BYTES = 16 * 1024;
 // The page-view and error beacons carry a few short fields; 2 KB is generous.
@@ -454,8 +366,6 @@ const ALLOWED_EVENTS = new Set([
   "wa_click",
   "call_click",
   "lead_submit",
-  "checkup_to_wizard",
-  "checkup_to_paket",
 ]);
 const SAFE_EVENT_META = /^[a-z0-9_=,-]{0,60}$/;
 
@@ -716,9 +626,6 @@ export default {
     }
     if (url.pathname === "/api/lead") {
       return handleLead(request, env);
-    }
-    if (url.pathname === "/api/checkup") {
-      return handleCheckup(request, env);
     }
     if (url.pathname === "/api/hit") {
       return handleHit(request, env);

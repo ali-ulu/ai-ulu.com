@@ -8,7 +8,7 @@ export const services = [
     notFor: [
       "Hazır bir paketi tek tıkla satın almak istiyorsanız: burada her iş ayrı kapsamla fiyatlanır, önce kısa bir görüşme gerekir.",
       "Sıralama, trafik veya satış garantisi arıyorsanız: bu garantiyi kimse ölçemez, bu yüzden verilmez.",
-      "Sitenizi kendiniz kurabilecek teknik bilginiz varsa ve yalnızca küçük bir düzeltme arıyorsanız: saatlik destek yerine ücretsiz checkup ile başlamak daha doğru olur.",
+      "Sitenizi kendiniz kurabilecek teknik bilginiz varsa ve yalnızca küçük bir düzeltme arıyorsanız: bir hizmet paketi yerine o düzeltmeyi kendiniz yapmanız daha doğru olur.",
     ],
     title: "Web tasarım hizmetleri: site, SEO ve yazılım",
     description: "Lara'nın web tasarım, SEO, GEO, e-ticaret, özel web yazılımı ve bakım hizmetleri. Kapsamı inceleyin, doğru hizmeti seçin.",
@@ -25,7 +25,7 @@ export const services = [
       ["Web sitesi bakımı", "Yayındaki sitenin erişimini, formlarını, yedeklerini ve teknik durumunu düzenli kontrol etme.", "/web-sitesi-bakim/"],
     ],
     faq: [
-      ["Hangi hizmetten başlamalıyım?", "Siteniz yoksa kurumsal web tasarım. Siteniz varsa önce ücretsiz checkup. Rapor ve görüşme, ihtiyacın SEO, GEO veya bakım olup olmadığını netleştirir."],
+      ["Hangi hizmetten başlamalıyım?", "Siteniz yoksa kurumsal web tasarım. Siteniz varsa adresini yazın; ücretsiz görüşmede ihtiyacın SEO, GEO veya bakım olup olmadığı netleşir."],
       ["Birden fazla hizmeti birlikte alabilir miyim?", "Evet. Birbirine bağlı işler tek kapsamda planlanabilir. Ortak işler iki kez fiyatlandırılmaz."],
       ["Fiyatlar neden sayfada sabit değil?", "İşin kapsamı, mevcut altyapı, sayfa ve entegrasyon sayısı değişir. Görüşmeden sonra kalemleri ve teslim ölçütlerini içeren yazılı teklif hazırlanır."],
     ],
@@ -67,7 +67,7 @@ export const services = [
       ["Aylık çalışma zorunlu mu?", "Hayır. Tek seferlik teknik çalışma veya devam eden takip ayrı kapsamlar olarak teklif edilir."],
       ["Yerel SEO çalışması neleri kapsar?", "Google İşletme Profili, işletme bilgilerinin tutarlılığı, gerçek hizmet bölgeleri, yerel sayfa yapısı ve sitenin yerel arama sinyalleri birlikte incelenir. Harita sıralaması veya belirli bir sıra garanti edilmez."],
     ],
-    related: [["Ücretsiz SEO analizi", "/checkup/"], ["Kurumsal web tasarım", "/kurumsal-web-tasarim/"], ["GEO / AEO hizmeti", "/geo-hizmeti/"], ["Yerel SEO rehberi", "/blog/yerel-seo-nedir/"], ["Web sitesi bakımı", "/web-sitesi-bakim/"], ["Tüm hizmetler", "/hizmetler/"]],
+    related: [["Kurumsal web tasarım", "/kurumsal-web-tasarim/"], ["GEO / AEO hizmeti", "/geo-hizmeti/"], ["Yerel SEO rehberi", "/blog/yerel-seo-nedir/"], ["Web sitesi bakımı", "/web-sitesi-bakim/"], ["Tüm hizmetler", "/hizmetler/"]],
   },
   {
     slug: "geo-hizmeti",
@@ -101,7 +101,7 @@ export const services = [
       ["llms.txt tek başına yeterli mi?", "Hayır. Bu dosya yardımcı bir içerik özeti olabilir. Tek başına Google sıralaması veya yapay zekâ yanıtlarında görünürlük sağlamaz."],
       ["GEO ile SEO aynı mı?", "Teknik temellerin bir bölümü ortaktır. SEO klasik arama görünürlüğünü; GEO/AEO ise üretken sistemlerin kaynakları bulup anlamasını da kapsayan daha geniş bir hazırlığı ele alır."],
     ],
-    related: [["Ücretsiz GEO checkup", "/checkup/"], ["SEO hizmeti", "/seo-hizmeti/"], ["Çalışmalar", "/calismalar/"], ["Yapay zekâ görünürlüğü yazıları", "/blog/"], ["Web sitesi bakımı", "/web-sitesi-bakim/"], ["Tüm hizmetler", "/hizmetler/"]],
+    related: [["SEO hizmeti", "/seo-hizmeti/"], ["Çalışmalar", "/calismalar/"], ["Yapay zekâ görünürlüğü yazıları", "/blog/"], ["Web sitesi bakımı", "/web-sitesi-bakim/"], ["Tüm hizmetler", "/hizmetler/"]],
   },
   {
     slug: "e-ticaret-sitesi",
@@ -262,7 +262,7 @@ const renderBody = (service) => () => {
   <h1>${service.h1}</h1>
   <p class="lead">${service.lead}</p>
   ${service.answer ? `<p class="answer"><strong>Kısa cevap:</strong> ${escapeHtml(service.answer)}</p>` : ""}
-  <p><a class="btn" href="${waLink(inquiry)}" rel="noopener">${service.slug === "ozel-web-yazilimi" ? "Özel yazılım için teklif isteyin" : "Kapsamı konuşalım"} <span class="dot" aria-hidden="true"></span></a> <a class="btn ghost" href="${wizardHref}">Adım adım teklif iste</a> <a class="btn ghost" href="/checkup/">Ücretsiz site checkup</a></p>
+  <p><a class="btn" href="${waLink(inquiry)}" rel="noopener">${service.slug === "ozel-web-yazilimi" ? "Özel yazılım için teklif isteyin" : "Kapsamı konuşalım"} <span class="dot" aria-hidden="true"></span></a> <a class="btn ghost" href="${wizardHref}">Adım adım teklif iste</a></p>
   <div class="prose">
     <p>${service.intro}</p>
     ${service.useCases?.length ? `<h2>Hangi işler için özel web yazılımı gerekir?</h2>

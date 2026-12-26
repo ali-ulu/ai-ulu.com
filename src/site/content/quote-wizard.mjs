@@ -338,7 +338,7 @@ export const WIZARD_SERVICES = [
       { value: "varlik-tutarliligi", label: "Marka, hizmet ve iletişim bilgilerini şema ile netleştirmek" },
       { value: "kaynak-icerik", label: "Soru-cevap ve kaynak niteliğindeki içerik yapısını kurmak" },
       { value: "business-hub", label: "ChatGPT Business Hub ve doğrulama süreçlerini tamamlamak" },
-      { value: "bilmiyorum", label: "Bilmiyorum, önce checkup bulgularına bakalım" },
+      { value: "bilmiyorum", label: "Bilmiyorum, önce mevcut durumuma bakalım" },
     ],
     questions: [
       {
@@ -379,7 +379,7 @@ export const WIZARD_SERVICES = [
     ],
     examples: [
       "ChatGPT'de sektörümüz sorulduğunda sitemiz okunmuyor. Bot erişimi ve JSON-LD şemalarını düzeltmek istiyoruz.",
-      "Checkup testinde GEO puanımız düşük çıktı. Eksik teknik sinyalleri ve içerik yapısını toparlamak istiyoruz.",
+      "Yapay zekâ aramalarında çıkmıyoruz. Eksik teknik sinyalleri ve içerik yapısını toparlamak istiyoruz.",
       "ChatGPT Business Hub alan adı doğrulaması ve kaynak sayfalarının kurulumunda destek arıyoruz.",
     ],
   },
@@ -576,7 +576,7 @@ export const WIZARD_SERVICES = [
     examples: [
       "Sitemiz bir süredir açılmıyor ve alan adı erişimini bilmiyoruz. Kurtarıp güncel bir tanıtım sitesine geçmek istiyoruz.",
       "Eski WordPress sitemiz çok yavaş ve iletişim formu çalışmıyor. Mevcut içerikleri koruyarak yenilemek istiyoruz.",
-      "Checkup testinde hız ve mobil sorunları çıktı. Siteyi baştan temiz kurmak istiyoruz.",
+      "Sitemiz yavaş ve telefonda bozuk açılıyor. Siteyi baştan temiz kurmak istiyoruz.",
     ],
   },
   {
@@ -682,18 +682,8 @@ export function findWizardService(id) {
   return ALL_WIZARD_SERVICES.find((s) => s.id === id) || null;
 }
 
-export function suggestServiceFromCheckup(checkup) {
-  if (!checkup || typeof checkup !== "object") return "web-tasarim";
-  const siteScore = Number.isFinite(Number(checkup.site_score)) ? Number(checkup.site_score) : null;
-  const geoScore = Number.isFinite(Number(checkup.geo_score)) ? Number(checkup.geo_score) : null;
-  if (checkup.reachable === false || siteScore === null) return "site-yenileme";
-  if (geoScore !== null && geoScore < 60 && geoScore + 5 < siteScore) return "geo-aeo";
-  if (siteScore < 55) return "site-yenileme";
-  return "seo";
-}
-
 // Human-readable scope summary saved alongside structured answers.
-export function buildScopeSummary({ serviceId, goal, answers = {}, timeline = "", budget = "", siteUrl = "", checkup = null }) {
+export function buildScopeSummary({ serviceId, goal, answers = {}, timeline = "", budget = "", siteUrl = "" }) {
   const svc = findWizardService(serviceId);
   const parts = [];
   if (svc) parts.push(`Hizmet: ${svc.label}`);
@@ -724,12 +714,5 @@ export function buildScopeSummary({ serviceId, goal, answers = {}, timeline = ""
     parts.push(`Bütçe: ${b ? b.label : budget}`);
   }
   if (siteUrl) parts.push(`Site: ${siteUrl}`);
-  if (checkup && checkup.url) {
-    const scores = [
-      Number.isFinite(Number(checkup.site_score)) ? `Site ${checkup.site_score}/100` : "",
-      Number.isFinite(Number(checkup.geo_score)) ? `GEO ${checkup.geo_score}/100` : "",
-    ].filter(Boolean).join(", ");
-    parts.push(`Checkup: ${checkup.url}${scores ? ` (${scores})` : ""}`);
-  }
   return parts.join(" | ").slice(0, 1200);
 }

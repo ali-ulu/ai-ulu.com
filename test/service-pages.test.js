@@ -37,10 +37,9 @@ test("service pages have unique titles, descriptions, canonical URLs and one H1"
   }
 });
 
-test("service pages link to the free checkup and the service hub", () => {
+test("service pages link to the service hub", () => {
   for (const path of expected.slice(1)) {
     const html = renderPage(pages.find((item) => item.path === path));
-    assert.ok(html.includes('href="/checkup/"'), path + " checkup link");
     assert.ok(html.includes('href="/hizmetler/"'), path + " hub link");
   }
 });

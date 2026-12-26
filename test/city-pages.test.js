@@ -129,7 +129,7 @@ test("Afyon commercial page answers local buyer intent and routes qualified quot
 test("Afyon commercial page connects local search intent to relevant services", () => {
   const afyon = renderPage(pages.find((p) => p.path === "/afyon-web-tasarim/"));
   for (const href of [
-    'href="/checkup/"',
+    'href="/teklif-hesapla/"',
     'href="/kurumsal-web-tasarim/"',
     'href="/e-ticaret-sitesi/"',
     'href="/seo-hizmeti/"',

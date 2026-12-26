@@ -47,59 +47,6 @@ test("@crossbrowser WhatsApp links point at wa.me with the number", async ({ pag
   expect(href).toContain("wa.me/905079581642");
 });
 
-test("@crossbrowser checkup shows the report and hands over to WhatsApp", async ({ page }) => {
-  await page.route("**/api/checkup?*", async (route) => {
-    const host = new URL(route.request().url()).searchParams.get("site");
-    const scored = host === "ornek.com";
-    await route.fulfill({
-      json: {
-        host,
-        score: scored ? 72 : null,
-        grade: scored ? "C" : null,
-        categories: [],
-        checks: scored ? [{
-          status: "fail", label: "Telefon bağlantısı", detail: "Bulunamadı",
-          fix: "Tıklanabilir telefon numarası ekleyin.", max: 4, points: 0,
-        }] : [],
-      },
-    });
-  });
-  await page.goto("/checkup/");
-  const quote = page.getByRole("link", { name: "WhatsApp’tan teklif iste" });
-  const address = page.getByRole("textbox", { name: "Site adresi" });
-  const run = page.getByRole("button", { name: "Test et" });
-  await expect(quote).toBeHidden();
-
-  await address.fill("ornek.com");
-  await run.click();
-  await expect(quote).toBeVisible();
-  const url = new URL(await quote.getAttribute("href"));
-  expect(url.origin + url.pathname).toBe("https://wa.me/905079581642");
-  expect(url.searchParams.get("text")).toContain("ornek.com adresindeki sitem için teklif");
-  expect(url.searchParams.get("text")).toContain("Telefon bağlantısı");
-
-  await expect(page.locator("#ck-lead")).toHaveCount(0);
-  const talk = page.locator("#ck-wa");
-  await expect(talk).toBeVisible();
-  const talkUrl = new URL(await talk.getAttribute("href"));
-  expect(talkUrl.origin + talkUrl.pathname).toBe("https://wa.me/905079581642");
-  expect(talkUrl.searchParams.get("text")).toContain("ornek.com");
-
-  const wizard = page.getByRole("link", { name: "Kapsamı adım adım belirle" });
-  await expect(wizard).toBeVisible();
-  const wizardHref = new URL(await wizard.getAttribute("href"), "http://localhost:4173");
-  expect(wizardHref.pathname).toBe("/teklif-hesapla/");
-  expect(wizardHref.searchParams.get("site")).toBe("ornek.com");
-  expect(wizardHref.searchParams.get("site_score")).toBe("72");
-  expect(wizardHref.searchParams.get("from")).toBe("checkup");
-
-  await address.fill("baska-ornek.com");
-  await run.click();
-  await expect(quote).toBeVisible();
-  const newMessage = new URL(await quote.getAttribute("href")).searchParams.get("text");
-  expect(newMessage).toBe("Merhaba, baska-ornek.com adresindeki sitem için teklif almak istiyorum.");
-});
-
 test("unknown paths render the custom 404 with a way out", async ({ page }) => {
   const res = await page.goto("/bu-sayfa-yok/");
   expect(res.status()).toBe(404);
@@ -270,11 +217,3 @@ test("@crossbrowser quote wizard completes 6 steps, preserves state on back, and
   ).toBe(true);
 });
 
-test("quote wizard pre-fills checkup handoff banner and service", async ({ page }) => {
-  await page.goto("/teklif-hesapla/?hizmet=geo-aeo&site=ornek.com&site_score=78&geo_score=44&findings=JSON-LD%20eksik&from=checkup");
-  await expect(page.locator("#qw-checkup-banner")).toBeVisible();
-  await expect(page.locator("#qw-checkup-banner")).toContainText("ornek.com");
-  await expect(page.locator("#qw-checkup-banner")).toContainText("GEO puanı 44/100");
-  await expect(page.locator('input[name="service"][value="geo-aeo"]')).toBeChecked();
-  await expect(page.locator("#qw-pricing-note")).toContainText("Kapsam görüşmesinden sonra yazılı teklif");
-});
