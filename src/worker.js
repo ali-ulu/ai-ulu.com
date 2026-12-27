@@ -616,6 +616,14 @@ async function handleBotHits(request, env) {
   }
 }
 
+const API_ROUTES = {
+  "/api/lead": handleLead,
+  "/api/hit": handleHit,
+  "/api/error": handleError,
+  "/api/rapor-kuyrugu": handleReportQueue,
+  "/api/bot-hits": handleBotHits,
+};
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -624,22 +632,16 @@ export default {
       url.hostname = "ai-ulu.com";
       return Response.redirect(url.toString(), 301);
     }
-    if (url.pathname === "/api/lead") {
-      return handleLead(request, env);
+    if (url.pathname.startsWith("/api/")) {
+      const handler = API_ROUTES[url.pathname];
+      const res = handler ? await handler(request, env) : new Response("Not found", { status: 404 });
+      // robots.txt no longer blocks /api/, so Google can fetch these URLs and
+      // see this header; a robots block kept old /api/ links "indexed though
+      // blocked" in Search Console because the crawler never saw the noindex.
+      const out = new Response(res.body, res);
+      out.headers.set("x-robots-tag", "noindex");
+      return out;
     }
-    if (url.pathname === "/api/hit") {
-      return handleHit(request, env);
-    }
-    if (url.pathname === "/api/error") {
-      return handleError(request, env);
-    }
-    if (url.pathname === "/api/rapor-kuyrugu") {
-      return handleReportQueue(request, env);
-    }
-    if (url.pathname === "/api/bot-hits") {
-      return handleBotHits(request, env);
-    }
-    if (url.pathname.startsWith("/api/")) return new Response("Not found", { status: 404 });
     // Logged before the asset fetch so a page that the origin answers with 404
     // still shows up: a crawler that asks for a dead URL is worth seeing.
     if (request.method === "GET" && isPagePath(url.pathname)) {
