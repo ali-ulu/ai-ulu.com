@@ -24,7 +24,7 @@ test("ai.txt declares the AI usage policy and discovery endpoints", () => {
   assert.match(txt, new RegExp(`^# Owner: ${site.owner} <${site.email}>$`, "m"));
   assert.match(txt, /Quote the page with\s+# attribution and a link to the source\./);
   for (const bot of ["GPTBot", "OAI-SearchBot", "Claude-SearchBot"]) {
-    assert.ok(txt.includes(`User-agent: ${bot}\nAllow: /\nDisallow: /api/`), `${bot} should be allowed but not /api/`);
+    assert.ok(txt.includes(`User-agent: ${bot}\nAllow: /`), `${bot} should be allowed`);
   }
   assert.ok(txt.includes(`Sitemap: ${site.url}/sitemap.xml`));
   assert.ok(txt.includes(`LLMs: ${site.url}/llms.txt`));

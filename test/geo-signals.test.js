@@ -85,7 +85,8 @@ test("ai.txt is plain text and names the crawler rules and the feeds", async () 
   const txt = await read("dist/.well-known/ai.txt");
   assert.doesNotMatch(txt, /<html|<!doctype/i, "ai.txt must not be an HTML error page");
   assert.match(txt, /^User-agent: \*$/m, "wildcard rule");
-  assert.match(txt, /^Disallow: \/api\/$/m, "API stays out");
+  // /api/ is left crawlable on purpose: the worker answers it with X-Robots-Tag: noindex.
+  assert.doesNotMatch(txt, /^Disallow: \/api\/$/m, "API is not blocked, so noindex can be seen");
   for (const bot of ["GPTBot", "ClaudeBot", "PerplexityBot", "OAI-SearchBot"]) {
     assert.ok(txt.includes(`User-agent: ${bot}`), `${bot} is listed`);
   }

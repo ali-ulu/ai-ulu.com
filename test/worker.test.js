@@ -284,6 +284,23 @@ test("unknown route returns 404", async () => {
   assert.equal(res.status, 404);
 });
 
+test("every /api/ answer tells search engines not to index it", async () => {
+  const env = makeEnv();
+  for (const req of [
+    new Request("https://ai-ulu.com/api/other"),
+    new Request("https://ai-ulu.com/api/checkup?site=example.com"),
+    new Request("https://ai-ulu.com/api/lead", { method: "GET" }),
+  ]) {
+    const res = await worker.fetch(req, env);
+    assert.equal(res.headers.get("x-robots-tag"), "noindex", req.url);
+  }
+  const page = await worker.fetch(new Request("https://ai-ulu.com/hakkimizda/"), {
+    ...env,
+    ASSETS: { fetch: async () => new Response("page", { status: 200 }) },
+  });
+  assert.equal(page.headers.get("x-robots-tag"), null, "pages stay indexable");
+});
+
 test("sanitizes control characters in message", async () => {
   const env = makeEnv();
   await worker.fetch(post({ name: "Ali", reach: "a@b.com", msg: "hello\u0000world" }), env);

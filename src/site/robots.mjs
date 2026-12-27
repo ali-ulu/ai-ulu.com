@@ -45,7 +45,9 @@ export function aiCrawlerFromUserAgent(userAgent) {
   return CRAWLERS_LONGEST_FIRST.find((name) => ua.includes(name.toLowerCase())) ?? "";
 }
 
-const groups = (list) => list.map((ua) => `User-agent: ${ua}\nAllow: /\nDisallow: /api/`).join("\n\n");
+// /api/ is not disallowed: its responses carry X-Robots-Tag: noindex, which a
+// crawler only sees if it may fetch the URL.
+const groups = (list) => list.map((ua) => `User-agent: ${ua}\nAllow: /`).join("\n\n");
 
 const policy = () => `# Policy:
 # - Search and answer crawlers may fetch every public page. Quotes must carry
@@ -66,7 +68,6 @@ export function robotsTxt(site) {
 
 User-agent: *
 Allow: /
-Disallow: /api/
 
 ${groups(AI_CRAWLERS)}
 
@@ -91,7 +92,6 @@ ${policy()}
 
 User-agent: *
 Allow: /
-Disallow: /api/
 
 ${groups(AI_CRAWLERS)}
 
