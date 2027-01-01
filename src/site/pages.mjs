@@ -1941,9 +1941,9 @@ export const pages = [
     path: "/calismalar/",
     file: "calismalar/index.html",
     altPath: "/en/work/",
-    title: "Çalışmalar: açık kaynak projeler ve yazılar",
+    title: "Çalışmalar: örnek site ve açık kaynak projeler",
     description:
-      "ai-ulu'nun kendi geliştirdiği yazılımlar: AI ajanları için doğrulama katmanı HUQAN, yerel hafıza aracı LEVH ve satış sistemi LeadScout.",
+      "Gezebileceğiniz bir örnek site ve ai-ulu'nun kendi geliştirdiği yazılımlar: doğrulama katmanı HUQAN, hafıza aracı LEVH ve satış sistemi LeadScout.",
     jsonLd: workLd(),
     styles: ["/work.css"],
     crumbs: [{ href: "/", label: "Ana sayfa" }, { href: "/calismalar/", label: "Çalışmalar" }],

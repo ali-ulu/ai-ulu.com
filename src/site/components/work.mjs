@@ -4,6 +4,18 @@ import { escapeHtml } from "../lib/html.mjs";
 
 const LINK_LABEL = { live: "Canlı", repo: "GitHub" };
 
+// One live concept site, shown on the home page and at the top of /calismalar/.
+// The brand is fictional, so the label must stay next to the name.
+export const siteExampleCard = `<article class="ex">
+    <a class="ex-shot" href="https://mermer.ai-ulu.com/" rel="noopener" target="_blank" tabindex="-1" aria-hidden="true"><img src="/img/mermer-demo.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"></a>
+    <div class="ex-text">
+      <h3>Sinada, mermer ihracatçısı</h3>
+      <p>Alıcı bloğu ekranda dilimler, konteynerine ne sığacağını hesaplar ve teklifi WhatsApp'tan ister. Türkçe ve İngilizce.</p>
+      <p class="ex-note">Konsept çalışma. Sinada kurgusal bir markadır, müşteri işi değildir.</p>
+      <p class="ex-links"><a class="btn" href="https://mermer.ai-ulu.com/" rel="noopener" target="_blank">Örnek siteyi aç</a> <a class="link" href="/sablonlar/">Sektöre göre tasarımlar</a></p>
+    </div>
+  </article>`;
+
 function productCard(p) {
   const stack = p.stack.map((s) => `<li>${escapeHtml(s)}</li>`).join("");
   const links = p.links
@@ -41,15 +53,18 @@ function articleRow(a) {
 export const workBody = () => {
   const lead = site.reviews.length
     ? `${site.reviews.length} müşteri yorumu <a href="/yorumlar/">yorumlar sayfasında</a>. Aşağıda ayrıca kendi geliştirdiğim, müşteri işi veya referans olmayan yazılımlar var.`
-    : "Aşağıdaki ürünler kendi geliştirdiğim, çalışan ve kaynak kodu açık yazılımlar. Bu ürünlerde geliştirdiğim yaklaşımı müşteri projelerinde web sitesi, özel yazılım ve otomasyon işlerine taşıyorum.";
+    : "Önce gezebileceğiniz bir örnek site, sonra kendi geliştirdiğim, kaynak kodu açık yazılımlar. Bu ürünlerde geliştirdiğim yaklaşımı müşteri projelerinde web sitesi, özel yazılım ve otomasyon işlerine taşıyorum.";
   return `<section class="s wk">
   <div class="wk-wrap">
     <header class="wk-intro">
       <p class="eyebrow">Çalışmalar</p>
-      <h1>Fikirden çalışan <em>yazılıma</em></h1>
+      <h1>Örnek site ve <em>çalışan yazılımlar</em></h1>
       <p class="lead">${lead}</p>
-      <p class="answer"><strong>Kısa cevap:</strong> Aşağıdaki ürünler kendi geliştirdiğim, çalışan yazılımlardır; müşteri işi veya referans değildir. Her kartta ürünün hangi sorunu çözdüğü ve hangi işe taşındığı yazılı.</p>
+      <p class="answer"><strong>Kısa cevap:</strong> Aşağıdaki site bir konsept, ürünler kendi geliştirdiğim yazılımlardır; müşteri işi veya referans değildir. Her ürün kartında ürünün hangi sorunu çözdüğü ve hangi işe taşındığı yazılı.</p>
     </header>
+
+    <h2 class="wk-section-title">Örnek site</h2>
+    ${siteExampleCard}
 
     <section class="wk-proof" aria-label="Çalışma yaklaşımı">
       <p><strong>Nasıl çalışıyorum?</strong> İhtiyacı ve kullanıcı akışını netleştirir, çalışan ürünü geliştirir, test eder ve teslim ederim. Kapsam, takvim ve teslim kalemleri teklif içinde yazılı olur.</p>
