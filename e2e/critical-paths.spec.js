@@ -10,7 +10,7 @@ test("@crossbrowser home loads with a working lead form that submits and confirm
   if (await menu.isVisible()) await menu.click(); // phone: links sit behind the menu button
   await expect(page.getByRole("link", { name: "Teklif sihirbazı" })).toBeVisible();
   if (await menu.isVisible()) await menu.click();
-  await expect(page.getByRole("link", { name: "6 adımda teklifini oluştur" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Sitemi ücretsiz kontrol et" })).toBeVisible();
 
   const form = page.locator("#lead-form");
   await expect(form).toBeVisible();

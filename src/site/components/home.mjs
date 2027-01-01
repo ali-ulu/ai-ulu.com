@@ -2,8 +2,12 @@ import { site, waLink } from "../config.mjs";
 import { budgets, homeFaq, projectTypes } from "../content/site-content.mjs";
 import { escapeHtml } from "../lib/html.mjs";
 import { contactSection } from "./contact-form.mjs";
+import { siteExampleCard } from "./work.mjs";
 
-// One primary action: a free call on WhatsApp. Each block that offers it uses
+// The hero asks for the smallest step: send the address, get a free check.
+// Same message as the blog post that makes the same offer.
+const waCheck = waLink("Merhaba, sitemi kontrol eder misiniz? Adres: ");
+// Further down the offer is a free call on WhatsApp. Each block that offers it uses
 // its own message so no two buttons on one screen are the same link.
 export const waTalk = waLink("Merhaba, web sitem için ücretsiz görüşme istiyorum.");
 const waQuote = waLink("Merhaba, web sitesi için teklif almak istiyorum.");
@@ -39,11 +43,10 @@ const hero = `<section class="hero" id="c0" data-enter aria-labelledby="hero-tit
       <li>Tek dokunuşla iletişim</li>
     </ul>
     <div class="hero-foot">
-      <p>Sıfırdan tasarlanan, aranınca bulunan, WhatsApp'a bağlı siteler kuruyoruz. Tanıtım sitesi 5.000 ₺'den. En fazla 3 günde yayında. Görüşmeden sonra 24 saat içinde yazılı teklif.</p>
+      <p>Siteniz var ama arayan yok mu? Adresini gönderin, müşteriyi nerede kaybettiğinizi ücretsiz yazalım. Siteniz yoksa tanıtım sitesi 5.000 ₺'den, en fazla 3 günde yayında.</p>
       <div class="cta">
-        <a class="btn" href="${waTalk}" rel="noopener">Ücretsiz 30 dakikalık görüşme <span class="dot" aria-hidden="true"></span></a>
-        <a class="btn ghost" href="/teklif-hesapla/">6 adımda teklifini oluştur</a>
-        <a class="link" href="/web-sitesi-fiyatlari/">Fiyatları ve kapsamı görün</a>
+        <a class="btn" href="${waCheck}" rel="noopener">Sitemi ücretsiz kontrol et <span class="dot" aria-hidden="true"></span></a>
+        <a class="btn ghost" href="/web-sitesi-fiyatlari/">Fiyatları gör</a>
       </div>
       <p class="hero-brand">Lara, Ali Ulu'nun bağımsız web tasarım stüdyosu.</p>
     </div>
@@ -58,18 +61,18 @@ ${hero}
     <img class="poster" src="/img/film.webp" width="1280" height="720" alt="Amber ve siyah kod parçalarından kurulmuş tenteli minyatür bir dükkân vitrini ve yanında aynı vitrini web sitesi olarak gösteren bir telefon" decoding="async" loading="lazy">
 
     <div class="ch" id="c1" data-a=".1" data-b=".34">
-      <h2>Her satır <em>sizin için</em> yazılır.</h2>
-      <p>Hazır şablon yok. Siteniz işletmenizin hedefine göre sıfırdan kodlanır.</p>
+      <h2>Geç açılan siteyi <em>kimse beklemez.</em></h2>
+      <p>Hafif kuruyoruz. Telefonda, mobil internetle de hızlı açılır.</p>
     </div>
 
     <div class="ch right" id="c2" data-a=".4" data-b=".64">
-      <h2>Güzel görünmesi <em>yetmez.</em></h2>
-      <p>Her katman bir iş için çalışır: sizi bulduran, ikna eden ve aratan bir site.</p>
+      <h2>Ne sattığınız <em>ilk ekranda</em> yazar.</h2>
+      <p>İlk cümleyi müşterinizin aradığı şeyle açıyoruz.</p>
     </div>
 
     <div class="ch" id="c3" data-a=".7" data-b="1.01">
-      <h2>Müşteriniz sizi <em>bulsun.</em></h2>
-      <p>Telefonda hızlı açılan, tek dokunuşla WhatsApp'tan size ulaştıran bir site.</p>
+      <h2>Size ulaşmak <em>tek dokunuş.</em></h2>
+      <p>WhatsApp ve arama her sayfada elinin altında.</p>
     </div>
 
     <div class="tag"><b>Tasarım</b>Markanıza özel arayüz</div>
@@ -79,14 +82,23 @@ ${hero}
   </div>
 </div>`;
 
-const benefits = `<section class="s" id="nasil" aria-labelledby="nasil-title">
-  <h2 id="nasil-title">Ziyaretçi gelir, <em>müşteri</em> olarak kalır.</h2>
-  <ul class="cards g4">
-    <li class="card"><h3>Özgün tasarım</h3><p>Sektörünüze ve markanıza göre çizilmiş, şablon olmayan bir site.</p></li>
-    <li class="card"><h3>Google'da görünürlük</h3><p>Teknik SEO, hız ve yapılandırılmış veri ilk günden içinde.</p></li>
-    <li class="card"><h3>Yapay zekâ aramaları</h3><p>ChatGPT ve Gemini'nin okuyabildiği yapı, şema ve temiz HTML.</p></li>
-    <li class="card"><h3>Doğrudan iletişim</h3><p>Her sayfada tek dokunuşla WhatsApp ve arama.</p></li>
+// Names why earlier sites failed before offering ours. The film chapters above
+// carry the short version on desktop; phones only see this block.
+const benefits = `<section class="s split" id="nasil" aria-labelledby="nasil-title">
+  <div class="split-head">
+    <h2 id="nasil-title">Siteler neden <em>müşteri getirmiyor?</em></h2>
+    <p class="lead">Kendi sitenizi <a href="/blog/web-sitem-var-musteri-gelmiyor/">on dakikada kontrol edin</a>.</p>
+  </div>
+  <ul class="points">
+    <li><h3>Telefonda geç açılıyor</h3><p>Boş ekrana bakan ziyaretçi geri döner. Biz hafif kuruyoruz.</p></li>
+    <li><h3>Ne sattığınız ilk ekranda yazmıyor</h3><p>"Hoş geldiniz" kimseye bir şey anlatmaz. İlk cümleyi müşterinizin aradığı şeyle açıyoruz.</p></li>
+    <li><h3>Ulaşmak zahmetli</h3><p>Numarayı bulup kopyalamak müşteri kaybettirir. WhatsApp ve arama her sayfada tek dokunuş.</p></li>
   </ul>
+</section>`;
+
+const example = `<section class="s" id="ornek" aria-labelledby="ornek-title">
+  <h2 id="ornek-title">Gezip deneyebileceğiniz bir örnek</h2>
+  ${siteExampleCard}
 </section>`;
 
 // The largest objection people type into search is "can I just build it with AI
@@ -189,6 +201,6 @@ export const trContactCopy = {
 
 const contact = () => contactSection({ copy: trContactCopy, projectTypes, budgets, waHref: waTalk });
 
-// Price (packages) comes right after the first benefits block; "why us" and the
+// Price (packages) comes right after the problem and one working example; "why us" and the
 // process follow for readers who want more. The free test lives in the hero link.
-export const homeBody = () => [film, benefits, packages, why, process, shortFaq, contact()].join("\n\n");
+export const homeBody = () => [film, benefits, example, packages, why, process, shortFaq, contact()].join("\n\n");

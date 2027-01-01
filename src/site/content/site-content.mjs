@@ -3,7 +3,7 @@
 export const nav = [
   { href: "/hizmetler/", label: "Hizmetler", keep: true },
   { href: "/teklif-hesapla/", label: "Teklif sihirbazı", keep: true },
-  { href: "/#nasil", label: "Nasıl çalışır" },
+  { href: "/#surec", label: "Nasıl çalışır" },
   { href: "/calismalar/", label: "Çalışmalar", keep: true },
   { href: "/sablonlar/", label: "Örnek tasarımlar", keep: true },
   { href: "/#paketler", label: "Paketler" },
